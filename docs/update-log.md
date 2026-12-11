@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Sidebar 侧边导航：徽标/红点、禁用项、选中指示条与自定义宽度/颜色（see-u-ui round 20）
+
 > > - <Badge type="tip" text="新增" /> 新增 Fab 悬浮按钮：贴边位置、主题色、尺寸/形状、图标文字与自定义插槽（see-u-ui round 19）
 
 > > - <Badge type="tip" text="新增" /> 无障碍增强：Tabbar / Rate / Steps / SwipeAction 补齐 role 与常用 aria（see-u-ui round 18）
