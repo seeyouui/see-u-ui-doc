@@ -139,6 +139,7 @@ export const commonSidebar = [
           { text: "CountDown 倒计时", link: "/components/count-down/index.md" },
           { text: "CountTo 数字滚动", link: "/components/count-to/index.md" },
           { text: "RollingText 翻滚文本", link: "/components/rolling-text/index.md" },
+          { text: "Barrage 弹幕", link: "/components/barrage/index.md" },
         ],
       },
       {
