@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> CouponCell demo：弹层联动 CouponList 选券（see-u-ui round 54）
+
 > > - <Badge type="tip" text="优化" /> ai:gen：跨平台解析 see-u-ui-doc 根目录，不再依赖 Windows 盘符（see-u-ui round 53）
 
 > > - <Badge type="tip" text="优化" /> Calendar：范围仅选起点时副标题自动提示「请选择结束日期」（see-u-ui round 52)

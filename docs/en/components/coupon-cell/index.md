@@ -37,6 +37,22 @@ iframeSrc: /pages/seeCouponCell/index
 <see-coupon-cell :coupons="[]" :editable="false" />
 ```
 
+
+### With CouponList (popup picker)
+
+Open a bottom Popup with CouponList on cell click; write back `chosen-id` after pick.
+
+```html:line-numbers {}
+<see-coupon-cell
+  :coupons="coupons"
+  :chosen-id="chosenId"
+  @on-click="showList = true"
+/>
+<see-popup v-model:show="showList" position="bottom" title="Choose coupon" is-show-header is-show-close-btn>
+  <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="showList = false" />
+</see-popup>
+```
+
 ## API
 
 ### Props

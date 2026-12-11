@@ -37,6 +37,22 @@ iframeSrc: /pages/seeCouponCell/index
 <see-coupon-cell :coupons="[]" :editable="false" />
 ```
 
+
+### 搭配 CouponList（弹层选择）
+
+点击单元格打开底部 Popup，内嵌 CouponList；选中后回写 `chosen-id`。
+
+```html:line-numbers {}
+<see-coupon-cell
+  :coupons="coupons"
+  :chosen-id="chosenId"
+  @on-click="showList = true"
+/>
+<see-popup v-model:show="showList" position="bottom" title="选择优惠券" is-show-header is-show-close-btn>
+  <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="showList = false" />
+</see-popup>
+```
+
 ## API
 
 ### Props
