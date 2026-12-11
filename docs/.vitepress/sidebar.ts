@@ -213,6 +213,7 @@ export const commonSidebar = [
           { text: "FixedNav 悬浮导航", link: "/components/fixed-nav/index.md" },
           { text: "Tour 漫游式引导", link: "/components/tour/index.md" },
           { text: "Sidebar 侧边导航", link: "/components/sidebar/index.md" },
+          { text: "Breadcrumb 面包屑", link: "/components/breadcrumb/index.md" },
           { text: "SortButton 排序按钮", link: "/components/sort-button/index.md" },
           { text: "ShareSheet 分享面板", link: "/components/share-sheet/index.md" },
           { text: "Signature 签名板", link: "/components/signature/index.md" },
