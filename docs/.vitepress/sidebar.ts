@@ -131,6 +131,7 @@ export const commonSidebar = [
         text: "数据组件",
         items: [
           { text: "List 列表", link: "/components/list/index.md" },
+          { text: "LoadMore 加载更多", link: "/components/load-more/index.md" },
           {
             text: "VirtualList 虚拟列表",
             link: "/components/virtual-list/index.md",
