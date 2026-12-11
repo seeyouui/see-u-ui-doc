@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ImagePreview 图片预览：全屏滑动预览、页码与关闭按钮（see-u-ui round 37）
+
 > > - <Badge type="tip" text="新增" /> 新增 PasswordInput 密码输入框：基于 SeeCode 薄封装（see-u-ui round 36）
 
 > > - <Badge type="tip" text="新增" /> 新增 CouponList 优惠券列表：可用/不可用 Tab、选中、空状态（see-u-ui round 35）
