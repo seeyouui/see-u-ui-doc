@@ -163,7 +163,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 
 ## 自定义标题与按钮文字
 
-- 通过 `title` / `subtitle` 设置标题区域文字。
+- 通过 `title` / `subtitle` 设置标题区域文字。范围模式下仅选中起点且未传 `subtitle` 时，副标题自动显示「请选择结束日期」。
 - 通过 `confirmText` / `confirmDisabledText` 自定义底部按钮文字（后者在未选完时展示）。
 
 ```html:line-numbers {}
@@ -204,7 +204,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | isReadonly | 是否只读 | `boolean` | `false` |
 | name | 表单字段名（接入 SeeForm 时使用） | `string` | `''` |
 | title | 顶部主标题 | `string` | `'日期选择'` |
-| subtitle | 顶部副标题 | `string` | `''` |
+| subtitle | 顶部副标题（空时范围模式选完起点后自动提示「请选择结束日期」） | `string` | `''` |
 | confirmText | 确认按钮文字 | `string` | `'确定'` |
 | confirmDisabledText | 范围未选完时按钮文字 | `string` | `'确定'` |
 | isShowConfirm | 是否显示底部确认按钮 | `boolean` | `true` |

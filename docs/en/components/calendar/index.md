@@ -204,7 +204,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | isReadonly | Readonly mode | `boolean` | `false` |
 | name | Form field name (for SeeForm integration) | `string` | `''` |
 | title | Header title text | `string` | `'Pick date'` |
-| subtitle | Header subtitle text | `string` | `''` |
+| subtitle | Top subtitle (empty → auto tip after range start) | `string` | `''` |
 | confirmText | Confirm button text | `string` | `'Confirm'` |
 | confirmDisabledText | Confirm button text when range is incomplete | `string` | `'Confirm'` |
 | isShowConfirm | Whether to show the confirm button | `boolean` | `true` |
