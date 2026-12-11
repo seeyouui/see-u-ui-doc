@@ -25,6 +25,8 @@ iframeSrc: /pages/seeCouponList/index
 <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
 ```
 
+- 可用券行带 `role="radio"` / `aria-checked`；Tab 带 `aria-controls` 关联面板。
+
 ## API
 
 ### Props

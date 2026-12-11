@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> CouponList: row radio a11y + tab aria-controls (see-u-ui round 55)
+
 > > - <Badge type="tip" text="Enhance" /> CouponCell demo: popup + CouponList picker linkage (see-u-ui round 54)
 
 > > - <Badge type="tip" text="Enhance" /> ai:gen: cross-platform doc/npm root resolution (see-u-ui round 53)
