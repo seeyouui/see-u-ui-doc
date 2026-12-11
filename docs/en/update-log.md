@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Curtain announcement overlay (see-u-ui round 80)
 > > - <Badge type="tip" text="Improved" /> CountDown: timer a11y (ariaLabel / ariaLive) (see-u-ui round 79)
 
 > > - <Badge type="tip" text="Improved" /> Theme: Select/Switch/Slider shadow tokens (see-u-ui round 78)
