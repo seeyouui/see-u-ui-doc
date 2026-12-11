@@ -73,6 +73,15 @@ const skuList = [
 ]
 ```
 
+
+### 限购 / 仅购买 / 隐藏售罄
+
+```html:line-numbers {}
+<see-sku v-model:show="show" :quota="3" ... />
+<see-sku v-model:show="show" :is-show-add-cart="false" ... />
+<see-sku v-model:show="show" :is-hide-soldout="true" ... />
+```
+
 ## API
 
 ### Props
