@@ -242,7 +242,11 @@ export const commonSidebar = [
           },
           {
             text: "ScratchCard 刮刮卡",
-            link: "/components/scratch-card/index.md",
+            link: "/components/scratch-card/index.md"
+          },
+          {
+            text: "SubmitBar 提交订单栏",
+            link: "/components/submit-bar/index.md",
           },
         ],
       },
