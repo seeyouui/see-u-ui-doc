@@ -90,6 +90,6 @@ Set `retryInterval` in milliseconds to automatically trigger network checks whil
 
 | Event | Description | Callback Parameters |
 |-------|-------------|---------------------|
-| onRetry | Emitted when retry button is tapped | - |
+| onRetry | Emitted when the retry button is tapped/clicked (binds both @tap and @click) | - |
 | onNetworkChange | Emitted when network status changes | `online: boolean` |
 | update:show | Emitted when visibility changes (v-model) | `value: boolean` |

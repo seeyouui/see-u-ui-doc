@@ -90,6 +90,6 @@ iframeSrc: /pages/seeNoNetwork/index
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
-| onRetry | 点击重试按钮时触发 | - |
+| onRetry | 点击/轻触重试按钮时触发（内部同时绑定 @tap 与 @click） | - |
 | onNetworkChange | 网络状态变化时触发 | `online: boolean` |
 | update:show | 显示状态变化时触发（v-model） | `value: boolean` |
