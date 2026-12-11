@@ -183,6 +183,7 @@ export const commonSidebarEn = [
           { text: "BackTop", link: "/en/components/backtop/index.md" },
           { text: "Fab", link: "/en/components/fab/index.md" },
           { text: "Sidebar", link: "/en/components/sidebar/index.md" },
+          { text: "ShareSheet", link: "/en/components/share-sheet/index.md" },
           {
             text: "Navbar",
             link: "/en/components/navbar/index.md",
