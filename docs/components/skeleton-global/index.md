@@ -177,8 +177,8 @@ onLoad(() => {
 |------|------|------|--------|--------|
 | rows | 骨架屏行数 | `number` | `5` | 正整数 |
 | animate | 是否启用骨架动画 | `boolean` | `true` | true / false |
-| bg-color | 骨架背景色 | `string` | `'var(--see-skeleton-bg, #f0f0f0)'` | CSS 颜色值 |
-| highlight-color | 动画高亮色 | `string` | `'var(--see-skeleton-highlight, #e0e0e0)'` | CSS 颜色值 |
+| bg-color | 骨架背景色，未设置时使用主题变量 `--see-info`（自动适配暗色模式） | `string` | `''` | CSS 颜色值 |
+| highlight-color | 动画高亮色，未设置时使用主题变量 `--see-bg-color`（自动适配暗色模式） | `string` | `''` | CSS 颜色值 |
 
 ### SeeSkeletonGlobal Slots
 

@@ -18,6 +18,8 @@ iframeSrc: /pages/index/index
 > > - <Badge type="warning" text="Fixed" /> Table text sorting now uses Chinese (pinyin) collation with numeric awareness ("item2" < "item10")
 > > - <Badge type="warning" text="Fixed" /> ScrollList root node was missing the `see-scroll-list` class so root styles never applied; implemented the documented but ignored `isAnimated` and `loadMoreThreshold` props
 > > - <Badge type="warning" text="Fixed" /> Docs defaults now match the implementation: LoadingIcon `size` is `100rpx`, Overlay `background` is `var(--see-overlay-bg)`
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: useLockScroll / resetLockScroll accessed `document` on mini-program / App; DOM is now only touched on H5 (other platforms just keep the lock count). ScratchCard's pageX fallback used `window?.`, which still throws for an undeclared identifier; it now checks with typeof
+> > - <Badge type="warning" text="Fixed" /> SkeletonGlobal `bgColor` / `highlightColor` were ignored; they now override the skeleton colors when set and fall back to theme variables (dark-mode aware) otherwise. Documented defaults corrected
 > > - <Badge type="tip" text="Added" /> Tooling: GitHub Actions CI (lint / format / unit tests), fixed `pnpm install --frozen-lockfile` and ESLint errors; the unit test suite went from 44 failures to fully passing
 
 ## 1.3.3 **_[`2026-07-18`](https://www.npmjs.com/package/see-u-ui/v/1.3.3)_**

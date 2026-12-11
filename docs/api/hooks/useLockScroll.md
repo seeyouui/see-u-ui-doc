@@ -58,3 +58,7 @@ resetLockScroll()
 ::: tip 注意
 多个组件同时锁定时，引用计数确保只有全部解锁后才会恢复 body 滚动。组件卸载时自动解锁。
 :::
+
+::: info 跨端说明
+仅 H5 端会修改 `body` 样式来锁定滚动；小程序 / App 端没有 DOM，`useLockScroll` / `resetLockScroll` 只维护锁定状态与计数，可安全调用（阻止滚动穿透请使用遮罩层 `@touchmove.stop.prevent` 或 `page-meta`）。
+:::
