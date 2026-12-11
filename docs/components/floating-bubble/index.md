@@ -76,3 +76,6 @@ iframeSrc: /pages/seeFloatingBubble/index
 |------|------|
 | default | 自定义气泡内容 |
 
+## 主题
+
+阴影使用 `--see-floating-bubble-shadow`（暗色主题下会加深，保证浮层可见）。

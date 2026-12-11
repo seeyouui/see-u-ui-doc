@@ -76,3 +76,6 @@ iframeSrc: /pages/seeFloatingBubble/index
 |------|------|
 | default | custom content |
 
+## Theming
+
+Shadow uses `--see-floating-bubble-shadow` (deepened in dark mode).

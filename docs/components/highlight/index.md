@@ -66,3 +66,6 @@ iframeSrc: /pages/seeHighlight/index
 |------|------|
 | on-click-highlight | 点击高亮片段 |
 
+## 主题
+
+默认高亮色为 `--see-highlight-mark-color`（回退 `--see-primary`）。

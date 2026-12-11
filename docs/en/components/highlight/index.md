@@ -66,3 +66,6 @@ iframeSrc: /pages/seeHighlight/index
 |------|------|
 | on-click-highlight | highlight segment clicked |
 
+## Theming
+
+Default mark color is `--see-highlight-mark-color` (falls back to `--see-primary`).
