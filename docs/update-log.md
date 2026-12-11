@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> 跨端：统一 SelectorQuery 作用域，新增 createScopedSelectorQuery，Button / Tabs / IndexList / Sticky / Tooltip / Popover / Slider / ScratchCard 一律 .in(proxy)，避免小程序查不到节点、同页多实例串位
+
 > > - <Badge type="tip" text="新增" /> 工程化：新增 `pnpm typecheck`（vue-tsc，仅检查 `uni_modules/see-u-ui`），并接入 GitHub Actions CI
 > > - <Badge type="warning" text="修复" /> 类型：Select `DisplayOption.isGroup`、Tree `searchPlaceholder`、Upload ChooseVideo/tempFiles、useSkeletonGlobal 返回类型、Cascader/Picker 动态 children、Table 树形行类型等 vue-tsc 报错
 > > - <Badge type="info" text="修改" /> 类型：全部 `See*Emits` 改为 Vue 3.3 元组写法（仅影响使用 emit 类型的 TypeScript 消费者，运行时行为不变）
