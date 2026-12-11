@@ -131,6 +131,10 @@ export const commonSidebarEn = [
             text: "LineProgress",
             link: "/en/components/line-progress/index.md",
           },
+          {
+            text: "CircleProgress",
+            link: "/en/components/circle-progress/index.md",
+          },
           { text: "Table", link: "/en/components/table/index.md" },
           { text: "CountDown", link: "/en/components/count-down/index.md" },
           { text: "CountTo", link: "/en/components/count-to/index.md" },

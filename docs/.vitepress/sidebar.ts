@@ -131,6 +131,10 @@ export const commonSidebar = [
             text: "LineProgress 线形进度条",
             link: "/components/line-progress/index.md",
           },
+          {
+            text: "CircleProgress 环形进度条",
+            link: "/components/circle-progress/index.md",
+          },
           { text: "Table 表格", link: "/components/table/index.md" },
           { text: "CountDown 倒计时", link: "/components/count-down/index.md" },
           { text: "CountTo 数字滚动", link: "/components/count-to/index.md" },
