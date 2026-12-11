@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added Price (see-u-ui round 97)
 > > - <Badge type="tip" text="Improved" /> Tests: Picker / Upload / Form / DatetimePicker suites (see-u-ui round 96)
 > > - <Badge type="tip" text="Fix" /> ImgCropper: MP export canvas in-viewport / buffer size / local path and rotate edges (see-u-ui round 95)
 > > - <Badge type="warning" text="Fixed" /> Sticky: sync measure path restores MP onPageScroll suite (see-u-ui round 94)
