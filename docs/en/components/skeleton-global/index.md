@@ -177,8 +177,8 @@ You can also customize the skeleton content via the default slot:
 |------|-------------|------|---------|---------|
 | rows | Number of skeleton rows | `number` | `5` | Positive integer |
 | animate | Whether to enable the skeleton animation | `boolean` | `true` | true / false |
-| bg-color | Skeleton background color | `string` | `'var(--see-skeleton-bg, #f0f0f0)'` | CSS color value |
-| highlight-color | Animation highlight color | `string` | `'var(--see-skeleton-highlight, #e0e0e0)'` | CSS color value |
+| bg-color | Skeleton background color; falls back to the theme variable `--see-info` (dark-mode aware) | `string` | `''` | CSS color value |
+| highlight-color | Animation highlight color; falls back to the theme variable `--see-bg-color` (dark-mode aware) | `string` | `''` | CSS color value |
 
 ### SeeSkeletonGlobal Slots
 
