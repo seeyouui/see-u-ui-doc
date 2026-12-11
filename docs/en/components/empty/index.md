@@ -53,6 +53,16 @@ Unified empty state visual language component. Supports 5 built-in types + custo
 </template>
 ```
 
+## Custom image
+
+When `image` is set, an `<image>` is rendered instead of the default emoji.
+
+```vue
+<template>
+  <see-empty type="custom" image="https://www.seeuui.cn/logo.png" title="Custom illustration" />
+</template>
+```
+
 ## Props
 
 | Property | Type | Default | Description |
