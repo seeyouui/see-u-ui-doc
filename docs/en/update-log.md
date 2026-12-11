@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Signature: MP/App toDataURL via canvasToTempFilePath; add toTempFilePath (see-u-ui round 51)
+
 > > - <Badge type="tip" text="Improved" /> ShareSheet: isNativeShare / share via Web Share API and uni.share (see-u-ui round 50)
 
 > > - <Badge type="tip" text="Improved" /> Calendar: range start/end bottom labels and over-range toast (see-u-ui round 49)
