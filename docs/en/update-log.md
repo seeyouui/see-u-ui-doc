@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> AI registry / llms-full / web-types: multi-line JSDoc `@default` no longer overwrites prop descriptions (see-u-ui#15)
+
 > > - <Badge type="tip" text="Improved" /> ESLint warnings cleared (Icon `size` default empty = inherit; unused demo/test symbols removed)
 
 > > - <Badge type="warning" text="Fixed" /> Install/config docs used wrong easycom entry `index.vue`; corrected to `see-$1.vue` (matches demo pages.json)
