@@ -257,6 +257,10 @@ export const commonSidebar = [
             link: "/components/product-card/index.md",
           },
           {
+            text: "Sku 商品规格",
+            link: "/components/sku/index.md",
+          },
+          {
             text: "ScratchCard 刮刮卡",
             link: "/components/scratch-card/index.md"
           },
