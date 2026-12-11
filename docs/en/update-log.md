@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added Area region picker: areaList / tree options, 2/3 columns (see-u-ui round 29)
+
 > > - <Badge type="tip" text="New" /> Added AddressList: selection, default tag, out-of-range group, edit/add (see-u-ui round 28)
 
 > > - <Badge type="tip" text="New" /> Added GoodsAction: icon buttons (badge/dot) + primary actions, safe area and fixed bottom (see-u-ui round 27)

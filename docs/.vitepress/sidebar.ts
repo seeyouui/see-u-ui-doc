@@ -256,6 +256,10 @@ export const commonSidebar = [
             text: "AddressList 地址列表",
             link: "/components/address-list/index.md",
           },
+          {
+            text: "Area 省市区选择",
+            link: "/components/area/index.md",
+          },
         ],
       },
     ],
