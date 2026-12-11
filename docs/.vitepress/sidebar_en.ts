@@ -214,6 +214,7 @@ export const commonSidebarEn = [
           { text: "Tour", link: "/en/components/tour/index.md" },
           { text: "Sidebar", link: "/en/components/sidebar/index.md" },
           { text: "Breadcrumb", link: "/en/components/breadcrumb/index.md" },
+          { text: "Anchor", link: "/en/components/anchor/index.md" },
           { text: "SortButton", link: "/en/components/sort-button/index.md" },
           { text: "ShareSheet", link: "/en/components/share-sheet/index.md" },
           { text: "Signature", link: "/en/components/signature/index.md" },
