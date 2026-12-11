@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Anchor section navigation with scroll highlight (see-u-ui round 108)
 > > - <Badge type="tip" text="Improved" /> MP suites: Statistic / Breadcrumb (see-u-ui round 107)
 > > - <Badge type="tip" text="Added" /> Breadcrumb path trail: to/href/separator/collapse (see-u-ui round 106)
 > > - <Badge type="tip" text="Added" /> Statistic metric display: title/prefix/suffix/precision/animate/trend (see-u-ui round 105)
