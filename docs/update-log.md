@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Tour 漫游式引导（see-u-ui round 60）
+
 > > - <Badge type="tip" text="新增" /> 新增 FloatingPanel 浮动面板（see-u-ui round 59）
 
 > > - <Badge type="tip" text="新增" /> 新增 TextEllipsis 文本省略（see-u-ui round 58）
