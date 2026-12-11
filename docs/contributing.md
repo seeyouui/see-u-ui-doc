@@ -47,6 +47,21 @@ graph TD
 <!-- click 自动同步至see-u-ui-npm仓库 "https://www.npmjs.com/package/see-u-ui" _blank
 click 自动更新see-u-ui-project仓库 "https://github.com/seeyouui/see-u-ui-project" _blank -->
 
+## 本地检查
+
+提交 PR 前请在 [see-u-ui](https://github.com/seeyouui/see-u-ui) 仓库根目录运行以下检查，CI 也会对每个 PR 自动执行：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint:check     # ESLint
+pnpm format:check   # Prettier
+pnpm test:run       # 单元测试（H5 条件编译分支）
+pnpm test:mp        # 微信小程序条件编译分支用例（tests/mp）
+pnpm ai:check       # 修改组件 props / meta 后，确认 registry / web-types / llms 等 AI 产物已重新生成
+```
+
+修改了组件 API 时，请同步更新本文档站对应的中英文组件文档。
+
 ## 加入社区
 
 如果你的贡献度足够高，并且希望和 SeeYouUI 团队一起参与维护工作，你可以[申请成为社区协作者](mailto:GmhLovEDM@gmail.com)。
