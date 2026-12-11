@@ -259,6 +259,10 @@ export const commonSidebar = [
             link: "/components/address-list/index.md",
           },
           {
+            text: "ContactCard 联系人卡片",
+            link: "/components/contact-card/index.md",
+          },
+          {
             text: "Area 省市区选择",
             link: "/components/area/index.md",
           },
