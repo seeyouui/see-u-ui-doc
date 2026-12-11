@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> IndexList：a11y（region/navigation/aria-current）与 stickyOffsetTop；导航相对组件定位（see-u-ui round 75）
+
 > > - <Badge type="tip" text="新增" /> 新增 Album 相册（see-u-ui round 74）
 
 > > - <Badge type="tip" text="新增" /> 新增 Transition 过渡动画（see-u-ui round 73）

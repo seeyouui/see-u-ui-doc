@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> IndexList: a11y (region/navigation/aria-current) and stickyOffsetTop; nav positioned within component (see-u-ui round 75)
+
 > > - <Badge type="tip" text="New" /> Album image grid with preview (see-u-ui round 74)
 
 > > - <Badge type="tip" text="New" /> Transition enter/leave animations (see-u-ui round 73)
