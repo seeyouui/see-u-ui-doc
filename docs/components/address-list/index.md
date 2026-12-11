@@ -1,0 +1,80 @@
+---
+layout: doc
+outline: deep
+title: AddressList 地址列表
+titleTemplate: SeeYouUI - AddressList 地址列表
+description: SeeYouUI 组件库 SeeAddressList 地址列表
+iframeSrc: /pages/seeAddressList/index
+---
+
+# AddressList 地址列表
+
+> 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  小程序  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## 代码示例
+
+### 基础用法
+
+```html:line-numbers {}
+<see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
+```
+
+### 不可配送地址
+
+```html:line-numbers {}
+<see-address-list
+  v-model="chosenId"
+  :list="list"
+  :disabled-list="disabledList"
+  disabled-text="以下地址超出配送范围"
+/>
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| v-model / model-value | 当前选中地址 id | `string \| number` | `''` |
+| list | 地址列表 | `AddressListItem[]` | `[]` |
+| disabled-list | 不可配送列表 | `AddressListItem[]` | `[]` |
+| disabled-text | 不可配送区标题 | `string` | `以下地址超出配送范围` |
+| default-tag-text | 默认标签文案 | `string` | `默认` |
+| add-button-text | 新增按钮文案 | `string` | `新增地址` |
+| is-show-add-button | 显示新增按钮 | `boolean` | `true` |
+| is-switchable | 是否可切换选中 | `boolean` | `true` |
+| checked-color | 选中色 | `string` | `''` |
+
+### AddressListItem
+
+| 字段 | 说明 | 类型 |
+|------|------|------|
+| id | 唯一标识 | `string \| number` |
+| name | 收货人 | `string` |
+| tel | 电话 | `string` |
+| address | 详细地址 | `string` |
+| isDefault | 是否默认 | `boolean` |
+| isDisabled | 是否禁用 | `boolean` |
+
+### Events
+
+| 事件名 | 说明 |
+|------|------|
+| on-select | 选中地址变化 |
+| on-add | 点击新增 |
+| on-edit | 点击编辑 |
+| on-click-item | 点击整行 |
+
+### Slots
+
+| 名称 | 说明 |
+|------|------|
+| empty | 空状态 |
+| edit-icon | 自定义编辑图标 |

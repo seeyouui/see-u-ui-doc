@@ -252,6 +252,10 @@ export const commonSidebar = [
             text: "GoodsAction 商品导航",
             link: "/components/goods-action/index.md",
           },
+          {
+            text: "AddressList 地址列表",
+            link: "/components/address-list/index.md",
+          },
         ],
       },
     ],

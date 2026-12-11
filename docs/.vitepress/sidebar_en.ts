@@ -252,6 +252,10 @@ export const commonSidebarEn = [
             text: "GoodsAction",
             link: "/en/components/goods-action/index.md",
           },
+          {
+            text: "AddressList",
+            link: "/en/components/address-list/index.md",
+          },
         ],
       },
     ],
