@@ -423,6 +423,7 @@ iframeSrc: /pages/index/index
 ## 1.0.007 **_[`2025-12-02`](https://www.npmjs.com/package/see-u-ui/v/1.0.7)_**
 
 - <Badge type="info" text="修改" /> theme.scss 主题文件
+- <Badge type="tip" text="新增" /> 新增 FloatingBubble 浮动气泡：可拖拽、轴向限制、松手吸边、受控 offset
 
 ## 1.0.006 **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.6)_**
 

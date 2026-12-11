@@ -176,6 +176,7 @@ export const commonSidebarEn = [
           { text: "Popup", link: "/en/components/popup/index.md" },
           { text: "Modal", link: "/en/components/modal/index.md" },
           { text: "FloatingPanel", link: "/en/components/floating-panel/index.md" },
+          { text: "FloatingBubble", link: "/en/components/floating-bubble/index.md" },
           { text: "PullRefresh", link: "/en/components/pull-refresh/index.md" },
           { text: "ImagePreview", link: "/en/components/image-preview/index.md" },
           { text: "Copy", link: "/en/components/copy/index.md" },

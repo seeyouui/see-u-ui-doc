@@ -421,6 +421,7 @@ iframeSrc: /pages/index/index
 ## 1.0.007 **_[`2025-12-02`](https://www.npmjs.com/package/see-u-ui/v/1.0.7)_**
 
 - <Badge type="info" text="Modified" /> theme.scss theme file
+- <Badge type="tip" text="New" /> Added FloatingBubble: draggable bubble with axis limits, magnetic snap, controlled offset
 
 ## 1.0.006 **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.6)_**
 
