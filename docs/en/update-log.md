@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Accessibility: Tabs / TabPane / Modal buttons / Checkbox(Group) / Radio(Group) / Slider / Navbar / Form / FormItem get role and common aria attrs (see-u-ui#18)
+
 > > - <Badge type="tip" text="Added" /> Accessibility basics: role/aria on Switch, Button, LoadingPage, NoNetwork, Empty, Overlay, Popup (see-u-ui#17)
 
 > > - <Badge type="tip" text="Improved" /> test:mp coverage expanded: NoNetwork (uni network APIs / tap), LoadingPage isShowMessage, SkeletonGlobal rows (see-u-ui#16)
