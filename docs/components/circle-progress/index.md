@@ -9,7 +9,7 @@ iframeSrc: /pages/seeCircleProgress/index
 
 # CircleProgress 环形进度条
 
-> 环形进度展示，支持状态色、自定义直径/环宽、中心文案插槽。使用 CSS 半环实现，兼容 H5 / 小程序 / App。
+> 环形进度展示，支持状态色、自定义直径/环宽、起始方位、填充色、中心文案插槽。使用 CSS 半环实现，兼容 H5 / 小程序 / App。
 
 ## 平台兼容性
 
@@ -39,6 +39,33 @@ iframeSrc: /pages/seeCircleProgress/index
 <see-circle-progress :percentage="80" size="200rpx" stroke-width="16rpx" active-color="#9c27b0" />
 ```
 
+### 起始方位
+
+```html:line-numbers {}
+<see-circle-progress :percentage="60" start-position="top" />
+<see-circle-progress :percentage="60" start-position="right" />
+<see-circle-progress :percentage="60" start-position="bottom" />
+<see-circle-progress :percentage="60" start-position="left" />
+```
+
+### 填充色与文字样式
+
+```html:line-numbers {}
+<see-circle-progress
+  :percentage="75"
+  fill-color="#ecf5ff"
+  text-color="#2979ff"
+  text-size="32rpx"
+/>
+```
+
+### 逆时针 / 禁用色
+
+```html:line-numbers {}
+<see-circle-progress :percentage="70" :clockwise="false" />
+<see-circle-progress :percentage="70" inactive />
+```
+
 ### 自定义中心内容
 
 ```html:line-numbers {}
@@ -61,6 +88,10 @@ iframeSrc: /pages/seeCircleProgress/index
 | stroke-width | 环宽 | `string` | `'12rpx'` | CSS 长度 |
 | track-color | 轨道颜色 | `string` | `var(--see-fill-color-light)` | CSS 颜色 |
 | active-color | 进度颜色（覆盖 status） | `string` | - | CSS 颜色 |
+| fill-color | 圆环内部填充色 | `string` | `var(--see-bg-color)` | CSS 颜色 |
+| text-color | 中心文字颜色 | `string` | `var(--see-text-color)` | CSS 颜色 |
+| text-size | 中心文字字号 | `string` | `'28rpx'` | CSS 长度 |
+| start-position | 进度起始位置 | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | top / right / bottom / left |
 | status | 状态色 | `'normal' \| 'success' \| 'warning' \| 'error'` | `'normal'` | normal / success / warning / error |
 | show-text | 是否显示中心文字 | `boolean` | `true` | - |
 | format | 文案格式化 | `(percentage: number) => string` | - | - |
