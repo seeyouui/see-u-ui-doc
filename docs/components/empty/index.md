@@ -53,6 +53,16 @@ iframeSrc: /pages/seeEmpty/index
 </template>
 ```
 
+## 自定义图片
+
+传入 `image` 时会渲染 `<image>`，而不是默认 emoji 图标。
+
+```vue
+<template>
+  <see-empty type="custom" image="https://www.seeuui.cn/logo.png" title="自定义插画" />
+</template>
+```
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
