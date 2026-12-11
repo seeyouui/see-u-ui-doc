@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> AI registry / llms-full / web-types：多行 JSDoc 的 `@default` 不再覆盖属性说明（see-u-ui#15）
+
 > > - <Badge type="tip" text="优化" /> ESLint 警告清零（Icon `size` 默认空串表示继承、演示页/测试未使用变量清理）
 
 > > - <Badge type="warning" text="修复" /> 安装/配置文档中 easycom 路径误写为 `index.vue`，更正为实际入口 `see-$1.vue`（与演示项目 pages.json 一致）
