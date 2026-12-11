@@ -133,6 +133,7 @@ export const commonSidebar = [
           { text: "Space 间距", link: "/components/space/index.md" },
           { text: "Drag 拖拽", link: "/components/drag/index.md" },
           { text: "SafeArea 安全区", link: "/components/safe-area/index.md" },
+          { text: "Lazyload 懒加载", link: "/components/lazyload/index.md" },
         ],
       },
       {
