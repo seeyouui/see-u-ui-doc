@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> AvatarGroup stacked avatars (see-u-ui round 67)
+
 > > - <Badge type="tip" text="New" /> Avatar component (see-u-ui round 66)
 
 > > - <Badge type="tip" text="Enhance" /> demos: ProductCard linked with Sku; Sku quota/buy-only/hide-soldout (see-u-ui round 65)

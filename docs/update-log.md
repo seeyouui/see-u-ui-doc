@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 AvatarGroup 头像组（see-u-ui round 67）
+
 > > - <Badge type="tip" text="新增" /> 新增 Avatar 头像（see-u-ui round 66）
 
 > > - <Badge type="tip" text="优化" /> Demo：ProductCard 联动 Sku；Sku 限购/仅购买/隐藏售罄（see-u-ui round 65）
