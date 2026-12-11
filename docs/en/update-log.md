@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> tests: MP coverage for PullRefresh / Fab / ScratchCard (see-u-ui round 57)
+
 > > - <Badge type="tip" text="Enhance" /> tests: MP coverage for Signature export + ShareSheet uni.share (see-u-ui round 56)
 
 > > - <Badge type="tip" text="Enhance" /> CouponList: row radio a11y + tab aria-controls (see-u-ui round 55)
