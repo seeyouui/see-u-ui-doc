@@ -39,6 +39,23 @@ const onSelect = (item) => {
 </template>
 ```
 
+## 吸顶偏移
+
+自定义导航栏等场景可用 `stickyOffsetTop`（单位 px）让分组标题吸顶时下移。
+
+```vue
+<template>
+  <see-index-list :data="data" :sticky-offset-top="44" height="400px" />
+</template>
+```
+
+## 无障碍
+
+- 根节点 `role="region"`，可通过 `ariaLabel` 自定义
+- 右侧索引 `role="navigation"`，可通过 `ariaNavLabel` 自定义；当前索引带 `aria-current`
+- 分组 `role="group"`，列表项与索引项为 `role="button"`
+- 空状态 `role="status"` + `aria-live="polite"`；索引气泡 `aria-live="assertive"`
+
 ## IndexListItem
 
 | 属性 | 类型 | 说明 |
@@ -58,8 +75,11 @@ const onSelect = (item) => {
 | isPinyin | boolean | `false` | 是否启用拼音索引 |
 | isShowSearch | boolean | `false` | 是否显示搜索框 |
 | isStickyHeader | boolean | `true` | 分组标题是否吸顶 |
+| stickyOffsetTop | number | `0` | 吸顶偏移（px），用于避开自定义导航栏 |
 | height | string \| number | `'100%'` | 列表高度 |
 | isVirtual | boolean | `false` | 是否启用虚拟滚动 |
+| ariaLabel | string | `''` | 根区域无障碍标签 |
+| ariaNavLabel | string | `''` | 右侧索引导航无障碍标签 |
 
 ## Events
 

@@ -3,15 +3,15 @@ layout: doc
 outline: deep
 title: IndexList
 titleTemplate: SeeYouUI - IndexList
-description: SeeYouUI component library seeIndexList component
+description: SeeYouUI IndexList indexed contact-style list
 iframeSrc: /pages/seeIndexList/index
 ---
 
 # IndexList
 
-A-Z alphabet index list. Supports data grouping, right-side index navigation bar, sticky group headers, and search filtering.
+A-Z indexed list with grouped data, side index bar, sticky group headers, and optional search.
 
-## Basic Usage
+## Basic usage
 
 ```vue
 <template>
@@ -26,12 +26,12 @@ const data = [
 ]
 
 const onSelect = (item) => {
-  console.log('Selected:', item)
+  console.log('selected:', item)
 }
 </script>
 ```
 
-## With Search
+## With search
 
 ```vue
 <template>
@@ -39,31 +39,51 @@ const onSelect = (item) => {
 </template>
 ```
 
+## Sticky offset
+
+Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.
+
+```vue
+<template>
+  <see-index-list :data="data" :sticky-offset-top="44" height="400px" />
+</template>
+```
+
+## Accessibility
+
+- Root `role="region"` (`ariaLabel` override)
+- Side index `role="navigation"` (`ariaNavLabel`); active index has `aria-current`
+- Groups `role="group"`; row and index items are `role="button"`
+- Empty state `role="status"` + `aria-live="polite"`; bubble `aria-live="assertive"`
+
 ## IndexListItem
 
-| Property | Type | Description |
-|----------|------|-------------|
-| index | string | Index value (e.g. A, B, C) |
+| Prop | Type | Description |
+|------|------|-------------|
+| index | string | Index key (A, B, C, …) |
 | name | string | Display name |
-| pinyin | string | Pinyin (optional) |
-| firstLetter | string | First letter (optional) |
+| pinyin | string | Optional pinyin |
+| firstLetter | string | Optional first letter |
 
 ## Props
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
 | data | IndexListItem[] | `[]` | Data list |
-| indexList | string[] | `[]` | Custom index list |
+| indexList | string[] | `[]` | Custom index keys |
 | indexKey | string | `'index'` | Index field name |
-| isPinyin | boolean | `false` | Whether to enable pinyin index |
-| isShowSearch | boolean | `false` | Whether to show search box |
-| isStickyHeader | boolean | `true` | Whether group headers are sticky |
+| isPinyin | boolean | `false` | Enable pinyin index |
+| isShowSearch | boolean | `false` | Show search box |
+| isStickyHeader | boolean | `true` | Sticky group headers |
+| stickyOffsetTop | number | `0` | Sticky top offset (px) |
 | height | string \| number | `'100%'` | List height |
-| isVirtual | boolean | `false` | Whether to enable virtual scrolling |
+| isVirtual | boolean | `false` | Virtual scroll (reserved) |
+| ariaLabel | string | `''` | Root region label |
+| ariaNavLabel | string | `''` | Side navigation label |
 
 ## Events
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
+| Event | Payload | Description |
+|-------|---------|-------------|
 | onSelect | item | Item selected |
-| onIndexChange | index | Index changed |
+| onIndexChange | index | Active index changed |
