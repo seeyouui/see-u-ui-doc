@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 SortButton 排序按钮（see-u-ui round 82）
 > > - <Badge type="tip" text="优化" /> 测试：Select / Switch / Slider 单元套件（see-u-ui round 81）
 > > - <Badge type="tip" text="新增" /> 新增 Curtain 幕帘 / 活动弹窗（see-u-ui round 80）
 > > - <Badge type="tip" text="优化" /> CountDown：timer a11y（ariaLabel / ariaLive）（see-u-ui round 79）
