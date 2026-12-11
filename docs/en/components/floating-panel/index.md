@@ -67,3 +67,7 @@ iframeSrc: /pages/seeFloatingPanel/index
 |------|------|
 | default | Panel content |
 | header | Custom header |
+
+## Theming
+
+Shadow uses `--see-floating-panel-shadow` (deepened in dark mode).

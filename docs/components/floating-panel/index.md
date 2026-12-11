@@ -73,3 +73,7 @@ iframeSrc: /pages/seeFloatingPanel/index
 |------|------|
 | default | 面板内容 |
 | header | 自定义头部（默认拖拽条） |
+
+## 主题
+
+阴影使用 `--see-floating-panel-shadow`（暗色主题下会加深）。

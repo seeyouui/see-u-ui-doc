@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> theme: deeper dark shadows; FloatingBubble / FloatingPanel / Tour / Highlight use shadow & mark tokens (see-u-ui round 72)
+
 > > - <Badge type="tip" text="New" /> LoadMore list footer status (see-u-ui round 71)
 
 > > - <Badge type="tip" text="New" /> AvatarGroup stacked avatars (see-u-ui round 67)
