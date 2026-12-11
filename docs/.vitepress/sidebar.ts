@@ -31,6 +31,7 @@ export const commonSidebar = [
           { text: "Color 色彩", link: "/components/color/index.md" },
           { text: "Button 按钮", link: "/components/button/index.md" },
           { text: "Text 文本", link: "/components/text/index.md" },
+          { text: "TextEllipsis 文本省略", link: "/components/text-ellipsis/index.md" },
           { text: "Link 链接", link: "/components/link/index.md" },
           { text: "Icon 图标", link: "/components/icon/index.md" },
           { text: "Image 图片", link: "/components/image/index.md" },
@@ -78,10 +79,10 @@ export const commonSidebar = [
           {
             text: "Code 验证码输入框",
             link: "/components/code/index.md",
+          },
           {
             text: "PasswordInput 密码输入框",
             link: "/components/password-input/index.md",
-          },
           },
           { text: "Keyboard 键盘", link: "/components/keyboard/index.md" },
         ],
