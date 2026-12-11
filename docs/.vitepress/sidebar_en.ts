@@ -35,6 +35,7 @@ export const commonSidebarEn = [
           { text: "Highlight", link: "/en/components/highlight/index.md" },
           { text: "Transition", link: "/en/components/transition/index.md" },
           { text: "Avatar", link: "/en/components/avatar/index.md" },
+          { text: "Album", link: "/en/components/album/index.md" },
           { text: "AvatarGroup", link: "/en/components/avatar-group/index.md" },
           { text: "Link", link: "/en/components/link/index.md" },
           { text: "Icon", link: "/en/components/icon/index.md" },
