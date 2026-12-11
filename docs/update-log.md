@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> ESLint 警告清零（Icon `size` 默认空串表示继承、演示页/测试未使用变量清理）
+
 > > - <Badge type="warning" text="修复" /> 安装/配置文档中 easycom 路径误写为 `index.vue`，更正为实际入口 `see-$1.vue`（与演示项目 pages.json 一致）
 > > - <Badge type="tip" text="优化" /> 库 README 补充快速开始：安装、注册、主题、easycom 与最小示例（see-u-ui#13）
 

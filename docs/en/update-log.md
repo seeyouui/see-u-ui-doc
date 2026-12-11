@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> ESLint warnings cleared (Icon `size` default empty = inherit; unused demo/test symbols removed)
+
 > > - <Badge type="warning" text="Fixed" /> Install/config docs used wrong easycom entry `index.vue`; corrected to `see-$1.vue` (matches demo pages.json)
 > > - <Badge type="tip" text="Improved" /> Library README adds a quickstart: install, register, theme, easycom, and a minimal example (see-u-ui#13)
 
