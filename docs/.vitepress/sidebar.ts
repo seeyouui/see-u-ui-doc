@@ -287,6 +287,7 @@ export const commonSidebar = [
             text: "Price 价格",
             link: "/components/price/index.md",
           },
+          { text: "Filter 筛选", link: "/components/filter/index.md" },
           {
             text: "Sku 商品规格",
             link: "/components/sku/index.md",

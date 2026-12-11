@@ -1,0 +1,69 @@
+---
+layout: doc
+outline: deep
+title: Filter
+titleTemplate: SeeYouUI - Filter
+description: SeeYouUI seeFilter Filter
+iframeSrc: /pages/seeFilter/index
+---
+
+# Filter
+
+Bottom multi-group filter panel with single/multiple selection, reset and confirm. Complements Dropdown top menus for product lists.
+
+## Platform
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini  |
+| :-------: | :--------: | :--: | :----: |
+|     OK    |     -      |  OK  |   OK   |
+
+## Examples
+
+### Basic
+
+```html:line-numbers {}
+<see-button type="primary" title="Open filter" @click="show = true" />
+<see-filter v-model:show="show" v-model="values" :groups="groups" @on-confirm="onConfirm" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| show | Visibility (v-model:show) | boolean | false |
+| title | Title | string | Filter |
+| groups | Groups | FilterGroup[] | [] |
+| model-value | Selected values (v-model) | FilterValues | — |
+| reset-text | Reset label | string | Reset |
+| confirm-text | Confirm label | string | Confirm |
+| z-index | z-index | number | 1001 |
+| duration | Duration | number | 300 |
+| is-close-on-click-overlay | Close on overlay | boolean | true |
+| is-round | Round corners | boolean | true |
+| is-safe-area | Safe area | boolean | true |
+| aria-label | A11y label | string | empty |
+
+### Events
+
+| Event | Description | Payload |
+|-------|-------------|---------|
+| update:show | Visibility change | boolean |
+| update:modelValue | Confirmed values | FilterValues |
+| on-confirm | Confirm | FilterValues |
+| on-reset | Reset | FilterValues |
+| on-open | Opened | — |
+| on-close | Closed | — |
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| open | Open |
+| close | Close |
+| reset | Reset draft |
+
+## Accessibility
+
+Root `role=dialog`; options use `role=button` and `aria-pressed`.

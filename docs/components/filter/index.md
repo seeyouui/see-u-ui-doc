@@ -1,0 +1,103 @@
+---
+layout: doc
+outline: deep
+title: Filter 筛选
+titleTemplate: SeeYouUI - Filter 筛选
+description: SeeYouUI seeFilter 筛选
+iframeSrc: /pages/seeFilter/index
+---
+
+# Filter 筛选
+
+底部弹出的多分组筛选面板：支持单选/多选、重置与确认，适合商品列表与搜索结果过滤。与 Dropdown 顶栏菜单互补。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini  |
+| :-------: | :--------: | :--: | :----: |
+|     OK    |     -      |  OK  |   OK   |
+
+## 代码示例
+
+### 基础用法
+
+```html:line-numbers {}
+<see-button type="primary" title="打开筛选" @click="show = true" />
+<see-filter v-model:show="show" v-model="values" :groups="groups" @on-confirm="onConfirm" />
+```
+
+```ts:line-numbers {}
+const show = ref(false)
+const values = ref({})
+const groups = [
+  {
+    name: 'brand',
+    title: '品牌',
+    type: 'single',
+    options: [
+      { label: 'Apple', value: 'apple' },
+      { label: '华为', value: 'huawei' }
+    ]
+  },
+  {
+    name: 'tag',
+    title: '标签',
+    type: 'multiple',
+    options: [
+      { label: '热销', value: 'hot' },
+      { label: '新品', value: 'new' }
+    ]
+  }
+]
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| show | 是否显示（v-model:show） | boolean | false |
+| title | 标题 | string | 筛选 |
+| groups | 筛选项分组 | FilterGroup[] | [] |
+| model-value | 选中值（v-model） | FilterValues | — |
+| reset-text | 重置文案 | string | 重置 |
+| confirm-text | 确认文案 | string | 确认 |
+| z-index | 层级 | number | 1001 |
+| duration | 动画时长 | number | 300 |
+| is-close-on-click-overlay | 点击遮罩关闭 | boolean | true |
+| is-round | 圆角 | boolean | true |
+| is-safe-area | 安全区 | boolean | true |
+| aria-label | 无障碍标签 | string | empty |
+
+### FilterGroup
+
+| 字段 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| name | 结果 key | string | — |
+| title | 分组标题 | string | — |
+| type | 单选 / 多选 | single / multiple | single |
+| options | 选项 | FilterOption[] | — |
+
+### Events
+
+| 事件名 | 说明 | 回调参数 |
+|--------|------|----------|
+| update:show | 显隐变化 | boolean |
+| update:modelValue | 确认后同步值 | FilterValues |
+| on-confirm | 点击确认 | FilterValues |
+| on-reset | 点击重置 | FilterValues |
+| on-open | 打开 | — |
+| on-close | 关闭 | — |
+
+### Methods
+
+| 方法名 | 说明 |
+|--------|------|
+| open | 打开 |
+| close | 关闭 |
+| reset | 重置草稿 |
+
+## 无障碍
+
+根节点 `role=dialog`；选项 `role=button` + `aria-pressed`。
