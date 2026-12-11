@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> ScratchCard: resolve coverColor/coverTextColor CSS vars at draw time on H5 (see-u-ui round 40)
+
 > > - <Badge type="tip" text="New" /> Added ProductCard: thumb/title/tags/price (see-u-ui round 39)
 
 > > - <Badge type="tip" text="New" /> Added TreeSelect: left nav + right options, single/multiple (see-u-ui round 38)

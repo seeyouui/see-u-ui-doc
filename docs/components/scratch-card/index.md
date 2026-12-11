@@ -31,9 +31,10 @@ iframeSrc: /pages/seeScratchCard/index
 ## 自定义覆盖颜色
 
 - 通过 `coverColor` 设置覆盖层纯色背景，配合 `coverTextColor` 设置文字颜色。
+- H5 端这两个属性支持 CSS 变量（如 `var(--see-dark-text)`），会在绘制时解析；小程序请传 hex/rgb。
 
 ```html:line-numbers {}
-<see-scratch-card :width="300" :height="160" cover-color="#ff6b6b" cover-text="刮开有奖" cover-text-color="#fff">
+<see-scratch-card :width="300" :height="160" cover-color="#ff6b6b" cover-text="刮开有奖" cover-text-color="#ffffff">
   <view>🎁 50 积分</view>
 </see-scratch-card>
 ```
@@ -95,10 +96,10 @@ const onComplete = (percent: number) => console.log('揭晓', percent, '%')
 | --- | --- | --- | --- |
 | width | 宽度（数值默认 rpx） | `number \| string` | `600` |
 | height | 高度（数值默认 rpx） | `number \| string` | `300` |
-| coverColor | 覆盖层纯色 | `string` | `'#c0c0c0'` |
+| coverColor | 覆盖层纯色（H5 支持 CSS 变量，绘制时解析） | `string` | `'#b8b8b8'` |
 | coverImage | 覆盖图片地址（优先于 coverColor） | `string` | `''` |
 | coverText | 覆盖层文字 | `string` | `'刮一刮'` |
-| coverTextColor | 覆盖层文字颜色 | `string` | `'#ffffff'` |
+| coverTextColor | 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） | `string` | `'#ffffff'` |
 | coverTextSize | 覆盖层文字字号（rpx） | `number` | `40` |
 | brushSize | 笔刷半径（rpx） | `number` | `40` |
 | threshold | 揭晓阈值百分比（0-100） | `number` | `60` |
