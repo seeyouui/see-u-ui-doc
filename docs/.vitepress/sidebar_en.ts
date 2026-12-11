@@ -133,6 +133,7 @@ export const commonSidebarEn = [
           { text: "Space", link: "/en/components/space/index.md" },
           { text: "Drag", link: "/en/components/drag/index.md" },
           { text: "SafeArea", link: "/en/components/safe-area/index.md" },
+          { text: "Lazyload", link: "/en/components/lazyload/index.md" },
         ],
       },
       {
