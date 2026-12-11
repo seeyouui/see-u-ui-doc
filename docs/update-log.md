@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> Calendar：范围起止底部文案 startText/endText，超限 toast（isShowRangePrompt / rangePrompt）（see-u-ui round 49）
+
 > > - <Badge type="tip" text="新增" /> 新增 CouponCell 优惠券单元格（see-u-ui round 48)
 
 > > - <Badge type="tip" text="新增" /> 新增 ContactEdit 联系人编辑（see-u-ui round 47）

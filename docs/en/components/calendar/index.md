@@ -192,6 +192,10 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | firstDayOfWeek | First day of week (0 = Sun, 1 = Mon, ..., 6 = Sat) | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
 | formatter | Customize each day cell | `(day: CalendarDay) => CalendarDay` | - |
 | maxRange | Max days for range mode (0 = unlimited) | `number` | `0` |
+| start-text | Start day bottom label | `string` | `Start` |
+| end-text | End day bottom label | `string` | `End` |
+| is-show-range-prompt | Toast when over maxRange | `boolean` | `true` |
+| range-prompt | Over-range toast; `{maxRange}` placeholder | `string` | i18n |
 | allowSameDay | Allow same start and end day in range mode | `boolean` | `false` |
 | rowHeight | Row height of day cells (rpx) | `number \| string` | `128` |
 | isShowMark | Whether to show the month watermark | `boolean` | `true` |
