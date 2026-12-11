@@ -166,6 +166,7 @@ export const commonSidebar = [
           },
           { text: "Popup 弹出层", link: "/components/popup/index.md" },
           { text: "Modal 模态框", link: "/components/modal/index.md" },
+          { text: "PullRefresh 下拉刷新", link: "/components/pull-refresh/index.md" },
           { text: "Copy 复制", link: "/components/copy/index.md" },
         ],
       },
