@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Unit suites: Link / Text; Avatar stub & LoadMore/Album lint cleanup (see-u-ui round 101)
 > > - <Badge type="tip" text="Improved" /> Unit suites: Input / Tag / Badge (see-u-ui round 100)
 > > - <Badge type="tip" text="Added" /> Added Drag container with axis, boundary and attract (see-u-ui round 99)
 > > - <Badge type="tip" text="Added" /> Added FixedNav edge navigation with overlay and slots (see-u-ui round 98)
