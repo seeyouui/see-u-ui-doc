@@ -281,6 +281,10 @@ export const commonSidebar = [
             link: "/components/product-card/index.md",
           },
           {
+            text: "Price 价格",
+            link: "/components/price/index.md",
+          },
+          {
             text: "Sku 商品规格",
             link: "/components/sku/index.md",
           },
