@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added SubmitBar order bar: price, tip, submit button, safe area (see-u-ui round 26)
+
 > > - <Badge type="tip" text="Improved" /> Theme semantic aliases for dark mode; retoken Image/Badge/Fab hardcoded colors (see-u-ui round 25)
 
 > > - <Badge type="tip" text="Improved" /> Cleared pages/tests vue-tsc errors; SwipeAction `primary` style; CI `typecheck:all` (see-u-ui round 24)

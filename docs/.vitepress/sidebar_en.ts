@@ -242,7 +242,11 @@ export const commonSidebarEn = [
           },
           {
             text: "ScratchCard",
-            link: "/en/components/scratch-card/index.md",
+            link: "/en/components/scratch-card/index.md"
+          },
+          {
+            text: "SubmitBar",
+            link: "/en/components/submit-bar/index.md",
           },
         ],
       },
