@@ -248,6 +248,10 @@ export const commonSidebar = [
             text: "SubmitBar 提交订单栏",
             link: "/components/submit-bar/index.md",
           },
+          {
+            text: "GoodsAction 商品导航",
+            link: "/components/goods-action/index.md",
+          },
         ],
       },
     ],
