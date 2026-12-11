@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added Fab floating action button: edge positions, theme/size/shape, icon+text, custom slot (see-u-ui round 19)
+
 > > - <Badge type="tip" text="New" /> Accessibility: Tabbar / Rate / Steps / SwipeAction get role and common aria attrs (see-u-ui round 18)
 
 > > - <Badge type="tip" text="New" /> Added CircleProgress ring progress: status colors, custom size/stroke, center slot (see-u-ui round 17)

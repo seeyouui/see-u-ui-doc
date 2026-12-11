@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 84 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 87 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1692,6 +1692,47 @@ show()
 </see-skeleton-global>
 ```
 
+### Space 间距 `<see-space>`
+
+设置元素之间的间距。支持水平/垂直方向、预设或自定义间距、对齐、换行与子项拉伸，适合按钮组、标签组等场景。
+文档: https://www.seeuui.cn/components/space/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| direction | `'horizontal' \| 'vertical'` | 否 | 间距方向 @default 'horizontal' |
+| size | `'small' \| 'middle' \| 'large' \| string \| number` | 否 | 间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx） @default 'middle' |
+| align | `'start' \| 'end' \| 'center' \| 'baseline' \| 'stretch'` | 否 | 交叉轴对齐 @default 'center' |
+| wrap | `boolean` | 否 | 是否自动换行（仅 horizontal） @default false |
+| fill | `boolean` | 否 | 是否让子项在主轴上拉伸填满（设置 flex: 1） @default false |
+| customClass | `string` | 否 | 自定义根节点 class |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-space>
+  <see-button title="按钮" />
+  <see-button title="按钮" type="primary" />
+  <see-button title="按钮" type="success" />
+</see-space>
+```
+```html
+<see-space direction="vertical" size="large">
+  <see-button title="按钮 A" />
+  <see-button title="按钮 B" />
+</see-space>
+```
+```html
+<see-space wrap size="small">
+  <see-tag type="primary">标签1</see-tag>
+  <see-tag type="primary">标签2</see-tag>
+  <see-tag type="primary">标签3</see-tag>
+</see-space>
+```
+
 ### Sticky 吸顶 `<see-sticky>`
 
 吸顶组件，滚动时将内容固定在距顶部指定位置，常用于导航栏、标题栏，支持自定义偏移、层级并可开关。
@@ -1787,6 +1828,51 @@ show()
 ```
 
 ## 数据组件
+
+### CircleProgress 环形进度条 `<see-circle-progress>`
+
+环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。
+文档: https://www.seeuui.cn/components/circle-progress/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| percentage | `number` | 否 | 当前进度值（相对 max） @default 0 |
+| max | `number` | 否 | 最大值 @default 100 |
+| size | `string` | 否 | 圆环直径 @default '160rpx' |
+| strokeWidth | `string` | 否 | 环宽 @default '12rpx' |
+| trackColor | `string` | 否 | 轨道颜色 @default 'var(--see-fill-color-light, #f2f3f5)' |
+| activeColor | `string` | 否 | 进度颜色（覆盖 status） |
+| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | 状态色 @default 'normal' |
+| showText | `boolean` | 否 | 是否显示中心文字 @default true |
+| format | `(percentage: number) => string` | 否 | 文案格式化 |
+| clockwise | `boolean` | 否 | 是否顺时针 @default true |
+| inactive | `boolean` | 否 | 是否使用禁用色 @default false |
+| duration | `number` | 否 | 动画时长（ms） @default 300 |
+
+**Events**
+
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| onChange | `percentage: number` |  |
+| onComplete | `-` |  |
+
+**Slots**: `text`, `default`
+
+**示例**
+
+```html
+<see-circle-progress :percentage="65" />
+```
+```html
+<see-circle-progress :percentage="100" status="success" />
+<see-circle-progress :percentage="68" status="warning" />
+<see-circle-progress :percentage="42" status="error" />
+```
+```html
+<see-circle-progress :percentage="80" size="200rpx" stroke-width="16rpx" active-color="#9c27b0" />
+```
 
 ### CountDown 倒计时 `<see-count-down>`
 
@@ -2739,6 +2825,46 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
     @on-action="reload"
   />
 </template>
+```
+
+### Fab 悬浮按钮 `<see-fab>`
+
+页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。
+文档: https://www.seeuui.cn/components/fab/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| position | `'right-bottom' \| 'left-bottom' \| 'right-top' \| 'left-top'` | 否 | 预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距） @default 'right-bottom' |
+| right | `number` | 否 | 距右边距离（px）；传了则覆盖 position 右侧默认值 |
+| bottom | `number` | 否 | 距底部距离（px） |
+| left | `number` | 否 | 距左边距离（px） |
+| top | `number` | 否 | 距顶部距离（px） |
+| icon | `string` | 否 | 图标（Unicode / emoji / 文字） @default '+' |
+| text | `string` | 否 | 可选文字（与图标并排；空则只显示图标） @default '' |
+| type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 主题类型 @default 'primary' |
+| size | `'small' \| 'middle' \| 'large'` | 否 | 尺寸 @default 'middle' |
+| shape | `'circle' \| 'square'` | 否 | 形状 @default 'circle' |
+| zIndex | `number` | 否 | 层级 @default 999 |
+| isDisabled | `boolean` | 否 | 是否禁用 @default false |
+| bgColor | `string` | 否 | 自定义背景色（覆盖 type） |
+| color | `string` | 否 | 自定义前景色 |
+| ariaLabel | `string` | 否 | 无障碍标签（默认取 text 或「悬浮按钮」） |
+| isCustom | `boolean` | 否 | 是否使用自定义插槽（隐藏默认图标/文字） @default false |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-fab icon="+" @on-click="onAdd" />
+```
+```html
+<see-fab icon="✎" text="反馈" type="success" />
+```
+```html
+<see-fab position="left-bottom" icon="☎" type="info" />
 ```
 
 ### IndexList 索引列表 `<see-index-list>`

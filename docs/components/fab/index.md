@@ -1,0 +1,80 @@
+---
+layout: doc
+outline: deep
+title: Fab 悬浮按钮
+titleTemplate: SeeYouUI - Fab 悬浮按钮
+description: SeeYouUI 组件库 SeeFab 悬浮按钮组件
+iframeSrc: /pages/seeFab/index
+---
+
+# Fab 悬浮按钮
+
+> 页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  小程序  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## 代码示例
+
+### 基础用法
+
+```html:line-numbers {}
+<see-fab icon="+" @on-click="onAdd" />
+```
+
+### 带文字
+
+```html:line-numbers {}
+<see-fab icon="✎" text="反馈" type="success" />
+```
+
+### 贴边位置
+
+```html:line-numbers {}
+<see-fab position="left-bottom" icon="☎" type="info" />
+<see-fab position="right-top" :top="24" :right="16" icon="+" />
+```
+
+### 尺寸与形状
+
+```html:line-numbers {}
+<see-fab size="small" shape="square" type="warning" icon="★" />
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 | 可选值 |
+|------|------|------|--------|--------|
+| position | 预设贴边位置 | `'right-bottom' \| 'left-bottom' \| 'right-top' \| 'left-top'` | `'right-bottom'` | - |
+| right | 距右边距离（px） | `number` | - | - |
+| bottom | 距底部距离（px） | `number` | - | - |
+| left | 距左边距离（px） | `number` | - | - |
+| top | 距顶部距离（px） | `number` | - | - |
+| icon | 图标 | `string` | `'+'` | - |
+| text | 文字（空则只显示图标） | `string` | `''` | - |
+| type | 主题类型 | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'` | - |
+| size | 尺寸 | `'small' \| 'middle' \| 'large'` | `'middle'` | - |
+| shape | 形状 | `'circle' \| 'square'` | `'circle'` | - |
+| z-index | 层级 | `number` | `999` | - |
+| is-disabled | 是否禁用 | `boolean` | `false` | - |
+| bg-color | 自定义背景色 | `string` | - | - |
+| color | 自定义前景色 | `string` | - | - |
+| aria-label | 无障碍标签 | `string` | text 或「悬浮按钮」 | - |
+| is-custom | 是否纯插槽 | `boolean` | `false` | - |
+
+### Events
+
+| 事件名 | 说明 | 回调参数 |
+|------|------|--------|
+| on-click | 点击 | - |
+
+### Slots
+
+| 名称 | 说明 |
+|------|------|
+| default | 自定义内容（`is-custom` 或存在默认插槽时使用） |
