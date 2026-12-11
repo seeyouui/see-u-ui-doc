@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> Tour / FloatingPanel：dialog / slider a11y（see-u-ui round 64）
+
 > > - <Badge type="tip" text="优化" /> Demo：Fab / FloatingPanel / ContactCard·List 联动 / AddressList 联动（see-u-ui round 63）
 
 > > - <Badge type="tip" text="优化" /> 测试：MP 用例覆盖 FloatingPanel / Tour（see-u-ui round 62）

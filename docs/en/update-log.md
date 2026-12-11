@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> Tour / FloatingPanel dialog & slider a11y (see-u-ui round 64)
+
 > > - <Badge type="tip" text="Enhance" /> demos: Fab / FloatingPanel / ContactCard linkage / AddressList linkage (see-u-ui round 63)
 
 > > - <Badge type="tip" text="Enhance" /> tests: MP coverage for FloatingPanel / Tour (see-u-ui round 62)

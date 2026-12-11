@@ -51,6 +51,8 @@ iframeSrc: /pages/seeFloatingPanel/index
 | is-safe-area | 底部安全区 | boolean | true |
 | z-index | 层级 | number | 999 |
 | custom-class | 自定义 class | string | '' |
+| aria-label | 根节点无障碍标签 | string | '' |
+| aria-header-label | 拖动手柄无障碍标签 | string | '' |
 
 ### Events
 

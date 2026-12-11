@@ -59,6 +59,8 @@ iframeSrc: /pages/seeTour/index
 | is-show-buttons | Show buttons | boolean | true |
 | z-index | z-index | number | 1100 |
 | custom-class | Custom class | string | '' |
+| aria-label | Root aria-label | string | '' |
+| aria-actions-label | Actions group aria-label | string | '' |
 | is-scroll-into-view | Auto-scroll off-screen targets | boolean | true |
 | scroll-duration | Scroll animation duration (ms) | number | 280 |
 | missing-strategy | When target missing: center / skip / finish / wait | string | center |
