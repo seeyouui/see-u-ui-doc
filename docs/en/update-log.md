@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added CellGroup: title / inset card / outer border (see-u-ui round 112)
 > > - <Badge type="tip" text="Improved" /> MP suites: Anchor / Empty (see-u-ui round 111)
 > > - <Badge type="warning" text="Fixed" /> Empty image prop now renders; wire 15 entry-missing components into public exports (see-u-ui round 110)
 > > - <Badge type="tip" text="Improved" /> Empty / Link / Box demo pages enriched (see-u-ui round 110)
