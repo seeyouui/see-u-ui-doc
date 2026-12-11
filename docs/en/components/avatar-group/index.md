@@ -1,0 +1,46 @@
+---
+layout: doc
+outline: deep
+title: AvatarGroup
+titleTemplate: SeeYouUI - AvatarGroup
+description: SeeYouUI SeeAvatarGroup
+iframeSrc: /pages/seeAvatarGroup/index
+---
+
+# AvatarGroup
+
+> Stacked avatars with +N overflow badge.
+
+## Platform Support
+
+| App(vue) | App(nvue) | H5 | Mini |
+| :---: | :---: | :---: | :---: |
+| OK | OK | OK | OK |
+
+## Examples
+
+```html:line-numbers {}
+<see-avatar-group :max="3" :avatars="list" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| avatars | Items | AvatarGroupItem[] | [] |
+| max | Max visible incl. overflow | number | 5 |
+| size | Avatar size | AvatarSize | normal |
+| shape | Shape | AvatarShape | circle |
+| spacing | Overlap gap | number | string | -16 |
+| border-color | Border color | string | bg |
+| border-width | Border width | string | 4rpx |
+| overflow-bg-color | Overflow bg | string | tips |
+| custom-class | Class | string | empty |
+
+### Events
+
+| Event | Description |
+|------|------|
+| on-click | Item index or -1 for overflow |
