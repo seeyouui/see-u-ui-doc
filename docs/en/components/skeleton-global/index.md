@@ -142,6 +142,12 @@ onLoad(() => {
 </script>
 ```
 
+Control how many default card skeletons to render with `rows` (ignored when a custom default slot is provided):
+
+```html
+<see-skeleton-global :rows="3" />
+```
+
 You can also customize the skeleton content via the default slot:
 
 ```html

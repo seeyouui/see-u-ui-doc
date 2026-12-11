@@ -142,6 +142,12 @@ onLoad(() => {
 </script>
 ```
 
+通过 `rows` 控制默认卡片骨架数量（自定义默认插槽时 `rows` 不生效）：
+
+```html
+<see-skeleton-global :rows="3" />
+```
+
 也可以通过默认插槽自定义骨架内容：
 
 ```html
