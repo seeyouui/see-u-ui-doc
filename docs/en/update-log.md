@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added Divider (see-u-ui round 77)
+
 > > - <Badge type="tip" text="Improved" /> Theme: Fab/bottom-bar shadow tokens; Coupon·ScratchCard use card-shadow (see-u-ui round 76)
 
 > > - <Badge type="tip" text="Improved" /> IndexList: a11y (region/navigation/aria-current) and stickyOffsetTop; nav positioned within component (see-u-ui round 75)
