@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ContactList 联系人列表：选中、默认标签、编辑与新建（see-u-ui round 34）
+
 > > - <Badge type="tip" text="新增" /> 新增 ContactCard 联系人卡片：添加态 / 编辑态、可点击编辑（see-u-ui round 33）
 
 > > - <Badge type="tip" text="优化" /> 更多彩色表面文字色改为 --see-dark-text（Coupon/Table/Steps/Tabbar/Tabs/Toast/Tag/Calendar 等）（see-u-ui round 32）
