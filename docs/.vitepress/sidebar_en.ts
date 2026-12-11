@@ -213,6 +213,7 @@ export const commonSidebarEn = [
           { text: "FixedNav", link: "/en/components/fixed-nav/index.md" },
           { text: "Tour", link: "/en/components/tour/index.md" },
           { text: "Sidebar", link: "/en/components/sidebar/index.md" },
+          { text: "Breadcrumb", link: "/en/components/breadcrumb/index.md" },
           { text: "SortButton", link: "/en/components/sort-button/index.md" },
           { text: "ShareSheet", link: "/en/components/share-sheet/index.md" },
           { text: "Signature", link: "/en/components/signature/index.md" },
