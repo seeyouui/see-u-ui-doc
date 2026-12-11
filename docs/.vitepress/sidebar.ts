@@ -253,6 +253,10 @@ export const commonSidebar = [
             link: "/components/coupon-list/index.md",
           },
           {
+            text: "CouponCell 优惠券单元格",
+            link: "/components/coupon-cell/index.md",
+          },
+          {
             text: "ProductCard 商品卡片",
             link: "/components/product-card/index.md",
           },
