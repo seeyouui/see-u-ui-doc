@@ -256,6 +256,10 @@ export const commonSidebarEn = [
             text: "AddressList",
             link: "/en/components/address-list/index.md",
           },
+          {
+            text: "Area",
+            link: "/en/components/area/index.md",
+          },
         ],
       },
     ],

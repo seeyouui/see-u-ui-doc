@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Area 省市区选择：areaList / 树形 options、2/3 列、确认返回码路径与文案（see-u-ui round 29）
+
 > > - <Badge type="tip" text="新增" /> 新增 AddressList 地址列表：选中、默认标签、不可配送分组、编辑与新增（see-u-ui round 28）
 
 > > - <Badge type="tip" text="新增" /> 新增 GoodsAction 商品导航：图标按钮（徽标/红点）+ 主操作按钮，安全区与固定底部（see-u-ui round 27）
