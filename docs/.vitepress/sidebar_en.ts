@@ -217,6 +217,7 @@ export const commonSidebarEn = [
             link: "/en/components/pagination/index.md",
           },
           { text: "Tree", link: "/en/components/tree/index.md" },
+          { text: "TreeSelect", link: "/en/components/tree-select/index.md" },
           {
             text: "CityLocate",
             link: "/en/components/city-locate/index.md",

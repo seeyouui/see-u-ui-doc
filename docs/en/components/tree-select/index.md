@@ -1,0 +1,55 @@
+---
+layout: doc
+outline: deep
+title: TreeSelect
+titleTemplate: SeeYouUI - TreeSelect
+description: SeeYouUI SeeTreeSelect component
+iframeSrc: /pages/seeTreeSelect/index
+---
+
+# TreeSelect
+
+> Category picker with left nav and right options. Supports single/multiple select, badges, and disabled items.
+
+## Platform Support
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## Examples
+
+### Basic
+
+```html:line-numbers {}
+<see-tree-select v-model="activeId" v-model:main-active-index="mainIndex" :items="items" />
+```
+
+### Multiple
+
+```html:line-numbers {}
+<see-tree-select v-model="activeIds" :items="items" :is-multiple="true" :max="3" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| model-value / v-model | Selected id(s) | `string \| number \| Array<string \| number>` | - |
+| main-active-index / v-model:main-active-index | Active nav index | `number` | `0` |
+| items | Data | `TreeSelectItem[]` | `[]` |
+| is-multiple | Multiple select | `boolean` | `false` |
+| max | Max selections (0 = unlimited) | `number` | `0` |
+| height | Height | `string` | `'600rpx'` |
+| sidebar-width | Sidebar width | `string` | `'180rpx'` |
+| active-color | Active color | `string` | `''` |
+
+### Events
+
+| Event | Description | Params |
+|------|------|--------|
+| on-click-nav | Nav clicked | `(index, item)` |
+| on-click-item | Option clicked | `(child, activeIds)` |
+| on-change | Selection changed | `(value)` |

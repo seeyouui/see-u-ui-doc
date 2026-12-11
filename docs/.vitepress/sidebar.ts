@@ -217,6 +217,7 @@ export const commonSidebar = [
             link: "/components/pagination/index.md",
           },
           { text: "Tree 树形组件", link: "/components/tree/index.md" },
+          { text: "TreeSelect 分类选择", link: "/components/tree-select/index.md" },
           {
             text: "CityLocate 城市定位选择",
             link: "/components/city-locate/index.md",
