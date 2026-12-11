@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Sku 商品规格：规格树库存联动、数量步进、加购/购买（see-u-ui round 43）
+
 > > - <Badge type="tip" text="新增" /> ImagePreview：双击/捏合缩放、maxZoom/doubleTapZoom、onScale（see-u-ui round 42）
 
 > > - <Badge type="tip" text="优化" /> CircleProgress：新增 fillColor / textColor / textSize / startPosition（see-u-ui round 41）

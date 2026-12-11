@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added Sku: spec tree, stock linkage, quantity, cart/buy (see-u-ui round 43)
+
 > > - <Badge type="tip" text="New" /> ImagePreview: double-tap / pinch zoom, maxZoom/doubleTapZoom, onScale (see-u-ui round 42)
 
 > > - <Badge type="tip" text="Improved" /> CircleProgress: fillColor / textColor / textSize / startPosition (see-u-ui round 41)

@@ -1,0 +1,143 @@
+---
+layout: doc
+outline: deep
+title: Sku 商品规格
+titleTemplate: SeeYouUI - Sku 商品规格
+description: SeeYouUI 组件库 SeeSku 商品规格组件
+iframeSrc: /pages/seeSku/index
+---
+
+# Sku 商品规格
+
+> 商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车 / 立即购买。基于 SeePopup + SeeNumberBox。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  小程序  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## 代码示例
+
+### 基础用法
+
+```html:line-numbers {}
+<see-sku
+  v-model:show="show"
+  v-model="selected"
+  v-model:num="num"
+  :goods="goods"
+  :sku-tree="skuTree"
+  :sku-list="skuList"
+  @on-buy="onBuy"
+  @on-add-cart="onAddCart"
+/>
+```
+
+```ts:line-numbers {}
+const show = ref(false)
+const selected = ref<(string | number | null)[]>([])
+const num = ref(1)
+
+const goods = {
+  title: 'SeeYouUI 周边 T 恤',
+  picture: 'https://www.seeuui.cn/logo.png',
+  price: 89,
+  originPrice: 129
+}
+
+const skuTree = [
+  {
+    name: '颜色',
+    key: 'color',
+    values: [
+      { id: 'c1', name: '白色', imgUrl: 'https://www.seeuui.cn/logo.png' },
+      { id: 'c2', name: '黑色' }
+    ]
+  },
+  {
+    name: '尺码',
+    key: 'size',
+    values: [
+      { id: 's1', name: 'S' },
+      { id: 's2', name: 'M' },
+      { id: 's3', name: 'L' }
+    ]
+  }
+]
+
+const skuList = [
+  { id: 1, price: 89, stock: 12, specs: { color: 'c1', size: 's1' } },
+  { id: 2, price: 89, stock: 0, specs: { color: 'c1', size: 's2' } },
+  { id: 3, price: 99, stock: 5, specs: { color: 'c1', size: 's3' } }
+]
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| show / v-model:show | 是否显示 | `boolean` | `false` |
+| goods | 商品信息 | `SeeSkuGoods` | `{}` |
+| sku-tree | 规格树 | `SeeSkuTreeItem[]` | `[]` |
+| sku-list | SKU 列表 | `SeeSkuListItem[]` | `[]` |
+| model-value / v-model | 已选规格值 id（按 tree 顺序） | `Array<string \| number \| null>` | `[]` |
+| num / v-model:num | 购买数量 | `number` | `1` |
+| start-sale-num | 起售数量 | `number` | `1` |
+| quota | 限购（0 不限，仍受库存约束） | `number` | `0` |
+| currency | 货币符号 | `string` | `'¥'` |
+| add-cart-text | 加入购物车文案 | `string` | `'加入购物车'` |
+| buy-text | 立即购买文案 | `string` | `'立即购买'` |
+| is-show-add-cart | 是否显示加入购物车 | `boolean` | `true` |
+| is-show-buy | 是否显示立即购买 | `boolean` | `true` |
+| is-hide-soldout | 隐藏无库存规格值 | `boolean` | `false` |
+| is-round | 弹层圆角 | `boolean` | `true` |
+| is-safe-area | 底部安全区 | `boolean` | `true` |
+| z-index | 层级 | `number` | `1000` |
+| duration | 动画时长 ms | `number` | `300` |
+| aria-label | 无障碍标签 | `string` | `'商品规格'` |
+
+### SeeSkuGoods
+
+| 字段 | 说明 | 类型 |
+|------|------|------|
+| title | 标题 | `string` |
+| picture | 默认图 | `string` |
+| price | 默认价 | `number` |
+| originPrice | 原价 | `number` |
+
+### SeeSkuTreeItem / SeeSkuTreeValue
+
+| 字段 | 说明 |
+|------|------|
+| name / key | 规格名；key 用于匹配 list.specs |
+| values[].id / name / imgUrl | 规格值 |
+| values[].isDisabled | 强制禁用 |
+
+### SeeSkuListItem
+
+| 字段 | 说明 |
+|------|------|
+| id | SKU id |
+| price / stock | 售价与库存 |
+| specs | 按 tree 顺序的 id 数组，或 `key → id` 对象 |
+| originPrice / picture | 可选 |
+
+### Events
+
+| 事件名 | 说明 | 回调参数 |
+|------|------|--------|
+| on-select | 规格变化 | `SeeSkuSelectedDetail` |
+| on-add-cart | 加入购物车 | `SeeSkuSelectedDetail` |
+| on-buy | 立即购买 | `SeeSkuSelectedDetail` |
+| on-open / on-close | 打开 / 关闭 | - |
+| on-overlimit | 数量越界 | `'min' \| 'max'` |
+| update:show / update:modelValue / update:num | 双向绑定 | - |
+
+### Slots
+
+| 名称 | 说明 | 作用域 |
+|------|------|--------|
+| default | 规格区额外内容 | `{ selected, sku, num }` |
