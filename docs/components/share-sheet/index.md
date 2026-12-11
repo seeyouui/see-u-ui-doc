@@ -57,11 +57,14 @@ const options = [
 | is-close-on-click-overlay | 点击遮罩关闭 | `boolean` | `true` |
 | is-round | 圆角 | `boolean` | `true` |
 | is-safe-area | 安全区 | `boolean` | `true` |
+| share | 默认原生分享内容 | `ShareSheetNativePayload` | - |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
 | on-select | 选择选项 | `(option, index)` |
+| on-share-success | 原生分享成功 |
+| on-share-fail | 原生分享失败或不可用 |
 | on-cancel | 取消 | - |
 | on-open / on-close | 打开/关闭 | - |

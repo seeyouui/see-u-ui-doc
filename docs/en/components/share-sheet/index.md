@@ -30,10 +30,16 @@ iframeSrc: /pages/seeShareSheet/index
 | cancel-text | Cancel label | `string` | `'取消'` |
 | is-show-cancel-btn | Show cancel | `boolean` | `true` |
 | column-num | Columns for 1D list | `number` | `4` |
+| share | Default native share payload | `ShareSheetNativePayload` | - |
+
+
+Options support `isNativeShare` / `share`: when enabled, tries H5 Web Share API or App uni.share, then still emits on-select.
 
 ### Events
 
 | Event | Description |
 |------|-------------|
 | on-select | Option selected |
+| on-share-success | Native share succeeded |
+| on-share-fail | Native share failed or unavailable |
 | on-cancel | Cancel pressed |
