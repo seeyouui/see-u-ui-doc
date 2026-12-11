@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added ColorPicker (see-u-ui round 90)
 > > - <Badge type="tip" text="Added" /> Added SafeArea (see-u-ui round 89)
 > > - <Badge type="tip" text="Added" /> Added Qrcode (see-u-ui round 88)
 > > - <Badge type="tip" text="Improved" /> Tests: NumberBox / Search / Textarea / Rate suites (see-u-ui round 87)

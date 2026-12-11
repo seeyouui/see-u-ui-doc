@@ -83,6 +83,7 @@ export const commonSidebar = [
           },
           { text: "Upload 上传", link: "/components/upload/index.md" },
           { text: "ImgCropper 图片裁剪", link: "/components/img-cropper/index.md" },
+          { text: "ColorPicker 颜色选择器", link: "/components/color-picker/index.md" },
           {
             text: "Code 验证码输入框",
             link: "/components/code/index.md",
