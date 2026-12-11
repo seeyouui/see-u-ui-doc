@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Transition 过渡动画（see-u-ui round 73）
+
 > > - <Badge type="tip" text="优化" /> 主题：暗色阴影加深；FloatingBubble / FloatingPanel / Tour / Highlight 阴影与高亮色改用令牌（see-u-ui round 72）
 
 > > - <Badge type="tip" text="新增" /> 新增 LoadMore 加载更多（see-u-ui round 71）
