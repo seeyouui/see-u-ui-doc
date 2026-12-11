@@ -185,6 +185,7 @@ export const commonSidebarEn = [
           { text: "PullRefresh", link: "/en/components/pull-refresh/index.md" },
           { text: "ImagePreview", link: "/en/components/image-preview/index.md" },
           { text: "Copy", link: "/en/components/copy/index.md" },
+          { text: "Curtain", link: "/en/components/curtain/index.md" },
         ],
       },
       {

@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Curtain 幕帘 / 活动弹窗（see-u-ui round 80）
 > > - <Badge type="tip" text="优化" /> CountDown：timer a11y（ariaLabel / ariaLive）（see-u-ui round 79）
 
 > > - <Badge type="tip" text="优化" /> 主题：Select / Switch / Slider 阴影令牌化（see-u-ui round 78）
