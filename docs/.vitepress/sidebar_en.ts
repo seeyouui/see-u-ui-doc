@@ -83,6 +83,7 @@ export const commonSidebarEn = [
           },
           { text: "Upload", link: "/en/components/upload/index.md" },
           { text: "ImgCropper", link: "/en/components/img-cropper/index.md" },
+          { text: "ColorPicker", link: "/en/components/color-picker/index.md" },
           {
             text: "Code Input",
             link: "/en/components/code/index.md",
