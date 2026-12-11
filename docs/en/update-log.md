@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> SkeletonGlobal `rows` previously had no effect; default slot now renders N card skeletons (custom slot still overrides)
+
 > > - <Badge type="warning" text="Fixed" /> NoNetwork retry button now binds `@tap` (keeps `@click`); same gesture will not emit `onRetry` twice
 > > - <Badge type="tip" text="Added" /> LoadingPage adds `isShowMessage` (default `true`) to hide loading message text
 

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> SkeletonGlobal 的 `rows` 属性此前未生效；现在按 `rows` 生成默认卡片骨架（自定义默认插槽时不受影响）
+
 > > - <Badge type="warning" text="修复" /> NoNetwork 重试按钮补齐 `@tap`（保留 `@click`），同一手势不会重复触发 `onRetry`
 > > - <Badge type="tip" text="新增" /> LoadingPage 新增 `isShowMessage`（默认 `true`），可隐藏加载提示文字
 
