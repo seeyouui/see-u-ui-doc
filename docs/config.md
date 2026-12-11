@@ -112,3 +112,36 @@ export function createApp() {
 import { SeeButton } from "see-u-ui";
 </script>
 ```
+
+
+## 按需引入与 Tree-Shaking
+
+具名导出已与全量 install 拆分：只 `import { SeeButton } from 'see-u-ui'` 时，现代打包器可以摇掉未使用的组件。
+
+深度路径（绕过入口，始终只打一个组件）同样可用：
+
+```ts
+import SeeButton from 'see-u-ui/src/components/see-button/see-button.vue'
+```
+
+### unplugin-vue-components（Vite H5）
+
+若你在 Vite H5 / SPA 中使用 `unplugin-vue-components`，可接入官方 resolver：
+
+```ts
+import Components from 'unplugin-vue-components/vite'
+import { SeeYouUIResolver } from 'see-u-ui/resolver'
+
+export default {
+  plugins: [
+    Components({
+      resolvers: [SeeYouUIResolver()],
+      // uni_modules 安装时可改为：SeeYouUIResolver({ uniModules: true })
+    }),
+  ],
+}
+```
+
+::: tip
+小程序端请继续优先配置 pages.json easycom；resolver 主要服务 Vite 生态。
+:::

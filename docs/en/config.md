@@ -114,3 +114,36 @@ import { SeeButton } from "see-u-ui";
 </script>
 
 ```
+
+
+## On-demand import and Tree-Shaking
+
+Named exports are split from the full `install` entry: importing only `import { SeeButton } from 'see-u-ui'` lets modern bundlers drop unused components.
+
+Deep paths (bypass the barrel, always one component) also work:
+
+```ts
+import SeeButton from 'see-u-ui/src/components/see-button/see-button.vue'
+```
+
+### unplugin-vue-components (Vite H5)
+
+If you use `unplugin-vue-components` in a Vite H5 / SPA setup, plug in the official resolver:
+
+```ts
+import Components from 'unplugin-vue-components/vite'
+import { SeeYouUIResolver } from 'see-u-ui/resolver'
+
+export default {
+  plugins: [
+    Components({
+      resolvers: [SeeYouUIResolver()],
+      // For uni_modules installs: SeeYouUIResolver({ uniModules: true })
+    }),
+  ],
+}
+```
+
+::: tip
+For mini programs, keep preferring pages.json easycom; the resolver targets the Vite ecosystem.
+:::
