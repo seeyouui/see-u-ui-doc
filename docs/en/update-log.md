@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Tests: NumberBox / Search / Textarea / Rate suites (see-u-ui round 87)
 > > - <Badge type="tip" text="Added" /> Timeline (see-u-ui round 86)
 > > - <Badge type="tip" text="Added" /> Result status page (see-u-ui round 85)
 > > - <Badge type="tip" text="Added" /> ImgCropper image cropper (see-u-ui round 84)
