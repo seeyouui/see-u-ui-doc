@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> On-demand Tree-Shaking: split install, SeeYouUIResolver export, npm sideEffects (see-u-ui round 109)
 > > - <Badge type="tip" text="Added" /> Anchor section navigation with scroll highlight (see-u-ui round 108)
 > > - <Badge type="tip" text="Improved" /> MP suites: Statistic / Breadcrumb (see-u-ui round 107)
 > > - <Badge type="tip" text="Added" /> Breadcrumb path trail: to/href/separator/collapse (see-u-ui round 106)
