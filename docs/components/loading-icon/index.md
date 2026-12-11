@@ -84,7 +84,7 @@ iframeSrc: /pages/seeLoadingIcon/index
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | type | 动画类型 | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
-| size | 尺寸 | `string` | `'60rpx'` |
+| size | 尺寸 | `string` | `'100rpx'` |
 | color | 颜色 | `string` | `'var(--see-primary)'` |
 | speed | 动画速度（秒） | `number` | `0.8` |
 

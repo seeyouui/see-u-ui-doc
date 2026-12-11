@@ -81,7 +81,7 @@ Set the animation speed via the `speed` property, in seconds.
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | type | Animation type | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
-| size | Size | `string` | `'60rpx'` |
+| size | Size | `string` | `'100rpx'` |
 | color | Color | `string` | `'var(--see-primary)'` |
 | speed | Animation speed (seconds) | `number` | `0.8` |
 

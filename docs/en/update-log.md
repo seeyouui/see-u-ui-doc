@@ -11,6 +11,15 @@ iframeSrc: /pages/index/index
 
 > Log Legend: <Badge type="info" text="Modified" /> <Badge type="tip" text="Added" /> <Badge type="warning" text="Fixed" /> <Badge type="danger" text="Removed" />
 
+## Unreleased
+
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky called the non-existent `uni.onPageScroll` / `uni.offPageScroll` on mini-program / App; it now uses the `onPageScroll` page lifecycle from `@dcloudio/uni-app`, and its SelectorQuery is scoped with `.in(component)` so nodes are found on mini-programs and multiple Sticky instances no longer interfere
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky, Toast, Notify and useScrollSpy called `requestAnimationFrame` directly, which does not exist in the mini-program / App logic layer; added cross-platform `raf` / `cancelRaf` helpers (fall back to a 16ms setTimeout)
+> > - <Badge type="warning" text="Fixed" /> Table text sorting now uses Chinese (pinyin) collation with numeric awareness ("item2" < "item10")
+> > - <Badge type="warning" text="Fixed" /> ScrollList root node was missing the `see-scroll-list` class so root styles never applied; implemented the documented but ignored `isAnimated` and `loadMoreThreshold` props
+> > - <Badge type="warning" text="Fixed" /> Docs defaults now match the implementation: LoadingIcon `size` is `100rpx`, Overlay `background` is `var(--see-overlay-bg)`
+> > - <Badge type="tip" text="Added" /> Tooling: GitHub Actions CI (lint / format / unit tests), fixed `pnpm install --frozen-lockfile` and ESLint errors; the unit test suite went from 44 failures to fully passing
+
 ## 1.3.3 **_[`2026-07-18`](https://www.npmjs.com/package/see-u-ui/v/1.3.3)_**
 
 > [`commit: 362cb04`](https://github.com/seeyouui/see-u-ui-doc/commit/362cb042c689dae0cabda2a0135670ed1cd6b317)

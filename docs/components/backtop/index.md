@@ -11,7 +11,7 @@ iframeSrc: /pages/seeBackTop/index
 
 长页面的浮动"回到顶部"按钮。滚动超过阈值自动显示，点击平滑滚动到顶部。
 
-> 跨端支持：H5 监听 `window` 的 scroll 事件；小程序 / App 端使用 `uni.onPageScroll` 页面级生命周期。两端均使用 `requestAnimationFrame` 节流，避免高频触发。
+> 跨端支持：H5 监听 `window` 的 scroll 事件；小程序 / App 端使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期。H5 端使用 `requestAnimationFrame` 节流，避免高频触发。
 
 ## 基础用法
 
