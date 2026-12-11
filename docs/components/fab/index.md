@@ -44,6 +44,13 @@ iframeSrc: /pages/seeFab/index
 <see-fab size="small" shape="square" type="warning" icon="★" />
 ```
 
+
+### 可拖拽吸边
+
+```html:line-numbers {}
+<see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
+```
+
 ## API
 
 ### Props

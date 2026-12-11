@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Fab: draggable magnet snap (isDraggable / isMagnet / onDragEnd) (see-u-ui round 44)
+
 > > - <Badge type="tip" text="New" /> Added Sku: spec tree, stock linkage, quantity, cart/buy (see-u-ui round 43)
 
 > > - <Badge type="tip" text="New" /> ImagePreview: double-tap / pinch zoom, maxZoom/doubleTapZoom, onScale (see-u-ui round 42)

@@ -37,6 +37,13 @@ iframeSrc: /pages/seeFab/index
 <see-fab position="left-bottom" icon="☎" type="info" />
 ```
 
+
+### Draggable
+
+```html:line-numbers {}
+<see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
+```
+
 ## API
 
 ### Props
