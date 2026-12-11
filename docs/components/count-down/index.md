@@ -136,6 +136,12 @@ export default {
 <see-count-down :time="60000" block />
 ```
 
+## 无障碍
+
+- 根节点 `role="timer"`，`aria-atomic="true"`
+- `ariaLabel` 自定义标签；空则回退为格式化后的倒计时文本
+- `ariaLive` 默认 `off`（避免倒计时刷屏），需要读出结束态时可设 `polite`
+
 ## API
 
 ### Props
@@ -155,6 +161,8 @@ export default {
 | textColor   | 文字颜色                     | String    | `'var(--see-text-color, #303133)'`          | 任意 CSS 颜色值        | -        |
 | fontSize    | 字体大小                     | String    | `'28rpx'`                                   | 任意 CSS 字体大小值    | -        |
 | block       | 是否为块级显示               | Boolean   | `false`                                     | `true`、`false`        | -        |
+| ariaLabel    | 无障碍标签（空则用格式化文本） | String    | `''`                                       | -                      | 全部     |
+| ariaLive     | aria-live 策略               | String    | `'off'`                                   | off / polite / assertive | 全部     |
 
 ### Events
 

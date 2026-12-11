@@ -136,6 +136,12 @@ export default {
 <see-count-down :time="60000" block />
 ```
 
+## Accessibility
+
+- Root `role="timer"` with `aria-atomic="true"`
+- `ariaLabel` override; falls back to formatted countdown text
+- `ariaLive` defaults to `off` (avoid spam); use `polite` when finish should be announced
+
 ## API
 
 ### Props
@@ -155,6 +161,8 @@ export default {
 | textColor   | Text color                           | String    | `'var(--see-text-color, #303133)'`          | Any CSS color value                      | -              |
 | fontSize    | Font size                            | String    | `'28rpx'`                                   | Any CSS font size value                  | -              |
 | block       | Whether to display as block          | Boolean   | `false`                                     | `true`, `false`                          | -              |
+| ariaLabel    | Accessibility label (falls back to formatted text) | String    | `''`                                       | -                      | All      |
+| ariaLive     | aria-live strategy                                 | String    | `'off'`                                   | off / polite / assertive | All      |
 
 ### Events
 

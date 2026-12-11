@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> CountDown: timer a11y (ariaLabel / ariaLive) (see-u-ui round 79)
+
 > > - <Badge type="tip" text="Improved" /> Theme: Select/Switch/Slider shadow tokens (see-u-ui round 78)
 
 > > - <Badge type="tip" text="Added" /> Added Divider (see-u-ui round 77)
