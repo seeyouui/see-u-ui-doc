@@ -1,0 +1,71 @@
+---
+layout: doc
+outline: deep
+title: Marquee
+titleTemplate: SeeYouUI - Marquee
+description: SeeYouUI seeMarquee marquee
+iframeSrc: /pages/seeMarquee/index
+---
+
+# Marquee
+
+Infinite marquee for text or custom slot content. Supports left/right/up/down, speed/gap/delay, and touch or controlled pause.
+
+## Compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini  |
+| :-------: | :--------: | :--: | :----: |
+|     OK    |     OK     |  OK  |   OK   |
+
+## Examples
+
+### Basic
+
+```html:line-numbers {}
+<see-marquee text="Welcome to SeeYouUI" is-force-scroll />
+```
+
+### Reverse / vertical
+
+```html:line-numbers {}
+<see-marquee text="Rightward" direction="right" is-force-scroll />
+<see-marquee text="Upward" direction="up" :height="48" is-force-scroll />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| text | Plain text (or use default slot) | string | '' |
+| direction | Direction | left \| right \| up \| down | left |
+| speed | Speed in px/s | number | 50 |
+| delay | Start delay ms | number | 0 |
+| gap | Gap between copies | number \| string | 24 |
+| height | Height for vertical mode | number \| string | 40 |
+| is-loop | Loop | boolean | true |
+| is-paused | Controlled pause | boolean | false |
+| is-pause-on-touch | Pause on touch | boolean | true |
+| is-force-scroll | Scroll even when content fits | boolean | false |
+| aria-label | Accessibility label | string | '' |
+
+### Events
+
+| Event | Description |
+|-------|-------------|
+| on-click | Click |
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| play | Play / resume |
+| pause | Pause |
+| reset | Reset then play |
+
+### Slots
+
+| Name | Description |
+|------|-------------|
+| default | Custom scrolling content |
