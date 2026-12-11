@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> ai:gen：跨平台解析 see-u-ui-doc 根目录，不再依赖 Windows 盘符（see-u-ui round 53）
+
 > > - <Badge type="tip" text="优化" /> Calendar：范围仅选起点时副标题自动提示「请选择结束日期」（see-u-ui round 52)
 
 > > - <Badge type="warning" text="修复" /> Signature：小程序/App toDataURL 走 canvasToTempFilePath，新增 toTempFilePath（see-u-ui round 51）
