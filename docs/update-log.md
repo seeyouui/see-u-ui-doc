@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 SafeArea 安全区（see-u-ui round 89）
 > > - <Badge type="tip" text="新增" /> 新增 Qrcode 二维码（see-u-ui round 88）
 > > - <Badge type="tip" text="优化" /> 测试：NumberBox / Search / Textarea / Rate 单元套件（see-u-ui round 87）
 > > - <Badge type="tip" text="新增" /> 新增 Timeline 时间轴（see-u-ui round 86）
