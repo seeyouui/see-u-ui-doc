@@ -226,6 +226,7 @@ export const commonSidebarEn = [
           },
           { text: "Steps", link: "/en/components/steps/index.md" },
           { text: "Empty", link: "/en/components/empty/index.md" },
+          { text: "Result", link: "/en/components/result/index.md" },
           {
             text: "Pagination",
             link: "/en/components/pagination/index.md",

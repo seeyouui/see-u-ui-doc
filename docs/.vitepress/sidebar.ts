@@ -226,6 +226,7 @@ export const commonSidebar = [
           },
           { text: "Steps 步骤条", link: "/components/steps/index.md" },
           { text: "Empty 空状态", link: "/components/empty/index.md" },
+          { text: "Result 结果页", link: "/components/result/index.md" },
           {
             text: "Pagination 分页器",
             link: "/components/pagination/index.md",
