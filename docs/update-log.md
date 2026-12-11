@@ -423,6 +423,7 @@ iframeSrc: /pages/index/index
 ## 1.0.007 **_[`2025-12-02`](https://www.npmjs.com/package/see-u-ui/v/1.0.7)_**
 
 - <Badge type="info" text="修改" /> theme.scss 主题文件
+- <Badge type="tip" text="优化" /> Avatar / AvatarGroup / Tour：前景色改用 --see-dark-text；AvatarGroup 新增 overflowTextColor
 - <Badge type="tip" text="新增" /> 新增 Highlight 文本高亮：多关键词、大小写、自动转义与自定义高亮样式
 - <Badge type="tip" text="新增" /> 新增 FloatingBubble 浮动气泡：可拖拽、轴向限制、松手吸边、受控 offset
 
