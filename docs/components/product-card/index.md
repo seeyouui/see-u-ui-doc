@@ -34,6 +34,47 @@ iframeSrc: /pages/seeProductCard/index
 />
 ```
 
+
+### 联动 Sku
+
+点击商品卡打开规格弹层，选完后回写价格 / 缩略图 / 规格文案：
+
+```html:line-numbers {}
+<see-product-card
+  :title="goods.title"
+  :desc="skuDesc"
+  :thumb="displayThumb"
+  :price="displayPrice"
+  :origin-price="displayOrigin"
+  :num="num"
+  :tags="goods.tags"
+  @on-click="showSku = true"
+/>
+
+<see-sku
+  v-model:show="showSku"
+  v-model="selected"
+  v-model:num="num"
+  :goods="skuGoods"
+  :sku-tree="skuTree"
+  :sku-list="skuList"
+  @on-add-cart="onAddCart"
+  @on-buy="onBuy"
+/>
+```
+
+### 只读 / 自定义货币
+
+```html:line-numbers {}
+<see-product-card
+  title="只读展示卡"
+  :price="59"
+  currency="$"
+  :num="3"
+  :is-clickable="false"
+/>
+```
+
 ## API
 
 ### Props

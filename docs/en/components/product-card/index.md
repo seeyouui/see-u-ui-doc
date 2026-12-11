@@ -23,6 +23,47 @@ iframeSrc: /pages/seeProductCard/index
 <see-product-card title="T-Shirt" desc="Cotton" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="2" :tags="['Hot']" />
 ```
 
+
+### Linked Sku
+
+Open Sku from ProductCard; write back price/thumb/desc.
+
+```html:line-numbers {}
+<see-product-card
+  :title="goods.title"
+  :desc="skuDesc"
+  :thumb="displayThumb"
+  :price="displayPrice"
+  :origin-price="displayOrigin"
+  :num="num"
+  :tags="goods.tags"
+  @on-click="showSku = true"
+/>
+
+<see-sku
+  v-model:show="showSku"
+  v-model="selected"
+  v-model:num="num"
+  :goods="skuGoods"
+  :sku-tree="skuTree"
+  :sku-list="skuList"
+  @on-add-cart="onAddCart"
+  @on-buy="onBuy"
+/>
+```
+
+### Readonly currency
+
+```html:line-numbers {}
+<see-product-card
+  title="Readonly"
+  :price="59"
+  currency="$"
+  :num="3"
+  :is-clickable="false"
+/>
+```
+
 ## API
 
 ### Props

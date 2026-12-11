@@ -34,6 +34,15 @@ iframeSrc: /pages/seeSku/index
 />
 ```
 
+
+### Quota / buy-only / hide sold-out
+
+```html:line-numbers {}
+<see-sku v-model:show="show" :quota="3" ... />
+<see-sku v-model:show="show" :is-show-add-cart="false" ... />
+<see-sku v-model:show="show" :is-hide-soldout="true" ... />
+```
+
 ## API
 
 ### Props
