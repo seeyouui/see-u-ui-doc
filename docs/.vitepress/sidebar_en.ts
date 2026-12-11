@@ -131,6 +131,7 @@ export const commonSidebarEn = [
           { text: "Waterfall", link: "/en/components/waterfall/index.md" },
           { text: "Box", link: "/en/components/box/index.md" },
           { text: "Space", link: "/en/components/space/index.md" },
+          { text: "Drag", link: "/en/components/drag/index.md" },
           { text: "SafeArea", link: "/en/components/safe-area/index.md" },
         ],
       },

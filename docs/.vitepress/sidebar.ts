@@ -131,6 +131,7 @@ export const commonSidebar = [
           { text: "Waterfall 瀑布流", link: "/components/waterfall/index.md" },
           { text: "Box 盒子", link: "/components/box/index.md" },
           { text: "Space 间距", link: "/components/space/index.md" },
+          { text: "Drag 拖拽", link: "/components/drag/index.md" },
           { text: "SafeArea 安全区", link: "/components/safe-area/index.md" },
         ],
       },
