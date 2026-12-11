@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTour/index
 
 # Tour
 
-> Step-by-step highlight guidance with mask cutout and tip panel.
+> Step-by-step highlight guidance with mask cutout, tip panel, scroll-into-view, missing-element strategy, and a custom highlight slot.
 
 ## Platform
 
@@ -21,6 +21,23 @@ iframeSrc: /pages/seeTour/index
 
 ```html:line-numbers {}
 <see-tour v-model="show" :steps="[{ element: '#step1', content: 'First tip' }]" />
+```
+
+```html:line-numbers {}
+<see-tour
+  v-model="show"
+  :steps="steps"
+  :is-scroll-into-view="true"
+  missing-strategy="skip"
+/>
+```
+
+```html:line-numbers {}
+<see-tour v-model="show" :steps="steps">
+  <template #highlight="{ rect }">
+    <view v-if="rect" class="my-highlight" />
+  </template>
+</see-tour>
 ```
 
 ## API
@@ -42,15 +59,37 @@ iframeSrc: /pages/seeTour/index
 | is-show-buttons | Show buttons | boolean | true |
 | z-index | z-index | number | 1100 |
 | custom-class | Custom class | string | '' |
+| is-scroll-into-view | Auto-scroll off-screen targets | boolean | true |
+| scroll-duration | Scroll animation duration (ms) | number | 280 |
+| missing-strategy | When target missing: center / skip / finish / wait | string | center |
+
+### TourStep
+
+| Prop | Description | Type |
+|------|------|------|
+| element | Target selector | string |
+| content | Tip text | string |
+| padding / offset / placement | Per-step overrides | number / string |
+| missing-strategy | Per-step missing strategy | string |
+| is-scroll-into-view | Per-step scroll override | boolean |
 
 ### Events
 
 | Event | Description |
 |------|------|
 | on-change / on-prev / on-next / on-finish / on-skip | Navigation events |
+| on-missing | Target not found `{ current, element, strategy }` |
 
 ### Methods
 
 | Method | Description |
 |------|------|
 | next / prev / finish / skip | Control the tour |
+| refresh | Remeasure current target |
+
+### Slots
+
+| Name | Description |
+|------|------|
+| content | Custom tip (`step` / `current` / `total`) |
+| highlight | Custom highlight (`rect` / `step` / `padding`) |

@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTour/index
 
 # Tour 漫游式引导
 
-> 分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。
+> 分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、目标滚动入视、缺失元素策略与自定义高亮插槽。
 
 ## 平台兼容性
 
@@ -24,7 +24,26 @@ iframeSrc: /pages/seeTour/index
 ```
 
 ```html:line-numbers {}
-<see-tour v-model="show" v-model:current="current" :steps="steps" :is-click-mask-next="true" />
+<see-tour
+  v-model="show"
+  v-model:current="current"
+  :steps="steps"
+  :is-scroll-into-view="true"
+  missing-strategy="center"
+  :is-click-mask-next="true"
+/>
+```
+
+```html:line-numbers {}
+<see-tour v-model="show" :steps="steps" missing-strategy="skip" />
+```
+
+```html:line-numbers {}
+<see-tour v-model="show" :steps="steps">
+  <template #highlight="{ rect }">
+    <view v-if="rect" class="my-highlight" :style="{ left: rect.left + 'px', top: rect.top + 'px' }" />
+  </template>
+</see-tour>
 ```
 
 ## API
@@ -49,6 +68,9 @@ iframeSrc: /pages/seeTour/index
 | is-show-buttons | 显示操作按钮 | boolean | true |
 | z-index | 层级 | number | 1100 |
 | custom-class | 自定义 class | string | '' |
+| is-scroll-into-view | 目标不在视口时自动滚动入视 | boolean | true |
+| scroll-duration | 滚动动画时长（ms） | number | 280 |
+| missing-strategy | 找不到目标时：center / skip / finish / wait | string | center |
 
 ### TourStep
 
@@ -59,6 +81,8 @@ iframeSrc: /pages/seeTour/index
 | padding | 覆盖高亮内边距 | number |
 | offset | 覆盖面板间距 | number |
 | placement | auto / top / bottom / left / right | string |
+| missing-strategy | 覆盖全局缺失策略 | string |
+| is-scroll-into-view | 覆盖是否滚动入视 | boolean |
 
 ### Events
 
@@ -69,15 +93,18 @@ iframeSrc: /pages/seeTour/index
 | on-change | 步骤变化 |
 | on-prev / on-next | 上一步 / 下一步 |
 | on-finish / on-skip | 完成 / 跳过 |
+| on-missing | 目标未找到 `{ current, element, strategy }` |
 
 ### Methods
 
 | 方法名 | 说明 |
 |------|------|
 | next / prev / finish / skip | 控制引导 |
+| refresh | 重新测量当前目标 |
 
 ### Slots
 
 | 名称 | 说明 |
 |------|------|
-| content | 自定义说明内容 |
+| content | 自定义说明内容（`step` / `current` / `total`） |
+| highlight | 自定义高亮镂空（`rect` / `step` / `padding`） |

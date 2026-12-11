@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> Tour: scroll-into-view, missing strategy, highlight slot (see-u-ui round 61)
+
 > > - <Badge type="tip" text="New" /> Tour guided walkthrough (see-u-ui round 60)
 
 > > - <Badge type="tip" text="New" /> FloatingPanel bottom draggable panel (see-u-ui round 59)
