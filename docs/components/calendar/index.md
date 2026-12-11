@@ -192,6 +192,10 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | firstDayOfWeek | 一周起始日（0=日，1=一，...，6=六） | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
 | formatter | 自定义日期格子 | `(day: CalendarDay) => CalendarDay` | - |
 | maxRange | 范围模式最大可选天数（0=不限） | `number` | `0` |
+| start-text | 范围起点底部文案 | `string` | `开始` |
+| end-text | 范围终点底部文案 | `string` | `结束` |
+| is-show-range-prompt | 超出 maxRange 时 toast 提示 | `boolean` | `true` |
+| range-prompt | 超限提示文案，`{maxRange}` 占位 | `string` | i18n |
 | allowSameDay | 范围模式允许起止为同一天 | `boolean` | `false` |
 | rowHeight | 日期行高（rpx） | `number \| string` | `128` |
 | isShowMark | 是否显示月份水印 | `boolean` | `true` |

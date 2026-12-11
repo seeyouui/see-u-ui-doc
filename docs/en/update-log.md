@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Calendar: range start/end bottom labels and over-range toast (see-u-ui round 49)
+
 > > - <Badge type="tip" text="New" /> Added CouponCell coupon entry cell (see-u-ui round 48)
 
 > > - <Badge type="tip" text="新增" /> New ContactEdit form (see-u-ui round 47)
