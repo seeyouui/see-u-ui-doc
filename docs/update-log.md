@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 无障碍基础：Switch / Button / LoadingPage / NoNetwork / Empty / Overlay / Popup 补齐 role 与常用 aria（see-u-ui#17）
+
 > > - <Badge type="tip" text="优化" /> test:mp 用例扩展：覆盖 NoNetwork（uni 网络 API / tap）、LoadingPage isShowMessage、SkeletonGlobal rows（see-u-ui#16）
 
 > > - <Badge type="warning" text="修复" /> AI registry / llms-full / web-types：多行 JSDoc 的 `@default` 不再覆盖属性说明（see-u-ui#15）
