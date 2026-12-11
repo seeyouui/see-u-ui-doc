@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> test:mp 用例扩展：覆盖 NoNetwork（uni 网络 API / tap）、LoadingPage isShowMessage、SkeletonGlobal rows（see-u-ui#16）
+
 > > - <Badge type="warning" text="修复" /> AI registry / llms-full / web-types：多行 JSDoc 的 `@default` 不再覆盖属性说明（see-u-ui#15）
 
 > > - <Badge type="tip" text="优化" /> ESLint 警告清零（Icon `size` 默认空串表示继承、演示页/测试未使用变量清理）
