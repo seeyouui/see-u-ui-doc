@@ -207,6 +207,7 @@ export const commonSidebar = [
           },
           { text: "BackTop 返回顶部", link: "/components/backtop/index.md" },
           { text: "Fab 悬浮按钮", link: "/components/fab/index.md" },
+          { text: "FixedNav 悬浮导航", link: "/components/fixed-nav/index.md" },
           { text: "Tour 漫游式引导", link: "/components/tour/index.md" },
           { text: "Sidebar 侧边导航", link: "/components/sidebar/index.md" },
           { text: "SortButton 排序按钮", link: "/components/sort-button/index.md" },
