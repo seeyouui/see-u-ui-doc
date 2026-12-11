@@ -13,6 +13,10 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 工程化：新增 `pnpm typecheck`（vue-tsc，仅检查 `uni_modules/see-u-ui`），并接入 GitHub Actions CI
+> > - <Badge type="warning" text="修复" /> 类型：Select `DisplayOption.isGroup`、Tree `searchPlaceholder`、Upload ChooseVideo/tempFiles、useSkeletonGlobal 返回类型、Cascader/Picker 动态 children、Table 树形行类型等 vue-tsc 报错
+> > - <Badge type="info" text="修改" /> 类型：全部 `See*Emits` 改为 Vue 3.3 元组写法（仅影响使用 emit 类型的 TypeScript 消费者，运行时行为不变）
+
 > > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky 在小程序 / App 端调用不存在的 `uni.onPageScroll` / `uni.offPageScroll`，改用 `@dcloudio/uni-app` 的 `onPageScroll` 页面生命周期；SelectorQuery 增加 `.in(组件实例)`，修复小程序端查不到节点、同页多个 Sticky 互相串位
 > > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky、Toast、Notify、useScrollSpy 在小程序 / App 逻辑层直接调用 `requestAnimationFrame`，新增跨端安全的 `raf` / `cancelRaf` 工具（无 rAF 时回退到 16ms setTimeout）
 > > - <Badge type="warning" text="修复" /> Table 文本列排序改用中文拼音排序规则并开启数字感知（"第2项" < "第10项"）

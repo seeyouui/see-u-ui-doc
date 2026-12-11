@@ -13,6 +13,10 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Tooling: new `pnpm typecheck` (vue-tsc for `uni_modules/see-u-ui` only), wired into GitHub Actions CI
+> > - <Badge type="warning" text="Fixed" /> Types: Select `DisplayOption.isGroup`, Tree `searchPlaceholder`, Upload ChooseVideo/tempFiles, useSkeletonGlobal return types, Cascader/Picker dynamic children, Table tree row typing, and related vue-tsc errors
+> > - <Badge type="info" text="Modified" /> Types: all `See*Emits` converted to Vue 3.3 tuple style (TypeScript consumers of emit types only; runtime unchanged)
+
 > > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky called the non-existent `uni.onPageScroll` / `uni.offPageScroll` on mini-program / App; it now uses the `onPageScroll` page lifecycle from `@dcloudio/uni-app`, and its SelectorQuery is scoped with `.in(component)` so nodes are found on mini-programs and multiple Sticky instances no longer interfere
 > > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky, Toast, Notify and useScrollSpy called `requestAnimationFrame` directly, which does not exist in the mini-program / App logic layer; added cross-platform `raf` / `cancelRaf` helpers (fall back to a 16ms setTimeout)
 > > - <Badge type="warning" text="Fixed" /> Table text sorting now uses Chinese (pinyin) collation with numeric awareness ("item2" < "item10")

@@ -54,6 +54,7 @@ Before opening a PR, run these checks from the root of the [see-u-ui](https://gi
 pnpm install --frozen-lockfile
 pnpm lint:check     # ESLint
 pnpm format:check   # Prettier
+pnpm typecheck      # vue-tsc (uni_modules/see-u-ui library)
 pnpm test:run       # unit tests (H5 conditional-compilation branch)
 pnpm test:mp        # WeChat mini-program branch tests (tests/mp)
 pnpm ai:check       # after changing component props / meta, make sure registry / web-types / llms artifacts are regenerated
