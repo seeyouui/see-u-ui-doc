@@ -243,6 +243,10 @@ export const commonSidebarEn = [
             link: "/en/components/coupon/index.md",
           },
           {
+            text: "CouponList",
+            link: "/en/components/coupon-list/index.md",
+          },
+          {
             text: "ScratchCard",
             link: "/en/components/scratch-card/index.md"
           },
