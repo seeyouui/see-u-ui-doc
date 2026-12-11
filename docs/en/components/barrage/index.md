@@ -1,0 +1,43 @@
+---
+layout: doc
+outline: deep
+title: Barrage
+titleTemplate: SeeYouUI - Barrage
+description: SeeYouUI SeeBarrage component
+iframeSrc: /pages/seeBarrage/index
+---
+
+# Barrage
+
+> Lightweight danmaku overlay with multiple lanes, color/speed, list seeding and `add()`.
+
+## Platform
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## Example
+
+```html:line-numbers {}
+<see-barrage :list="[{ text: 'Hello' }, { text: 'Barrage', color: '#3c9cff' }]" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| list | Items | `BarrageItem[]` | `[]` |
+| rows | Lanes | `number` | `4` |
+| height | Height rpx | `number` | `240` |
+| duration | Base duration ms | `number` | `8000` |
+| auto-play | Auto play list | `boolean` | `true` |
+| is-paused | Pause | `boolean` | `false` |
+
+### Methods
+
+| Method | Description |
+|------|------|
+| add | Append a barrage |

@@ -1,0 +1,55 @@
+---
+layout: doc
+outline: deep
+title: Barrage 弹幕
+titleTemplate: SeeYouUI - Barrage 弹幕
+description: SeeYouUI 组件库 SeeBarrage 弹幕
+iframeSrc: /pages/seeBarrage/index
+---
+
+# Barrage 弹幕
+
+> 轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 `add()` 动态投放。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  小程序  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## 代码示例
+
+```html:line-numbers {}
+<see-barrage :list="[{ text: '你好 SeeYouUI' }, { text: '弹幕来了', color: '#3c9cff' }]" />
+```
+
+```ts:line-numbers {}
+barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| list | 弹幕列表 | `BarrageItem[]` | `[]` |
+| rows | 通道数 | `number` | `4` |
+| height | 高度 rpx | `number` | `240` |
+| duration | 基础时长 ms | `number` | `8000` |
+| auto-play | 自动播放 list | `boolean` | `true` |
+| is-paused | 暂停 | `boolean` | `false` |
+| font-size | 字号 rpx | `number` | `28` |
+| color | 默认颜色 | `string` | `''` |
+
+### Events
+
+| 事件名 | 说明 |
+|------|------|
+| on-end | 单条弹幕结束 |
+
+### Methods
+
+| 方法名 | 说明 |
+|------|------|
+| add | 动态添加弹幕（string 或 BarrageItem） |
