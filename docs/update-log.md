@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 主题语义别名补齐（text-color / fill-color / skeleton 等），暗色模式可随变量切换；Image/Badge/Fab 等硬编码色改 token（see-u-ui round 25）
+
 > > - <Badge type="tip" text="优化" /> pages/tests vue-tsc 清零；SwipeAction 新增 primary 样式；CI 增加 typecheck:all（see-u-ui round 24）
 
 > > - <Badge type="tip" text="新增" /> 新增 PullRefresh 下拉刷新：自定义文案/插槽、阻尼与触发距离、成功态，支持 v-model:refreshing / finish()（see-u-ui round 23）
