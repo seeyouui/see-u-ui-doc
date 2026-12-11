@@ -1,0 +1,67 @@
+---
+layout: doc
+outline: deep
+title: FloatingPanel
+titleTemplate: SeeYouUI - FloatingPanel
+description: SeeYouUI SeeFloatingPanel floating panel
+iframeSrc: /pages/seeFloatingPanel/index
+---
+
+# FloatingPanel
+
+> A bottom floating panel that can be dragged between anchors. Useful for map details and product guides.
+
+## Platform
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## Examples
+
+```html:line-numbers {}
+<see-floating-panel>
+  <view>Panel content</view>
+</see-floating-panel>
+```
+
+```html:line-numbers {}
+<see-floating-panel v-model:height="height" :anchors="[100, 320, 560]">
+  <view>Height {{ height }}</view>
+</see-floating-panel>
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| height | Current height (px), v-model:height | number | 0 (first anchor) |
+| anchors | Anchor heights (px) | number[] | [100, windowHeight*0.6] |
+| duration | Transition seconds | number | 0.3 |
+| is-content-draggable | Allow dragging content | boolean | true |
+| is-lock-scroll | Lock background scroll when idle | boolean | false |
+| is-safe-area | Bottom safe area | boolean | true |
+| z-index | z-index | number | 999 |
+| custom-class | Custom class | string | '' |
+
+### Events
+
+| Event | Description |
+|------|------|
+| update:height | Height sync |
+| on-height-change | Fired after drag snap, `{ height }` |
+
+### Methods
+
+| Method | Description |
+|------|------|
+| snapTo | Jump to anchor index or height |
+
+### Slots
+
+| Name | Description |
+|------|------|
+| default | Panel content |
+| header | Custom header |

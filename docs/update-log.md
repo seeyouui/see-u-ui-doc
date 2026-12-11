@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 FloatingPanel 浮动面板（see-u-ui round 59）
+
 > > - <Badge type="tip" text="新增" /> 新增 TextEllipsis 文本省略（see-u-ui round 58）
 
 > > - <Badge type="tip" text="优化" /> 测试：MP 用例覆盖 PullRefresh / Fab / ScratchCard（see-u-ui round 57）
