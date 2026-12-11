@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> test:mp coverage expanded: NoNetwork (uni network APIs / tap), LoadingPage isShowMessage, SkeletonGlobal rows (see-u-ui#16)
+
 > > - <Badge type="warning" text="Fixed" /> AI registry / llms-full / web-types: multi-line JSDoc `@default` no longer overwrites prop descriptions (see-u-ui#15)
 
 > > - <Badge type="tip" text="Improved" /> ESLint warnings cleared (Icon `size` default empty = inherit; unused demo/test symbols removed)
