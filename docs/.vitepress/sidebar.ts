@@ -157,6 +157,7 @@ export const commonSidebar = [
           { text: "CountTo 数字滚动", link: "/components/count-to/index.md" },
           { text: "RollingText 翻滚文本", link: "/components/rolling-text/index.md" },
           { text: "Barrage 弹幕", link: "/components/barrage/index.md" },
+          { text: "Marquee 跑马灯", link: "/components/marquee/index.md" },
         ],
       },
       {

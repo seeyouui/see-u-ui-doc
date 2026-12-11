@@ -157,6 +157,7 @@ export const commonSidebarEn = [
           { text: "CountTo", link: "/en/components/count-to/index.md" },
           { text: "RollingText", link: "/en/components/rolling-text/index.md" },
           { text: "Barrage", link: "/en/components/barrage/index.md" },
+          { text: "Marquee", link: "/en/components/marquee/index.md" },
         ],
       },
       {
