@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ProductCard 商品卡片：缩略图/标题/标签/价格（see-u-ui round 39）
+
 > > - <Badge type="tip" text="新增" /> 新增 TreeSelect 分类选择：左侧导航 + 右侧选项，支持单选/多选（see-u-ui round 38）
 
 > > - <Badge type="tip" text="新增" /> 新增 ImagePreview 图片预览：全屏滑动预览、页码与关闭按钮（see-u-ui round 37）

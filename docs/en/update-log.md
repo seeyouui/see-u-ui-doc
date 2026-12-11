@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added ProductCard: thumb/title/tags/price (see-u-ui round 39)
+
 > > - <Badge type="tip" text="New" /> Added TreeSelect: left nav + right options, single/multiple (see-u-ui round 38)
 
 > > - <Badge type="tip" text="New" /> Added ImagePreview: fullscreen swipe preview with index and close button (see-u-ui round 37)

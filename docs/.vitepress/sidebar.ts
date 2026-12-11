@@ -253,6 +253,10 @@ export const commonSidebar = [
             link: "/components/coupon-list/index.md",
           },
           {
+            text: "ProductCard 商品卡片",
+            link: "/components/product-card/index.md",
+          },
+          {
             text: "ScratchCard 刮刮卡",
             link: "/components/scratch-card/index.md"
           },
