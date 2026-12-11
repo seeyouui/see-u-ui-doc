@@ -181,6 +181,7 @@ export const commonSidebar = [
             link: "/components/tabbar/index.md",
           },
           { text: "BackTop 返回顶部", link: "/components/backtop/index.md" },
+          { text: "Fab 悬浮按钮", link: "/components/fab/index.md" },
           {
             text: "Navbar 自定义导航栏",
             link: "/components/navbar/index.md",
