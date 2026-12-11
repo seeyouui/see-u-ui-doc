@@ -62,7 +62,7 @@ After configuring easycom auto-import, you can use SeeYouUI components directly 
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^see-(.*)": "@/uni_modules/see-u-ui/components/see-$1/index.vue"
+      "^see-(.*)": "@/uni_modules/see-u-ui/components/see-$1/see-$1.vue"
     }
   },
   "pages": [
@@ -77,7 +77,7 @@ After configuring easycom auto-import, you can use SeeYouUI components directly 
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^see-(.*)": "see-u-ui/src/components/see-$1/index.vue"
+      "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
     }
   },
   "pages": [
