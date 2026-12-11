@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 测试：NumberBox / Search / Textarea / Rate 单元套件（see-u-ui round 87）
 > > - <Badge type="tip" text="新增" /> 新增 Timeline 时间轴（see-u-ui round 86）
 > > - <Badge type="tip" text="新增" /> 新增 Result 结果页（see-u-ui round 85）
 > > - <Badge type="tip" text="新增" /> 新增 ImgCropper 图片裁剪（see-u-ui round 84）
