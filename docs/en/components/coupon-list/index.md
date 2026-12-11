@@ -25,6 +25,8 @@ iframeSrc: /pages/seeCouponList/index
 <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
 ```
 
+- Enabled rows expose `role="radio"` / `aria-checked`; tabs use `aria-controls` for panels.
+
 ## API
 
 ### Props
