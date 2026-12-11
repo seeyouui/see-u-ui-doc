@@ -46,6 +46,21 @@ graph TD
 
 ```
 
+## Local Checks
+
+Before opening a PR, run these checks from the root of the [see-u-ui](https://github.com/seeyouui/see-u-ui) repository. CI also runs them on every PR:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint:check     # ESLint
+pnpm format:check   # Prettier
+pnpm test:run       # unit tests (H5 conditional-compilation branch)
+pnpm test:mp        # WeChat mini-program branch tests (tests/mp)
+pnpm ai:check       # after changing component props / meta, make sure registry / web-types / llms artifacts are regenerated
+```
+
+When you change a component API, please also update its Chinese and English pages on this docs site.
+
 ## Join the Community
 
 If your contribution level is significant and you wish to participate in maintenance work alongside the SeeYouUI team, you can [apply to become a community collaborator](mailto:GmhLovEDM@gmail.com).
