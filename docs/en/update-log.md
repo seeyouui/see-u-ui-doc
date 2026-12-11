@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added Sidebar vertical navigation: badge/dot, disabled items, indicator, custom width/colors (see-u-ui round 20)
+
 > > - <Badge type="tip" text="New" /> Added Fab floating action button: edge positions, theme/size/shape, icon+text, custom slot (see-u-ui round 19)
 
 > > - <Badge type="tip" text="New" /> Accessibility: Tabbar / Rate / Steps / SwipeAction get role and common aria attrs (see-u-ui round 18)
