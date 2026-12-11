@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 PasswordInput 密码输入框：基于 SeeCode 薄封装（see-u-ui round 36）
+
 > > - <Badge type="tip" text="新增" /> 新增 CouponList 优惠券列表：可用/不可用 Tab、选中、空状态（see-u-ui round 35）
 
 > > - <Badge type="tip" text="新增" /> 新增 ContactList 联系人列表：选中、默认标签、编辑与新建（see-u-ui round 34）

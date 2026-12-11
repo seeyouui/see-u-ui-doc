@@ -78,6 +78,10 @@ export const commonSidebar = [
           {
             text: "Code 验证码输入框",
             link: "/components/code/index.md",
+          {
+            text: "PasswordInput 密码输入框",
+            link: "/components/password-input/index.md",
+          },
           },
           { text: "Keyboard 键盘", link: "/components/keyboard/index.md" },
         ],
