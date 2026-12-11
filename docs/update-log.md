@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> NoNetwork 重试按钮补齐 `@tap`（保留 `@click`），同一手势不会重复触发 `onRetry`
+> > - <Badge type="tip" text="新增" /> LoadingPage 新增 `isShowMessage`（默认 `true`），可隐藏加载提示文字
+
 > > - <Badge type="warning" text="修复" /> 跨端：统一 SelectorQuery 作用域，新增 createScopedSelectorQuery，Button / Tabs / IndexList / Sticky / Tooltip / Popover / Slider / ScratchCard 一律 .in(proxy)，避免小程序查不到节点、同页多实例串位
 
 > > - <Badge type="tip" text="新增" /> 工程化：新增 `pnpm typecheck`（vue-tsc，仅检查 `uni_modules/see-u-ui`），并接入 GitHub Actions CI

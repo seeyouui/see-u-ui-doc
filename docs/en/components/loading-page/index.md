@@ -33,6 +33,14 @@ Set the loading message via the `message` prop.
 <see-loading-page :loading="true" message="Fetching data, please wait..." />
 ```
 
+## Hide Message Text
+
+Set `isShowMessage` to `false` to show only the loading icon without message text.
+
+```vue
+<see-loading-page :loading="true" :is-show-message="false" />
+```
+
 ## Custom Icon Type
 
 Set the loading icon type via `iconType`. Supported values: `spinner`, `circular`, `dots`, `pulse`.
@@ -62,7 +70,8 @@ Set the mask background color via `background`.
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | loading | Whether loading | `boolean` | `true` |
-| message | Loading message text | `string` | `'加载中...'` |
+| message | Loading message text | `string` | `'Loading...'` |
+| isShowMessage | Whether to show loading message text | `boolean` | `true` |
 | iconType | Loading icon type | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
 | iconSize | Loading icon size | `string` | `'80rpx'` |
 | isFullscreen | Whether fullscreen | `boolean` | `false` |

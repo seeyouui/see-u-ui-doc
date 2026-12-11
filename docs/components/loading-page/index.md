@@ -36,6 +36,14 @@ const isLoading = ref(true)
 <see-loading-page :loading="true" message="正在获取数据，请稍候..." />
 ```
 
+## 隐藏提示文字
+
+设置 `isShowMessage` 为 `false`，仅展示加载图标，不显示提示文案。
+
+```vue
+<see-loading-page :loading="true" :is-show-message="false" />
+```
+
 ## 自定义图标类型
 
 通过 `iconType` 设置加载图标类型，支持 `spinner`、`circular`、`dots`、`pulse` 四种类型。
@@ -66,6 +74,7 @@ const isLoading = ref(true)
 | --- | --- | --- | --- |
 | loading | 是否加载中 | `boolean` | `true` |
 | message | 加载提示文字 | `string` | `'加载中...'` |
+| isShowMessage | 是否显示加载提示文字 | `boolean` | `true` |
 | iconType | 加载图标类型 | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
 | iconSize | 加载图标大小 | `string` | `'80rpx'` |
 | isFullscreen | 是否全屏显示 | `boolean` | `false` |

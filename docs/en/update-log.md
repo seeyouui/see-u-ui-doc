@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> NoNetwork retry button now binds `@tap` (keeps `@click`); same gesture will not emit `onRetry` twice
+> > - <Badge type="tip" text="Added" /> LoadingPage adds `isShowMessage` (default `true`) to hide loading message text
+
 > > - <Badge type="warning" text="Fixed" /> Cross-platform: unify SelectorQuery scoping with createScopedSelectorQuery; Button / Tabs / IndexList / Sticky / Tooltip / Popover / Slider / ScratchCard always use .in(proxy) so mini-program node lookup and multi-instance isolation stay correct
 
 > > - <Badge type="tip" text="Added" /> Tooling: new `pnpm typecheck` (vue-tsc for `uni_modules/see-u-ui` only), wired into GitHub Actions CI
