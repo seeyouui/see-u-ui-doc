@@ -131,6 +131,7 @@ export const commonSidebarEn = [
         text: "Data Components",
         items: [
           { text: "List", link: "/en/components/list/index.md" },
+          { text: "LoadMore", link: "/en/components/load-more/index.md" },
           {
             text: "VirtualList",
             link: "/en/components/virtual-list/index.md",
