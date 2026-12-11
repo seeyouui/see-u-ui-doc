@@ -173,6 +173,7 @@ export const commonSidebar = [
           },
           { text: "Popup 弹出层", link: "/components/popup/index.md" },
           { text: "Modal 模态框", link: "/components/modal/index.md" },
+          { text: "FloatingPanel 浮动面板", link: "/components/floating-panel/index.md" },
           { text: "PullRefresh 下拉刷新", link: "/components/pull-refresh/index.md" },
           { text: "ImagePreview 图片预览", link: "/components/image-preview/index.md" },
           { text: "Copy 复制", link: "/components/copy/index.md" },
