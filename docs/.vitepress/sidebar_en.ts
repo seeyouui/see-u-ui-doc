@@ -79,6 +79,10 @@ export const commonSidebarEn = [
             text: "Code Input",
             link: "/en/components/code/index.md",
           },
+          {
+            text: "PasswordInput",
+            link: "/en/components/password-input/index.md",
+          },
           { text: "Keyboard", link: "/en/components/keyboard/index.md" },
         ],
       },

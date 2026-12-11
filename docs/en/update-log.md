@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> PasswordInput: thin SeeCode wrapper with mask defaults (see-u-ui round 36)
+
 > > - <Badge type="tip" text="New" /> CouponList: available/disabled tabs and selection (see-u-ui round 35)
 
 > > - <Badge type="tip" text="New" /> ContactList: select, default tag, edit and add (see-u-ui round 34)
