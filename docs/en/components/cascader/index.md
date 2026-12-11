@@ -158,6 +158,24 @@ const options = [
 </script>
 ```
 
+## Clearable & Separator
+
+- Set isClearable to show a clear button on the trigger; clearing emits onClear.
+- Use separator to customize the display text separator (default ` / `).
+- Set isCloseOnSelectLeaf to false to require tapping Confirm after selecting a leaf.
+
+```html:line-numbers {}
+<see-cascader
+  v-model="value"
+  :options="options"
+  is-clearable
+  separator=" > "
+  :is-close-on-select-leaf="false"
+  @on-clear="handleClear"
+/>
+```
+
+
 ## API
 
 ### Props
@@ -182,6 +200,9 @@ const options = [
 | isBorder | Whether to show border | `boolean` | `true` |
 | name | Form field name | `string` | `''` |
 | isShowTab | Whether to show level tab navigation | `boolean` | `true` |
+| isClearable | Whether to show the clear button | `boolean` | `false` |
+| separator | Separator for the trigger display text | `string` | `' / '` |
+| isCloseOnSelectLeaf | Auto-confirm and close after selecting a leaf | `boolean` | `true` |
 
 **CascaderOption Type Definition:**
 
@@ -200,4 +221,14 @@ const options = [
 | onChange | Triggered when the value changes | `value: (string \| number)[]` |
 | onConfirm | Triggered when the confirm button is clicked | `value: (string \| number)[]` |
 | onCancel | Triggered when the cancel button or overlay is clicked | - |
+| onClear | Emitted when the clear button is clicked | - |
 | onTabChange | Triggered when switching level tabs | `index: number` |
+
+### Methods
+
+| Method | Description | Params |
+| --- | --- | --- |
+| open | Open the panel | - |
+| close | Close the panel | - |
+| clear | Clear the selected path | - |
+

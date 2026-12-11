@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> Cascader：isClearable / separator / isCloseOnSelectLeaf / onClear（see-u-ui round 45）
+
 > > - <Badge type="tip" text="新增" /> Fab：可拖拽吸边 isDraggable / isMagnet / onDragEnd（see-u-ui round 44）
 
 > > - <Badge type="tip" text="新增" /> 新增 Sku 商品规格：规格树库存联动、数量步进、加购/购买（see-u-ui round 43）

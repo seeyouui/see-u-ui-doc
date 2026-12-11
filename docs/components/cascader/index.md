@@ -158,6 +158,24 @@ const options = [
 </script>
 ```
 
+## 可清空与分隔符
+
+- 设置 isClearable 可在触发区显示清除按钮，点击后清空选中路径并触发 onClear。
+- 通过 separator 自定义触发区展示文本的分隔符（默认 ` / `）。
+- 设置 isCloseOnSelectLeaf 为 false 时，选中叶子节点后不会自动确认，需手动点击确认按钮。
+
+```html:line-numbers {}
+<see-cascader
+  v-model="value"
+  :options="options"
+  is-clearable
+  separator=" > "
+  :is-close-on-select-leaf="false"
+  @on-clear="handleClear"
+/>
+```
+
+
 ## API
 
 ### Props
@@ -182,6 +200,9 @@ const options = [
 | isBorder | 是否显示边框 | `boolean` | `true` |
 | name | 表单字段名 | `string` | `''` |
 | isShowTab | 是否显示层级 Tab 导航 | `boolean` | `true` |
+| isClearable | 是否显示清除按钮 | `boolean` | `false` |
+| separator | 触发区选中文本分隔符 | `string` | `' / '` |
+| isCloseOnSelectLeaf | 选中叶子后是否自动确认并关闭 | `boolean` | `true` |
 
 **CascaderOption 类型定义：**
 
@@ -200,4 +221,14 @@ const options = [
 | onChange | 值变化时触发 | `value: (string \| number)[]` |
 | onConfirm | 点击确认按钮时触发 | `value: (string \| number)[]` |
 | onCancel | 点击取消按钮或遮罩时触发 | - |
+| onClear | 点击清除按钮时触发 | - |
 | onTabChange | 切换层级 Tab 时触发 | `index: number` |
+
+### Methods
+
+| 方法名 | 说明 | 参数 |
+| --- | --- | --- |
+| open | 打开面板 | - |
+| close | 关闭面板 | - |
+| clear | 清除选中值 | - |
+
