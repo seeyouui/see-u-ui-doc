@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Tour guided walkthrough (see-u-ui round 60)
+
 > > - <Badge type="tip" text="New" /> FloatingPanel bottom draggable panel (see-u-ui round 59)
 
 > > - <Badge type="tip" text="New" /> TextEllipsis text truncate with expand/collapse (see-u-ui round 58)
