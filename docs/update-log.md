@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 FixedNav 悬浮导航：贴边展开收起、遮罩与插槽（see-u-ui round 98）
 > > - <Badge type="tip" text="新增" /> 新增 Price 价格（see-u-ui round 97）
 > > - <Badge type="tip" text="优化" /> 测试：Picker / Upload / Form / DatetimePicker 单元套件（see-u-ui round 96）
 > > - <Badge type="tip" text="修复" /> ImgCropper：小程序导出画布可视区域 / 缓冲尺寸 / 本地路径与旋转边界（see-u-ui round 95）
