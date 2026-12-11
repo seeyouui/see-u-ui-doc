@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Transition enter/leave animations (see-u-ui round 73)
+
 > > - <Badge type="tip" text="Enhance" /> theme: deeper dark shadows; FloatingBubble / FloatingPanel / Tour / Highlight use shadow & mark tokens (see-u-ui round 72)
 
 > > - <Badge type="tip" text="New" /> LoadMore list footer status (see-u-ui round 71)
