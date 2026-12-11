@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Statistic metric display: title/prefix/suffix/precision/animate/trend (see-u-ui round 105)
 > > - <Badge type="tip" text="Improved" /> MP suites: Lazyload / Filter / Drag / FixedNav (see-u-ui round 104)
 > > - <Badge type="tip" text="Added" /> Added Filter multi-group panel (see-u-ui round 103)
 > > - <Badge type="tip" text="Added" /> Added Lazyload viewport lazy-render wrapper (see-u-ui round 102)
