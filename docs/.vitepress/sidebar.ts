@@ -32,6 +32,7 @@ export const commonSidebar = [
           { text: "Button 按钮", link: "/components/button/index.md" },
           { text: "Text 文本", link: "/components/text/index.md" },
           { text: "TextEllipsis 文本省略", link: "/components/text-ellipsis/index.md" },
+          { text: "Avatar 头像", link: "/components/avatar/index.md" },
           { text: "Link 链接", link: "/components/link/index.md" },
           { text: "Icon 图标", link: "/components/icon/index.md" },
           { text: "Image 图片", link: "/components/image/index.md" },

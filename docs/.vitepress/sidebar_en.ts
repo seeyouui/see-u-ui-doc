@@ -32,6 +32,7 @@ export const commonSidebarEn = [
           { text: "Button", link: "/en/components/button/index.md" },
           { text: "Text", link: "/en/components/text/index.md" },
           { text: "TextEllipsis", link: "/en/components/text-ellipsis/index.md" },
+          { text: "Avatar", link: "/en/components/avatar/index.md" },
           { text: "Link", link: "/en/components/link/index.md" },
           { text: "Icon", link: "/en/components/icon/index.md" },
           { text: "Image", link: "/en/components/image/index.md" },
