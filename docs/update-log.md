@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> Sticky：scroll-view 联动（scrollTop / check）与 container 边界（see-u-ui round 93）
 > > - <Badge type="tip" text="优化" /> 测试：Checkbox / Radio / Code / Keyboard 单元套件（see-u-ui round 92）
 > > - <Badge type="tip" text="新增" /> 新增 Marquee 跑马灯（see-u-ui round 91）
 > > - <Badge type="tip" text="新增" /> 新增 ColorPicker 颜色选择器（see-u-ui round 90）

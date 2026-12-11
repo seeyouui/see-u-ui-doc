@@ -11,7 +11,7 @@ iframeSrc: /pages/seeSticky/index
 
 > 使元素在页面滚动时固定在指定位置，常用于导航栏、标题栏等场景。
 
-> 跨端支持：H5 监听 `window` 的 scroll 事件；小程序 / App 端使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期，节点位置通过限定在组件内的 `SelectorQuery` 获取，同一页面可放置多个吸顶组件。
+> 跨端支持：H5 监听 window scroll；小程序/App 页面用 onPageScroll。scroll-view 内请绑定 scroll-top 或调用 check()。container 可限制不超出容器底部。
 
 ## 平台兼容性
 
@@ -27,6 +27,18 @@ iframeSrc: /pages/seeSticky/index
 <see-sticky>
   <view>吸顶内容</view>
 </see-sticky>
+```
+
+### scroll-view 内吸顶
+
+```html:line-numbers {}
+<scroll-view scroll-y @scroll="onScroll">
+  <view id="box">
+    <see-sticky container="#box" :scroll-top="scrollTop">
+      <view>吸顶内容</view>
+    </see-sticky>
+  </view>
+</scroll-view>
 ```
 
 ### 自定义偏移距离
@@ -46,13 +58,20 @@ iframeSrc: /pages/seeSticky/index
 | offset-top | 吸顶时距离顶部距离(px) | `number` | `0` | - |
 | z-index | 层级 | `number` | `99` | - |
 | is-enabled | 是否开启吸顶 | `boolean` | `true` | true / false |
-| container | 容器选择器 | `string` | - | - |
+| container | 容器选择器（吸顶不超出容器底部） | `string` | - | - |
+| scroll-top | scroll-view 联动的滚动位置(px) | `number` | - | - |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
 | onScroll | 滚动时触发 | `{ isFixed: boolean, scrollTop: number }` |
+
+### Methods
+
+| 方法名 | 说明 | 参数 |
+|--------|------|------|
+| check | 手动触发吸顶检测（scroll-view @scroll 时调用） | scrollTop?: number |
 
 ### Slots
 

@@ -29,6 +29,18 @@ iframeSrc: /pages/seeSticky/index
 </see-sticky>
 ```
 
+### Inside scroll-view
+
+```html:line-numbers {}
+<scroll-view scroll-y @scroll="onScroll">
+  <view id="box">
+    <see-sticky container="#box" :scroll-top="scrollTop">
+      <view>Sticky content</view>
+    </see-sticky>
+  </view>
+</scroll-view>
+```
+
 ### Custom Offset Distance
 
 ```html:line-numbers {}
@@ -47,12 +59,19 @@ iframeSrc: /pages/seeSticky/index
 | z-index | z-index | `number` | `99` | - |
 | is-enabled | Whether to enable sticky | `boolean` | `true` | true / false |
 | container | Container selector | `string` | - | - |
+| scroll-top | scrollTop for scroll-view binding (px) | number | - | - |
 
 ### Events
 
 | Event Name | Description | Callback Parameters |
 |------------|-------------|---------------------|
 | onScroll | Triggered on scroll | `{ isFixed: boolean, scrollTop: number }` |
+
+### Methods
+
+| Method | Description | Args |
+|--------|-------------|------|
+| check | Manually re-check sticky state | scrollTop?: number |
 
 ### Slots
 
