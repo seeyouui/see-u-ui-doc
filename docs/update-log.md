@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Space 间距组件：水平/垂直方向、small/middle/large 与自定义尺寸、对齐、换行、子项拉伸（see-u-ui round 16）
+
 > > - <Badge type="tip" text="新增" /> 无障碍增强：Tabs / TabPane / Modal 按钮 / Checkbox(Group) / Radio(Group) / Slider / Navbar / Form / FormItem 补齐 role 与常用 aria（see-u-ui#18）
 
 > > - <Badge type="tip" text="新增" /> 无障碍基础：Switch / Button / LoadingPage / NoNetwork / Empty / Overlay / Popup 补齐 role 与常用 aria（see-u-ui#17）
