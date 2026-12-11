@@ -81,6 +81,7 @@ export const commonSidebarEn = [
             link: "/en/components/calendar/index.md",
           },
           { text: "Upload", link: "/en/components/upload/index.md" },
+          { text: "ImgCropper", link: "/en/components/img-cropper/index.md" },
           {
             text: "Code Input",
             link: "/en/components/code/index.md",
