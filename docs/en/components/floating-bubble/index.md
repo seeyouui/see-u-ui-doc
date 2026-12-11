@@ -1,0 +1,78 @@
+---
+layout: doc
+outline: deep
+title: FloatingBubble
+titleTemplate: SeeYouUI - FloatingBubble
+description: SeeYouUI SeeFloatingBubble
+iframeSrc: /pages/seeFloatingBubble/index
+---
+
+# FloatingBubble
+
+> Draggable floating bubble with axis limits, magnetic snap, and controlled offset. Prefer Fab for themed action buttons.
+
+## Compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini  |
+| :-------: | :--------: | :--: | :----: |
+|     OK    |     OK     |  OK  |   OK   |
+
+## Examples
+
+### Basic
+
+```html:line-numbers {}
+<see-floating-bubble icon="💬" @on-click="onOpen" />
+```
+
+### Vertical + magnet Y
+
+```html:line-numbers {}
+<see-floating-bubble axis="y" magnetic="y" icon="☎" />
+```
+
+### Locked
+
+```html:line-numbers {}
+<see-floating-bubble axis="lock" icon="★" />
+```
+
+### Controlled offset
+
+```html:line-numbers {}
+<see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
+```
+
+## API
+
+### Props
+
+| Prop | Desc | Type | Default |
+|------|------|------|--------|
+| offset | bubble offset (v-model:offset) | FloatingBubbleOffset | - |
+| axis | drag axis; lock disables drag | both / x / y / lock | both |
+| magnetic | magnet axis; empty disables; true => x | empty / x / y / boolean | x |
+| gap | edge gap (px) | number / FloatingBubbleGap | 24 |
+| icon | icon | string | speech emoji |
+| size | diameter (rpx) | number | 96 |
+| z-index | z-index | number | 999 |
+| bg-color | background | string | primary |
+| color | foreground | string | dark-text |
+| is-disabled | disabled | boolean | false |
+| aria-label | a11y | string | Floating bubble |
+| right / bottom / left / top | initial edge offsets (px) | number | right/bottom 24 |
+
+### Events
+
+| Event | Desc |
+|------|------|
+| on-click | click (skipped after drag) |
+| update:offset | offset changed |
+| on-offset-change | drag ended (after magnet) |
+
+### Slots
+
+| Name | Desc |
+|------|------|
+| default | custom content |
+

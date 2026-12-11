@@ -1,0 +1,78 @@
+---
+layout: doc
+outline: deep
+title: FloatingBubble 浮动气泡
+titleTemplate: SeeYouUI - FloatingBubble 浮动气泡
+description: SeeYouUI SeeFloatingBubble
+iframeSrc: /pages/seeFloatingBubble/index
+---
+
+# FloatingBubble 浮动气泡
+
+> 可拖拽浮动气泡：轴向限制、松手吸边、受控 offset，适合客服/活动入口。与 Fab 相比更偏自由拖拽与受控位置。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini  |
+| :-------: | :--------: | :--: | :----: |
+|     OK    |     OK     |  OK  |   OK   |
+
+## 代码示例
+
+### 基础用法
+
+```html:line-numbers {}
+<see-floating-bubble icon="💬" @on-click="onOpen" />
+```
+
+### 仅纵向拖拽并吸顶/底
+
+```html:line-numbers {}
+<see-floating-bubble axis="y" magnetic="y" icon="☎" />
+```
+
+### 锁定位置
+
+```html:line-numbers {}
+<see-floating-bubble axis="lock" icon="★" />
+```
+
+### 受控偏移
+
+```html:line-numbers {}
+<see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
+```
+
+## API
+
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| offset | 气泡偏移，支持 v-model:offset | FloatingBubbleOffset | - |
+| axis | 拖拽轴向；lock 不可拖 | both / x / y / lock | both |
+| magnetic | 松手吸边；空字符串不吸边；true 等价 x | empty / x / y / boolean | x |
+| gap | 边缘间距（px） | number / FloatingBubbleGap | 24 |
+| icon | 图标 | string | speech emoji |
+| size | 直径（rpx） | number | 96 |
+| z-index | 层级 | number | 999 |
+| bg-color | 背景色 | string | primary token |
+| color | 前景色 | string | dark-text token |
+| is-disabled | 禁用 | boolean | false |
+| aria-label | 无障碍 | string | 浮动气泡 |
+| right / bottom / left / top | 初始贴边距离（px） | number | right/bottom 24 |
+
+### Events
+
+| 事件名 | 说明 | 回调参数 |
+|------|------|--------|
+| on-click | 点击（拖拽移动后不触发） | - |
+| update:offset | 偏移变化 | offset |
+| on-offset-change | 拖拽结束（含吸边） | offset |
+
+### Slots
+
+| 名称 | 说明 |
+|------|------|
+| default | 自定义气泡内容 |
+
