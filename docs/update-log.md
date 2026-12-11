@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Result 结果页（see-u-ui round 85）
 > > - <Badge type="tip" text="新增" /> 新增 ImgCropper 图片裁剪（see-u-ui round 84）
 > > - <Badge type="tip" text="优化" /> Demo：首页布局列表补齐 Divider（see-u-ui round 83）
 > > - <Badge type="tip" text="新增" /> 新增 SortButton 排序按钮（see-u-ui round 82）
