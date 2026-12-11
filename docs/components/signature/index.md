@@ -55,4 +55,5 @@ iframeSrc: /pages/seeSignature/index
 |------|------|--------|
 | clear | 清空 | - |
 | isEmpty | 是否为空 | `boolean` |
-| toDataURL | 导出图片 | `Promise<string>` |
+| toDataURL | 导出图片（H5 为 dataURL；小程序/App 为临时路径） | `Promise<string>` |
+| toTempFilePath | 小程序/App 导出临时路径（H5 为空串） | `Promise<string>` |

@@ -38,4 +38,5 @@ iframeSrc: /pages/seeSignature/index
 |------|-------------|
 | clear | Clear pad |
 | isEmpty | Whether empty |
-| toDataURL | Export image |
+| toDataURL | Export image (H5 dataURL; MP/App temp path) |
+| toTempFilePath | Mini Program / App temp path (empty on H5) | `Promise<string>` |
