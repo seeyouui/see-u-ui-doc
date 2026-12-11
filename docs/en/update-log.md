@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Cleared pages/tests vue-tsc errors; SwipeAction `primary` style; CI `typecheck:all` (see-u-ui round 24)
+
 > > - <Badge type="tip" text="New" /> Added PullRefresh: custom texts/slots, damping, success state, v-model:refreshing / finish() (see-u-ui round 23)
 
 > > - <Badge type="tip" text="New" /> Added Signature handwriting pad: pen color/width, clear and export (see-u-ui round 22)

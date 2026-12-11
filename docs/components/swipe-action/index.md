@@ -62,7 +62,7 @@ const onClick = (action, index, side) => {
 | 参数名 | 说明 | 类型 | 默认值 |
 |--------|------|------|--------|
 | text | 按钮文字 | `String` | - |
-| style | 按钮样式 | `Object` | - |
+| style | 按钮样式 | `'default' \| 'primary' \| 'danger' \| 'success' \| 'warning'` | `'default'` |
 | background | 按钮背景色 | `String` | - |
 | color | 按钮文字颜色 | `String` | - |
 | width | 按钮宽度 | `Number` | - |
