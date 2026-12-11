@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> CircleProgress: fillColor / textColor / textSize / startPosition (see-u-ui round 41)
+
 > > - <Badge type="warning" text="Fixed" /> ScratchCard: resolve coverColor/coverTextColor CSS vars at draw time on H5 (see-u-ui round 40)
 
 > > - <Badge type="tip" text="New" /> Added ProductCard: thumb/title/tags/price (see-u-ui round 39)

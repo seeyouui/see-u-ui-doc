@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> CircleProgress：新增 fillColor / textColor / textSize / startPosition（see-u-ui round 41）
+
 > > - <Badge type="warning" text="修复" /> ScratchCard：H5 绘制时解析 coverColor/coverTextColor 的 CSS 变量（see-u-ui round 40）
 
 > > - <Badge type="tip" text="新增" /> 新增 ProductCard 商品卡片：缩略图/标题/标签/价格（see-u-ui round 39）
