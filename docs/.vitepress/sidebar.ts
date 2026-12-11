@@ -110,6 +110,7 @@ export const commonSidebar = [
             link: "/components/scroll-list/index.md",
           },
           { text: "Line 线条", link: "/components/line/index.md" },
+          { text: "Divider 分割线", link: "/components/divider/index.md" },
           { text: "Card 卡片", link: "/components/card/index.md" },
           { text: "Overlay 遮罩层", link: "/components/overlay/index.md" },
           {

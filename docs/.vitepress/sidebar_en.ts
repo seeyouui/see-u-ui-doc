@@ -110,6 +110,7 @@ export const commonSidebarEn = [
             link: "/en/components/scroll-list/index.md",
           },
           { text: "Line", link: "/en/components/line/index.md" },
+          { text: "Divider", link: "/en/components/divider/index.md" },
           { text: "Card", link: "/en/components/card/index.md" },
           { text: "Overlay", link: "/en/components/overlay/index.md" },
           {

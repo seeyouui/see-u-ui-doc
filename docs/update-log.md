@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Divider 分割线（see-u-ui round 77）
+
 > > - <Badge type="tip" text="优化" /> 主题：Fab / 底栏阴影令牌 --see-fab-shadow / --see-bottom-bar-shadow；Coupon·ScratchCard 用 card-shadow（see-u-ui round 76）
 
 > > - <Badge type="tip" text="优化" /> IndexList：a11y（region/navigation/aria-current）与 stickyOffsetTop；导航相对组件定位（see-u-ui round 75）
