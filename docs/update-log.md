@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> MP 套件：Anchor / Empty（see-u-ui round 111）
 > > - <Badge type="warning" text="修复" /> Empty 的 image 属性此前未渲染；补全 15 个仅 easycom 可用的组件入口导出（see-u-ui round 110）
 > > - <Badge type="tip" text="优化" /> Empty / Link / Box 演示页补强（see-u-ui round 110）
 > > - <Badge type="tip" text="优化" /> 按需引入 Tree-Shaking：拆分 install、导出 SeeYouUIResolver、npm sideEffects（see-u-ui round 109）
