@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ContactCard 联系人卡片：添加态 / 编辑态、可点击编辑（see-u-ui round 33）
+
 > > - <Badge type="tip" text="优化" /> 更多彩色表面文字色改为 --see-dark-text（Coupon/Table/Steps/Tabbar/Tabs/Toast/Tag/Calendar 等）（see-u-ui round 32）
 
 > > - <Badge type="tip" text="新增" /> 新增 Barrage 弹幕：多通道、颜色/速度、list 与 add()（see-u-ui round 31）

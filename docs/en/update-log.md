@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> ContactCard: add / edit states for order-page contacts (see-u-ui round 33)
+
 > > - <Badge type="tip" text="Improved" /> More on-color text uses --see-dark-text (Coupon/Table/Steps/Tabbar/Tabs/Toast/Tag/Calendar, etc.) (see-u-ui round 32)
 
 > > - <Badge type="tip" text="New" /> Added Barrage danmaku overlay (see-u-ui round 31)
