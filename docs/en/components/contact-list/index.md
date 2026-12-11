@@ -1,0 +1,64 @@
+---
+layout: doc
+outline: deep
+title: ContactList
+titleTemplate: SeeYouUI - ContactList
+description: SeeYouUI SeeContactList
+iframeSrc: /pages/seeContactList/index
+---
+
+# ContactList
+
+> Contact list with select, default tag, edit and sticky add button.
+
+## Platform compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :------------: |
+|     ✅    |     ✅     |  ✅  |       ✅       |
+
+## Examples
+
+### Basic
+
+```html:line-numbers {}
+<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| v-model / model-value | Selected contact id | `string \| number` | `''` |
+| list | Contact list | `ContactListItem[]` | `[]` |
+| default-tag-text | Default tag label | `string` | `默认` |
+| add-text | Add button text | `string` | `新建联系人` |
+| is-show-add-button | Show add button | `boolean` | `true` |
+| checked-color | Checked color | `string` | `''` |
+
+### ContactListItem
+
+| Field | Description | Type |
+|------|------|------|
+| id | Unique id | `string \| number` |
+| name | Name | `string` |
+| tel | Phone | `string` |
+| isDefault | Default flag | `boolean` |
+
+### Events
+
+| Event | Description |
+|------|------|
+| on-select | Selection changed |
+| on-add | Add clicked |
+| on-edit | Edit clicked |
+| on-click-item | Row clicked |
+
+### Slots
+
+| Name | Description |
+|------|------|
+| empty | Empty state |
+| edit-icon | Custom edit icon |
