@@ -81,6 +81,7 @@ const data = [
 | nodeHeight | number | `44` | Node height |
 | indent | number | `24` | Indent (px) |
 | emptyText | string | `'No data'` | Empty text |
+| searchPlaceholder | string | `''` | Search placeholder (falls back to i18n `search`) |
 
 ## Events
 

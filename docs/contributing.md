@@ -55,6 +55,7 @@ click 自动更新see-u-ui-project仓库 "https://github.com/seeyouui/see-u-ui-p
 pnpm install --frozen-lockfile
 pnpm lint:check     # ESLint
 pnpm format:check   # Prettier
+pnpm typecheck      # vue-tsc (uni_modules/see-u-ui library)
 pnpm test:run       # 单元测试（H5 条件编译分支）
 pnpm test:mp        # 微信小程序条件编译分支用例（tests/mp）
 pnpm ai:check       # 修改组件 props / meta 后，确认 registry / web-types / llms 等 AI 产物已重新生成
