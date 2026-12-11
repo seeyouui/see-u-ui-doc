@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added ImagePreview: fullscreen swipe preview with index and close button (see-u-ui round 37)
+
 > > - <Badge type="tip" text="New" /> PasswordInput: thin SeeCode wrapper with mask defaults (see-u-ui round 36)
 
 > > - <Badge type="tip" text="New" /> CouponList: available/disabled tabs and selection (see-u-ui round 35)
