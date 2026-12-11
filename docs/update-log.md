@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> MP 套件：Statistic / Breadcrumb（see-u-ui round 107）
 > > - <Badge type="tip" text="新增" /> 新增 Breadcrumb 面包屑：to/href/分隔符/中间折叠（see-u-ui round 106）
 > > - <Badge type="tip" text="新增" /> 新增 Statistic 统计数值：标题/前缀后缀/精度/动画/趋势（see-u-ui round 105）
 > > - <Badge type="tip" text="优化" /> MP 套件：Lazyload / Filter / Drag / FixedNav（see-u-ui round 104）
