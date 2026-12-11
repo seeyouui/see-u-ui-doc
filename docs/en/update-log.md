@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added ShareSheet share panel: grid channels, 1D/multi-row options, cancel (see-u-ui round 21)
+
 > > - <Badge type="tip" text="New" /> Added Sidebar vertical navigation: badge/dot, disabled items, indicator, custom width/colors (see-u-ui round 20)
 
 > > - <Badge type="tip" text="New" /> Added Fab floating action button: edge positions, theme/size/shape, icon+text, custom slot (see-u-ui round 19)
