@@ -82,6 +82,13 @@ Image crop dialog: pan / pinch inside a fixed frame, optional rotate, and export
 
 Via ref: `crop()` exports current view without closing.
 
+
+## Mini program notes
+
+- Export canvas stays in the viewport (transparent, negative z-index). Moving it off-screen often makes `canvasToTempFilePath` blank/fail.
+- Buffer size is set via canvas `width` / `height` attributes; draw prefers the local path from `getImageInfo`.
+- Rotated export remaps the crop center on the uni canvas path; invalid crop regions emit `on-error`.
+
 ## Accessibility
 
 `role=dialog`, `aria-modal=true`; toolbar controls expose `aria-label`.

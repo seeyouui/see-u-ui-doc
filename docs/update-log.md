@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="修复" /> ImgCropper：小程序导出画布可视区域 / 缓冲尺寸 / 本地路径与旋转边界（see-u-ui round 95）
 > > - <Badge type="tip" text="修复" /> Sticky：同步测量路径修复 MP onPageScroll 用例（see-u-ui round 94）
 > > - <Badge type="tip" text="优化" /> Sticky：scroll-view 联动（scrollTop / check）与 container 边界（see-u-ui round 93）
 > > - <Badge type="tip" text="优化" /> 测试：Checkbox / Radio / Code / Keyboard 单元套件（see-u-ui round 92）

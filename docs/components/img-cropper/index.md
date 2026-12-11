@@ -90,6 +90,13 @@ iframeSrc: /pages/seeImgCropper/index
 
 通过 ref 调用：`crop()` 按当前视图导出（不自动关闭）。
 
+
+## 小程序注意
+
+- 导出画布保持在可视区域内（透明 + 负 z-index），避免移出屏幕导致 `canvasToTempFilePath` 空白/失败。
+- 导出使用 canvas 的 `width` / `height` 属性设置缓冲尺寸，并优先使用 `getImageInfo` 返回的本地路径绘制。
+- 旋转后导出在 uni canvas 路径下按裁剪中心映射重绘；若裁剪区无效会触发 `on-error`。
+
 ## 无障碍
 
 `role=dialog`，`aria-modal=true`；取消/旋转/完成按钮带 `aria-label`。

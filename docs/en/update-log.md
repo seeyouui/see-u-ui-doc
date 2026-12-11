@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Fix" /> ImgCropper: MP export canvas in-viewport / buffer size / local path and rotate edges (see-u-ui round 95)
 > > - <Badge type="warning" text="Fixed" /> Sticky: sync measure path restores MP onPageScroll suite (see-u-ui round 94)
 > > - <Badge type="tip" text="Improved" /> Sticky: scroll-view binding (scrollTop / check) + container clamp (see-u-ui round 93)
 > > - <Badge type="tip" text="Improved" /> Tests: Checkbox / Radio / Code / Keyboard suites (see-u-ui round 92)
