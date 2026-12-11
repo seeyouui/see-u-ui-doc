@@ -1,0 +1,49 @@
+---
+layout: doc
+outline: deep
+title: RollingText
+titleTemplate: SeeYouUI - RollingText
+description: SeeYouUI SeeRollingText component
+iframeSrc: /pages/seeRollingText/index
+---
+
+# RollingText
+
+> Digit/character flip animation for amounts, stats, and prize reveals.
+
+## Platform
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## Example
+
+```html:line-numbers {}
+<see-rolling-text :text="1234" :start-text="0" />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|------|------|--------|
+| text | Target text | `string \| number` | `''` |
+| start-text | Start text | `string \| number` | `''` |
+| duration | Duration ms | `number` | `1000` |
+| direction | Direction | `'up' \| 'down'` | `up` |
+| stop-order | Stop order | `'ltr' \| 'rtl'` | `ltr` |
+| auto-start | Auto start | `boolean` | `true` |
+
+### Events
+
+| Event | Description |
+|------|------|
+| on-finish | Animation finished |
+
+### Methods
+
+| Method | Description |
+|------|------|
+| start | Start animation |
