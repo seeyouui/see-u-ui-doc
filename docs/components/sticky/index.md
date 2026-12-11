@@ -11,6 +11,8 @@ iframeSrc: /pages/seeSticky/index
 
 > 使元素在页面滚动时固定在指定位置，常用于导航栏、标题栏等场景。
 
+> 跨端支持：H5 监听 `window` 的 scroll 事件；小程序 / App 端使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期，节点位置通过限定在组件内的 `SelectorQuery` 获取，同一页面可放置多个吸顶组件。
+
 ## 平台兼容性
 
 |  App(vue)  |  App(nvue)  |  H5  |  小程序  |

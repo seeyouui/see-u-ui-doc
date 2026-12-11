@@ -60,7 +60,7 @@ iframeSrc: /pages/seeOverlay/index
 |------|------|------|--------|--------|
 | show | 是否显示（v-model） | `boolean` | `false` | true / false |
 | z-index | 层级 | `number` | `1000` | - |
-| background | 背景色 | `string` | `rgba(0, 0, 0, 0.6)` | CSS 颜色值 |
+| background | 背景色（默认读取主题变量 `--see-overlay-bg`，即 `rgba(0, 0, 0, 0.6)`） | `string` | `var(--see-overlay-bg)` | CSS 颜色值 |
 | opacity | 透明度 | `number` | `1` | 0-1 |
 | clickable | 是否可点击关闭 | `boolean` | `true` | true / false |
 | is-animated | 是否启用动画 | `boolean` | `true` | true / false |

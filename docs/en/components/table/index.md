@@ -111,6 +111,7 @@ const columns = [
 - Or set `sortable` in column config for single-column sorting.
 - Control sorting via `sortKey` and `sortOrder`.
 - The `onSortChange` event fires on sort changes.
+- Text columns are sorted with Chinese (pinyin) collation and numeric awareness (e.g. `item2` comes before `item10`); number columns are sorted by value.
 
 ```html:line-numbers {}
 <see-table

@@ -11,6 +11,8 @@ iframeSrc: /pages/seeSticky/index
 
 > Fix an element at a specified position when the page scrolls, commonly used for navigation bars, title bars, etc.
 
+> Cross-platform: On H5, listens to `window` scroll events; on mini-program / App, uses the `onPageScroll` page-level lifecycle from `@dcloudio/uni-app`. Node positions are measured with a component-scoped `SelectorQuery`, so multiple sticky components can live on the same page.
+
 ## Platform Compatibility
 
 |  App(vue)  |  App(nvue)  |  H5  |  Mini Programs  |

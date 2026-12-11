@@ -111,6 +111,7 @@ const columns = [
 - 或在列配置中设置 `sortable` 开启单列排序。
 - 通过 `sortKey` 和 `sortOrder` 控制受控排序。
 - 排序变更时触发 `onSortChange` 事件。
+- 文本列按中文拼音规则排序，并支持数字感知（如 `第2项` 排在 `第10项` 之前）；数字列按数值大小排序。
 
 ```html:line-numbers {}
 <see-table

@@ -60,7 +60,7 @@ Set `clickable` to `false` to prevent the overlay from closing when clicked.
 |----------|-------------|------|---------|---------|
 | show | Whether to show (v-model) | `boolean` | `false` | true / false |
 | z-index | z-index level | `number` | `1000` | - |
-| background | Background color | `string` | `rgba(0, 0, 0, 0.6)` | CSS color value |
+| background | Background color (reads the theme variable `--see-overlay-bg`, i.e. `rgba(0, 0, 0, 0.6)`) | `string` | `var(--see-overlay-bg)` | CSS color value |
 | opacity | Opacity | `number` | `1` | 0-1 |
 | clickable | Whether clicking closes the overlay | `boolean` | `true` | true / false |
 | is-animated | Whether to enable animation | `boolean` | `true` | true / false |

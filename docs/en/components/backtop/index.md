@@ -11,7 +11,7 @@ iframeSrc: /pages/seeBackTop/index
 
 A floating "back to top" button for long pages. Automatically shows when scroll exceeds threshold, smoothly scrolls to top on click.
 
-> Cross-platform: On H5, listens to `window` scroll events; on mini-program / App, uses `uni.onPageScroll` page-level lifecycle. Both platforms use `requestAnimationFrame` throttling to avoid high-frequency updates.
+> Cross-platform: On H5, listens to `window` scroll events; on mini-program / App, uses the `onPageScroll` page-level lifecycle from `@dcloudio/uni-app`. H5 uses `requestAnimationFrame` throttling to avoid high-frequency updates.
 
 ## Basic Usage
 
