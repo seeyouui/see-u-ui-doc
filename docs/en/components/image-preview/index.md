@@ -3,19 +3,19 @@ layout: doc
 outline: deep
 title: ImagePreview
 titleTemplate: SeeYouUI - ImagePreview
-description: SeeYouUI SeeImagePreview component
+description: SeeYouUI SeeImagePreview fullscreen image preview
 iframeSrc: /pages/seeImagePreview/index
 ---
 
 # ImagePreview
 
-> Fullscreen image preview with swipe, index indicator, close button, and tap-to-close. Works on H5 / Mini Program / App.
+> Fullscreen image preview with swipe, double-tap / pinch zoom, index, close button. Works on H5 / mini programs / App.
 
-## Platform Support
+## Platform Compatibility
 
 |  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
-| :-------: | :--------: | :--: | :-----: |
-|     ✅    |     ✅     |  ✅  |   ✅    |
+| :-------: | :--------: | :--: | :------------: |
+|     ✅    |     ✅     |  ✅  |       ✅       |
 
 ## Examples
 
@@ -25,18 +25,28 @@ iframeSrc: /pages/seeImagePreview/index
 <see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />
 ```
 
-```ts:line-numbers {}
-const show = ref(false)
-const images = [
-  'https://www.seeuui.cn/logo.png',
-  'https://cdn.jsdelivr.net/gh/seeyouui/see-u-ui@main/static/logo.png'
-]
-```
-
 ### Keep open on image tap
 
 ```html:line-numbers {}
 <see-image-preview v-model:show="show" :images="images" :is-close-on-click-image="false" />
+```
+
+### Disable zoom
+
+```html:line-numbers {}
+<see-image-preview v-model:show="show" :images="images" :is-zoomable="false" />
+```
+
+### Custom max zoom
+
+```html:line-numbers {}
+<see-image-preview
+  v-model:show="show"
+  :images="images"
+  :max-zoom="4"
+  :double-tap-zoom="2.5"
+  @on-scale="onScale"
+/>
 ```
 
 ## API
@@ -44,31 +54,37 @@ const images = [
 ### Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
-| show / v-model:show | Whether visible | `boolean` | `false` |
-| images | Image URL list | `string[]` | `[]` |
-| start-position | Start index (0-based) | `number` | `0` |
-| is-show-index | Show index indicator | `boolean` | `true` |
+|------|-------------|------|---------|
+| show / v-model:show | Visible | `boolean` | `false` |
+| images | Image URLs | `string[]` | `[]` |
+| start-position | Start index | `number` | `0` |
+| is-show-index | Show index | `boolean` | `true` |
 | is-show-close-btn | Show close button | `boolean` | `true` |
 | is-close-on-click-image | Close on image tap | `boolean` | `true` |
 | is-close-on-click-overlay | Close on overlay tap | `boolean` | `true` |
-| is-loop | Loop swipe | `boolean` | `true` |
-| overlay-background | Overlay background | `string` | `'rgba(0, 0, 0, 0.9)'` |
+| is-loop | Loop | `boolean` | `true` |
+| overlay-background | Overlay color | `string` | `'rgba(0, 0, 0, 0.9)'` |
 | z-index | z-index | `number` | `2000` |
-| duration | Animation duration ms | `number` | `300` |
+| duration | Animation ms | `number` | `300` |
 | is-lock-scroll | Lock background scroll | `boolean` | `true` |
 | mode | Image mode | `string` | `'aspectFit'` |
-| aria-label | Accessibility label | `string` | `'图片预览'` |
+| is-zoomable | Enable double-tap / pinch zoom | `boolean` | `true` |
+| max-zoom | Max scale | `number` | `3` |
+| double-tap-zoom | Double-tap target scale | `number` | `2` |
+| aria-label | A11y label | `string` | `'图片预览'` |
 
 ### Events
 
-| Event | Description | Params |
-|------|------|--------|
+| Event | Description | Args |
+|------|-------------|------|
 | on-change | Image changed | `(index: number)` |
-| on-open / on-close | Opened / closed | - |
+| on-open | Opened | - |
+| on-close | Closed | - |
+| on-scale | Scale changed | `(scale: number)` |
+| update:show | Visibility sync | `(show: boolean)` |
 
 ### Slots
 
 | Name | Description | Scope |
-|------|------|--------|
-| default | Custom overlay content | `{ index, image }` |
+|------|-------------|-------|
+| default | Overlay slot | `{ index, image, scale }` |
