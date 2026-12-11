@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added GoodsAction: icon buttons (badge/dot) + primary actions, safe area and fixed bottom (see-u-ui round 27)
+
 > > - <Badge type="tip" text="New" /> Added SubmitBar order bar: price, tip, submit button, safe area (see-u-ui round 26)
 
 > > - <Badge type="tip" text="Improved" /> Theme semantic aliases for dark mode; retoken Image/Badge/Fab hardcoded colors (see-u-ui round 25)

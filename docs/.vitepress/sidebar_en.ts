@@ -248,6 +248,10 @@ export const commonSidebarEn = [
             text: "SubmitBar",
             link: "/en/components/submit-bar/index.md",
           },
+          {
+            text: "GoodsAction",
+            link: "/en/components/goods-action/index.md",
+          },
         ],
       },
     ],
