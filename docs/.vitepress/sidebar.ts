@@ -184,6 +184,7 @@ export const commonSidebar = [
           { text: "Fab 悬浮按钮", link: "/components/fab/index.md" },
           { text: "Sidebar 侧边导航", link: "/components/sidebar/index.md" },
           { text: "ShareSheet 分享面板", link: "/components/share-sheet/index.md" },
+          { text: "Signature 签名板", link: "/components/signature/index.md" },
           {
             text: "Navbar 自定义导航栏",
             link: "/components/navbar/index.md",
