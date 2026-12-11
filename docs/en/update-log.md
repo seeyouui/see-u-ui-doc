@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Cross-platform: unify SelectorQuery scoping with createScopedSelectorQuery; Button / Tabs / IndexList / Sticky / Tooltip / Popover / Slider / ScratchCard always use .in(proxy) so mini-program node lookup and multi-instance isolation stay correct
+
 > > - <Badge type="tip" text="Added" /> Tooling: new `pnpm typecheck` (vue-tsc for `uni_modules/see-u-ui` only), wired into GitHub Actions CI
 > > - <Badge type="warning" text="Fixed" /> Types: Select `DisplayOption.isGroup`, Tree `searchPlaceholder`, Upload ChooseVideo/tempFiles, useSkeletonGlobal return types, Cascader/Picker dynamic children, Table tree row typing, and related vue-tsc errors
 > > - <Badge type="info" text="Modified" /> Types: all `See*Emits` converted to Vue 3.3 tuple style (TypeScript consumers of emit types only; runtime unchanged)
