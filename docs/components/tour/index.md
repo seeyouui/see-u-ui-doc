@@ -68,6 +68,8 @@ iframeSrc: /pages/seeTour/index
 | is-show-buttons | 显示操作按钮 | boolean | true |
 | z-index | 层级 | number | 1100 |
 | custom-class | 自定义 class | string | '' |
+| aria-label | 根节点无障碍标签 | string | '' |
+| aria-actions-label | 操作区无障碍标签 | string | '' |
 | is-scroll-into-view | 目标不在视口时自动滚动入视 | boolean | true |
 | scroll-duration | 滚动动画时长（ms） | number | 280 |
 | missing-strategy | 找不到目标时：center / skip / finish / wait | string | center |

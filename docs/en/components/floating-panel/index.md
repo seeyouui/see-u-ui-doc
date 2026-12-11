@@ -45,6 +45,8 @@ iframeSrc: /pages/seeFloatingPanel/index
 | is-safe-area | Bottom safe area | boolean | true |
 | z-index | z-index | number | 999 |
 | custom-class | Custom class | string | '' |
+| aria-label | Root aria-label | string | '' |
+| aria-header-label | Drag handle aria-label | string | '' |
 
 ### Events
 
