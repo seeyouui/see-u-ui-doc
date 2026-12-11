@@ -285,6 +285,10 @@ export const commonSidebar = [
             link: "/components/contact-card/index.md",
           },
           {
+            text: 'ContactEdit 联系人编辑',
+            link: "/components/contact-edit/index.md",
+          },
+          {
             text: "ContactList 联系人列表",
             link: "/components/contact-list/index.md",
           },

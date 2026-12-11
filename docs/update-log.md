@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ContactEdit 联系人编辑（see-u-ui round 47）
+
 > > - <Badge type="tip" text="新增" /> 新增 AddressEdit 地址编辑（see-u-ui round 46）
 
 > > - <Badge type="tip" text="优化" /> Cascader：isClearable / separator / isCloseOnSelectLeaf / onClear（see-u-ui round 45）
