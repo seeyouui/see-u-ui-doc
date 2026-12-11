@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 测试：MP 用例覆盖 Signature 导出与 ShareSheet uni.share（see-u-ui round 56）
+
 > > - <Badge type="tip" text="优化" /> CouponList：行级 radio a11y 与 tab aria-controls（see-u-ui round 55）
 
 > > - <Badge type="tip" text="优化" /> CouponCell demo：弹层联动 CouponList 选券（see-u-ui round 54）
