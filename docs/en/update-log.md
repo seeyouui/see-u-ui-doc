@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Accessibility: Tabbar / Rate / Steps / SwipeAction get role and common aria attrs (see-u-ui round 18)
+
 > > - <Badge type="tip" text="New" /> Added CircleProgress ring progress: status colors, custom size/stroke, center slot (see-u-ui round 17)
 
 > > - <Badge type="tip" text="New" /> Added Space spacing component: horizontal/vertical, size presets/custom, align, wrap, fill (see-u-ui round 16)

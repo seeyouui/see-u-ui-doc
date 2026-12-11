@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 无障碍增强：Tabbar / Rate / Steps / SwipeAction 补齐 role 与常用 aria（see-u-ui round 18）
+
 > > - <Badge type="tip" text="新增" /> 新增 CircleProgress 环形进度条：状态色、自定义直径/环宽、中心文案插槽（see-u-ui round 17）
 
 > > - <Badge type="tip" text="新增" /> 新增 Space 间距组件：水平/垂直方向、small/middle/large 与自定义尺寸、对齐、换行、子项拉伸（see-u-ui round 16）
