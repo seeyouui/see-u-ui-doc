@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Drag 拖拽容器：轴向限制、边界与松手吸边（see-u-ui round 99）
 > > - <Badge type="tip" text="新增" /> 新增 FixedNav 悬浮导航：贴边展开收起、遮罩与插槽（see-u-ui round 98）
 > > - <Badge type="tip" text="新增" /> 新增 Price 价格（see-u-ui round 97）
 > > - <Badge type="tip" text="优化" /> 测试：Picker / Upload / Form / DatetimePicker 单元套件（see-u-ui round 96）

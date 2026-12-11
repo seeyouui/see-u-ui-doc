@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added Drag container with axis, boundary and attract (see-u-ui round 99)
 > > - <Badge type="tip" text="Added" /> Added FixedNav edge navigation with overlay and slots (see-u-ui round 98)
 > > - <Badge type="tip" text="Added" /> Added Price (see-u-ui round 97)
 > > - <Badge type="tip" text="Improved" /> Tests: Picker / Upload / Form / DatetimePicker suites (see-u-ui round 96)
