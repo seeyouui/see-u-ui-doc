@@ -33,7 +33,7 @@ iframeSrc: /pages/seeScratchCard/index
 - 通过 `coverColor` 设置覆盖层纯色背景，配合 `coverTextColor` 设置文字颜色。
 
 ```html:line-numbers {}
-<see-scratch-card :width="300" :height="160" cover-color="#ff6b6b" cover-text="刮开有奖" cover-text-color="#fff">
+<see-scratch-card :width="300" :height="160" cover-color="#ff6b6b" cover-text="刮开有奖" cover-text-color | 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） | `string` | `'#ffffff'`
   <view>🎁 50 积分</view>
 </see-scratch-card>
 ```
