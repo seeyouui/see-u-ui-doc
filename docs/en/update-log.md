@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Enhance" /> tests: MP coverage for FloatingPanel / Tour (see-u-ui round 62)
+
 > > - <Badge type="tip" text="Enhance" /> Tour: scroll-into-view, missing strategy, highlight slot (see-u-ui round 61)
 
 > > - <Badge type="tip" text="New" /> Tour guided walkthrough (see-u-ui round 60)
