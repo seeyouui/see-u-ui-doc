@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Demo: add Divider to home layout list (see-u-ui round 83)
 > > - <Badge type="tip" text="Added" /> SortButton (see-u-ui round 82)
 > > - <Badge type="tip" text="Improved" /> Tests: Select / Switch / Slider unit suites (see-u-ui round 81)
 > > - <Badge type="tip" text="Added" /> Curtain announcement overlay (see-u-ui round 80)
