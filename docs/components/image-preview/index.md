@@ -9,7 +9,7 @@ iframeSrc: /pages/seeImagePreview/index
 
 # ImagePreview 图片预览
 
-> 全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。
+> 全屏图片预览，支持左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。
 
 ## 平台兼容性
 
@@ -39,6 +39,24 @@ const images = [
 <see-image-preview v-model:show="show" :images="images" :is-close-on-click-image="false" />
 ```
 
+### 禁用缩放
+
+```html:line-numbers {}
+<see-image-preview v-model:show="show" :images="images" :is-zoomable="false" />
+```
+
+### 自定义最大缩放
+
+```html:line-numbers {}
+<see-image-preview
+  v-model:show="show"
+  :images="images"
+  :max-zoom="4"
+  :double-tap-zoom="2.5"
+  @on-scale="onScale"
+/>
+```
+
 ## API
 
 ### Props
@@ -58,6 +76,9 @@ const images = [
 | duration | 动画时长 ms | `number` | `300` |
 | is-lock-scroll | 是否锁定背景滚动 | `boolean` | `true` |
 | mode | 图片裁剪模式 | `string` | `'aspectFit'` |
+| is-zoomable | 是否允许双击/捏合缩放 | `boolean` | `true` |
+| max-zoom | 最大缩放倍数 | `number` | `3` |
+| double-tap-zoom | 双击目标缩放倍数 | `number` | `2` |
 | aria-label | 无障碍标签 | `string` | `'图片预览'` |
 
 ### Events
@@ -65,10 +86,13 @@ const images = [
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
 | on-change | 切换图片 | `(index: number)` |
-| on-open / on-close | 打开/关闭 | - |
+| on-open | 打开 | - |
+| on-close | 关闭 | - |
+| on-scale | 缩放变化 | `(scale: number)` |
+| update:show | 显示状态同步 | `(show: boolean)` |
 
 ### Slots
 
-| 名称 | 说明 | 作用域 |
+| 名称 | 说明 | 作用域参数 |
 |------|------|--------|
-| default | 自定义覆盖层内容 | `{ index, image }` |
+| default | 自定义覆盖层 | `{ index, image, scale }` |

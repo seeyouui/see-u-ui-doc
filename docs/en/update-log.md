@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> ImagePreview: double-tap / pinch zoom, maxZoom/doubleTapZoom, onScale (see-u-ui round 42)
+
 > > - <Badge type="tip" text="Improved" /> CircleProgress: fillColor / textColor / textSize / startPosition (see-u-ui round 41)
 
 > > - <Badge type="warning" text="Fixed" /> ScratchCard: resolve coverColor/coverTextColor CSS vars at draw time on H5 (see-u-ui round 40)
