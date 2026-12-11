@@ -3620,6 +3620,7 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ## 业务组件
 
 ### AddressList 地址列表 `<see-address-list>`
+- <see-address-edit> — 地址编辑表单：收货人/电话/地区/详细地址/邮编/默认地址
 
 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。
 文档: https://www.seeuui.cn/components/address-list/
