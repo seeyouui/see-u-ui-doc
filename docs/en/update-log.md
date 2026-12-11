@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added RollingText flip animation (see-u-ui round 30)
+
 > > - <Badge type="tip" text="New" /> Added Area region picker: areaList / tree options, 2/3 columns (see-u-ui round 29)
 
 > > - <Badge type="tip" text="New" /> Added AddressList: selection, default tag, out-of-range group, edit/add (see-u-ui round 28)
