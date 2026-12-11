@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Install/config docs used wrong easycom entry `index.vue`; corrected to `see-$1.vue` (matches demo pages.json)
+> > - <Badge type="tip" text="Improved" /> Library README adds a quickstart: install, register, theme, easycom, and a minimal example (see-u-ui#13)
+
 > > - <Badge type="warning" text="Fixed" /> SkeletonGlobal `rows` previously had no effect; default slot now renders N card skeletons (custom slot still overrides)
 
 > > - <Badge type="warning" text="Fixed" /> NoNetwork retry button now binds `@tap` (keeps `@click`); same gesture will not emit `onRetry` twice

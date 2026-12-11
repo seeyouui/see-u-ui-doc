@@ -153,7 +153,7 @@ export function createApp() {
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^see-(.*)": "see-u-ui/src/components/see-$1/index.vue"
+      "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
     }
   },
   "pages": [
