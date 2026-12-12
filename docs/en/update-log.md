@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Picker windows large column options (>30); open 3×100 ~6.8x faster (see-u-ui perf P11)
+
 > > - <Badge type="tip" text="Improved" /> Perf: omit empty locale modules from zh-CN/en aggregators; ~6.7x/~6.9x smaller vs P1 (see-u-ui perf P10)
 
 > > - <Badge type="tip" text="Improved" /> Perf: move page-only locale keys into locale-demo; ~5.3x/~5.9x smaller vs P1 (see-u-ui perf P9)
