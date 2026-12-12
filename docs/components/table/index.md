@@ -240,7 +240,8 @@ const treeData = [
 ## 虚拟滚动
 
 - 设置 `virtual` 为 `true` 开启虚拟行滚动（纵向）；设为 `false` 强制关闭。
-- **未传 `virtual` 时**：当 `data.length >= virtualThreshold`（默认 `100`）且非 tree 时自动开启虚拟行；若未设置 `height`/`maxHeight`，使用默认 `400px` 滚动视口。
+- **未传 `virtual` 时**：仅当设置了 `height`/`maxHeight`、`data.length >= virtualThreshold`（默认 `100`）且非 tree 时自动开启虚拟行。
+- 未设置高度时保持全量渲染（自然高度），不会强制 `400px` 视口；显式 `virtual` 且未设高度时仍使用组件内默认 `400px`。
 - `virtualThreshold`：自动开启虚拟行的数据量阈值，默认 `100`。
 - 设置 `virtualX` 为 `true` 开启虚拟列滚动（横向）。
 - `rowHeight`：行高，虚拟滚动时建议设置。
@@ -344,7 +345,7 @@ const columns = [
 | indent           | 树形缩进量                   | Number                                     | `24`      | 任意正数                             | -        |
 | defaultExpandAll | 是否默认展开所有节点         | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | pagination       | 分页配置                     | `false \| SeeTablePagination`              | `false`   | `false` 或分页配置对象               | -        |
-| virtual          | 是否开启虚拟行；未传时大数据自动开启 | Boolean                              | 未传自动 | `true`、`false`、省略                | -        |
+| virtual          | 是否开启虚拟行；未传时需有高度才自动开启 | Boolean                          | 未传自动 | `true`、`false`、省略                | -        |
 | virtualThreshold | 自动开启虚拟行的数据量阈值   | Number                                     | `100`     | 任意正数                             | -        |
 | virtualX         | 是否开启虚拟列               | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | rowHeight        | 行高，虚拟滚动时建议设置     | Number                                     | `0`       | 任意正数                             | -        |

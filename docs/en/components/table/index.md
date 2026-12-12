@@ -240,7 +240,8 @@ const treeData = [
 ## Virtual Scrolling
 
 - Set `virtual` to `true` to enable virtual row scrolling (vertical); set `false` to force it off.
-- **When `virtual` is omitted**: auto-enables if `data.length >= virtualThreshold` (default `100`) and not tree. If `height`/`maxHeight` is unset, uses a default `400px` scroll viewport.
+- **When `virtual` is omitted**: auto-enables only if `height`/`maxHeight` is set, `data.length >= virtualThreshold` (default `100`), and not tree.
+- Without a height, the table keeps full natural-height rendering (no forced `400px` viewport). Explicit `virtual` without height still uses the component default `400px`.
 - `virtualThreshold`: data-length threshold for auto virtual rows (default `100`).
 - Set `virtualX` to `true` to enable virtual column scrolling (horizontal).
 - `rowHeight`: Row height, recommended for virtual scrolling.
@@ -344,7 +345,7 @@ const columns = [
 | indent             | Tree indentation                     | Number                                     | `24`         | Any positive number                       | -              |
 | defaultExpandAll   | Whether to expand all nodes by default | Boolean                                 | `false`      | `true`, `false`                           | -              |
 | pagination         | Pagination config                    | `false \| SeeTablePagination`              | `false`      | `false` or pagination config object       | -              |
-| virtual            | Enable virtual rows; auto on large data when omitted | Boolean                        | auto when omitted | `true`, `false`, omit                     | -              |
+| virtual            | Enable virtual rows; auto only with height when omitted | Boolean                   | auto when omitted | `true`, `false`, omit                     | -              |
 | virtualThreshold   | Auto-virtual data-length threshold   | Number                                     | `100`        | Any positive number                       | -              |
 | virtualX           | Enable virtual columns               | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | rowHeight          | Row height for virtual scrolling     | Number                                     | `0`          | Any positive number                       | -              |
