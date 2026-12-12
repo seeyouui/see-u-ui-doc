@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: omit empty locale modules from zh-CN/en aggregators; ~6.7x/~6.9x smaller vs P1 (see-u-ui perf P10)
+
 > > - <Badge type="tip" text="Improved" /> Perf: move page-only locale keys into locale-demo; ~5.3x/~5.9x smaller vs P1 (see-u-ui perf P9)
 
 > > - <Badge type="tip" text="Improved" /> Perf: strip *.demo.* keys from production locale (demo app uses locale-demo); locale ~3.2x raw / ~3.0x gzip smaller (see-u-ui perf P8)
