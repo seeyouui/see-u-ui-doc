@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 补充 Footer / TimeSelect 小程序用例（see-u-ui round 128）
+
 > > - <Badge type="tip" text="新增" /> 新增 TimeSelect 时间段选择：step/minTime/maxTime/popup（see-u-ui round 127）
 
 > > - <Badge type="tip" text="新增" /> 新增 Footer 页脚：links/copyright/extra/fixed（see-u-ui round 126）

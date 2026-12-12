@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Added Footer / TimeSelect mini-program suites (see-u-ui round 128)
+
 > > - <Badge type="tip" text="New" /> Added TimeSelect discrete slots: step/minTime/maxTime/popup (see-u-ui round 127)
 
 > > - <Badge type="tip" text="New" /> Added Footer: links/copyright/extra/fixed (see-u-ui round 126)
