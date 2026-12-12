@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Fab coalesce drag touchmove updates per frame (see-u-ui perf P6)
+
 > > - <Badge type="tip" text="Improved" /> Perf: Drag / SwipeAction coalesce touchmove updates per frame (see-u-ui perf P5)
 
 > > - <Badge type="tip" text="Improved" /> Perf: PullRefresh coalesce touchmove updates per frame (see-u-ui perf P4)
