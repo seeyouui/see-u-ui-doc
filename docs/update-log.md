@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：ColorPicker 拖拽 touchmove 按帧合并更新（see-u-ui perf P18）
+
 > > - <Badge type="tip" text="优化" /> 性能：Slider 拖拽 touchmove 按帧合并更新（see-u-ui perf P17）
 
 > > - <Badge type="tip" text="优化" /> 性能：FloatingPanel 拖拽 touchmove 按帧合并高度更新（see-u-ui perf P16）
