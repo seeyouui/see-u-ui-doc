@@ -40,6 +40,33 @@ const page = ref(1)
 </template>
 ```
 
+
+## 每页条数
+
+开启 `is-show-size-changer` 后展示可选每页条数，点击后通过 `onChange(page, pageSize)` 回传：
+
+```vue
+<template>
+  <see-pagination
+    v-model="page"
+    :total="200"
+    :page-size="pageSize"
+    :is-show-size-changer="true"
+    :page-size-options="[10, 20, 50]"
+    @on-change="(p, s) => { page = p; pageSize = s }"
+  />
+</template>
+```
+
+## 禁用与限制可见页码
+
+```vue
+<template>
+  <see-pagination v-model="page" :total="500" :page-size="10" :max-pages="5" />
+  <see-pagination v-model="page" :total="100" :is-disabled="true" />
+</template>
+```
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
