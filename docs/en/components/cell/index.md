@@ -22,14 +22,19 @@ A list item component for displaying information, settings, and form fields.
 
 ## Basic Usage
 
+Prefer wrapping cells with [CellGroup](/en/components/cell-group/) for titles and last-border trimming.
+
 ```vue
 <template>
-  <see-cell title="Title" value="Content" />
-  <see-cell title="Title" value="With Arrow" is-link />
+  <see-cell-group title="Basic">
+    <see-cell title="Title" value="Content" />
+    <see-cell title="Title" value="Link" is-link />
+  </see-cell-group>
 </template>
 ```
 
 ## With Icon
+
 
 Use the `icon` prop to set the left icon, and `iconSize` to customize its size.
 
