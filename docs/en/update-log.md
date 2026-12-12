@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: strip *.demo.* keys from production locale (demo app uses locale-demo); locale ~3.2x raw / ~3.0x gzip smaller (see-u-ui perf P8)
+
 > > - <Badge type="tip" text="Improved" /> Perf: drop unnecessary Calendar/Table deep watchers (see-u-ui perf P7)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Fab coalesce drag touchmove updates per frame (see-u-ui perf P6)
