@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：Tree `isVirtual` 可选虚拟窗口；大树全展开挂载约 12.9x 更快（see-u-ui perf P14）
+
 > > - <Badge type="tip" text="优化" /> 性能：IndexList `isVirtual` 可选虚拟窗口；26×50 挂载约 9.5x 更快（see-u-ui perf P13）
 
 > > - <Badge type="warning" text="修复" /> Select：去掉虚拟选项样式里的 boxSizing，恢复 typecheck（see-u-ui P12b）

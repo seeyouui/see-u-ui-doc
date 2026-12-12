@@ -76,9 +76,9 @@ const data = [
 | isExpandAll | boolean | `false` | 是否默认展开所有节点 |
 | isFilterable | boolean | `false` | 是否可搜索 |
 | isLazy | boolean | `false` | 是否启用懒加载 |
-| isVirtual | boolean | `false` | 是否启用虚拟滚动 |
-| virtualHeight | number | `400` | 虚拟滚动可视区域高度 |
-| nodeHeight | number | `44` | 节点高度 |
+| isVirtual | boolean | `false` | 是否启用虚拟滚动（默认关闭；开启后按 nodeHeight/virtualHeight 窗口渲染可见节点） |
+| virtualHeight | number | `400` | 虚拟滚动可视区域高度（px，仅 isVirtual） |
+| nodeHeight | number | `44` | 节点高度（px，虚拟窗口行高） |
 | indent | number | `24` | 缩进量（px） |
 | emptyText | string | `'暂无数据'` | 空数据提示文字 |
 | searchPlaceholder | string | `''` | 搜索框占位文字（为空时走 i18n `search`） |

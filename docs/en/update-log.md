@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Tree optional `isVirtual` window; large expanded mount ~12.9x faster (see-u-ui perf P14)
+
 > > - <Badge type="tip" text="Improved" /> Perf: IndexList optional `isVirtual` window; 26×50 mount ~9.5x faster (see-u-ui perf P13)
 
 > > - <Badge type="warning" text="Fix" /> Select: drop boxSizing from virtual option styles to restore typecheck (see-u-ui P12b)
