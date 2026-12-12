@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Drawer 抽屉：left/right、title/footer、size、beforeClose（see-u-ui round 124）
+
 > > - <Badge type="tip" text="优化" /> Waterfall：shortest 分列 / 全局 click index / resetLoading（see-u-ui round 123）
 
 > > - <Badge type="tip" text="优化" /> 文档：补齐 Popover/Tooltip/Alert/NoticeBar/Toast/Notify/Popup/Collapse/Copy 英文文档；CityLocate 演示模式工具栏（see-u-ui round 122）
