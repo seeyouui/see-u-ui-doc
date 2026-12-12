@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Select：去掉虚拟选项样式里的 boxSizing，恢复 typecheck（see-u-ui P12b）
+
 > > - <Badge type="tip" text="优化" /> 性能：Select 扁平选项 >50 虚拟窗口；打开 200 项约 9.5x 更快（see-u-ui perf P12）
 
 > > - <Badge type="tip" text="优化" /> 性能：Picker 大列选项按窗口渲染（>30 项）；打开 3×100 约 6.8x 更快（see-u-ui perf P11）
