@@ -3,54 +3,121 @@ layout: doc
 outline: deep
 title: Popup
 titleTemplate: SeeYouUI - Popup
-description: SeeYouUI component see-popup
+description: SeeYouUI SeePopup overlay container
 iframeSrc: /pages/seePopup/index
 ---
 
 # Popup
 
-A popup layer that slides in from the specified direction, commonly used to display content that requires user attention or interaction.
+> Base overlay container for popup UIs: shared enter/leave animation, mask, and z-index management.
+
+## Platform Compatibility
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| ---------- | ----------- | --- | ------ |
+| √          | √           | √   | √      |
 
 ## Basic Usage
 
-```vue
-<script setup>
-import { ref } from 'vue'
-const show = ref(false)
-</script>
+- Control with `v-model:show`.
 
-<template>
-  <see-popup v-model:show="show" position="bottom">
-    <view class="content">Popup Content</view>
-  </see-popup>
-</template>
+```html
+<see-popup v-model:show="showPopup">
+  <view style="padding: 40rpx;">Popup content</view>
+</see-popup>
 ```
 
-## Props
+## Placement
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| show | `boolean` | `false` | Whether to show the popup |
-| position | `string` | `'center'` | Popup position: `top`, `bottom`, `left`, `right`, `center` |
-| zIndex | `number` | `100` | Custom z-index |
-| duration | `number` | `300` | Animation duration in ms |
-| isOverlay | `boolean` | `true` | Whether to show overlay mask |
-| isCloseOnClickOverlay | `boolean` | `true` | Whether to close when clicking overlay |
-| isLockScroll | `boolean` | `true` | Whether to lock background scroll |
-| isShowCloseBtn | `boolean` | `false` | Whether to show close button |
-| isRound | `boolean` | `false` | Whether to show rounded corners |
-| isSafeArea | `boolean` | `true` | Whether to enable safe area adaptation |
-| isShowHeader | `boolean` | `false` | Whether to show header area |
-| title | `string` | `''` | Header title text |
-| beforeClose | `function` | `undefined` | Callback before closing, return `false` to prevent close |
+- `position`: `top` / `bottom` / `left` / `right` / `center`.
 
-## Events
+```html
+<see-popup v-model:show="show" position="bottom">Bottom</see-popup>
+<see-popup v-model:show="show" position="top">Top</see-popup>
+<see-popup v-model:show="show" position="center">Center</see-popup>
+```
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onOpen | - | Triggered when popup starts to open |
-| onOpened | - | Triggered after popup opening animation completes |
-| onClose | - | Triggered when popup starts to close |
-| onClosed | - | Triggered after popup closing animation completes |
-| onClickOverlay | - | Triggered when overlay is clicked |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+## Header and Close Button
+
+- `isShowHeader` + `title` for a header bar.
+- `isShowCloseBtn` for a close button.
+
+```html
+<see-popup v-model:show="show" is-show-header title="Title" is-show-close-btn>
+  <view style="padding: 40rpx;">With title and close</view>
+</see-popup>
+```
+
+## beforeClose Hook
+
+- `beforeClose` can return `false` or `Promise<boolean>` to block closing.
+
+```html
+<see-popup v-model:show="show" :before-close="onBeforeClose">
+  <view>Content</view>
+</see-popup>
+
+<script setup>
+const onBeforeClose = () => {
+  return new Promise((resolve) => {
+    uni.showModal({
+      title: 'Close?',
+      success: (res) => resolve(!res.cancel)
+    })
+  })
+}
+</script>
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|--------|------|------|--------|
+| show | Visible (v-model) | Boolean | `false` |
+| position | Placement | `'top' \| 'bottom' \| 'left' \| 'right' \| 'center'` | `'bottom'` |
+| zIndex | z-index | Number | `1000` |
+| duration | Animation ms | Number | `300` |
+| isOverlay | Show overlay | Boolean | `true` |
+| overlayBackground | Overlay color | String | `'var(--see-overlay-bg)'` |
+| overlayOpacity | Overlay opacity | Number | `1` |
+| isCloseOnClickOverlay | Close on overlay click | Boolean | `true` |
+| isLockScroll | Lock background scroll | Boolean | `true` |
+| isShowCloseBtn | Show close button | Boolean | `false` |
+| closeBtnPosition | Close button position | String | `'top-right'` |
+| isRound | Rounded corners | Boolean | `true` |
+| borderRadius | Custom radius | String | `'32rpx 32rpx 0 0'` |
+| isSafeArea | Adapt safe area | Boolean | `true` |
+| isShowHeader | Show header | Boolean | `false` |
+| title | Header title | String | `''` |
+| transitionName | Transition name | String | `'see-popup'` |
+| isCloseOnPressBack | Close on back key | Boolean | `true` |
+| beforeClose | Close guard | `(() => boolean \| Promise<boolean>) \| null` | `null` |
+
+### Events
+
+| Event | Description | Args |
+|--------|------|----------|
+| onOpen | Opened | - |
+| onOpened | Open animation done | - |
+| onClose | Closed | - |
+| onClosed | Close animation done | - |
+| onClickOverlay | Overlay clicked | - |
+| update:show | v-model sync | `value: boolean` |
+
+### Slots
+
+| Slot | Description |
+|--------|------|
+| default | Popup body |
+| header | Header content |
+| close-btn | Close button content |
+
+### Expose
+
+| Method | Description | Args |
+|--------|------|------|
+| open | Open popup | - |
+| close | Close popup | - |
+| toggle | Toggle popup | - |

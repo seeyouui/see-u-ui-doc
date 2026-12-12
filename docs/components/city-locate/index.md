@@ -40,6 +40,29 @@ const hotCities = [
 </script>
 ```
 
+
+## 隐藏搜索 / 定位 / 最近访问
+
+```vue
+<template>
+  <see-city-locate :is-show-search="false" />
+  <see-city-locate :is-show-location="false" />
+  <see-city-locate :is-show-history="false" />
+</template>
+```
+
+## 自定义搜索占位与定位文案
+
+```vue
+<template>
+  <see-city-locate
+    search-placeholder="输入城市名 / 拼音"
+    locate-text="重新定位"
+    @on-select="onSelect"
+  />
+</template>
+```
+
 ## CityInfo
 
 | 属性 | 类型 | 说明 |

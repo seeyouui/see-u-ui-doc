@@ -3,55 +3,110 @@ layout: doc
 outline: deep
 title: Collapse
 titleTemplate: SeeYouUI - Collapse
-description: SeeYouUI component see-collapse
+description: SeeYouUI SeeCollapse accordion panel
 iframeSrc: /pages/seeCollapse/index
 ---
 
 # Collapse
 
-A collapsible panel that allows users to expand and collapse content sections. Supports accordion mode.
+Collapse / expand a group of panels. Supports accordion mode.
 
 ## Basic Usage
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-const active = ref(['1'])
+
+const activeNames = ref(['1'])
+
+const onChange = (names) => {
+  console.log('Active:', names)
+}
 </script>
 
 <template>
-  <see-collapse v-model="active">
-    <see-collapse-item name="1" title="Title 1">
-      Content 1
+  <see-collapse v-model="activeNames" @on-change="onChange">
+    <see-collapse-item title="Title 1" name="1">
+      Code is written for humans to read, and only incidentally for machines to run.
     </see-collapse-item>
-    <see-collapse-item name="2" title="Title 2">
-      Content 2
+    <see-collapse-item title="Title 2" name="2">
+      Keep learning as technology moves forward.
+    </see-collapse-item>
+    <see-collapse-item title="Title 3" name="3" is-disabled>
+      This item is disabled.
     </see-collapse-item>
   </see-collapse>
 </template>
 ```
 
-## Collapse Props
+## Accordion Mode
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| modelValue | `string \| string[]` | `[]` | Currently expanded item name(s) |
-| isAccordion | `boolean` | `false` | Whether only one item can be expanded at a time |
-| isShowBorder | `boolean` | `true` | Whether to show border |
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
 
-## Collapse Events
+const activeName = ref(['1'])
+</script>
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onChange | `(value: string \| string[])` | Triggered when expanded items change |
-| update:modelValue | `(value: string \| string[])` | Triggered when value changes |
+<template>
+  <see-collapse v-model="activeName" is-accordion>
+    <see-collapse-item title="Title 1" name="1">
+      Only one panel can expand in accordion mode.
+    </see-collapse-item>
+    <see-collapse-item title="Title 2" name="2">
+      Opening this closes the others.
+    </see-collapse-item>
+  </see-collapse>
+</template>
+```
 
-## CollapseItem Props
+## API
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| name | `string` | `''` | Unique identifier for the item |
-| title | `string` | `''` | Item title text |
-| icon | `string` | `''` | Custom icon |
-| isDisabled | `boolean` | `false` | Whether the item is disabled |
-| isLazy | `boolean` | `false` | Whether to lazy render content on first expand |
+### SeeCollapse Props
+
+| Prop | Description | Type | Default |
+|--------|------|------|--------|
+| modelValue | Active item names (v-model) | `(string \| number)[]` | `[]` |
+| isAccordion | Accordion mode | `Boolean` | `false` |
+| isShowBorder | Show border | `Boolean` | `true` |
+
+### SeeCollapse Events
+
+| Event | Description | Args |
+|--------|------|----------|
+| onChange | Active names changed | `(names: (string \| number)[])` |
+| update:modelValue | v-model sync | `(names: (string \| number)[])` |
+
+### SeeCollapseItem Props
+
+| Prop | Description | Type | Default |
+|--------|------|------|--------|
+| name | Unique key (required) | `String \| Number` | - |
+| title | Title | `String` | `''` |
+| icon | Left icon | `String` | `''` |
+| isDisabled | Disabled | `Boolean` | `false` |
+| isLazy | Lazy-load body | `Boolean` | `false` |
+| arrowIcon | Custom arrow | `String` | `'›'` |
+
+### SeeCollapseItem Events
+
+| Event | Description | Args |
+|--------|------|----------|
+| onClick | Title clicked | `(name: string \| number)` |
+
+### SeeCollapseItem Slots
+
+| Slot | Description |
+|--------|------|
+| title | Custom title |
+| default | Panel body |
+
+### Platform Notes
+
+| Feature | WeChat Mini Program | H5 | App |
+|------|-----------|-----|-----|
+| modelValue | Yes | Yes | Yes |
+| isAccordion | Yes | Yes | Yes |
+| isLazy | Yes | Yes | Yes |
+| arrowIcon | Yes | Yes | Yes |
+| icon | Yes | Yes | Yes |

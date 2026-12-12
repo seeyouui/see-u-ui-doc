@@ -3,42 +3,170 @@ layout: doc
 outline: deep
 title: Tooltip
 titleTemplate: SeeYouUI - Tooltip
-description: SeeYouUI component see-tooltip
+description: SeeYouUI SeeTooltip text tip
 iframeSrc: /pages/seeTooltip/index
 ---
 
 # Tooltip
 
-A tooltip that displays additional information when hovering, clicking, or long-pressing a target element.
+> Lightweight tip shown on hover, click, or long-press. Supports 12 placements, multiple triggers, and dark/light effects.
+
+## Platform Compatibility
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| :-------: | :--------: | :-: | :----------: |
+|     √     |      √     |  √  |       √      |
 
 ## Basic Usage
 
-```vue
-<template>
-  <see-tooltip content="This is a tooltip">
-    <button>Hover me</button>
-  </see-tooltip>
-</template>
+- Set tip text with `content`.
+- Default trigger is `longpress` (mobile-friendly).
+
+```html:line-numbers {}
+<see-tooltip content="This is a tip">
+  <see-button title="Long press" />
+</see-tooltip>
 ```
 
-## Props
+## Placement
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| content | `string` | `''` | Tooltip content text |
-| position | `string` | `'bottom'` | Tooltip position: `top`, `bottom`, `left`, `right` |
-| trigger | `string` | `'hover'` | Trigger method: `hover`, `click`, `longpress`, `manual` |
-| show | `boolean` | `false` | Whether to show (works with `manual` trigger) |
-| delay | `number` | `0` | Delay before showing in ms |
-| maxWidth | `string` | `''` | Max width of tooltip |
-| effect | `string` | `'dark'` | Theme style: `dark`, `light` |
-| isDisabled | `boolean` | `false` | Whether the tooltip is disabled |
-| isShowArrow | `boolean` | `true` | Whether to show arrow |
+- `position` supports 12 directions.
 
-## Events
+```html:line-numbers {}
+<see-tooltip content="Top tip" position="top">
+  <see-button title="Top" />
+</see-tooltip>
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onOpen | - | Triggered when tooltip opens |
-| onClose | - | Triggered when tooltip closes |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+<see-tooltip content="Bottom tip" position="bottom">
+  <see-button title="Bottom" />
+</see-tooltip>
+
+<see-tooltip content="Left tip" position="left">
+  <see-button title="Left" />
+</see-tooltip>
+
+<see-tooltip content="Right tip" position="right">
+  <see-button title="Right" />
+</see-tooltip>
+```
+
+## Trigger
+
+- `trigger`: `hover` / `click` / `longpress` / `manual`.
+
+```html:line-numbers {}
+<see-tooltip content="Hover tip" trigger="hover">
+  <see-button title="Hover" />
+</see-tooltip>
+
+<see-tooltip content="Click tip" trigger="click">
+  <see-button title="Click" />
+</see-tooltip>
+
+<see-tooltip content="Long press tip" trigger="longpress">
+  <see-button title="Long press" />
+</see-tooltip>
+```
+
+## Manual Control
+
+- Set `trigger="manual"` and control with `v-model:show`.
+
+```html:line-numbers {}
+<see-tooltip content="Manual tip" trigger="manual" v-model:show="show">
+  <see-button title="Toggle" @click="show = !show" />
+</see-tooltip>
+```
+
+## Effect
+
+- `effect`: `dark` (default) or `light`.
+
+```html:line-numbers {}
+<see-tooltip content="Dark effect" effect="dark">
+  <see-button title="Dark" />
+</see-tooltip>
+
+<see-tooltip content="Light effect" effect="light">
+  <see-button title="Light" />
+</see-tooltip>
+```
+
+## Custom Content
+
+```html:line-numbers {}
+<see-tooltip>
+  <see-button title="Custom" />
+  <template #content>
+    <view style="padding: 10rpx;">
+      <text style="color: #ff6b6b;">Custom tip content</text>
+    </view>
+  </template>
+</see-tooltip>
+```
+
+## Delay
+
+- `delay` / `hideDelay` in ms.
+
+```html:line-numbers {}
+<see-tooltip content="Show after 500ms" :delay="500">
+  <see-button title="Show delay" />
+</see-tooltip>
+
+<see-tooltip content="Hide after 500ms" :hide-delay="500">
+  <see-button title="Hide delay" />
+</see-tooltip>
+```
+
+## Disabled
+
+```html:line-numbers {}
+<see-tooltip content="Disabled" is-disabled>
+  <see-button title="Disabled" />
+</see-tooltip>
+```
+
+## Hide Arrow
+
+```html:line-numbers {}
+<see-tooltip content="No arrow" :is-show-arrow="false">
+  <see-button title="No arrow" />
+</see-tooltip>
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default | Options |
+|------|-------------|------|---------|---------|
+| content | Tip text | `String` | `''` | - |
+| position | Placement | `String` | `'top'` | `top` / `top-left` / `top-right` / `bottom` / `bottom-left` / `bottom-right` / `left` / `left-top` / `left-bottom` / `right` / `right-top` / `right-bottom` |
+| trigger | Trigger | `String` | `'longpress'` | `hover` / `click` / `longpress` / `manual` |
+| show | Manual visibility (`trigger='manual'`) | `Boolean` | `false` | - |
+| delay | Show delay (ms) | `Number` | `200` | - |
+| hideDelay | Hide delay (ms) | `Number` | `200` | - |
+| maxWidth | Max width | `String` | `'400rpx'` | - |
+| effect | Theme | `String` | `'dark'` | `dark` / `light` |
+| offset | Offset (rpx) | `Number` | `8` | - |
+| zIndex | z-index | `Number` | `2000` | - |
+| isDisabled | Disabled | `Boolean` | `false` | - |
+| isShowArrow | Show arrow | `Boolean` | `true` | - |
+| isAnimated | Enable animation | `Boolean` | `true` | - |
+| duration | Animation ms | `Number` | `200` | - |
+
+### Events
+
+| Event | Description | Args |
+|-------|-------------|------|
+| onOpen | Opened | - |
+| onClose | Closed | - |
+| update:show | v-model sync (manual) | `show: Boolean` |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Trigger element |
+| content | Custom tip body |
