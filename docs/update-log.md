@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：Area 选中同步去掉对选项文案的 deep watch（see-u-ui perf P25）
+
 > > - <Badge type="tip" text="优化" /> 性能：Barrage list 按引用/长度追加，去掉 deep watch（see-u-ui perf P24）
 
 > > - <Badge type="tip" text="优化" /> 性能：Tour steps 仅布局相关字段变化时重测（see-u-ui perf P23）
