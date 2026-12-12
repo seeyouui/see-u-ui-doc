@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Footer 页脚：links/copyright/extra/fixed（see-u-ui round 126）
+
 > > - <Badge type="tip" text="优化" /> Pagination 每页条数可点选；CountDown 演示补 format/毫秒；MP：Drawer/Descriptions/Affix/CheckList（see-u-ui round 125）
 
 > > - <Badge type="tip" text="新增" /> 新增 Drawer 抽屉：left/right、title/footer、size、beforeClose（see-u-ui round 124）
