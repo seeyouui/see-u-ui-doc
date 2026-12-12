@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：ImgCropper 缩放/拖动 touchmove 按帧合并更新（see-u-ui perf P20）
+
 > > - <Badge type="tip" text="优化" /> 性能：ImagePreview 缩放/拖动 touchmove 按帧合并更新（see-u-ui perf P19）
 
 > > - <Badge type="tip" text="优化" /> 性能：ColorPicker 拖拽 touchmove 按帧合并更新（see-u-ui perf P18）

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: ImgCropper coalesce pinch/pan touchmove updates per frame (see-u-ui perf P20)
+
 > > - <Badge type="tip" text="Improved" /> Perf: ImagePreview coalesce pinch/pan touchmove updates per frame (see-u-ui perf P19)
 
 > > - <Badge type="tip" text="Improved" /> Perf: ColorPicker coalesce drag touchmove updates per frame (see-u-ui perf P18)
