@@ -201,6 +201,7 @@ export const commonSidebar = [
           { text: "ImagePreview 图片预览", link: "/components/image-preview/index.md" },
           { text: "Copy 复制", link: "/components/copy/index.md" },
           { text: "Curtain 幕帘", link: "/components/curtain/index.md" },
+          { text: "Drawer 抽屉", link: "/components/drawer/index.md" },
         ],
       },
       {
