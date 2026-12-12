@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added Barcode: Code128B / SVG / human-readable text (see-u-ui round 120)
 > > - <Badge type="tip" text="Added" /> Added Popconfirm: lightweight bubble confirm / beforeClose / confirmType (see-u-ui round 119)
 > > - <Badge type="tip" text="Added" /> Added Descriptions: multi-column / bordered / horizontal-vertical layout (see-u-ui round 118)
 > > - <Badge type="tip" text="Improved" /> Unit suites: Image / Config (see-u-ui round 117)
