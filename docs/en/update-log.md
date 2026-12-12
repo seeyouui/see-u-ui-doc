@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: ColorPicker coalesce drag touchmove updates per frame (see-u-ui perf P18)
+
 > > - <Badge type="tip" text="Improved" /> Perf: Slider coalesce drag touchmove updates per frame (see-u-ui perf P17)
 
 > > - <Badge type="tip" text="Improved" /> Perf: FloatingPanel coalesce drag touchmove height updates per frame (see-u-ui perf P16)
