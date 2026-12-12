@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added TimeSelect discrete slots: step/minTime/maxTime/popup (see-u-ui round 127)
+
 > > - <Badge type="tip" text="New" /> Added Footer: links/copyright/extra/fixed (see-u-ui round 126)
 
 > > - <Badge type="tip" text="Improved" /> Pagination interactive page-size options; CountDown format/ms demos; MP: Drawer/Descriptions/Affix/CheckList (see-u-ui round 125)
