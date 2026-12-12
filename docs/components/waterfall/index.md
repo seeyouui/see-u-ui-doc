@@ -44,6 +44,15 @@ iframeSrc: /pages/seeWaterfall/index
 </see-waterfall>
 ```
 
+### 最短列分列
+
+- distribute=shortest 按累计高度放入当前最短列。
+- 未提供 height 时使用 estimateHeight（默认 200）。
+
+```html
+<see-waterfall :list="list" distribute="shortest" :estimate-height="200" />
+```
+
 ### 加载更多
 
 ```html:line-numbers {}
@@ -60,6 +69,8 @@ iframeSrc: /pages/seeWaterfall/index
 | columns | 列数 | `number` | `2` | - |
 | gap | 列间距 | `string` | `'16rpx'` | CSS 间距值 |
 | hasMore | 是否显示加载更多 | `boolean` | `false` | true / false |
+| distribute | 分列策略 | `index / shortest` | `index` | index / shortest |
+| estimateHeight | shortest 估算高度（rpx） | `number` | `200` | - |
 
 ### WaterfallItem
 
@@ -75,7 +86,7 @@ iframeSrc: /pages/seeWaterfall/index
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
 | onLoadMore | 加载更多时触发 | - |
-| onClick | 点击项时触发 | `(item: WaterfallItem, index: number)` |
+| onClick | 点击项时触发（index 为 list 全局下标） | `(item: WaterfallItem, index: number)` |
 
 ### Slots
 
@@ -83,3 +94,9 @@ iframeSrc: /pages/seeWaterfall/index
 |------|------|--------|
 | item | 自定义每一项 | `{ item, index }` |
 | footer | 自定义底部加载区域 | - |
+
+### Expose
+
+| 方法 | 说明 |
+|------|------|
+| resetLoading | 手动重置加载防抖 |
