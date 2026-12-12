@@ -101,6 +101,7 @@ export const commonSidebar = [
           { text: "Layout 布局", link: "/components/layout/index.md" },
           { text: "Cell 单元格", link: "/components/cell/index.md" },
           { text: "CellGroup 单元格分组", link: "/components/cell-group/index.md" },
+          { text: "CheckList 可勾选列表", link: "/components/check-list/index.md" },
           {
             text: "LoadingIcon 加载动画",
             link: "/components/loading-icon/index.md",

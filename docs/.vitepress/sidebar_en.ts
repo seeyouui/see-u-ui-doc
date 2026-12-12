@@ -101,6 +101,7 @@ export const commonSidebarEn = [
           { text: "Layout", link: "/en/components/layout/index.md" },
           { text: "Cell", link: "/en/components/cell/index.md" },
           { text: "CellGroup", link: "/en/components/cell-group/index.md" },
+          { text: "CheckList", link: "/en/components/check-list/index.md" },
           {
             text: "LoadingIcon",
             link: "/en/components/loading-icon/index.md",
