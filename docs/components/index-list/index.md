@@ -77,7 +77,7 @@ const onSelect = (item) => {
 | isStickyHeader | boolean | `true` | 分组标题是否吸顶 |
 | stickyOffsetTop | number | `0` | 吸顶偏移（px），用于避开自定义导航栏 |
 | height | string \| number | `'100%'` | 列表高度 |
-| isVirtual | boolean | `false` | 是否启用虚拟滚动 |
+| isVirtual | boolean | `false` | 是否启用虚拟滚动（默认关闭；开启后吸顶改为浮动标题，索引导航改 scrollTop） |
 | ariaLabel | string | `''` | 根区域无障碍标签 |
 | ariaNavLabel | string | `''` | 右侧索引导航无障碍标签 |
 

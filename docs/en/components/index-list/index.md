@@ -77,7 +77,7 @@ Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.
 | isStickyHeader | boolean | `true` | Sticky group headers |
 | stickyOffsetTop | number | `0` | Sticky top offset (px) |
 | height | string \| number | `'100%'` | List height |
-| isVirtual | boolean | `false` | Virtual scroll (reserved) |
+| isVirtual | boolean | `false` | Enable virtual window (default off; sticky uses floating header, index nav uses scrollTop) |
 | ariaLabel | string | `''` | Root region label |
 | ariaNavLabel | string | `''` | Side navigation label |
 
