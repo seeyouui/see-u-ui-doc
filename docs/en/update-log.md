@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: FloatingPanel coalesce drag touchmove height updates per frame (see-u-ui perf P16)
+
 > > - <Badge type="tip" text="Improved" /> Perf: FloatingBubble coalesce drag touchmove updates per frame (see-u-ui perf P15)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Tree optional `isVirtual` window; large expanded mount ~12.9x faster (see-u-ui perf P14)

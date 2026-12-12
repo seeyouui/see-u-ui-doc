@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：FloatingPanel 拖拽 touchmove 按帧合并高度更新（see-u-ui perf P16）
+
 > > - <Badge type="tip" text="优化" /> 性能：FloatingBubble 拖拽 touchmove 按帧合并更新（see-u-ui perf P15）
 
 > > - <Badge type="tip" text="优化" /> 性能：Tree `isVirtual` 可选虚拟窗口；大树全展开挂载约 12.9x 更快（see-u-ui perf P14）
