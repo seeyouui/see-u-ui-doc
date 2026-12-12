@@ -3,57 +3,121 @@ layout: doc
 outline: deep
 title: Notify
 titleTemplate: SeeYouUI - Notify
-description: SeeYouUI component see-notify
+description: SeeYouUI SeeNotify top notification
 iframeSrc: /pages/seeNotify/index
 ---
 
 # Notify
 
-A notification bar that slides in from the top of the page. Supports multiple types and imperative invocation.
+Top-of-page notification for important messages. Supports types, custom colors, closable mode, and imperative API.
+
+## Platform Compatibility
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| ---------- | ----------- | --- | ------ |
+| √          | √           | √   | √      |
 
 ## Basic Usage
 
+- Control with `v-model:show`.
+- Set text with `message`.
+
 ```vue
-<script setup>
+<template>
+  <see-notify v-model:show="show" message="This is a notification" />
+  <button @click="show = true">Show Notify</button>
+</template>
+
+<script lang="ts" setup>
 import { ref } from 'vue'
 const show = ref(false)
 </script>
+```
 
+## Types
+
+- `type` defaults to `info`.
+
+```vue
 <template>
-  <see-notify v-model:show="show" message="New message received" type="success" />
+  <see-notify v-model:show="showSuccess" message="Updated" type="success" />
+  <see-notify v-model:show="showError" message="Network error" type="error" />
+  <see-notify v-model:show="showWarning" message="Warning" type="warning" />
+  <see-notify v-model:show="showInfo" message="New message" type="info" />
 </template>
 ```
 
-## Imperative Usage
+## Custom Style
 
-```ts
-import { useNotify } from 'see-u-ui'
+- `color` / `background` for custom colors.
 
-const notify = useNotify()
-
-notify.success('Operation successful')
-notify.error('An error occurred')
-notify.warning('Warning: ...')
-notify.info('New message received')
+```vue
+<see-notify
+  v-model:show="show"
+  message="Custom styled notify"
+  color="#FFFFFF"
+  background="#7232dd"
+/>
 ```
 
-## Props
+## Custom Icon
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| show | `boolean` | `false` | Whether to show the notification |
-| message | `string` | `''` | Notification message text |
-| type | `string` | `'info'` | Notification type: `success`, `error`, `warning`, `info` |
-| duration | `number` | `3000` | Display duration in ms |
-| icon | `string` | `''` | Custom icon |
-| color | `string` | `''` | Custom text color |
-| background | `string` | `''` | Custom background color |
-| isClosable | `boolean` | `false` | Whether to show close button |
+```vue
+<see-notify v-model:show="show" message="Custom icon" icon="bell" />
+```
 
-## Events
+## Duration
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onClick | - | Triggered when notification is clicked |
-| onClose | - | Triggered when notification closes |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+```vue
+<see-notify v-model:show="show" message="Show 5s" :duration="5000" />
+```
+
+## Closable
+
+```vue
+<see-notify v-model:show="show" message="Closable notify" :is-closable="true" />
+```
+
+## Safe Area
+
+- `isSafeArea` defaults to `true`.
+
+```vue
+<see-notify v-model:show="show" message="No safe area" :is-safe-area="false" />
+```
+
+## Imperative API
+
+```ts
+import { notify } from 'see-u-ui'
+
+notify.success('Updated')
+notify.error('Network error')
+notify.warning('Warning')
+notify.info('New message')
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| show | Visible (v-model) | `boolean` | `false` |
+| message | Message text | `string` | `''` |
+| type | Notify type | `'success' \| 'error' \| 'warning' \| 'info'` | `'info'` |
+| duration | Duration (ms) | `number` | `3000` |
+| icon | Custom icon | `string` | `''` |
+| color | Text color | `string` | `''` |
+| background | Background color | `string` | `''` |
+| isClosable | Manual close | `boolean` | `false` |
+| zIndex | z-index | `number` | `2000` |
+| isSafeArea | Adapt safe area | `boolean` | `true` |
+
+### Events
+
+| Event | Description |
+| --- | --- |
+| onClick | Notify clicked |
+| onClose | Closed |
+| update:show | v-model sync |

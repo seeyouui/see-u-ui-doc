@@ -40,6 +40,29 @@ const hotCities = [
 </script>
 ```
 
+
+## Hide Search / Locate / Recent
+
+```vue
+<template>
+  <see-city-locate :is-show-search="false" />
+  <see-city-locate :is-show-location="false" />
+  <see-city-locate :is-show-history="false" />
+</template>
+```
+
+## Custom Search Placeholder and Locate Text
+
+```vue
+<template>
+  <see-city-locate
+    search-placeholder="City name / pinyin"
+    locate-text="Relocate"
+    @on-select="onSelect"
+  />
+</template>
+```
+
 ## CityInfo
 
 | Property | Type | Description |

@@ -3,55 +3,128 @@ layout: doc
 outline: deep
 title: Toast
 titleTemplate: SeeYouUI - Toast
-description: SeeYouUI component see-toast
+description: SeeYouUI SeeToast lightweight feedback
 iframeSrc: /pages/seeToast/index
 ---
 
 # Toast
 
-A lightweight feedback message that appears briefly and disappears automatically. Supports multiple types and imperative invocation.
+Lightweight feedback message for short operation results. Supports multiple types and imperative API.
+
+## Platform Compatibility
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| ---------- | ----------- | --- | ------ |
+| √          | √           | √   | √      |
 
 ## Basic Usage
 
+- Control with `v-model:show`.
+- Set text with `message`.
+
 ```vue
-<script setup>
+<template>
+  <see-toast v-model:show="show" message="This is a toast" />
+  <button @click="show = true">Show Toast</button>
+</template>
+
+<script lang="ts" setup>
 import { ref } from 'vue'
 const show = ref(false)
 </script>
+```
 
+## Types
+
+- `type` defaults to `default`.
+
+```vue
 <template>
-  <see-toast v-model:show="show" message="Operation successful" type="success" />
+  <see-toast v-model:show="showDefault" message="Default" type="default" />
+  <see-toast v-model:show="showSuccess" message="Success" type="success" />
+  <see-toast v-model:show="showError" message="Error" type="error" />
+  <see-toast v-model:show="showWarning" message="Warning" type="warning" />
+  <see-toast v-model:show="showInfo" message="Info" type="info" />
+  <see-toast v-model:show="showLoading" message="Loading..." type="loading" />
 </template>
 ```
 
-## Imperative Usage
+## Position
 
-```ts
-import { useToast } from 'see-u-ui'
+- `position`: `center` / `top` / `bottom`.
 
-const toast = useToast()
-
-toast.success('Operation successful')
-toast.error('Something went wrong')
-toast.warning('Please check your input')
-toast.info('Tips: ...')
-toast.loading('Loading...')
+```vue
+<template>
+  <see-toast v-model:show="show1" message="Center" position="center" />
+  <see-toast v-model:show="show2" message="Top" position="top" />
+  <see-toast v-model:show="show3" message="Bottom" position="bottom" />
+</template>
 ```
 
-## Props
+## Custom Icon
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| show | `boolean` | `false` | Whether to show the toast |
-| message | `string` | `''` | Toast message text |
-| type | `string` | `'default'` | Toast type: `success`, `error`, `warning`, `info`, `loading`, `default` |
-| icon | `string` | `''` | Custom icon |
-| duration | `number` | `2000` | Display duration in ms |
-| position | `string` | `'center'` | Position: `center`, `top`, `bottom` |
+```vue
+<see-toast v-model:show="show" message="Custom icon" icon="star" />
+```
 
-## Events
+## Duration
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onClose | - | Triggered when toast closes |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+- `duration` in ms; `0` means no auto close.
+
+```vue
+<see-toast v-model:show="show" message="Show 3s" :duration="3000" />
+```
+
+## Overlay
+
+- `isOverlay` shows a mask; `isCloseOnClickOverlay` closes on mask tap.
+
+```vue
+<see-toast
+  v-model:show="show"
+  message="Toast with overlay"
+  :is-overlay="true"
+  :is-close-on-click-overlay="true"
+/>
+```
+
+## Imperative API
+
+```ts
+import { toast } from 'see-u-ui'
+
+toast.success('Saved')
+toast.error('Failed')
+toast.warning('Attention')
+toast.info('Tips')
+toast.loading('Loading...')
+
+toast({
+  message: 'Custom toast',
+  type: 'info',
+  duration: 3000
+})
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| show | Visible (v-model) | `boolean` | `false` |
+| message | Message text | `string` | `''` |
+| type | Toast type | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | `'default'` |
+| icon | Custom icon | `string` | `''` |
+| duration | Duration (ms), 0 = no auto close | `number` | `2000` |
+| position | Position | `'center' \| 'top' \| 'bottom'` | `'center'` |
+| isOverlay | Show overlay | `boolean` | `false` |
+| zIndex | z-index | `number` | `2000` |
+| isCloseOnClickOverlay | Close on overlay click | `boolean` | `false` |
+
+### Events
+
+| Event | Description |
+| --- | --- |
+| onClose | Closed |
+| update:show | v-model sync |

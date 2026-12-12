@@ -3,52 +3,128 @@ layout: doc
 outline: deep
 title: NoticeBar
 titleTemplate: SeeYouUI - NoticeBar
-description: SeeYouUI component see-notice-bar
+description: SeeYouUI SeeNoticeBar notice ticker
 iframeSrc: /pages/seeNoticeBar/index
 ---
 
 # NoticeBar
 
-A scrollable notice bar that displays a horizontal or vertical message ticker. Commonly used for announcements and tips.
+> Notice / announcement bar with horizontal scroll, vertical carousel, closable mode, and icons.
+
+## Platform Compatibility
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| ---------- | ----------- | --- | ------ |
+| √          | √           | √   | √      |
 
 ## Basic Usage
 
-```vue
-<template>
-  <see-notice-bar text="This is a notice message that will scroll automatically." />
-</template>
+- Set notice text with `text`.
+
+```html:line-numbers {}
+<see-notice-bar text="This is a notice. Long text scrolls automatically." />
 ```
 
-## Vertical Mode
+## Types
 
-```vue
-<template>
-  <see-notice-bar
-    :vertical="true"
-    :messages="['Message 1', 'Message 2', 'Message 3']"
-  />
-</template>
+- `type` defaults to `info`.
+
+```html:line-numbers {}
+<see-notice-bar type="info" text="Info notice." />
+<see-notice-bar type="warning" text="Warning notice." />
+<see-notice-bar type="error" text="Error notice." />
 ```
 
-## Props
+## Scroll Control
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| text | `string` | `''` | Notice text content |
-| type | `string` | `'info'` | Notice type: `info`, `warning`, `error` |
-| speed | `number` | `50` | Scroll speed in px/s |
-| isScrollable | `boolean` | `true` | Whether content is scrollable |
-| isClosable | `boolean` | `false` | Whether to show close button |
-| isShowIcon | `boolean` | `true` | Whether to show left icon |
-| isShow | `boolean` | `true` | Whether to show the notice bar |
-| vertical | `boolean` | `false` | Whether to use vertical scrolling mode |
-| messages | `string[]` | `[]` | Messages array for vertical mode |
+- Disable scroll with `isScrollable="false"`.
+- `speed` is px/s (default 50).
+- `delay` is start pause in ms (default 1000).
 
-## Events
+```html:line-numbers {}
+<see-notice-bar text="Default scroll speed." />
+<see-notice-bar text="Faster scroll." :speed="100" />
+<see-notice-bar text="Longer pause before scroll." :delay="3000" />
+<see-notice-bar :is-scrollable="false" text="No scroll; overflow is truncated." />
+```
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onClick | - | Triggered when notice bar is clicked |
-| onClose | - | Triggered when notice bar is closed |
-| onRightClick | - | Triggered when right area is clicked |
-| update:isShow | `(value: boolean)` | Triggered when show state changes |
+## Pause on Touch
+
+- Default pauses while touching; disable with `isPauseOnTouch="false"`.
+
+```html:line-numbers {}
+<see-notice-bar text="Pauses while touching, resumes on release." />
+<see-notice-bar :is-pause-on-touch="false" text="Does not pause on touch." />
+```
+
+## Closable
+
+```html:line-numbers {}
+<see-notice-bar is-closable text="Closable notice." />
+```
+
+## Icons
+
+- Hide left icon with `isShowIcon="false"`.
+- Customize with `icon` / `rightIcon`.
+
+```html:line-numbers {}
+<see-notice-bar text="Default speaker icon." />
+<see-notice-bar :is-show-icon="false" text="No icon." />
+<see-notice-bar icon="📢" text="Custom left icon." />
+<see-notice-bar right-icon="➡️" text="With right icon." />
+```
+
+## Vertical Carousel
+
+- Enable with `vertical`.
+- Pass messages via `messages`.
+- Interval via `verticalInterval` (ms, default 3000).
+
+```html:line-numbers {}
+<see-notice-bar
+  vertical
+  :messages="['First notice', 'Second notice', 'Third notice']"
+/>
+<see-notice-bar
+  vertical
+  :messages="['Fast one', 'Fast two']"
+  :vertical-interval="1500"
+/>
+```
+
+## Controlled Visibility
+
+```html:line-numbers {}
+<see-notice-bar v-model:is-show="visible" text="Controlled notice." />
+```
+
+## API
+
+### Props
+
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| text | Notice text | `string` | `''` |
+| type | Notice type | `'info' \| 'warning' \| 'error'` | `'info'` |
+| speed | Scroll speed (px/s) | `number` | `50` |
+| delay | Start delay (ms) | `number` | `1000` |
+| isScrollable | Enable horizontal scroll | `boolean` | `true` |
+| isPauseOnTouch | Pause while touching | `boolean` | `true` |
+| isClosable | Show close button | `boolean` | `false` |
+| isShowIcon | Show left icon | `boolean` | `true` |
+| icon | Left icon | `string` | `'🔊'` |
+| rightIcon | Right icon | `string` | `''` |
+| isShow | Visible (v-model) | `boolean` | `true` |
+| vertical | Vertical carousel mode | `boolean` | `false` |
+| messages | Messages for vertical mode | `string[]` | `[]` |
+| verticalInterval | Vertical interval (ms) | `number` | `3000` |
+
+### Events
+
+| Event | Description |
+|-------|-------------|
+| onClick | Bar clicked |
+| onClose | Closed |
+| onRightClick | Right area clicked |
+| update:isShow | v-model sync |
