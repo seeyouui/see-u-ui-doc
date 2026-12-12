@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 CheckList 可勾选列表：单选/多选/max/inset（see-u-ui round 114）
 > > - <Badge type="tip" text="优化" /> MP 套件：Tabs / Navbar / CellGroup（see-u-ui round 113）
 > > - <Badge type="tip" text="新增" /> 新增 CellGroup 单元格分组：标题 / inset 圆角卡片 / 外边框（see-u-ui round 112）
 > > - <Badge type="tip" text="优化" /> MP 套件：Anchor / Empty（see-u-ui round 111）

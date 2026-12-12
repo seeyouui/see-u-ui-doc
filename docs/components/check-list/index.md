@@ -1,0 +1,70 @@
+---
+layout: doc
+outline: deep
+title: CheckList 可勾选列表
+titleTemplate: SeeYouUI - CheckList 可勾选列表
+description: SeeYouUI 组件库 seeCheckList 可勾选列表组件
+iframeSrc: /pages/seeCheckList/index
+---
+
+# CheckList 可勾选列表
+
+基于 [Cell](/components/cell/) + [CellGroup](/components/cell-group/) 的可勾选列表：单选/多选、最大数量、禁用项与 inset 圆角分组。
+
+## 多选
+
+```vue
+<template>
+  <see-check-list v-model="checked" title="水果" :options="options" />
+</template>
+```
+
+## 单选 + inset
+
+```vue
+<template>
+  <see-check-list v-model="city" :multiple="false" is-inset title="城市" :options="cities" />
+</template>
+```
+
+## 最多选 N 项
+
+```vue
+<template>
+  <see-check-list v-model="checked" :max="2" :options="options" />
+</template>
+```
+
+## Props
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| modelValue | Array / string / number | — | 选中值（支持 v-model） |
+| options | CheckListOption[] | [] | 选项 |
+| multiple | boolean | false→true 见组件 | 是否多选（默认 true） |
+| max | number | 0 | 多选上限（0 不限制） |
+| isInset | boolean | false | 圆角卡片分组 |
+| title | string | '' | 分组标题 |
+| checkedColor | string | var(--see-primary) | 选中勾颜色 |
+| ariaLabel | string | '' | 无障碍标签 |
+
+### CheckListOption
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| value | string / number | 选项值 |
+| title | string | 标题 |
+| label | string | 描述 |
+| isDisabled | boolean | 禁用 |
+
+## Events
+
+| 事件 | 说明 |
+|------|------|
+| update:modelValue | v-model |
+| onChange | 选中变化，参数 (value, option) |
+| onDisabledClick | 点击禁用项 |
+
+## 无障碍
+
+根节点 role="listbox"，aria-multiselectable 随 multiple 变化；选项为 role="option"。
