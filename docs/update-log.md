@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Table：恢复「有高度才自动虚拟」；无 height 时保持全量自然高度（兼容修正 P3）（see-u-ui fix）
+
 > > - <Badge type="tip" text="新增" /> 新增 Indicator 指示器：dots/line/number（see-u-ui round 129）
 
 > > - <Badge type="tip" text="优化" /> 补充 Footer / TimeSelect 小程序用例（see-u-ui round 128）

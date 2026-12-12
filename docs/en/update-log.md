@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fix" /> Table: restore height-gated auto-virtual; no forced 400px without height (compat fix for P3) (see-u-ui)
+
 > > - <Badge type="tip" text="New" /> Added Indicator: dots/line/number (see-u-ui round 129)
 
 > > - <Badge type="tip" text="Improved" /> Added Footer / TimeSelect mini-program suites (see-u-ui round 128)
