@@ -145,6 +145,7 @@ export const commonSidebarEn = [
         items: [
           { text: "List", link: "/en/components/list/index.md" },
           { text: "Timeline", link: "/en/components/timeline/index.md" },
+          { text: "TimeSelect", link: "/en/components/time-select/index.md" },
           { text: "LoadMore", link: "/en/components/load-more/index.md" },
           {
             text: "VirtualList",

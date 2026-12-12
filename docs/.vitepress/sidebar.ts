@@ -145,6 +145,7 @@ export const commonSidebar = [
         items: [
           { text: "List 列表", link: "/components/list/index.md" },
           { text: "Timeline 时间轴", link: "/components/timeline/index.md" },
+          { text: "TimeSelect 时间选择", link: "/components/time-select/index.md" },
           { text: "LoadMore 加载更多", link: "/components/load-more/index.md" },
           {
             text: "VirtualList 虚拟列表",
