@@ -76,9 +76,9 @@ const data = [
 | isExpandAll | boolean | `false` | Whether to expand all by default |
 | isFilterable | boolean | `false` | Whether searchable |
 | isLazy | boolean | `false` | Whether lazy loading |
-| isVirtual | boolean | `false` | Whether virtual scrolling |
-| virtualHeight | number | `400` | Virtual scroll height |
-| nodeHeight | number | `44` | Node height |
+| isVirtual | boolean | `false` | Enable virtual window (default off; windows visible nodes by nodeHeight/virtualHeight) |
+| virtualHeight | number | `400` | Virtual viewport height in px (isVirtual only) |
+| nodeHeight | number | `44` | Node row height in px (virtual window) |
 | indent | number | `24` | Indent (px) |
 | emptyText | string | `'No data'` | Empty text |
 | searchPlaceholder | string | `''` | Search placeholder (falls back to i18n `search`) |
