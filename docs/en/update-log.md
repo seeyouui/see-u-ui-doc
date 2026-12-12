@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Added Descriptions: multi-column / bordered / horizontal-vertical layout (see-u-ui round 118)
 > > - <Badge type="tip" text="Improved" /> Unit suites: Image / Config (see-u-ui round 117)
 > > - <Badge type="tip" text="Added" /> Added Affix: offsetTop / offsetBottom / container bounds / scroll-view sync (see-u-ui round 116)
 > > - <Badge type="tip" text="Improved" /> Cell demo sections wrapped in CellGroup (see-u-ui round 115)
