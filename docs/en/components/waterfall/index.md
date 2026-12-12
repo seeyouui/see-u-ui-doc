@@ -3,42 +3,51 @@ layout: doc
 outline: deep
 title: Waterfall
 titleTemplate: SeeYouUI - Waterfall
-description: SeeYouUI component library SeeWaterfall component
+description: SeeYouUI SeeWaterfall masonry layout
 iframeSrc: /pages/seeWaterfall/index
 ---
 
 # Waterfall
 
-> Waterfall / Masonry layout component with multi-column uneven arrangement, commonly used for image lists, product displays, and more.
+> Masonry / waterfall layout with multi-column uneven rows.
 
 ## Platform Compatibility
 
-|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
-| :-------: | :--------: | :--: | :------------: |
-|     ✅    |     ✅     |  ✅  |       ✅       |
+| App(vue) | App(nvue) | H5 | Mini Program |
+| :------: | :-------: | :-: | :----------: |
+|    ✅    |     ✅    | ✅  |      ✅      |
 
-## Code Examples
+## Examples
 
-### Basic Usage
+### Basic
 
-```html:line-numbers {}
+```html
 <see-waterfall :list="list" />
 ```
 
-### 3-Column Waterfall
+### 3 Columns
 
-```html:line-numbers {}
+```html
 <see-waterfall :list="list" :columns="3" gap="12rpx" />
+```
+
+### Shortest-column Distribute
+
+- distribute=shortest places each item into the current shortest column.
+- When height is missing, estimateHeight is used (default 200).
+
+```html
+<see-waterfall :list="list" distribute="shortest" :estimate-height="200" />
 ```
 
 ### Custom Item Slot
 
-```html:line-numbers {}
+```html
 <see-waterfall :list="list">
-  <template #item="{ item }">
-    <view class="custom-item">
+  <template #item="{ item, index }">
+    <view>
       <image :src="item.image" mode="widthFix" />
-      <text>{{ item.title }}</text>
+      <text>{{ index }} - {{ item.title }}</text>
     </view>
   </template>
 </see-waterfall>
@@ -46,7 +55,7 @@ iframeSrc: /pages/seeWaterfall/index
 
 ### Load More
 
-```html:line-numbers {}
+```html
 <see-waterfall :list="list" has-more @on-load-more="onLoadMore" />
 ```
 
@@ -54,32 +63,31 @@ iframeSrc: /pages/seeWaterfall/index
 
 ### Props
 
-| Property | Description | Type | Default | Options |
-|----------|-------------|------|---------|---------|
-| list | Waterfall data | `WaterfallItem[]` | `[]` | - |
-| columns | Number of columns | `number` | `2` | - |
-| gap | Column gap | `string` | `'16rpx'` | CSS gap value |
-| hasMore | Show load more indicator | `boolean` | `false` | true / false |
-
-### WaterfallItem
-
-| Property | Description | Type | Default |
-|----------|-------------|------|---------|
-| id | Unique identifier | `string \| number` | - |
-| image | Image URL | `string` | - |
-| title | Title | `string` | - |
-| height | Height (for pre-allocation, in rpx) | `number` | - |
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| list | Waterfall data | WaterfallItem[] | [] |
+| columns | Column count | number | 2 |
+| gap | Gap | string | 16rpx |
+| hasMore | Show load-more footer | boolean | false |
+| distribute | Column strategy index/shortest | string | index |
+| estimateHeight | Estimated height for shortest (rpx) | number | 200 |
 
 ### Events
 
-| Event Name | Description | Callback Parameters |
-|------------|-------------|---------------------|
-| onLoadMore | Triggered when loading more | - |
-| onClick | Triggered when an item is clicked | `(item: WaterfallItem, index: number)` |
+| Event | Description | Args |
+|-------|-------------|------|
+| onLoadMore | Footer entered viewport | - |
+| onClick | Item clicked (global list index) | (item, index) |
 
 ### Slots
 
 | Name | Description | Scope |
 |------|-------------|-------|
-| item | Custom item content | `{ item, index }` |
-| footer | Custom footer load area | - |
+| item | Custom item (global index) | { item, index } |
+| footer | Custom footer | - |
+
+### Expose
+
+| Method | Description |
+|------|-------------|
+| resetLoading | Reset load-more debounce |

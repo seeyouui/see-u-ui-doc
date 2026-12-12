@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Waterfall: shortest distribute / global click index / resetLoading (see-u-ui round 123)
+
 > > - <Badge type="tip" text="Improved" /> Docs: expand EN pages for Popover/Tooltip/Alert/NoticeBar/Toast/Notify/Popup/Collapse/Copy; CityLocate demo mode toolbar (see-u-ui round 122)
 
 > > - <Badge type="tip" text="Improved" /> MP suites: Popconfirm / Barcode (see-u-ui round 121)
