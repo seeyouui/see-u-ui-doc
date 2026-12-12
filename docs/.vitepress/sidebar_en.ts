@@ -129,6 +129,7 @@ export const commonSidebarEn = [
             text: "SkeletonGlobal",
             link: "/en/components/skeleton-global/index.md",
           },
+          { text: "Affix", link: "/en/components/affix/index.md" },
           { text: "Sticky", link: "/en/components/sticky/index.md" },
           { text: "Waterfall", link: "/en/components/waterfall/index.md" },
           { text: "Box", link: "/en/components/box/index.md" },
