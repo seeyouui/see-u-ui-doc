@@ -239,7 +239,9 @@ const treeData = [
 
 ## Virtual Scrolling
 
-- Set `virtual` to `true` to enable virtual row scrolling (vertical).
+- Set `virtual` to `true` to enable virtual row scrolling (vertical); set `false` to force it off.
+- **When `virtual` is omitted**: auto-enables if `data.length >= virtualThreshold` (default `100`) and not tree. If `height`/`maxHeight` is unset, uses a default `400px` scroll viewport.
+- `virtualThreshold`: data-length threshold for auto virtual rows (default `100`).
 - Set `virtualX` to `true` to enable virtual column scrolling (horizontal).
 - `rowHeight`: Row height, recommended for virtual scrolling.
 - `estimatedRowHeight`: Estimated row height for dynamic heights.
@@ -342,7 +344,8 @@ const columns = [
 | indent             | Tree indentation                     | Number                                     | `24`         | Any positive number                       | -              |
 | defaultExpandAll   | Whether to expand all nodes by default | Boolean                                 | `false`      | `true`, `false`                           | -              |
 | pagination         | Pagination config                    | `false \| SeeTablePagination`              | `false`      | `false` or pagination config object       | -              |
-| virtual            | Enable virtual rows                  | Boolean                                    | `false`      | `true`, `false`                           | -              |
+| virtual            | Enable virtual rows; auto on large data when omitted | Boolean                        | auto when omitted | `true`, `false`, omit                     | -              |
+| virtualThreshold   | Auto-virtual data-length threshold   | Number                                     | `100`        | Any positive number                       | -              |
 | virtualX           | Enable virtual columns               | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | rowHeight          | Row height for virtual scrolling     | Number                                     | `0`          | Any positive number                       | -              |
 | estimatedRowHeight | Estimated row height for dynamic     | Number                                     | `0`          | Any positive number                       | -              |
