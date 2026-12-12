@@ -40,6 +40,7 @@ export const commonSidebar = [
           { text: "Link 链接", link: "/components/link/index.md" },
           { text: "Icon 图标", link: "/components/icon/index.md" },
           { text: "Image 图片", link: "/components/image/index.md" },
+          { text: "Indicator 指示器", link: "/components/indicator/index.md" },
           { text: "Qrcode 二维码", link: "/components/qrcode/index.md" },
           { text: "Barcode 条形码", link: "/components/barcode/index.md" },
           { text: "Badge 徽标", link: "/components/badge/index.md" },

@@ -40,6 +40,7 @@ export const commonSidebarEn = [
           { text: "Link", link: "/en/components/link/index.md" },
           { text: "Icon", link: "/en/components/icon/index.md" },
           { text: "Image", link: "/en/components/image/index.md" },
+          { text: "Indicator", link: "/en/components/indicator/index.md" },
           { text: "Qrcode", link: "/en/components/qrcode/index.md" },
           { text: "Barcode", link: "/en/components/barcode/index.md" },
           { text: "Badge", link: "/en/components/badge/index.md" },
