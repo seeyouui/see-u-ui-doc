@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Barrage append list by ref/length instead of deep watch (see-u-ui perf P24)
+
 > > - <Badge type="tip" text="Improved" /> Perf: Tour remasure only when layout-affecting step fields change (see-u-ui perf P23)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Anchor coalesce H5 scroll active picking per frame (see-u-ui perf P22)
