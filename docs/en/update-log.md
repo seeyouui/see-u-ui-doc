@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Pagination interactive page-size options; CountDown format/ms demos; MP: Drawer/Descriptions/Affix/CheckList (see-u-ui round 125)
+
 > > - <Badge type="tip" text="New" /> Added Drawer: left/right, title/footer, size, beforeClose (see-u-ui round 124)
 
 > > - <Badge type="tip" text="Improved" /> Waterfall: shortest distribute / global click index / resetLoading (see-u-ui round 123)

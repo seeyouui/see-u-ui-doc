@@ -40,6 +40,33 @@ const page = ref(1)
 </template>
 ```
 
+
+## Page size options
+
+Set `is-show-size-changer` to show tappable page-size options. Selection emits `onChange(page, pageSize)`:
+
+```vue
+<template>
+  <see-pagination
+    v-model="page"
+    :total="200"
+    :page-size="pageSize"
+    :is-show-size-changer="true"
+    :page-size-options="[10, 20, 50]"
+    @on-change="(p, s) => { page = p; pageSize = s }"
+  />
+</template>
+```
+
+## Disabled and max visible pages
+
+```vue
+<template>
+  <see-pagination v-model="page" :total="500" :page-size="10" :max-pages="5" />
+  <see-pagination v-model="page" :total="100" :is-disabled="true" />
+</template>
+```
+
 ## Props
 
 | Property | Type | Default | Description |
