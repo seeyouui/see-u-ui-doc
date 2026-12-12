@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：zh-CN/en 聚合器不再引入空 locale 模块；相对 P1 约 6.7x/6.9x gzip 更小（see-u-ui perf P10）
+
 > > - <Badge type="tip" text="优化" /> 性能：生产 locale 再去掉仅 pages 演示用文案（locale-demo）；相对 P1 约 5.3x/5.9x gzip 更小（see-u-ui perf P9）
 
 > > - <Badge type="tip" text="优化" /> 性能：生产 locale 去掉 *.demo.* 文案（demo 走 locale-demo）；locale 体积约 3.2x/3.0x gzip 更小（see-u-ui perf P8）
