@@ -172,6 +172,7 @@ export const commonSidebar = [
         items: [
           { text: "Tooltip 长按提示", link: "/components/tooltip/index.md" },
           { text: "Popover 弹窗提示", link: "/components/popover/index.md" },
+          { text: "Popconfirm 气泡确认框", link: "/components/popconfirm/index.md" },
           {
             text: "ActionSheet 操作菜单",
             link: "/components/action-sheet/index.md",

@@ -172,6 +172,7 @@ export const commonSidebarEn = [
         items: [
           { text: "Tooltip", link: "/en/components/tooltip/index.md" },
           { text: "Popover", link: "/en/components/popover/index.md" },
+          { text: "Popconfirm", link: "/en/components/popconfirm/index.md" },
           {
             text: "ActionSheet",
             link: "/en/components/action-sheet/index.md",

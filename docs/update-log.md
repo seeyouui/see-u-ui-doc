@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Popconfirm 气泡确认框：轻量二次确认 / beforeClose / confirmType（see-u-ui round 119）
 > > - <Badge type="tip" text="新增" /> 新增 Descriptions 描述列表：多列 / 边框 / 水平垂直排版（see-u-ui round 118）
 > > - <Badge type="tip" text="优化" /> 单元测试：Image / Config 专用套件（see-u-ui round 117）
 > > - <Badge type="tip" text="新增" /> 新增 Affix 固钉：offsetTop / offsetBottom / 容器边界 / scroll-view 联动（see-u-ui round 116）
