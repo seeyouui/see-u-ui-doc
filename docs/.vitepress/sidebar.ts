@@ -129,6 +129,7 @@ export const commonSidebar = [
             text: "SkeletonGlobal 全局骨架屏",
             link: "/components/skeleton-global/index.md",
           },
+          { text: "Affix 固钉", link: "/components/affix/index.md" },
           { text: "Sticky 吸顶", link: "/components/sticky/index.md" },
           { text: "Waterfall 瀑布流", link: "/components/waterfall/index.md" },
           { text: "Box 盒子", link: "/components/box/index.md" },
