@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: drop unnecessary Calendar/Table deep watchers (see-u-ui perf P7)
+
 > > - <Badge type="tip" text="Improved" /> Perf: Fab coalesce drag touchmove updates per frame (see-u-ui perf P6)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Drag / SwipeAction coalesce touchmove updates per frame (see-u-ui perf P5)

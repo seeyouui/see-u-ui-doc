@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：去掉 Calendar/Table 不必要的 deep watch（see-u-ui perf P7）
+
 > > - <Badge type="tip" text="优化" /> 性能：Fab 拖拽 touchmove 按帧合并更新（see-u-ui perf P6）
 
 > > - <Badge type="tip" text="优化" /> 性能：Drag / SwipeAction touchmove 按帧合并更新（see-u-ui perf P5）
