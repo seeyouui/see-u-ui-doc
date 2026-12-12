@@ -13,6 +13,12 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Drag / SwipeAction coalesce touchmove updates per frame (see-u-ui perf P5)
+
+> > - <Badge type="tip" text="Improved" /> Perf: PullRefresh coalesce touchmove updates per frame (see-u-ui perf P4)
+
+> > - <Badge type="tip" text="Improved" /> Table: auto row virtualization when height/maxHeight set for large data (see-u-ui perf P2)
+
 > > - <Badge type="warning" text="Fix" /> Table: restore height-gated auto-virtual; no forced 400px without height (compat fix for P3) (see-u-ui)
 
 > > - <Badge type="tip" text="New" /> Added Indicator: dots/line/number (see-u-ui round 129)

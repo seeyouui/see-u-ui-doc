@@ -13,6 +13,12 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 性能：Drag / SwipeAction touchmove 按帧合并更新（see-u-ui perf P5）
+
+> > - <Badge type="tip" text="优化" /> 性能：PullRefresh touchmove 按帧合并更新（see-u-ui perf P4）
+
+> > - <Badge type="tip" text="优化" /> Table：大数据且设置 height/maxHeight 时自动开启行虚拟滚动（see-u-ui perf P2）
+
 > > - <Badge type="warning" text="修复" /> Table：恢复「有高度才自动虚拟」；无 height 时保持全量自然高度（兼容修正 P3）（see-u-ui fix）
 
 > > - <Badge type="tip" text="新增" /> 新增 Indicator 指示器：dots/line/number（see-u-ui round 129）
