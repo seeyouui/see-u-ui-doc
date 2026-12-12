@@ -161,6 +161,7 @@ export const commonSidebar = [
           { text: "CountDown 倒计时", link: "/components/count-down/index.md" },
           { text: "CountTo 数字滚动", link: "/components/count-to/index.md" },
           { text: "Statistic 统计数值", link: "/components/statistic/index.md" },
+          { text: "Descriptions 描述列表", link: "/components/descriptions/index.md" },
           { text: "RollingText 翻滚文本", link: "/components/rolling-text/index.md" },
           { text: "Barrage 弹幕", link: "/components/barrage/index.md" },
           { text: "Marquee 跑马灯", link: "/components/marquee/index.md" },
