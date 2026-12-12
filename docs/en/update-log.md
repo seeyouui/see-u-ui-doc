@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Perf: Tabs coalesce scrollable-nav scrollLeft indicator corrections per frame (see-u-ui perf P21)
+
 > > - <Badge type="tip" text="Improved" /> Perf: ImgCropper coalesce pinch/pan touchmove updates per frame (see-u-ui perf P20)
 
 > > - <Badge type="tip" text="Improved" /> Perf: ImagePreview coalesce pinch/pan touchmove updates per frame (see-u-ui perf P19)
