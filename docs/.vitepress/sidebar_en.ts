@@ -217,6 +217,7 @@ export const commonSidebarEn = [
           },
           { text: "BackTop", link: "/en/components/backtop/index.md" },
           { text: "Fab", link: "/en/components/fab/index.md" },
+          { text: "Footer", link: "/en/components/footer/index.md" },
           { text: "FixedNav", link: "/en/components/fixed-nav/index.md" },
           { text: "Tour", link: "/en/components/tour/index.md" },
           { text: "Sidebar", link: "/en/components/sidebar/index.md" },
