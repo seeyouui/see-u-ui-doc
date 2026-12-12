@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="New" /> Added Indicator: dots/line/number (see-u-ui round 129)
+
 > > - <Badge type="tip" text="Improved" /> Added Footer / TimeSelect mini-program suites (see-u-ui round 128)
 
 > > - <Badge type="tip" text="New" /> Added TimeSelect discrete slots: step/minTime/maxTime/popup (see-u-ui round 127)
