@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> MP 套件：Popconfirm / Barcode（see-u-ui round 121）
 > > - <Badge type="tip" text="新增" /> 新增 Barcode 条形码：Code128B / SVG / 可读文字（see-u-ui round 120）
 > > - <Badge type="tip" text="新增" /> 新增 Popconfirm 气泡确认框：轻量二次确认 / beforeClose / confirmType（see-u-ui round 119）
 > > - <Badge type="tip" text="新增" /> 新增 Descriptions 描述列表：多列 / 边框 / 水平垂直排版（see-u-ui round 118）
