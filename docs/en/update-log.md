@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Improved" /> Cell demo sections wrapped in CellGroup (see-u-ui round 115)
 > > - <Badge type="tip" text="Added" /> Added CheckList: single/multi/max/inset (see-u-ui round 114)
 > > - <Badge type="tip" text="Improved" /> MP suites: Tabs / Navbar / CellGroup (see-u-ui round 113)
 > > - <Badge type="tip" text="Added" /> Added CellGroup: title / inset card / outer border (see-u-ui round 112)

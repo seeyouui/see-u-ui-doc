@@ -22,14 +22,19 @@ iframeSrc: /pages/seeCell/index
 
 ## 基础用法
 
+推荐使用 [CellGroup](/components/cell-group/) 包裹多条 Cell，自动处理分组标题与末行边框。
+
 ```vue
 <template>
-  <see-cell title="标题" value="内容" />
-  <see-cell title="标题" value="带箭头" is-link />
+  <see-cell-group title="基础">
+    <see-cell title="标题" value="内容" />
+    <see-cell title="标题" value="带箭头" is-link />
+  </see-cell-group>
 </template>
 ```
 
 ## 带图标
+
 
 通过 `icon` 属性设置左侧图标，可通过 `iconSize` 自定义图标大小。
 
