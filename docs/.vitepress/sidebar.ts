@@ -68,6 +68,7 @@ export const commonSidebar = [
           { text: "LicensePlate 车牌号输入", link: "/components/license-plate/index.md" },
           { text: "OrderCard 订单卡片", link: "/components/order-card/index.md" },
           { text: "Review 商品评价", link: "/components/review/index.md" },
+          { text: "Refund 退款进度", link: "/components/refund/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
