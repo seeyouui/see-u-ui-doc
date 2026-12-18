@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add Review product review card with anonymous name, stars, images, seller reply and like (see-u-ui #196)
+
 > > - <Badge type="tip" text="Added" /> Add OrderCard order list card with status, item rows, total and default actions per status (see-u-ui #194)
 > > - <Badge type="warning" text="Fixed" /> NoticeBar: clear vertical interval before restart, cleanup start/vertical timers on unmount, add MP-WEIXIN tests (see-u-ui #195)
 

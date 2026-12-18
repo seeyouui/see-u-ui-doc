@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Review 商品评价卡片，支持匿名、星级、图片、商家回复与点赞（see-u-ui #196）
+
 > > - <Badge type="tip" text="新增" /> 新增 OrderCard 订单列表卡片，支持订单状态、商品行、合计与按状态的默认操作（see-u-ui #194）
 > > - <Badge type="warning" text="修复" /> NoticeBar：重启纵向轮播前先清理 interval，卸载时清理 start/vertical 定时器，并补齐小程序测试（see-u-ui #195）
 

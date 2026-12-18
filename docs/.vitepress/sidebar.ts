@@ -67,6 +67,7 @@ export const commonSidebar = [
           { text: "Agreement 协议勾选", link: "/components/agreement/index.md" },
           { text: "LicensePlate 车牌号输入", link: "/components/license-plate/index.md" },
           { text: "OrderCard 订单卡片", link: "/components/order-card/index.md" },
+          { text: "Review 商品评价", link: "/components/review/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
