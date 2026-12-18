@@ -29,21 +29,53 @@ iframeSrc: /pages/seeAddressEdit/index
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| modelValue | Address info (v-model) | `AddressEditInfo` | `{}` |
-| isShowArea | Show area row | `boolean` | `true` |
-| isShowDetail | Show detail field | `boolean` | `true` |
-| isShowPostal | Show postal code | `boolean` | `false` |
-| isShowSetDefault | Show default switch | `boolean` | `true` |
+| modelValue | Address info (`v-model`) | `AddressEditInfo` | `{}` |
+| isShowArea | Show area picker row | `boolean` | `true` |
+| isShowDetail | Show street/detail address field | `boolean` | `true` |
+| isShowPostal | Show postal code field | `boolean` | `false` |
+| isShowSetDefault | Show default address switch | `boolean` | `true` |
 | isShowDelete | Show delete button | `boolean` | `false` |
-| isDisableSave | Disable save | `boolean` | `false` |
+| saveButtonText | Save button text (uses i18n default when empty) | `string` | `''` |
+| deleteButtonText | Delete button text (uses i18n default when empty) | `string` | `''` |
+| namePlaceholder | Recipient name placeholder | `string` | `''` |
+| telPlaceholder | Phone number placeholder | `string` | `''` |
+| areaPlaceholder | Area picker row placeholder | `string` | `''` |
+| detailPlaceholder | Detail address placeholder | `string` | `''` |
+| postalPlaceholder | Postal code placeholder | `string` | `''` |
+| defaultSwitchLabel | Default address switch label | `string` | `''` |
+| isDisableSave | Disable save button | `boolean` | `false` |
+| ariaLabel | Accessibility label | `string` | `''` |
+
+### AddressEditInfo Type
+
+| Field | Description | Type |
+| --- | --- | --- |
+| id | Address ID (for editing) | `string \| number` |
+| name | Recipient name | `string` |
+| tel | Phone number | `string` |
+| areaCode | Region code path (province/city/county) | `(string \| number)[]` |
+| province | Province | `string` |
+| city | City | `string` |
+| county | District / County | `string` |
+| areaText | Formatted area display text | `string` |
+| addressDetail | Street / detail address | `string` |
+| postalCode | Postal code | `string` |
+| isDefault | Whether set as default address | `boolean` |
 
 ### Events
 
-| Event | Description | Args |
+| Event | Description | Callback Parameters |
 | --- | --- | --- |
-| onChange | Field changed | `AddressEditInfo` |
-| onSave | Saved after validation | `AddressEditInfo` |
-| onDelete | Delete clicked | `AddressEditInfo` |
-| onClickArea | Area row clicked | `AddressEditInfo` |
-| onValidateError | Validation failed | `string` |
+| update:modelValue | `v-model` update event | `AddressEditInfo` |
+| onChange | Triggered when any field changes | `AddressEditInfo` |
+| onSave | Triggered when save passes validation | `AddressEditInfo` |
+| onDelete | Triggered when delete is clicked | `AddressEditInfo` |
+| onClickArea | Triggered when area row is clicked (open `see-area`) | `AddressEditInfo` |
+| onValidateError | Triggered when validation fails | `message: string` |
 
+### Expose
+
+| Method | Description | Return Type |
+| --- | --- | --- |
+| validate | Manually validate form; returns error message or `null` | `string \| null` |
+| getValues | Get current form data snapshot | `AddressEditInfo` |

@@ -195,15 +195,21 @@ const columns = [
 
 | Event | Description | Callback Parameters |
 | --- | --- | --- |
-| onChange | Triggered when the selected value changes | `value: string \| number \| (string\|number)[], index: number` |
-| onConfirm | Triggered when the confirm button is clicked | `value: string \| number \| (string\|number)[]` |
-| onCancel | Triggered when the cancel button or overlay is clicked | - |
-| onColumnChange | Triggered when a column changes (in cascade mode when switching columns) | `index: number` |
+| onChange | Triggered when selected value changes | `value: string \| number \| (string \| number)[], index: number` |
+| onConfirm | Triggered when confirm button is clicked | `value: string \| number \| (string \| number)[]` |
+| onCancel | Triggered when cancel button or overlay is clicked | `-` |
+| onColumnChange | Triggered when a column changes in cascade mode | `index: number` |
+| update:modelValue | `v-model` update event | `value: string \| number \| (string \| number)[]` |
 
 ### Expose
 
-| Method | Description | Parameters |
+| Property / Method | Description | Type |
 | --- | --- | --- |
-| open | Open the picker | - |
-| close | Close the picker | - |
-| getValue | Get the current selected value | - |
+| open | Open the picker | `() => void` |
+| close | Close the picker | `() => void` |
+| getValue | Get current selected value | `() => string \| number \| (string \| number)[]` |
+| validateStatus | Current form validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current form validation message | `Ref<string>` |
+| validate | Manually validate this field | `() => Promise<boolean>` |
+| resetField | Reset field value and validation state | `() => void` |
+| clearValidate | Clear field validation state | `() => void` |

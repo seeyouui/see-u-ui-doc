@@ -225,14 +225,20 @@ function filter(type: string, values: string[]) {
 
 | Event | Description | Callback Parameters |
 | --- | --- | --- |
-| onChange | Triggered when the selected value changes | `value: Date` |
-| onConfirm | Triggered when the confirm button is clicked | `value: Date` |
-| onCancel | Triggered when the cancel button or overlay is clicked | - |
+| onChange | Triggered when selected value changes | `value: Date` |
+| onConfirm | Triggered when confirm button is clicked | `value: Date` |
+| onCancel | Triggered when cancel button or overlay is clicked | `-` |
+| update:modelValue | `v-model` update event | `value: Date` |
 
 ### Expose
 
-| Method | Description | Parameters |
+| Property / Method | Description | Type |
 | --- | --- | --- |
-| open | Open the picker | - |
-| close | Close the picker | - |
-| isVisible | Get whether the picker is currently expanded | - |
+| open | Open the picker | `() => void` |
+| close | Close the picker | `() => void` |
+| isVisible | Get whether the picker is currently open | `() => boolean` |
+| validateStatus | Current form validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current form validation message | `Ref<string>` |
+| validate | Manually validate this field | `() => Promise<boolean>` |
+| resetField | Reset field value and validation state | `() => void` |
+| clearValidate | Clear field validation state | `() => void` |

@@ -259,14 +259,15 @@ const handleLogin = async () => {
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| prop | 表单域字段名 | string | - | - | - |
+| field | 表单域字段名（用于校验与重置） | string | '' | - | - |
 | label | 标签文本 | string | '' | - | - |
-| labelWidth | 标签宽度 | string \| number | - | - | - |
-| required | 是否必填 | boolean | - | - | - |
-| rules | 表单验证规则 | FormRule \| FormRule[] | - | - | - |
-| error | 表单域验证错误信息 | string | - | - | - |
-| showMessage | 是否显示校验错误信息 | boolean | true | - | - |
-| size | 尺寸 | string | - | 'small' / 'default' / 'large' | - |
+| labelWidth | 标签宽度（覆盖 Form 级别设置） | string \| number | - | - | - |
+| labelPosition | 标签位置（覆盖 Form 级别设置） | string | - | 'left' / 'right' / 'top' | - |
+| isDisabled | 是否禁用该项 | boolean | false | - | - |
+| isReadonly | 是否只读该项 | boolean | false | - | - |
+| rules | 该字段的校验规则（覆盖 Form 级别设置） | FormRule \| FormRule[] | - | - | - |
+| isShowMessage | 是否显示校验错误信息 | boolean | - | - | - |
+| isRequired | 是否必填（覆盖自动检测） | boolean | - | - | - |
 
 ### Form Expose 方法
 
@@ -279,6 +280,17 @@ const handleLogin = async () => {
 | scrollToField | 滚动到指定表单字段 | prop: string | void |
 | getFieldsValue | 获取表单所有字段值 | - | Record&lt;string, unknown&gt; |
 | setFieldsValue | 设置表单字段值 | values: Record&lt;string, unknown&gt; | void |
+
+### FormItem Expose 方法与状态
+
+| 属性 / 方法 | 说明 | 类型 |
+| ----------- | ---- | ---- |
+| field | 当前表单项字段名 | `string` |
+| validateStatus | 当前校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前校验错误信息 | `Ref<string>` |
+| validate | 校验当前字段 | `() => Promise<boolean>` |
+| resetField | 重置当前字段值与校验状态 | `() => void` |
+| clearValidate | 清除当前字段校验状态 | `() => void` |
 
 ### FormRule 类型
 

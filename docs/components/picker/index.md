@@ -195,15 +195,21 @@ const columns = [
 
 | 事件名 | 说明 | 回调参数 |
 | --- | --- | --- |
-| onChange | 选中值变化时触发 | `value: string \| number \| (string\|number)[], index: number` |
-| onConfirm | 点击确认按钮时触发 | `value: string \| number \| (string\|number)[]` |
-| onCancel | 点击取消按钮或遮罩时触发 | - |
+| onChange | 选中值变化时触发 | `value: string \| number \| (string \| number)[], index: number` |
+| onConfirm | 点击确认按钮时触发 | `value: string \| number \| (string \| number)[]` |
+| onCancel | 点击取消按钮或遮罩时触发 | `-` |
 | onColumnChange | 列变化时触发（联动模式下切换列时） | `index: number` |
+| update:modelValue | `v-model` 绑定值更新 | `value: string \| number \| (string \| number)[]` |
 
 ### Expose
 
-| 方法 | 说明 | 参数 |
+| 属性 / 方法 | 说明 | 类型 |
 | --- | --- | --- |
-| open | 打开选择器 | - |
-| close | 关闭选择器 | - |
-| getValue | 获取当前选中值 | - |
+| open | 打开选择器 | `() => void` |
+| close | 关闭选择器 | `() => void` |
+| getValue | 获取当前选中值 | `() => string \| number \| (string \| number)[]` |
+| validateStatus | 当前表单校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前表单校验提示信息 | `Ref<string>` |
+| validate | 手动校验该字段 | `() => Promise<boolean>` |
+| resetField | 重置该字段值与校验状态 | `() => void` |
+| clearValidate | 清除该字段校验状态 | `() => void` |

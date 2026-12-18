@@ -23,17 +23,39 @@ iframeSrc: /pages/seeContactEdit/index
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 联系人信息（v-model） | `ContactEditInfo` | `{}` |
-| isShowSetDefault | 是否显示默认开关 | `boolean` | `true` |
+| modelValue | 联系人信息（`v-model`） | `ContactEditInfo` | `{}` |
+| isShowSetDefault | 是否显示设为默认联系人开关 | `boolean` | `true` |
 | isShowDelete | 是否显示删除按钮 | `boolean` | `false` |
-| isDisableSave | 是否禁用保存 | `boolean` | `false` |
+| saveButtonText | 保存按钮文案（留空使用 i18n 默认值） | `string` | `''` |
+| deleteButtonText | 删除按钮文案（留空使用 i18n 默认值） | `string` | `''` |
+| namePlaceholder | 姓名输入框占位文案 | `string` | `''` |
+| telPlaceholder | 电话输入框占位文案 | `string` | `''` |
+| defaultSwitchLabel | 默认联系人开关文案 | `string` | `''` |
+| isDisableSave | 是否禁用保存按钮 | `boolean` | `false` |
+| ariaLabel | 无障碍标签 | `string` | `''` |
+
+### ContactEditInfo 类型
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| id | 联系人 ID（编辑场景） | `string \| number` |
+| name | 联系人姓名 | `string` |
+| tel | 联系电话 | `string` |
+| isDefault | 是否默认联系人 | `boolean` |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 | --- | --- | --- |
-| onChange | 字段变化 | `ContactEditInfo` |
-| onSave | 保存成功 | `ContactEditInfo` |
-| onDelete | 点击删除 | `ContactEditInfo` |
-| onValidateError | 校验失败 | `string` |
+| update:modelValue | `v-model` 绑定值更新 | `ContactEditInfo` |
+| onChange | 字段变化时触发 | `ContactEditInfo` |
+| onSave | 校验通过并点击保存时触发 | `ContactEditInfo` |
+| onDelete | 点击删除按钮时触发 | `ContactEditInfo` |
+| onValidateError | 保存校验失败时触发 | `message: string` |
 
+### Expose
+
+| 方法名 | 说明 | 返回值 |
+| --- | --- | --- |
+| validate | 手动触发校验，通过返回 `null`，失败返回错误文案 | `string \| null` |
+| getValues | 获取当前联系人数据快照 | `ContactEditInfo` |
