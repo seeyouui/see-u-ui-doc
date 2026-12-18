@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> IndexList：卸载时清除导航节流与气泡提示定时器（see-u-ui #193）
+
+
 > > - <Badge type="tip" text="新增" /> 新增 LicensePlate 车牌号分格输入，支持新能源 8 位与当前格高亮（see-u-ui #190）
 
 > > - <Badge type="warning" text="修复" /> ImgCropper：关闭/卸载时取消入场定时器与 move raf，异步 open 在 show 关闭后中止，并补齐小程序测试（see-u-ui #192）
