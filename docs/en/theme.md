@@ -268,3 +268,212 @@ SeeYouUI defines a complete light/dark CSS custom property system in [`theme.scs
 | `--see-bg-dark-color` | `#14171d` | `#0a0c10` | Deep dark background |
 | `--see-surface-color` | `#fafbfc` | `#1f2328` | Interactive surface fill |
 | `--see-overlay-bg` | `rgba(0, 0, 0, 0.6)` | `rgba(0, 0, 0, 0.6)` | Overlay backdrop |
+
+## Component CSS Variable Appendix
+
+All variables below come from [`theme.scss`](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/theme.scss) `light-theme-vars` / `dark-theme-vars`, grouped by component domain. A dark-mode `—` means no dedicated dark override (inherits the light value or upstream `var(...)`).
+
+### Brand Color Completions (info extras)
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-info-dark` | `#6e737c` | `#7a808a` | Info dark |
+| `--see-info-disabled` | `#ebeef5` | `#2b2b2b` | Info disabled |
+| `--see-info-light` | `#f2f3f5` | `rgba(255, 255, 255, 0.08)` | Info light background |
+
+### Text & Background Aliases
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-text` | `#2e2f33` | `#ffffff` | Text color alias |
+| `--see-dark-text` | `#ffffff` | `#ffffff` | Dark / inverted text |
+| `--see-disabled-text` | `#f2f3f5` | `rgba(255, 255, 255, 0.4)` | Disabled text fill |
+| `--see-light-text` | `#aeb0b4` | `#8b9098` | Light / muted text |
+| `--see-text-color` | `var(--see-main-color)` | `var(--see-main-color)` | General text color |
+| `--see-text-color-disabled` | `var(--see-light-color)` | `var(--see-disabled-text)` | Disabled text color |
+| `--see-text-color-placeholder` | `var(--see-tips-color)` | `var(--see-tips-color)` | Placeholder text color |
+| `--see-sub-color` | `var(--see-content-color)` | `var(--see-content-color)` | Secondary text color |
+| `--see-disabled-color` | `var(--see-light-color)` | `var(--see-light-color)` | Disabled color |
+| `--see-bg-secondary` | `var(--see-surface-color)` | `var(--see-surface-color)` | Secondary background |
+| `--see-bg-color-secondary` | `var(--see-surface-color)` | `var(--see-surface-color)` | Secondary background color |
+| `--see-bg-disabled` | `var(--see-info-disabled)` | `var(--see-info-disabled)` | Disabled background |
+| `--see-fill-color-light` | `var(--see-info-light)` | `var(--see-info-light)` | Light fill |
+| `--see-fill-color-lighter` | `var(--see-border-four-color)` | `var(--see-border-four-color)` | Lighter fill |
+| `--see-mask-color` | `var(--see-overlay-bg)` | `var(--see-overlay-bg)` | Mask color alias |
+
+### Shadows & Elevation
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-shadow-small` | `0 1px 3px rgba(0, 0, 0, 0.1)` | `0 1px 3px rgba(0, 0, 0, 0.45)` | Small shadow |
+| `--see-shadow-medium` | `0 4px 12px rgba(0, 0, 0, 0.1)` | `0 4px 16px rgba(0, 0, 0, 0.5)` | Medium shadow |
+| `--see-shadow-large` | `0 8px 24px rgba(0, 0, 0, 0.12)` | `0 10px 28px rgba(0, 0, 0, 0.55)` | Large shadow |
+| `--see-card-shadow` | `0 2rpx 12rpx rgba(0, 0, 0, 0.06)` | `0 2rpx 14rpx rgba(0, 0, 0, 0.35)` | Card shadow |
+| `--see-card-shadow-hover` | `0 4rpx 20rpx rgba(0, 0, 0, 0.1)` | `0 6rpx 22rpx rgba(0, 0, 0, 0.45)` | Card hover shadow |
+| `--see-bottom-bar-shadow` | `0 -4rpx 16rpx rgba(0, 0, 0, 0.06)` | `0 -6rpx 20rpx rgba(0, 0, 0, 0.45)` | Bottom bar shadow |
+| `--see-fab-shadow` | `0 8rpx 24rpx rgba(0, 0, 0, 0.18)` | `0 10rpx 28rpx rgba(0, 0, 0, 0.55)` | FAB shadow |
+| `--see-floating-bubble-shadow` | `0 8rpx 28rpx rgba(0, 0, 0, 0.2)` | `0 10rpx 32rpx rgba(0, 0, 0, 0.55)` | Floating bubble shadow |
+| `--see-floating-panel-shadow` | `0 -4rpx 24rpx rgba(0, 0, 0, 0.08)` | `0 -6rpx 28rpx rgba(0, 0, 0, 0.45)` | Floating panel shadow |
+| `--see-select-dropdown-shadow` | `0 4rpx 16rpx rgba(0, 0, 0, 0.12)` | `0 6rpx 20rpx rgba(0, 0, 0, 0.5)` | Select dropdown shadow |
+| `--see-slider-thumb-shadow` | `0 4rpx 12rpx rgba(0, 0, 0, 0.12)` | `0 4rpx 14rpx rgba(0, 0, 0, 0.45)` | Slider thumb shadow |
+| `--see-slider-thumb-shadow-active` | `0 6rpx 24rpx rgba(0, 0, 0, 0.2)` | `0 8rpx 28rpx rgba(0, 0, 0, 0.55)` | Slider thumb active shadow |
+| `--see-switch-node-shadow` | `0 2rpx 4rpx rgba(0, 0, 0, 0.15)` | `0 2rpx 6rpx rgba(0, 0, 0, 0.45)` | Switch node shadow |
+| `--see-tour-card-shadow` | `0 8rpx 32rpx rgba(0, 0, 0, 0.18)` | `0 10rpx 36rpx rgba(0, 0, 0, 0.55)` | Tour card shadow |
+
+### Navbar
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-navbar-bg` | `var(--see-bg-color)` | — | Navbar background |
+| `--see-navbar-border-color` | `var(--see-border-four-color)` | — | Navbar border |
+| `--see-navbar-height` | `88rpx` | — | Navbar height |
+| `--see-navbar-mini-height` | `64rpx` | — | Mini navbar height |
+| `--see-navbar-title-color` | `var(--see-main-color)` | — | Navbar title color |
+
+### Tabbar
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-tabbar-bg` | `var(--see-bg-color)` | — | Tabbar background |
+| `--see-tabbar-height` | `100rpx` | — | Tabbar height |
+| `--see-tabbar-active-color` | `var(--see-primary)` | — | Tabbar active color |
+| `--see-tabbar-inactive-color` | `var(--see-tips-color)` | — | Tabbar inactive color |
+| `--see-tabbar-center-btn-bg` | `var(--see-primary)` | — | Center button background |
+| `--see-tabbar-center-btn-size` | `112rpx` | — | Center button size |
+| `--see-tabbar-center-btn-shadow` | `0 4rpx 16rpx rgba(60, 167, 255, 0.35)` | `0 4rpx 16rpx rgba(60, 167, 255, 0.25)` | Center button shadow |
+
+### Popup / Toast / Modal / Notify / Tooltip
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-popup-radius` | `32rpx` | `32rpx` | Popup radius |
+| `--see-popup-header-height` | `88rpx` | `88rpx` | Popup header height |
+| `--see-toast-bg` | `rgba(0, 0, 0, 0.75)` | `rgba(60, 60, 67, 0.9)` | Toast background |
+| `--see-toast-radius` | `12rpx` | `12rpx` | Toast radius |
+| `--see-modal-radius` | `16rpx` | `16rpx` | Modal radius |
+| `--see-notify-height` | `88rpx` | `88rpx` | Notify height |
+| `--see-tooltip-bg` | `rgba(0, 0, 0, 0.8)` | `rgba(60, 60, 67, 0.9)` | Tooltip background |
+
+### Tabs
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-tabs-bg` | `var(--see-bg-color)` | — | Tabs background |
+| `--see-tabs-height` | `88rpx` | — | Tabs height |
+| `--see-tabs-active-color` | `var(--see-primary)` | — | Tabs active color |
+| `--see-tabs-inactive-color` | `var(--see-tips-color)` | — | Tabs inactive color |
+| `--see-tabs-border-color` | `var(--see-border-four-color)` | — | Tabs border |
+| `--see-tabs-line-color` | `var(--see-primary)` | — | Tabs line color |
+| `--see-tabs-line-width` | `40rpx` | — | Tabs line width |
+| `--see-tabs-line-height` | `4rpx` | — | Tabs line height |
+
+### Dropdown
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-dropdown-active-color` | `var(--see-primary)` | — | Dropdown active color |
+| `--see-dropdown-border-color` | `var(--see-border-four-color)` | — | Dropdown border |
+| `--see-dropdown-menu-bg` | `var(--see-bg-color)` | — | Dropdown menu background |
+| `--see-dropdown-menu-height` | `88rpx` | — | Dropdown menu height |
+| `--see-dropdown-option-height` | `88rpx` | — | Dropdown option height |
+| `--see-dropdown-panel-bg` | `var(--see-bg-color)` | `var(--see-surface-color)` | Dropdown panel background |
+| `--see-dropdown-panel-max-height` | `560rpx` | — | Dropdown panel max height |
+
+### Subsection
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-subsection-bg` | `var(--see-border-four-color)` | — | Subsection background |
+| `--see-subsection-height` | `56rpx` | — | Subsection height |
+| `--see-subsection-active-bg` | `var(--see-primary)` | — | Subsection active background |
+| `--see-subsection-active-color` | `#ffffff` | `#ffffff` | Subsection active text |
+| `--see-subsection-inactive-color` | `var(--see-main-color)` | — | Subsection inactive text |
+
+### Pagination
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-pagination-height` | `80rpx` | — | Pagination height |
+| `--see-pagination-button-size` | `72rpx` | — | Pagination button size |
+| `--see-pagination-button-bg` | `var(--see-info)` | — | Pagination button background |
+| `--see-pagination-active-bg` | `var(--see-primary)` | — | Pagination active background |
+| `--see-pagination-active-color` | `#ffffff` | `#ffffff` | Pagination active text |
+| `--see-pagination-disabled-color` | `var(--see-light-color)` | — | Pagination disabled color |
+
+### Empty
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-empty-image-size` | `320rpx` | — | Empty image size |
+| `--see-empty-title-color` | `var(--see-main-color)` | — | Empty title color |
+| `--see-empty-description-color` | `var(--see-tips-color)` | — | Empty description color |
+| `--see-empty-action-bg` | `var(--see-primary)` | — | Empty action background |
+| `--see-empty-action-color` | `#ffffff` | — | Empty action text |
+
+### Skeleton
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-skeleton-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.06)` | Skeleton background |
+| `--see-skeleton-highlight` | `var(--see-border-four-color)` | `rgba(255, 255, 255, 0.12)` | Skeleton highlight |
+| `--see-skeleton-global-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.06)` | Global skeleton background |
+| `--see-skeleton-global-highlight` | `var(--see-border-four-color)` | `rgba(255, 255, 255, 0.12)` | Global skeleton highlight |
+
+### Steps
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-steps-active-color` | `var(--see-primary)` | — | Steps active color |
+| `--see-steps-finish-color` | `var(--see-success)` | — | Steps finish color |
+| `--see-steps-error-color` | `var(--see-error)` | — | Steps error color |
+| `--see-steps-wait-color` | `var(--see-tips-color)` | — | Steps wait color |
+| `--see-steps-line-color` | `var(--see-border-four-color)` | — | Steps line color |
+| `--see-steps-description-color` | `var(--see-tips-color)` | — | Steps description color |
+| `--see-steps-icon-size` | `44rpx` | — | Steps icon size |
+
+### Tree
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-tree-active-color` | `var(--see-primary)` | — | Tree active color |
+| `--see-tree-connector-color` | `var(--see-border-three-color)` | `var(--see-border-color)` | Tree connector color |
+| `--see-tree-hover-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.05)` | Tree hover background |
+| `--see-tree-indent` | `36rpx` | — | Tree indent |
+| `--see-tree-node-height` | `88rpx` | — | Tree node height |
+| `--see-tree-search-height` | `72rpx` | — | Tree search height |
+
+### Backtop / Swiper
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-backtop-bg` | `var(--see-bg-color)` | — | Backtop background |
+| `--see-backtop-icon-color` | `var(--see-primary)` | — | Backtop icon color |
+| `--see-backtop-shadow` | `var(--see-shadow-medium)` | `0 4rpx 12rpx rgba(0, 0, 0, 0.3)` | Backtop shadow |
+| `--see-backtop-size` | `80rpx` | — | Backtop size |
+| `--see-swiper-indicator-bg` | `rgba(0, 0, 0, 0.3)` | `rgba(0, 0, 0, 0.5)` | Swiper indicator background |
+| `--see-swiper-indicator-color` | `#ffffff` | `#ffffff` | Swiper indicator color |
+| `--see-swiper-title-bg` | `rgba(0, 0, 0, 0.5)` | `rgba(0, 0, 0, 0.7)` | Swiper title background |
+| `--see-swiper-title-color` | `#ffffff` | `#ffffff` | Swiper title color |
+
+### IndexList / CityLocate
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-index-list-header-bg` | `var(--see-border-four-color)` | — | Index list header background |
+| `--see-index-list-header-height` | `56rpx` | — | Index list header height |
+| `--see-index-list-item-height` | `88rpx` | — | Index list item height |
+| `--see-index-list-nav-color` | `var(--see-primary)` | — | Index nav color |
+| `--see-index-list-nav-font-size` | `22rpx` | — | Index nav font size |
+| `--see-index-list-nav-width` | `40rpx` | — | Index nav width |
+| `--see-index-list-search-height` | `72rpx` | `72rpx` | Index search height |
+| `--see-city-locate-history-height` | `72rpx` | — | City locate history height |
+| `--see-city-locate-hot-city-gap` | `16rpx` | — | Hot city gap |
+| `--see-city-locate-search-height` | `80rpx` | — | City search height |
+
+### Other Component Tokens
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-search-bg` | `var(--see-surface-color)` | `var(--see-surface-color)` | Search background |
+| `--see-loading-speed` | `0.8s` | `0.8s` | Loading animation speed |
+| `--see-highlight-mark-color` | `var(--see-primary, #3c9cff)` | `var(--see-primary, #3c9cff)` | Highlight mark color |

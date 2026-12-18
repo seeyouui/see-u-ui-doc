@@ -265,3 +265,212 @@ SeeYouUI 在 [`theme.scss`](https://github.com/seeyouui/see-u-ui/blob/main/uni_m
 | `--see-bg-dark-color` | `#14171d` | `#0a0c10` | 深色底背景 |
 | `--see-surface-color` | `#fafbfc` | `#1f2328` | 交互元素次级表面背景 |
 | `--see-overlay-bg` | `rgba(0, 0, 0, 0.6)` | `rgba(0, 0, 0, 0.6)` | 遮罩层背景色 |
+
+## 组件级 CSS 变量附录
+
+以下变量均来自 [`theme.scss`](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/theme.scss) 的 `light-theme-vars` / `dark-theme-vars`，按组件域分组。暗黑列中的 `—` 表示暗黑模式未单独覆写（继承浅色定义或上游 `var(...)`）。
+
+### 语义品牌色补全（info 扩展）
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-info-dark` | `#6e737c` | `#7a808a` | 信息色（深） |
+| `--see-info-disabled` | `#ebeef5` | `#2b2b2b` | 信息色（禁用） |
+| `--see-info-light` | `#f2f3f5` | `rgba(255, 255, 255, 0.08)` | 信息色（浅背景） |
+
+### 文本与背景别名
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-text` | `#2e2f33` | `#ffffff` | 文本色别名 |
+| `--see-dark-text` | `#ffffff` | `#ffffff` | 深色文本 / 反色文本 |
+| `--see-disabled-text` | `#f2f3f5` | `rgba(255, 255, 255, 0.4)` | 禁用文本底色 |
+| `--see-light-text` | `#aeb0b4` | `#8b9098` | 浅色文本 |
+| `--see-text-color` | `var(--see-main-color)` | `var(--see-main-color)` | 通用文本色 |
+| `--see-text-color-disabled` | `var(--see-light-color)` | `var(--see-disabled-text)` | 禁用文本色 |
+| `--see-text-color-placeholder` | `var(--see-tips-color)` | `var(--see-tips-color)` | 占位文本色 |
+| `--see-sub-color` | `var(--see-content-color)` | `var(--see-content-color)` | 次级文本色 |
+| `--see-disabled-color` | `var(--see-light-color)` | `var(--see-light-color)` | 禁用色 |
+| `--see-bg-secondary` | `var(--see-surface-color)` | `var(--see-surface-color)` | 次级背景 |
+| `--see-bg-color-secondary` | `var(--see-surface-color)` | `var(--see-surface-color)` | 次级背景色 |
+| `--see-bg-disabled` | `var(--see-info-disabled)` | `var(--see-info-disabled)` | 禁用背景 |
+| `--see-fill-color-light` | `var(--see-info-light)` | `var(--see-info-light)` | 浅填充色 |
+| `--see-fill-color-lighter` | `var(--see-border-four-color)` | `var(--see-border-four-color)` | 更浅填充色 |
+| `--see-mask-color` | `var(--see-overlay-bg)` | `var(--see-overlay-bg)` | 遮罩色（别名） |
+
+### 阴影与海拔
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-shadow-small` | `0 1px 3px rgba(0, 0, 0, 0.1)` | `0 1px 3px rgba(0, 0, 0, 0.45)` | 小阴影 |
+| `--see-shadow-medium` | `0 4px 12px rgba(0, 0, 0, 0.1)` | `0 4px 16px rgba(0, 0, 0, 0.5)` | 中阴影 |
+| `--see-shadow-large` | `0 8px 24px rgba(0, 0, 0, 0.12)` | `0 10px 28px rgba(0, 0, 0, 0.55)` | 大阴影 |
+| `--see-card-shadow` | `0 2rpx 12rpx rgba(0, 0, 0, 0.06)` | `0 2rpx 14rpx rgba(0, 0, 0, 0.35)` | 卡片阴影 |
+| `--see-card-shadow-hover` | `0 4rpx 20rpx rgba(0, 0, 0, 0.1)` | `0 6rpx 22rpx rgba(0, 0, 0, 0.45)` | 卡片悬停阴影 |
+| `--see-bottom-bar-shadow` | `0 -4rpx 16rpx rgba(0, 0, 0, 0.06)` | `0 -6rpx 20rpx rgba(0, 0, 0, 0.45)` | 底栏阴影 |
+| `--see-fab-shadow` | `0 8rpx 24rpx rgba(0, 0, 0, 0.18)` | `0 10rpx 28rpx rgba(0, 0, 0, 0.55)` | 悬浮按钮阴影 |
+| `--see-floating-bubble-shadow` | `0 8rpx 28rpx rgba(0, 0, 0, 0.2)` | `0 10rpx 32rpx rgba(0, 0, 0, 0.55)` | 悬浮气泡阴影 |
+| `--see-floating-panel-shadow` | `0 -4rpx 24rpx rgba(0, 0, 0, 0.08)` | `0 -6rpx 28rpx rgba(0, 0, 0, 0.45)` | 悬浮面板阴影 |
+| `--see-select-dropdown-shadow` | `0 4rpx 16rpx rgba(0, 0, 0, 0.12)` | `0 6rpx 20rpx rgba(0, 0, 0, 0.5)` | 下拉选择阴影 |
+| `--see-slider-thumb-shadow` | `0 4rpx 12rpx rgba(0, 0, 0, 0.12)` | `0 4rpx 14rpx rgba(0, 0, 0, 0.45)` | 滑块拇指阴影 |
+| `--see-slider-thumb-shadow-active` | `0 6rpx 24rpx rgba(0, 0, 0, 0.2)` | `0 8rpx 28rpx rgba(0, 0, 0, 0.55)` | 滑块拇指激活阴影 |
+| `--see-switch-node-shadow` | `0 2rpx 4rpx rgba(0, 0, 0, 0.15)` | `0 2rpx 6rpx rgba(0, 0, 0, 0.45)` | 开关节点阴影 |
+| `--see-tour-card-shadow` | `0 8rpx 32rpx rgba(0, 0, 0, 0.18)` | `0 10rpx 36rpx rgba(0, 0, 0, 0.55)` | 漫游引导卡片阴影 |
+
+### Navbar 导航栏
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-navbar-bg` | `var(--see-bg-color)` | — | 导航栏背景 |
+| `--see-navbar-border-color` | `var(--see-border-four-color)` | — | 导航栏边框 |
+| `--see-navbar-height` | `88rpx` | — | 导航栏高度 |
+| `--see-navbar-mini-height` | `64rpx` | — | 迷你导航栏高度 |
+| `--see-navbar-title-color` | `var(--see-main-color)` | — | 导航栏标题色 |
+
+### Tabbar 标签栏
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-tabbar-bg` | `var(--see-bg-color)` | — | 标签栏背景 |
+| `--see-tabbar-height` | `100rpx` | — | 标签栏高度 |
+| `--see-tabbar-active-color` | `var(--see-primary)` | — | 标签栏选中色 |
+| `--see-tabbar-inactive-color` | `var(--see-tips-color)` | — | 标签栏未选中色 |
+| `--see-tabbar-center-btn-bg` | `var(--see-primary)` | — | 中间按钮背景 |
+| `--see-tabbar-center-btn-size` | `112rpx` | — | 中间按钮尺寸 |
+| `--see-tabbar-center-btn-shadow` | `0 4rpx 16rpx rgba(60, 167, 255, 0.35)` | `0 4rpx 16rpx rgba(60, 167, 255, 0.25)` | 中间按钮阴影 |
+
+### Popup / Toast / Modal / Notify / Tooltip
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-popup-radius` | `32rpx` | `32rpx` | 弹出层圆角 |
+| `--see-popup-header-height` | `88rpx` | `88rpx` | 弹出层标题高度 |
+| `--see-toast-bg` | `rgba(0, 0, 0, 0.75)` | `rgba(60, 60, 67, 0.9)` | 轻提示背景 |
+| `--see-toast-radius` | `12rpx` | `12rpx` | 轻提示圆角 |
+| `--see-modal-radius` | `16rpx` | `16rpx` | 模态框圆角 |
+| `--see-notify-height` | `88rpx` | `88rpx` | 通知栏高度 |
+| `--see-tooltip-bg` | `rgba(0, 0, 0, 0.8)` | `rgba(60, 60, 67, 0.9)` | 文字提示背景 |
+
+### Tabs 标签页
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-tabs-bg` | `var(--see-bg-color)` | — | 标签页背景 |
+| `--see-tabs-height` | `88rpx` | — | 标签页高度 |
+| `--see-tabs-active-color` | `var(--see-primary)` | — | 标签页选中色 |
+| `--see-tabs-inactive-color` | `var(--see-tips-color)` | — | 标签页未选中色 |
+| `--see-tabs-border-color` | `var(--see-border-four-color)` | — | 标签页边框 |
+| `--see-tabs-line-color` | `var(--see-primary)` | — | 标签页指示条颜色 |
+| `--see-tabs-line-width` | `40rpx` | — | 标签页指示条宽度 |
+| `--see-tabs-line-height` | `4rpx` | — | 标签页指示条高度 |
+
+### Dropdown 下拉菜单
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-dropdown-active-color` | `var(--see-primary)` | — | 下拉菜单选中色 |
+| `--see-dropdown-border-color` | `var(--see-border-four-color)` | — | 下拉菜单边框 |
+| `--see-dropdown-menu-bg` | `var(--see-bg-color)` | — | 下拉菜单栏背景 |
+| `--see-dropdown-menu-height` | `88rpx` | — | 下拉菜单栏高度 |
+| `--see-dropdown-option-height` | `88rpx` | — | 下拉选项高度 |
+| `--see-dropdown-panel-bg` | `var(--see-bg-color)` | `var(--see-surface-color)` | 下拉面板背景 |
+| `--see-dropdown-panel-max-height` | `560rpx` | — | 下拉面板最大高度 |
+
+### Subsection 分段器
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-subsection-bg` | `var(--see-border-four-color)` | — | 分段器背景 |
+| `--see-subsection-height` | `56rpx` | — | 分段器高度 |
+| `--see-subsection-active-bg` | `var(--see-primary)` | — | 分段器选中背景 |
+| `--see-subsection-active-color` | `#ffffff` | `#ffffff` | 分段器选中文字 |
+| `--see-subsection-inactive-color` | `var(--see-main-color)` | — | 分段器未选中文字 |
+
+### Pagination 分页
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-pagination-height` | `80rpx` | — | 分页高度 |
+| `--see-pagination-button-size` | `72rpx` | — | 分页按钮尺寸 |
+| `--see-pagination-button-bg` | `var(--see-info)` | — | 分页按钮背景 |
+| `--see-pagination-active-bg` | `var(--see-primary)` | — | 分页选中背景 |
+| `--see-pagination-active-color` | `#ffffff` | `#ffffff` | 分页选中文字 |
+| `--see-pagination-disabled-color` | `var(--see-light-color)` | — | 分页禁用色 |
+
+### Empty 空状态
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-empty-image-size` | `320rpx` | — | 空状态图片尺寸 |
+| `--see-empty-title-color` | `var(--see-main-color)` | — | 空状态标题色 |
+| `--see-empty-description-color` | `var(--see-tips-color)` | — | 空状态描述色 |
+| `--see-empty-action-bg` | `var(--see-primary)` | — | 空状态操作按钮背景 |
+| `--see-empty-action-color` | `#ffffff` | — | 空状态操作按钮文字 |
+
+### Skeleton 骨架屏
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-skeleton-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.06)` | 骨架屏背景 |
+| `--see-skeleton-highlight` | `var(--see-border-four-color)` | `rgba(255, 255, 255, 0.12)` | 骨架屏高光 |
+| `--see-skeleton-global-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.06)` | 全局骨架屏背景 |
+| `--see-skeleton-global-highlight` | `var(--see-border-four-color)` | `rgba(255, 255, 255, 0.12)` | 全局骨架屏高光 |
+
+### Steps 步骤条
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-steps-active-color` | `var(--see-primary)` | — | 步骤条进行中色 |
+| `--see-steps-finish-color` | `var(--see-success)` | — | 步骤条已完成色 |
+| `--see-steps-error-color` | `var(--see-error)` | — | 步骤条错误色 |
+| `--see-steps-wait-color` | `var(--see-tips-color)` | — | 步骤条等待色 |
+| `--see-steps-line-color` | `var(--see-border-four-color)` | — | 步骤条连线色 |
+| `--see-steps-description-color` | `var(--see-tips-color)` | — | 步骤条描述色 |
+| `--see-steps-icon-size` | `44rpx` | — | 步骤条图标尺寸 |
+
+### Tree 树形控件
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-tree-active-color` | `var(--see-primary)` | — | 树选中色 |
+| `--see-tree-connector-color` | `var(--see-border-three-color)` | `var(--see-border-color)` | 树连接线色 |
+| `--see-tree-hover-bg` | `var(--see-info-light)` | `rgba(255, 255, 255, 0.05)` | 树悬停背景 |
+| `--see-tree-indent` | `36rpx` | — | 树缩进 |
+| `--see-tree-node-height` | `88rpx` | — | 树节点高度 |
+| `--see-tree-search-height` | `72rpx` | — | 树搜索高度 |
+
+### Backtop / Swiper
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-backtop-bg` | `var(--see-bg-color)` | — | 回到顶部背景 |
+| `--see-backtop-icon-color` | `var(--see-primary)` | — | 回到顶部图标色 |
+| `--see-backtop-shadow` | `var(--see-shadow-medium)` | `0 4rpx 12rpx rgba(0, 0, 0, 0.3)` | 回到顶部阴影 |
+| `--see-backtop-size` | `80rpx` | — | 回到顶部尺寸 |
+| `--see-swiper-indicator-bg` | `rgba(0, 0, 0, 0.3)` | `rgba(0, 0, 0, 0.5)` | 轮播指示器背景 |
+| `--see-swiper-indicator-color` | `#ffffff` | `#ffffff` | 轮播指示器色 |
+| `--see-swiper-title-bg` | `rgba(0, 0, 0, 0.5)` | `rgba(0, 0, 0, 0.7)` | 轮播标题背景 |
+| `--see-swiper-title-color` | `#ffffff` | `#ffffff` | 轮播标题色 |
+
+### IndexList / CityLocate
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-index-list-header-bg` | `var(--see-border-four-color)` | — | 索引列表头背景 |
+| `--see-index-list-header-height` | `56rpx` | — | 索引列表头高度 |
+| `--see-index-list-item-height` | `88rpx` | — | 索引列表项高度 |
+| `--see-index-list-nav-color` | `var(--see-primary)` | — | 索引导航色 |
+| `--see-index-list-nav-font-size` | `22rpx` | — | 索引导航字号 |
+| `--see-index-list-nav-width` | `40rpx` | — | 索引导航宽度 |
+| `--see-index-list-search-height` | `72rpx` | `72rpx` | 索引搜索高度 |
+| `--see-city-locate-history-height` | `72rpx` | — | 城市定位历史高度 |
+| `--see-city-locate-hot-city-gap` | `16rpx` | — | 热门城市间距 |
+| `--see-city-locate-search-height` | `80rpx` | — | 城市搜索高度 |
+
+### 其他组件 Token
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-search-bg` | `var(--see-surface-color)` | `var(--see-surface-color)` | 搜索框背景 |
+| `--see-loading-speed` | `0.8s` | `0.8s` | 加载动画速度 |
+| `--see-highlight-mark-color` | `var(--see-primary, #3c9cff)` | `var(--see-primary, #3c9cff)` | 高亮标记色 |
