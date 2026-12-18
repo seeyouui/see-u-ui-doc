@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Logistics 订单物流状态卡片，支持状态、最新轨迹、承运商与复制运单号（see-u-ui #186）
+
 > > - <Badge type="warning" text="修复" /> RollingText：卸载或重新开始时清除开始与结束定时器，并保护结束回调（see-u-ui #185）
 
 > > - <Badge type="tip" text="新增" /> 新增 Invoice 订单发票信息卡片，支持个人/企业抬头、税号、默认标记与缺税号提示（see-u-ui #184）
