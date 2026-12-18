@@ -50,9 +50,9 @@ Copy text to the clipboard on tap. Supports custom trigger content and success t
 ## Imperative API
 
 ```ts
-import { copy } from 'see-u-ui'
+import { seeCopy } from 'see-u-ui'
 
-await copy('Text to copy')
+const success = await seeCopy.copy('Text to copy')
 ```
 
 ## API
@@ -63,7 +63,7 @@ await copy('Text to copy')
 |--------|------|------|--------|
 | text | Text to copy | `String` | `''` |
 | isShowToast | Show success toast | `Boolean` | `true` |
-| toastMessage | Success toast text | `String` | `'Copied'` / locale |
+| toastMessage | Success toast text. Empty uses locale key copy.success (复制成功 in zh-CN, Copied successfully in en) | `String` | `''` |
 | toastDuration | Toast duration (ms) | `Number` | `1500` |
 | isDisabled | Disable copy | `Boolean` | `false` |
 | isHighlight | Highlight on tap | `Boolean` | `false` |
@@ -85,14 +85,15 @@ await copy('Text to copy')
 ### Imperative
 
 ```ts
-import { copy } from 'see-u-ui'
+import { seeCopy } from 'see-u-ui'
 
 /**
  * Copy text to clipboard
  * @param text Text to copy
- * @returns Promise<void>
+ * @param options Optional: showToast, toastMessage
+ * @returns Promise<boolean> whether the copy succeeded
  */
-await copy('Text to copy')
+const success = await seeCopy.copy('Text to copy')
 ```
 
 ### Platform Notes
@@ -103,4 +104,6 @@ await copy('Text to copy')
 | isShowToast | Yes | Yes | Yes |
 | toastMessage | Yes | Yes | Yes |
 | isHighlight | Yes | Yes | Yes |
-| copy() imperative | Yes | Yes | Yes |
+| seeCopy.copy() imperative | Yes | Yes | Yes |
+
+On H5, copy prefers navigator.clipboard.writeText() in a secure context, then falls back to document.execCommand('copy'). Outside H5 (mini programs and App), it uses uni.setClipboardData.
