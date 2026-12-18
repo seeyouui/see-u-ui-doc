@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> IndexList: clear nav throttle and bubble timers on unmount (see-u-ui #193)
+
+
 > > - <Badge type="tip" text="Added" /> Add LicensePlate license plate cell input with new-energy 8-char mode and active cell highlight (see-u-ui #190)
 
 > > - <Badge type="warning" text="Fixed" /> ImgCropper: cancel enter timer and move raf on close/unmount, abort async open after show flips false, add MP-WEIXIN tests (see-u-ui #192)
