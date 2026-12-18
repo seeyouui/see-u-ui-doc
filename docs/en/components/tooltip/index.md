@@ -94,6 +94,8 @@ iframeSrc: /pages/seeTooltip/index
 
 ## Custom Content
 
+- Use the `content` slot to customize the tip content.
+
 ```html:line-numbers {}
 <see-tooltip>
   <see-button title="Custom" />
@@ -107,7 +109,8 @@ iframeSrc: /pages/seeTooltip/index
 
 ## Delay
 
-- `delay` / `hideDelay` in ms.
+- Use `delay` to set the delay before the tip is shown.
+- Use `hideDelay` to set the delay before the tip is hidden.
 
 ```html:line-numbers {}
 <see-tooltip content="Show after 500ms" :delay="500">
@@ -121,6 +124,8 @@ iframeSrc: /pages/seeTooltip/index
 
 ## Disabled
 
+- Set `isDisabled` to `true` to disable the tip. A disabled tooltip does not open.
+
 ```html:line-numbers {}
 <see-tooltip content="Disabled" is-disabled>
   <see-button title="Disabled" />
@@ -128,6 +133,8 @@ iframeSrc: /pages/seeTooltip/index
 ```
 
 ## Hide Arrow
+
+- Set `isShowArrow` to `false` to hide the arrow.
 
 ```html:line-numbers {}
 <see-tooltip content="No arrow" :is-show-arrow="false">

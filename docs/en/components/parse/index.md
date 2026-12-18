@@ -55,6 +55,8 @@ const onImgTap = (src, urls) => console.log('img', src, urls)
 
 Use `tagStyle` to inject inline styles for specific tags. They merge with any existing `style` attribute.
 
+- Useful when you want to restyle rich text without changing the source HTML.
+
 ```vue
 <see-parse
   :content="html"
