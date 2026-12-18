@@ -17,7 +17,7 @@ Giving AI a component doc traditionally has two approaches, each with a drawback
 
 | Approach | Problem |
 | --- | --- |
-| Stuff the whole doc into context | A 92KB full API fills the context window - expensive and inefficient |
+| Stuff the whole doc into context | A 211KB full API fills the context window - expensive and inefficient |
 | Let AI guess | Easy to get prop names, types, event names wrong |
 
 [MCP](https://modelcontextprotocol.io/) (Model Context Protocol) resolves this: AI queries a single component on demand and gets only that component's API - precise supply, no wasted context.
@@ -63,7 +63,7 @@ Or manually write to project-level `.mcp.json` / user-level `~/.claude.json`, sa
 
 ### Any MCP-capable Client
 
-Transport: **stdio**, start command `npx -y see-u-ui-mcp`. On start it prints `[see-u-ui-mcp] ready · v1.3.2 · 84 components` to stderr; stdout carries JSON-RPC only.
+Transport: **stdio**, start command `npx -y see-u-ui-mcp`. On start it prints `[see-u-ui-mcp] ready · v1.3.3 · 149 components` to stderr; stdout carries JSON-RPC only.
 
 ## Real Example
 
@@ -90,7 +90,7 @@ When a component is not found, the tool returns nearby suggestions, e.g. queryin
 ## Data & Version
 
 - **Source**: library SSOT `registry.json`, synced into the MCP package `data/` at build time, read from local copy at runtime - no cross-package dependency
-- **Coverage**: 84 components
+- **Coverage**: 149 components
 - **Transport**: stdio (JSON-RPC)
 - **Node**: >= 18
 - **Dependencies**: only `@modelcontextprotocol/sdk` + `zod`

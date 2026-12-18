@@ -21,10 +21,10 @@ SeeYouUI ships this capability built-in - the npm package registers it via `"web
 
 `web-types.json` is auto-generated from the SSOT `registry.json`, covering:
 
-- **84 component tags** (`<see-button>` etc.)
-- **959 props** (with type, default, required)
-- **149 events**
-- **124 slots**
+- **149 component tags** (`<see-button>` etc.)
+- **1696 props** (with type, default, required)
+- **152 events**
+- **216 slots**
 
 ## How to Use
 
