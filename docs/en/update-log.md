@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add AmountInput with decimal NumberKeyboard, currency symbol, decimal places, and min/max (see-u-ui #177)
+
 > > - <Badge type="warning" text="Fixed" /> Keyboard: allow open/close to interrupt animation timers, split long-press delete delay/interval handles, add dialog a11y and MP-WEIXIN tests (see-u-ui #178)
 
 > > - <Badge type="warning" text="Fixed" /> Curtain: cancel enter timer on close/unmount to prevent show-class bounce, add MP-WEIXIN tests (see-u-ui #176)
