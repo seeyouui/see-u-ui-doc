@@ -53,3 +53,20 @@ uni.scss 具有如下一些特点：
 > 综上所述，我们可以得知，`uni.scss`主要是利用`scss`的特性，定义一些全局变量，供各个写了`lang=scss`的 style 标签引用，但是这引出了一个问题：
 >
 > > uni.scss 中所写的一切内容，都会注入到每个声明了 scss 的文件中，这意味着，如果您的 uni.scss 如果有几百行，大小 10k 左右，那么这个 10k 都会被注入所有的 其他 scss 文件(页面)中，如果您的应用有 50 个页面，那么有可能因此导致整体的包体积多了 50 \* 10 = 500k 的大小，这可能会导致小程序包太大而无法预览和发布， 所以，我们建议您只将 scss 变量相关的内容放到 uni.scss 中。
+
+## 小程序样式隔离与自定义样式
+
+微信小程序自定义组件默认开启样式隔离，父页面直接写子组件内部类名通常不会生效：
+
+- **优先使用组件提供的 Props 与 CSS 变量**：通过主题变量（如 `--see-primary`）或 `customStyle` / `inputStyle` 等属性覆写样式，跨 H5、App 与小程序表现一致。
+- **需要深度覆写时**：在小程序页面或组件 `options` 中配置 `styleIsolation: 'shared'`，再结合 `:deep()` 选择器修改内部样式。
+- **小程序动态主题**：由于小程序无法在全局 `<html>` 上注入内联变量，使用 `useTheme` / `useThemeColor` 时务必用 `<see-config>` 包裹每个页面根节点（详见 [主题定制](/theme) 与 [useThemeColor](/api/theme/useThemeColor)）。
+
+## H5 与小程序跨端差异速查
+
+| 场景 | H5 表现 | 微信小程序 / App 表现 | 建议做法 |
+| --- | --- | --- | --- |
+| 拨号与分享 | 浏览器限制直接拨号；支持 Web Share API | 调用 `uni.makePhoneCall` / `uni.share` | 监听点击事件按平台分支处理 |
+| 软键盘事件 | 无原生键盘高度回调 | 支持 `onKeyboardHeightChange` | 底部吸底操作栏结合键盘高度动态适配 |
+| 长列表渲染 | DOM 节点过多易掉帧 | `setData` 传输体积大易卡顿 | 对 `Select` / `IndexList` / `Tree` 等大数据场景开启 `isVirtual` 虚拟列表 |
+| 尺寸单位 | 支持 `px` / `rpx` / `rem` | 推荐统一使用 `rpx` 或数字（默认 `px`） | 避免混用不同基准单位导致跨端缩放偏差 |

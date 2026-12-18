@@ -88,3 +88,11 @@ Open Sku from ProductCard; write back price/thumb/desc.
 |------|------|
 | on-click | Card clicked |
 | on-click-thumb | Thumb clicked |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| thumb / title / desc / tags / price / num | Customize each corresponding card region |
+| footer | Custom footer action bar inside the content area |
+| bottom | Custom full-width bottom extension below the card body |

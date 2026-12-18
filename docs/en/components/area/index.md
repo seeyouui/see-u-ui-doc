@@ -28,18 +28,32 @@ iframeSrc: /pages/seeArea/index
 ### Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
-| v-model:show | Visible | `boolean` | `false` |
-| v-model | Selected codes | `(string \| number)[]` | `[]` |
-| area-list | Vant area list | `AreaList` | — |
-| options | Tree options | `AreaOption[]` | `[]` |
-| columns-num | Columns | `2 \| 3` | `3` |
-| title | Title | `string` | `请选择地区` |
+|------|-------------|------|---------|
+| v-model:show | Whether visible | `boolean` | `false` |
+| v-model / model-value | Selected region code path | `(string \| number)[]` | `[]` |
+| area-list | Vant-style flat area dataset | `AreaList` | `-` |
+| options | Tree-structured region options | `AreaOption[]` | `[]` |
+| columns-num | Number of columns (2 or 3) | `2 \| 3` | `3` |
+| title | Toolbar title | `string` | `'请选择地区'` |
+| confirm-text | Confirm button text | `string` | `'确认'` |
+| cancel-text | Cancel button text | `string` | `'取消'` |
+| visible-item-count | Number of visible rows per column | `number` | `5` |
+| is-round | Rounded popup top corners | `boolean` | `true` |
+| is-safe-area | Adapt bottom safe area | `boolean` | `true` |
+| z-index | z-index stacking level | `number` | `1001` |
 
 ### Events
 
 | Event | Description |
-|------|------|
-| on-confirm | Confirm with `AreaResult` |
-| on-cancel | Cancel |
-| on-change | Column change |
+|-------|-------------|
+| on-confirm | Triggered on confirm with `AreaResult` |
+| on-cancel | Triggered on cancel |
+| on-change | Triggered when any column selection changes |
+
+### AreaResult
+
+| Field | Description |
+|-------|-------------|
+| codes | Selected region code path |
+| texts | Selected region label path |
+| address | Space-joined full region string |

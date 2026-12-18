@@ -28,21 +28,41 @@ iframeSrc: /pages/seeAddressList/index
 ### Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
-| v-model | Selected address id | `string \| number` | `''` |
+|------|-------------|------|---------|
+| v-model / model-value | Selected address ID | `string \| number` | `''` |
 | list | Address list | `AddressListItem[]` | `[]` |
-| disabled-list | Out-of-range list | `AddressListItem[]` | `[]` |
-| disabled-text | Disabled section title | `string` | `以下地址超出配送范围` |
-| default-tag-text | Default tag | `string` | `默认` |
-| add-button-text | Add button text | `string` | `新增地址` |
-| is-show-add-button | Show add button | `boolean` | `true` |
-| is-switchable | Allow switching | `boolean` | `true` |
+| disabled-list | Out-of-delivery-range address list | `AddressListItem[]` | `[]` |
+| disabled-text | Disabled section title | `string` | `'以下地址超出配送范围'` |
+| default-tag-text | Default address tag label | `string` | `'默认'` |
+| add-button-text | Add button label | `string` | `'新增地址'` |
+| is-show-add-button | Whether to show the add button | `boolean` | `true` |
+| is-switchable | Whether items can be switched/selected | `boolean` | `true` |
+| checked-color | Checked radio accent color | `string` | `''` |
+| aria-label | Accessibility label | `string` | `''` |
+
+### AddressListItem
+
+| Field | Description | Type |
+|-------|-------------|------|
+| id | Unique identifier | `string \| number` |
+| name | Recipient name | `string` |
+| tel | Phone number | `string` |
+| address | Full address text | `string` |
+| isDefault | Whether default address | `boolean` |
+| isDisabled | Whether disabled | `boolean` |
 
 ### Events
 
 | Event | Description |
-|------|------|
-| on-select | Selection change |
-| on-add | Add click |
-| on-edit | Edit click |
-| on-click-item | Item click |
+|-------|-------------|
+| on-select | Triggered when selected address changes |
+| on-add | Triggered when add button is clicked |
+| on-edit | Triggered when edit icon is clicked |
+| on-click-item | Triggered when an address row is clicked |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| empty | Custom empty state content |
+| edit-icon | Custom edit action icon |

@@ -50,37 +50,64 @@ iframeSrc: /pages/seeSku/index
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | show / v-model:show | Visible | `boolean` | `false` |
-| goods | Goods info | `SeeSkuGoods` | `{}` |
-| sku-tree | Spec tree | `SeeSkuTreeItem[]` | `[]` |
-| sku-list | SKU rows | `SeeSkuListItem[]` | `[]` |
-| model-value / v-model | Selected value ids | `Array<string \| number \| null>` | `[]` |
-| num / v-model:num | Quantity | `number` | `1` |
-| start-sale-num | Min quantity | `number` | `1` |
-| quota | Purchase limit (0 = unlimited aside from stock) | `number` | `0` |
-| currency | Currency | `string` | `'¥'` |
-| add-cart-text | Add-to-cart label | `string` | `'加入购物车'` |
-| buy-text | Buy label | `string` | `'立即购买'` |
-| is-show-add-cart | Show add-to-cart | `boolean` | `true` |
-| is-show-buy | Show buy | `boolean` | `true` |
-| is-hide-soldout | Hide zero-stock values | `boolean` | `false` |
-| is-round | Round popup | `boolean` | `true` |
-| is-safe-area | Safe area | `boolean` | `true` |
-| z-index | z-index | `number` | `1000` |
-| duration | Animation ms | `number` | `300` |
-| aria-label | A11y label | `string` | `'商品规格'` |
+| goods | Goods summary info | `SeeSkuGoods` | `{}` |
+| sku-tree | Specification tree | `SeeSkuTreeItem[]` | `[]` |
+| sku-list | SKU variant rows | `SeeSkuListItem[]` | `[]` |
+| model-value / v-model | Selected value IDs (ordered by `sku-tree`) | `Array<string \| number \| null>` | `[]` |
+| num / v-model:num | Purchase quantity | `number` | `1` |
+| start-sale-num | Minimum purchase quantity | `number` | `1` |
+| quota | Purchase limit (`0` = unlimited aside from stock) | `number` | `0` |
+| currency | Currency symbol | `string` | `'¥'` |
+| add-cart-text | Add-to-cart button label | `string` | `'加入购物车'` |
+| buy-text | Buy-now button label | `string` | `'立即购买'` |
+| is-show-add-cart | Whether to show add-to-cart button | `boolean` | `true` |
+| is-show-buy | Whether to show buy-now button | `boolean` | `true` |
+| is-hide-soldout | Hide spec values with zero stock | `boolean` | `false` |
+| is-round | Rounded popup top corners | `boolean` | `true` |
+| is-safe-area | Adapt bottom safe area | `boolean` | `true` |
+| z-index | z-index stacking level | `number` | `1000` |
+| duration | Transition duration (ms) | `number` | `300` |
+| aria-label | Accessibility label | `string` | `'商品规格'` |
+
+### SeeSkuGoods
+
+| Field | Description | Type |
+|-------|-------------|------|
+| title | Product title | `string` |
+| picture | Default preview image URL | `string` |
+| price | Default price | `number` |
+| originPrice | Original strikethrough price | `number` |
+
+### SeeSkuTreeItem / SeeSkuTreeValue
+
+| Field | Description |
+|-------|-------------|
+| name / key | Spec group name; `key` matches `skuList[].specs` |
+| values[].id / name / imgUrl | Spec option ID, display name, and optional thumbnail |
+| values[].isDisabled | Force-disable this option |
+
+### SeeSkuListItem
+
+| Field | Description |
+|-------|-------------|
+| id | Unique SKU ID |
+| price / stock | Variant selling price and stock count |
+| specs | Ordered ID array matching `skuTree`, or `key -> id` record |
+| originPrice / picture | Optional variant-specific original price and image |
 
 ### Events
 
-| Event | Description | Args |
-|------|-------------|------|
-| on-select | Spec changed | `SeeSkuSelectedDetail` |
-| on-add-cart | Add to cart | `SeeSkuSelectedDetail` |
-| on-buy | Buy now | `SeeSkuSelectedDetail` |
-| on-open / on-close | Open / close | - |
-| on-overlimit | Quantity overlimit | `'min' \| 'max'` |
+| Event | Description | Callback Parameters |
+|-------|-------------|---------------------|
+| on-select | Triggered when selected specs change | `SeeSkuSelectedDetail` |
+| on-add-cart | Triggered when add-to-cart is clicked | `SeeSkuSelectedDetail` |
+| on-buy | Triggered when buy-now is clicked | `SeeSkuSelectedDetail` |
+| on-open / on-close | Triggered when popup opens / closes | `-` |
+| on-overlimit | Triggered when quantity exceeds min/max | `'min' \| 'max'` |
+| update:show / update:modelValue / update:num | Two-way binding updates | `-` |
 
 ### Slots
 
-| Name | Description | Scope |
-|------|-------------|-------|
-| default | Extra content | `{ selected, sku, num }` |
+| Slot | Description | Scoped Props |
+|------|-------------|--------------|
+| default | Extra content inside the specification area | `{ selected, sku, num }` |
