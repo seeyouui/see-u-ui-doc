@@ -121,33 +121,53 @@ iframeSrc: /pages/seeImage/index
 
 ### Props
 
-| Parameter      | Description                                    | Type            | Default         | Options                                                                                                                 | Platform Diff |
-| -------------- | ---------------------------------------------- | --------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- |
-| src            | Image resource URL                             | String          | `''`            | -                                                                                                                       | -             |
-| width          | Image width                                    | String / Number | `'100%'`        | Any CSS unit                                                                                                            | -             |
-| height         | Image height                                   | String / Number | `'auto'`        | Any CSS unit                                                                                                            | -             |
-| mode           | Image cropping/scaling mode                    | String          | `'scaleToFill'` | Refer to [uni-app image mode](https://www.google.com/search?q=https://uniapp.dcloud.net.cn/component/image.html%23mode) | -             |
-| radius         | Border radius size (px)                        | Number          | `0`             | -                                                                                                                       | -             |
-| showMask       | Whether to show the mask layer                 | Boolean         | `false`         | `true`, `false`                                                                                                         | -             |
-| maskColor      | Mask layer color                               | String          | `'#000'`        | Any CSS color                                                                                                           | -             |
-| maskOpacity    | Mask layer opacity                             | Number          | `0.5`           | 0 ~ 1                                                                                                                   | -             |
-| lazyLoad       | Whether to enable lazy loading                 | Boolean         | `false`         | `true`, `false`                                                                                                         | -             |
-| loadingText    | Text displayed during loading                  | String          | `''`            | -                                                                                                                       | -             |
-| fadeInDuration | Fade-in duration after image load success (ms) | Number          | `300`           | -                                                                                                                       | -             |
-| previewMode    | Whether to enable click-to-preview mode        | Boolean         | `false`         | `true`, `false`                                                                                                         | -             |
-| previewTip     | Hint text in preview mode                      | String          | `''`            | -                                                                                                                       | -             |
+| Parameter           | Description                                                | Type                             | Default         | Options                                                                           | Platform Diff             |
+| ------------------- | ---------------------------------------------------------- | -------------------------------- | --------------- | --------------------------------------------------------------------------------- | ------------------------- |
+| src                 | Image resource URL                                         | `string`                         | `''`            | -                                                                                 | -                         |
+| width               | Image width                                                | `string`                         | `'100%'`        | Any valid CSS unit                                                                | -                         |
+| height              | Image height                                               | `string`                         | `'100%'`        | Any valid CSS unit                                                                | -                         |
+| mode                | Image cropping/scaling mode                                | `string`                         | `'scaleToFill'` | See [uni-app image mode](https://uniapp.dcloud.net.cn/component/image.html#mode)  | -                         |
+| radius              | Border radius (`px`)                                       | `number`                         | `0`             | -                                                                                 | -                         |
+| lazyLoad            | Whether to enable lazy loading                             | `boolean`                        | `true`          | `true`, `false`                                                                   | Native on MP / App        |
+| previewMode         | Whether to enable click-to-preview fullscreen mode         | `boolean`                        | `false`         | `true`, `false`                                                                   | -                         |
+| previewTip          | Hint text shown in preview mode                            | `string`                         | `''`            | -                                                                                 | -                         |
+| showMask            | Whether to show the mask overlay                           | `boolean`                        | `false`         | `true`, `false`                                                                   | -                         |
+| maskColor           | Mask overlay color                                         | `string`                         | `'#000'`        | Any CSS color                                                                     | -                         |
+| maskOpacity         | Mask overlay opacity                                       | `number`                         | `0.3`           | `0 ~ 1`                                                                           | -                         |
+| fadeInDuration      | Fade-in duration after load (`ms`)                         | `number`                         | `300`           | -                                                                                 | -                         |
+| loadingText         | Text displayed while loading                               | `string`                         | `''`            | -                                                                                 | -                         |
+| showErrorImage      | Whether to show a fallback image on load error             | `boolean`                        | `false`         | `true`, `false`                                                                   | -                         |
+| errorImage          | Fallback image URL shown when loading fails                | `string`                         | `''`            | -                                                                                 | -                         |
+| errorText           | Fallback text shown when loading fails                     | `string`                         | `''`            | -                                                                                 | -                         |
+| showMenuByLongpress | Show QR/Mini Program code menu on long press               | `boolean`                        | `true`          | `true`, `false`                                                                   | WeChat Mini Program only  |
+| customStyle         | Custom inline style object for the wrapper                 | `Record<string, any> \| null`    | `null`          | -                                                                                 | -                         |
 
 ### Events
 
 | Event Name  | Description                           | Callback Params | Platform Diff |
 | ----------- | ------------------------------------- | --------------- | ------------- |
-| onClick     | Triggered when image is clicked       | -               | -             |
-| onLongpress | Triggered when image is long-pressed  | -               | -             |
-| onLoad      | Triggered when image load is complete | event           | -             |
-| onError     | Triggered when image load fails       | event           | -             |
+| onClick     | Triggered when image is clicked       | `-`             | -             |
+| onLongpress | Triggered when image is long-pressed  | `-`             | -             |
+| onLoad      | Triggered when image finishes loading | `-`             | -             |
+| onError     | Triggered when image fails to load    | `-`             | -             |
 
 ### Slots
 
 | Slot Name | Description                                                                    |
 | --------- | ------------------------------------------------------------------------------ |
 | default   | Custom content above the image (e.g., text, icons), often used with mask layer |
+
+### Expose
+
+Callable via component `ref`:
+
+| Method          | Description                                                                        | Type            |
+| --------------- | ---------------------------------------------------------------------------------- | --------------- |
+| reload          | Force remount and reload the image (triggers `onLoad` even for cached images)      | `() => void`    |
+| getLoadingState | Get whether the image is currently loading                                         | `() => boolean` |
+| getErrorState   | Get whether the image is currently in error state                                  | `() => boolean` |
+
+### Cross-Platform Notes
+
+- **WeChat Mini Program**: `showMenuByLongpress` defaults to `true` to allow long-press QR/Mini Program code recognition; `lazyLoad` works inside page scrolling and `<scroll-view>`.
+- **H5 / App**: To retry after a network failure, call `ref.reload()` to force the underlying `<image>` element to remount and re-fetch.

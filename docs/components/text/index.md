@@ -165,22 +165,53 @@ iframeSrc: /pages/seeText/index
 
 ### Props
 
-| 参数名      | 说明                                                | 类型                                                            | 默认值         | 可选值                                                          | 平台差异      |
-| ----------- | --------------------------------------------------- | --------------------------------------------------------------- | -------------- | --------------------------------------------------------------- | ------------- |
-| text        | 文本内容                                            | `String \| Number`                                              | `''`           | 任意字符串 / 数字                                               | -             |
-| mode        | 文本处理模式                                        | `"text" \| "link" \| "phone" \| "price" \| "date" \| "timeago"` | `'text'`       | `text`、`link`、`phone`、`price`、`date`、`timeago`             | -             |
-| type        | 文本预置主题样式                                    | `"info" \| "primary" \| "error" \| "warning" \| "success"`      | `'info'`       | `info`、`primary`、`error`、`warning`、`success`                | -             |
-| color       | 自定义文本颜色（设置后 `type` 失效）                | `String`                                                        | `''`           | 任意 CSS 颜色值                                                 | -             |
-| size        | **文本字体大小**                                    | `String \| Number`                                              | `16`           | 数字（默认 `px`）或合法 CSS 尺寸（如 `14px`、`1.2em`、`32rpx`） | -             |
-| href        | 链接地址（`mode="link"` 时生效）                    | `String`                                                        | `''`           | 合法 URL                                                        | -             |
-| phoneNumber | 手机号（`mode="phone"` 时生效）                     | `String`                                                        | `''`           | 合法手机号                                                      | H5 不支持拨号 |
-| date        | 日期数据（`mode="date"` / `mode="timeago"` 时生效） | `String \| Number \| Date`                                      | `''`           | 时间戳 / Date 对象                                              | -             |
-| dateFormat  | 日期格式化规则（`mode="date"` 时生效）              | `String`                                                        | `'YYYY-MM-DD'` | 任意合法日期格式字符串                                          | -             |
+| 参数名      | 说明                                                | 类型                                                                               | 默认值                                                               | 可选值                                                          | 平台差异      |
+| ----------- | --------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- | ------------- |
+| text        | 文本内容                                            | `string \| number`                                                               | `''`                                                                 | 任意字符串 / 数字                                               | -             |
+| mode        | 文本处理模式                                        | `'text' \| 'link' \| 'phone' \| 'price' \| 'date' \| 'timeago'`                 | `'text'`                                                             | `text`、`link`、`phone`、`price`、`date`、`timeago`             | -             |
+| type        | 文本预置主题样式                                    | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'`                        | `'info'`                                                             | `info`、`primary`、`error`、`warning`、`success`                | -             |
+| color       | 自定义文本颜色（设置后 `type` 失效）                | `string`                                                                           | `''`                                                                 | 任意 CSS 颜色值                                                 | -             |
+| size        | 文本字体大小                                        | `string \| number`                                                               | `16`                                                                 | 数字（默认 `px`）或合法 CSS 尺寸（如 `14px`、`1.2em`、`32rpx`） | -             |
+| href        | 链接地址（`mode="link"` 时生效）                    | `string`                                                                           | `''`                                                                 | 合法 URL                                                        | -             |
+| phoneNumber | 手机号（`mode="phone"` 时生效）                     | `string`                                                                           | `''`                                                                 | 合法手机号                                                      | H5 不支持拨号 |
+| date        | 日期数据（`mode="date"` / `mode="timeago"` 时生效） | `string \| number \| Date`                                                        | `''`                                                                 | 时间戳 / Date 对象                                              | -             |
+| dateFormat  | 日期格式化规则（`mode="date"` 时生效）              | `string`                                                                           | `'YYYY-MM-DD'`                                                       | 任意合法日期格式字符串                                          | -             |
+| isCountUp   | 是否开启数字滚动递增动画                            | `boolean`                                                                          | `false`                                                              | -                                                               | -             |
+| countUp     | 数字滚动动画配置                                    | `{ duration?: number; animateDuration?: number; decimals?: number; thousand?: boolean }` | `{ duration: 300, animateDuration: 1000, decimals: 2, thousand: true }` | -                                                               | -             |
+| isTextUp    | 是否开启打字机逐字输出动画                          | `boolean`                                                                          | `false`                                                              | -                                                               | -             |
+| textUp      | 打字机动画配置                                      | `{ speed?: number; showCursor?: boolean; autoStart?: boolean }`                   | `{ speed: 100, showCursor: true, autoStart: true }`                  | -                                                               | -             |
 
 ---
 
 ### Events
 
-| 事件名  | 说明           | 回调参数 | 返回值 | 平台差异说明 |
-| ------- | -------------- | -------- | ------ | ------------ |
-| onClick | 点击文本时触发 | 无       | 无     | -            |
+| 事件名           | 说明                       | 回调参数                  | 平台差异说明 |
+| ---------------- | -------------------------- | ------------------------- | ------------ |
+| onClick          | 点击文本时触发             | `-`                       | -            |
+| onTextUpComplete | 打字机动画输出完成时触发   | `-`                       | -            |
+| onTextUpTyping   | 打字机每输出一个字符时触发 | `currentText: string`     | -            |
+
+---
+
+### Expose
+
+通过 `ref` 可控制打字机与数字滚动动画：
+
+| 方法名       | 说明                                             | 类型                         |
+| ------------ | ------------------------------------------------ | ---------------------------- |
+| startTyping  | 开始打字机动画（不传 `text` 则使用当前 `props.text`） | `(text?: string) => void`    |
+| stopTyping   | 停止打字机动画                                   | `() => void`                 |
+| resetTyping  | 重置打字机状态                                   | `() => void`                 |
+| showAllText  | 立即显示全部文本                                 | `(text?: string) => void`    |
+| pauseTyping  | 暂停打字机动画                                   | `() => void`                 |
+| resumeTyping | 恢复打字机动画                                   | `(text?: string) => void`    |
+| startCount   | 开始数字滚动动画（不传 `target` 则使用 `Number(props.text)`） | `(target?: number) => void`  |
+| stopCount    | 停止数字滚动动画                                 | `() => void`                 |
+| resetCount   | 重置数字滚动状态                                 | `() => void`                 |
+
+---
+
+### 跨平台说明
+
+- **拨号模式（`mode="phone"`）**：在 App 与微信小程序端调用 `uni.makePhoneCall` 拉起系统拨号；H5 端受浏览器限制不支持直接拨号。
+- **链接模式（`mode="link"`）**：H5 端可直接跳转；小程序端受业务域名与跳转限制，建议配合 `onClick` 自定义处理或复制链接。

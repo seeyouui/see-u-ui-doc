@@ -119,33 +119,53 @@ iframeSrc: /pages/seeImage/index
 
 ### Props
 
-| 参数名         | 说明                         | 类型            | 默认值          | 可选值                                                                                                              | 平台差异 |
-| -------------- | ---------------------------- | --------------- | --------------- | ------------------------------------------------------------------------------------------------------------------- | -------- |
-| src            | 图片资源地址                 | String          | `''`            | -                                                                                                                   | -        |
-| width          | 图片宽度                     | String / Number | `'100%'`        | 任意 CSS 单位                                                                                                       | -        |
-| height         | 图片高度                     | String / Number | `'auto'`        | 任意 CSS 单位                                                                                                       | -        |
-| mode           | 图片裁剪、缩放的模式         | String          | `'scaleToFill'` | 参考 [uni-app image mode](https://www.google.com/search?q=https://uniapp.dcloud.net.cn/component/image.html%23mode) | -        |
-| radius         | 圆角大小 (px)                | Number          | `0`             | -                                                                                                                   | -        |
-| showMask       | 是否显示遮罩层               | Boolean         | `false`         | `true`、`false`                                                                                                     | -        |
-| maskColor      | 遮罩层颜色                   | String          | `'#000'`        | 任意 CSS 颜色                                                                                                       | -        |
-| maskOpacity    | 遮罩层透明度                 | Number          | `0.5`           | 0 ~ 1                                                                                                               | -        |
-| lazyLoad       | 是否开启懒加载               | Boolean         | `false`         | `true`、`false`                                                                                                     | -        |
-| loadingText    | 加载中显示的文字             | String          | `''`            | -                                                                                                                   | -        |
-| fadeInDuration | 图片加载成功后的淡入时间(ms) | Number          | `300`           | -                                                                                                                   | -        |
-| previewMode    | 是否开启点击预览模式         | Boolean         | `false`         | `true`、`false`                                                                                                     | -        |
-| previewTip     | 预览模式下的提示文字         | String          | `''`            | -                                                                                                                   | -        |
+| 参数名              | 说明                                 | 类型                      | 默认值          | 可选值                                                                                      | 平台差异 |
+| ------------------- | ------------------------------------ | ------------------------- | --------------- | ------------------------------------------------------------------------------------------- | -------- |
+| src                 | 图片资源地址                         | `string`                  | `''`            | -                                                                                           | -        |
+| width               | 图片宽度                             | `string`                  | `'100%'`        | 任意合法 CSS 尺寸                                                                           | -        |
+| height              | 图片高度                             | `string`                  | `'100%'`        | 任意合法 CSS 尺寸                                                                           | -        |
+| mode                | 图片裁剪、缩放的模式                 | `string`                  | `'scaleToFill'` | 参考 [uni-app image mode](https://uniapp.dcloud.net.cn/component/image.html#mode)           | -        |
+| radius              | 圆角大小（`px`）                     | `number`                  | `0`             | -                                                                                           | -        |
+| lazyLoad            | 是否开启图片懒加载                   | `boolean`                 | `true`          | `true`、`false`                                                                           | 小程序 / App 原生支持 |
+| previewMode         | 是否开启点击全屏预览模式             | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
+| previewTip          | 预览模式下的提示文字                 | `string`                  | `''`            | -                                                                                           | -        |
+| showMask            | 是否显示遮罩层                       | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
+| maskColor           | 遮罩层颜色                           | `string`                  | `'#000'`        | 任意 CSS 颜色                                                                               | -        |
+| maskOpacity         | 遮罩层透明度                         | `number`                  | `0.3`           | `0 ~ 1`                                                                                     | -        |
+| fadeInDuration      | 图片加载成功后的淡入时间（`ms`）     | `number`                  | `300`           | -                                                                                           | -        |
+| loadingText         | 加载中显示的文字                     | `string`                  | `''`            | -                                                                                           | -        |
+| showErrorImage      | 加载失败时是否显示自定义错误占位图   | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
+| errorImage          | 加载失败时显示的备用图片地址         | `string`                  | `''`            | -                                                                                           | -        |
+| errorText           | 加载失败时显示的提示文字             | `string`                  | `''`            | -                                                                                           | -        |
+| showMenuByLongpress | 长按图片是否显示识别小程序码菜单     | `boolean`                 | `true`          | `true`、`false`                                                                           | 仅微信小程序 |
+| customStyle         | 自定义容器内联样式                   | `Record<string, any> \| null` | `null`     | -                                                                                           | -        |
 
 ### Events
 
 | 事件名      | 说明               | 回调参数 | 平台差异说明 |
 | ----------- | ------------------ | -------- | ------------ |
-| onClick     | 点击图片时触发     | -        | -            |
-| onLongpress | 长按图片时触发     | -        | -            |
-| onLoad      | 图片加载完成时触发 | event    | -            |
-| onError     | 图片加载失败时触发 | event    | -            |
+| onClick     | 点击图片时触发     | `-`      | -            |
+| onLongpress | 长按图片时触发     | `-`      | -            |
+| onLoad      | 图片加载完成时触发 | `-`      | -            |
+| onError     | 图片加载失败时触发 | `-`      | -            |
 
 ### Slots
 
 | 插槽名  | 说明                                                   |
 | ------- | ------------------------------------------------------ |
 | default | 自定义图片上方的内容（如文字、图标），常配合遮罩层使用 |
+
+### Expose
+
+通过 `ref` 可调用以下实例方法：
+
+| 方法名          | 说明                                                   | 类型             |
+| --------------- | ------------------------------------------------------ | ---------------- |
+| reload          | 强制重新挂载并重新加载图片（即使图片已缓存也能触发 `onLoad`） | `() => void`     |
+| getLoadingState | 获取当前是否处于加载中状态                             | `() => boolean`  |
+| getErrorState   | 获取当前是否处于加载失败状态                           | `() => boolean`  |
+
+### 跨平台说明
+
+- **微信小程序**：`showMenuByLongpress` 默认为 `true`，支持长按识别二维码/小程序码；`lazyLoad` 在 `<scroll-view>` 或页面滚动中生效。
+- **H5 / App**：若图片加载失败后需重试，可通过 `ref.reload()` 强制重新挂载 `<image>` 触发重新请求。
