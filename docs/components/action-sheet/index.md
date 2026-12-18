@@ -82,6 +82,21 @@ const onSelect = (action, index) => {
 | onClose | 关闭时触发 | - |
 | update:show | v-model 更新 | `(value: boolean)` |
 
+### Slots
+
+| 插槽名 | 说明 | 作用域参数 |
+|--------|------|------------|
+| default | 自定义主体内容 | `-` |
+| header | 自定义顶部标题区域 | `-` |
+| action | 自定义单个选项行内容 | `{ action: ActionSheetAction, index: number }` |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| open | 打开操作菜单（触发 `update:show` 为 `true`） | `() => void` |
+| close | 关闭操作菜单（触发 `update:show` 为 `false`） | `() => void` |
+
 ### 平台差异
 
 | 属性 | 微信小程序 | H5 | App |

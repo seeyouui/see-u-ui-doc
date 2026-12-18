@@ -219,4 +219,14 @@ iframeSrc: /pages/seePopover/index
 | 插槽名 | 说明 |
 |--------|------|
 | default | 触发元素 |
-| content | 弹出框内容 |
+| title | 自定义标题栏内容 |
+| content | 弹出框主体内容 |
+| footer | 自定义底部操作区内容 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| show | 手动显示弹出框 | `() => void` |
+| hide | 手动隐藏弹出框 | `() => void` |
+| updatePosition | 重新计算弹出框位置（页面滚动或布局变化后可调用） | `() => void` |

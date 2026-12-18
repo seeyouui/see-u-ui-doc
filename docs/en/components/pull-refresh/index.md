@@ -58,3 +58,13 @@ iframeSrc: /pages/seePullRefresh/index
 | Method | Description | Args |
 |------|------|--------|
 | finish | End refresh | `showSuccess?: boolean` |
+
+### Slots
+
+| Slot | Description | Scoped Props |
+|------|-------------|--------------|
+| default | Scrollable content area | `-` |
+| pulling | Custom pulling state header | `{ distance: number }` |
+| loosing | Custom release-to-refresh header | `{ distance: number }` |
+| loading | Custom loading state header | `-` |
+| success | Custom success state header | `-` |

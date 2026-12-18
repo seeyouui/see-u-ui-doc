@@ -204,4 +204,14 @@ iframeSrc: /pages/seePopover/index
 | Slot | Description |
 |------|-------------|
 | default | Trigger element |
-| content | Popover body |
+| title | Custom header title content |
+| content | Popover body content |
+| footer | Custom footer action area |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| show | Programmatically show the popover | `() => void` |
+| hide | Programmatically hide the popover | `() => void` |
+| updatePosition | Recalculate popover position (useful after layout or scroll changes) | `() => void` |

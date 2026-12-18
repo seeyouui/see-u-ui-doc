@@ -128,3 +128,19 @@ iframeSrc: /pages/seeNoticeBar/index
 | onClose | Closed |
 | onRightClick | Right area clicked |
 | update:isShow | v-model sync |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom notice content |
+| left-icon | Custom left icon content |
+| right-icon | Custom right icon / action content |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| start | Start horizontal or vertical scrolling | `() => void` |
+| pause | Pause scrolling | `() => void` |
+| reset | Reset scroll index and stop playback | `() => void` |

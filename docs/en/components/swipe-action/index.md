@@ -34,21 +34,46 @@ const rightActions = [
 </template>
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| leftActions | `object[]` | `[]` | Left-side action buttons `{ text, value, background?, color?, disabled? }` |
-| rightActions | `object[]` | `[]` | Right-side action buttons `{ text, value, background?, color?, disabled? }` |
-| isDisabled | `boolean` | `false` | Whether the swipe action is disabled |
-| threshold | `number` | `0.3` | Swipe distance ratio to trigger action (0-1) |
-| isCloseOnClick | `boolean` | `true` | Whether to close after clicking an action |
-| name | `string` | `''` | Unique identifier for the item |
+### Props
 
-## Events
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| leftActions | Left swipe action buttons | `SwipeActionItem[]` | `[]` |
+| rightActions | Right swipe action buttons | `SwipeActionItem[]` | `[]` |
+| isDisabled | Whether swiping is disabled | `boolean` | `false` |
+| threshold | Open threshold ratio of button width | `number` | `0.3` |
+| swipeWidth | Swipe distance in px (`0` = auto-calculated) | `number` | `0` |
+| isCloseOnClick | Whether to auto-close after clicking an action button | `boolean` | `true` |
+| isCloseOnTouchOutside | Whether touching outside closes the item | `boolean` | `true` |
+| name | Identifier used for group mutual exclusion | `string \| number` | `''` |
+| isAnimated | Whether to enable spring-back animation | `boolean` | `true` |
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onClick | `(action: object, position: string)` | Triggered when an action button is clicked |
-| onOpen | `(position: string)` | Triggered when action panel is opened |
-| onClose | `(position: string)` | Triggered when action panel is closed |
+### SwipeActionItem
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| text | Button label | `string` | `-` |
+| style | Preset button style | `'default' \| 'primary' \| 'danger' \| 'success' \| 'warning'` | `'default'` |
+| background | Custom background color | `string` | `-` |
+| color | Custom text color | `string` | `-` |
+| width | Button width | `number` | `-` |
+| icon | Button icon name | `string` | `-` |
+| isDisabled | Whether this button is disabled | `boolean` | `false` |
+
+### Events
+
+| Event | Description | Callback Parameters |
+|-------|-------------|---------------------|
+| onClick | Triggered when an action button is clicked | `(action: SwipeActionItem, index: number, side: 'left' \| 'right')` |
+| onOpen | Triggered when swiped open | `(side: 'left' \| 'right')` |
+| onClose | Triggered when closed | `-` |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| open | Programmatically open the left or right actions | `(side?: 'left' \| 'right') => void` |
+| close | Close open actions | `() => void` |
+| toggle | Toggle open/close state for the given side | `(side?: 'left' \| 'right') => void` |

@@ -155,5 +155,14 @@ iframeSrc: /pages/seeNoticeBar/index
 
 | 插槽名 | 说明 |
 |--------|------|
-| left | 自定义左侧内容 |
-| right | 自定义右侧内容 |
+| default | 自定义通知栏文本内容 |
+| left-icon | 自定义左侧图标内容 |
+| right-icon | 自定义右侧图标/操作内容 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| start | 启动横向或纵向滚动播放 | `() => void` |
+| pause | 暂停滚动播放 | `() => void` |
+| reset | 重置滚动索引并停止播放 | `() => void` |
