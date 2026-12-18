@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> VirtualList：卸载时清除滚动触边防抖定时器（see-u-ui #189）
+
+
 > > - <Badge type="tip" text="新增" /> 新增 Agreement 协议勾选行，支持协议链接点击与未勾选抖动提示（see-u-ui #188）
 
 > > - <Badge type="warning" text="修复" /> CountTo：同步运行中的 duration、endVal、startVal 变更，并忽略卸载后的动画帧与结束回调（see-u-ui #187）

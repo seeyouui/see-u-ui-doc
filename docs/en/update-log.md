@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> VirtualList: clear scroll edge debounce timers on unmount (see-u-ui #189)
+
+
 > > - <Badge type="tip" text="Added" /> Add Agreement consent checkbox row with clickable links and shake hint when unchecked (see-u-ui #188)
 
 > > - <Badge type="warning" text="Fixed" /> CountTo: sync live duration, endVal and startVal changes, and ignore animation frames and finish callbacks after unmount (see-u-ui #187)
