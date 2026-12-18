@@ -214,4 +214,4 @@ iframeSrc: /pages/seeText/index
 ### 跨平台说明
 
 - **拨号模式（`mode="phone"`）**：在 App 与微信小程序端调用 `uni.makePhoneCall` 拉起系统拨号；H5 端受浏览器限制不支持直接拨号。
-- **链接模式（`mode="link"`）**：H5 端可直接跳转；小程序端受业务域名与跳转限制，建议配合 `onClick` 自定义处理或复制链接。
+- **链接模式（`mode="link"`）**：内部渲染 `SeeLink`。设置了 `href` 时，App 使用 `plus.runtime.openURL` 打开，H5 使用 `window.open` 打开，小程序使用 `uni.setClipboardData` 复制 `href`，并提示「链接已复制，请在浏览器打开」。协议白名单为 `http:`、`https:`、`tel:`、`mailto:`；能解析成 URL 且协议不在白名单内时停止跳转。

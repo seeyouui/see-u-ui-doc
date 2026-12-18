@@ -225,4 +225,4 @@ Control typewriter and count-up animations via component `ref`:
 ### Cross-Platform Notes
 
 - **Phone mode (`mode="phone"`)**: Calls `uni.makePhoneCall` on App and Mini Programs; H5 does not support direct native dialing.
-- **Link mode (`mode="link"`)**: Works directly on H5; on Mini Programs, external URLs are restricted by host domain rules, so handle navigation or copy links via `onClick` if needed.
+- **Link mode (`mode="link"`)**: Renders `SeeLink`. When `href` is set, App opens it with `plus.runtime.openURL`, H5 opens it with `window.open`, and mini programs copy `href` with `uni.setClipboardData` and show `链接已复制，请在浏览器打开` in Chinese, or `Link copied, please open in browser` in English. The protocol allowlist is `http:`, `https:`, `tel:`, and `mailto:`. A parsed URL outside that list does not navigate.
