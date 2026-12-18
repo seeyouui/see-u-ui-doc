@@ -12,7 +12,7 @@ iframeSrc: /pages/seeColor/index
 > SeeYouUI defines a color system to unify the color performance of components.
 
 ::: info Tip
-SeeYouUI colors have been imported via [uni.scss](/config.md#import-seeyouuis-global-scss-theme-file-in-uniscss). Please do not define them again.
+SeeYouUI colors have been imported via [uni.scss](/en/config.md#import-seeyouuis-global-scss-theme-file-in-uniscss). Please do not define them again.
 :::
 
 ## Primary Color

@@ -75,7 +75,7 @@ For more complete functionality, please check the [Link](https://www.google.com/
 
 ::: tip Tip
 
-We have encapsulated a Hook for `currency formatting`. See [可疑链接已删除] for details.
+We have encapsulated a Hook for `currency formatting`. See [Currency Format (useCurrencyFormat)](../../api/hooks/useCurrencyFormat.md) for details.
 
 :::
 
@@ -97,7 +97,7 @@ We have encapsulated a Hook for `currency formatting`. See [可疑链接已删�
 
 ::: tip Tip
 
-We have encapsulated a Hook for `date formatting`. See [可疑链接已删除] for details.
+We have encapsulated a Hook for `date formatting`. See [Date Format (useDateFormat)](../../api/hooks/useDateFormat.md) for details.
 
 :::
 
@@ -131,7 +131,7 @@ We have encapsulated a Hook for `date formatting`. See [可疑链接已删除] f
 
 ::: tip Tip
 
-We have encapsulated a Hook for `Time Ago`. See [可疑链接已删除] for details.
+We have encapsulated a Hook for `Time Ago`. See [Time Ago (useTimeAgo)](../../api/hooks/useTimeAgo.md) for details.
 
 :::
 

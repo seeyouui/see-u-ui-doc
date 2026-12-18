@@ -250,6 +250,51 @@ Mini Programs cannot set inline styles on the global root node, so:
 If multiple nested `<see-config>` components exist, the inner one will override the outer. Use only one at the outermost level.
 :::
 
+## Working with useTheme
+
+When `applyThemeColor` runs, `useThemeColor` **injects both light and dark CSS variable sets at once**:
+
+- **H5 / App**: The injected `<style>` tag includes `@media (prefers-color-scheme: dark)` and `.see-theme-dark` selectors, so CSS automatically picks the right values for the active mode.
+- **Mini Program**: Relies on `<see-config>`'s `themeClass` to dynamically switch the CSS variables bound on `:style`.
+
+Therefore, `useThemeColor` **does not need to watch** `useTheme` mode changes to re-derive colors—both palettes are already ready.
+
+## Technical Approach
+
+The core strategy is to **dynamically inject a `<style>` tag to override the defaults in `theme.scss`**, rather than calling `documentElement.style.setProperty`.
+
+### Why Not `setProperty`?
+
+Because `theme.scss` defines the same CSS variables on multiple selectors, and CSS custom properties follow nearest-ancestor inheritance, values defined on a child node override values inherited from a parent node:
+
+| Selector                                               | Priority (highest to lowest) |
+| ------------------------------------------------------ | ---------------------------- |
+| Inline `style="--see-primary: #ff5500"` on `html`      | ③ Parent node                |
+| Default values defined on `:root`                      | ② Parent node                |
+| Redefined values on `.see-theme-dark page` / `page`    | ① **Child node (wins)**      |
+
+Only a **later-injected `<style>` tag with matching selectors and equal specificity** overrides reliably. The dynamic `<style>` tag mirrors the exact selectors in `theme.scss`:
+
+```css
+:root, page, uni-page-body,
+.see-theme-light, .see-theme-light page, .see-theme-light uni-page-body {
+  --see-primary: #ff5500;
+  /* ... */
+}
+.see-theme-dark, .see-theme-dark page, .see-theme-dark uni-page-body {
+  --see-primary: #ff5500;
+  /* ... */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.see-theme-light),
+  :root:not(.see-theme-light) page,
+  :root:not(.see-theme-light) uni-page-body {
+    --see-primary: #ff5500;
+    /* ... */
+  }
+}
+```
+
 ## Notes
 
 1. **Startup timing**: Call `applyThemeColorOnLaunch` as early as possible in `onLaunch` to prevent color flash

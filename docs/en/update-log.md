@@ -180,11 +180,11 @@ iframeSrc: /pages/index/index
 
 > > - <Badge type="tip" text="New" /> Added CouponCell coupon entry cell (see-u-ui round 48)
 
-> > - <Badge type="tip" text="新增" /> New ContactEdit form (see-u-ui round 47)
+> > - <Badge type="tip" text="New" /> New ContactEdit form (see-u-ui round 47)
 
-> > - <Badge type="tip" text="新增" /> New AddressEdit form (see-u-ui round 46)
+> > - <Badge type="tip" text="New" /> New AddressEdit form (see-u-ui round 46)
 
-> > - <Badge type="tip" text="优化" /> Cascader: isClearable / separator / isCloseOnSelectLeaf / onClear (see-u-ui round 45)
+> > - <Badge type="tip" text="Improved" /> Cascader: isClearable / separator / isCloseOnSelectLeaf / onClear (see-u-ui round 45)
 
 > > - <Badge type="tip" text="New" /> Fab: draggable magnet snap (isDraggable / isMagnet / onDragEnd) (see-u-ui round 44)
 
