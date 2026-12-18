@@ -126,22 +126,25 @@ import SeeButton from 'see-u-ui/src/components/see-button/see-button.vue'
 
 ### unplugin-vue-components（Vite H5）
 
-若你在 Vite H5 / SPA 中使用 `unplugin-vue-components`，可接入官方 resolver：
+源码中提供了 `SeeYouUIResolver`（`uni_modules/see-u-ui/resolver.ts`）。**当前 npm `see-u-ui@1.3.3` 尚未打包该文件**，因此：
+
+- **uni_modules / 插件市场安装**：可从本地路径引入 resolver：
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
-import { SeeYouUIResolver } from 'see-u-ui/resolver'
+import { SeeYouUIResolver } from '@/uni_modules/see-u-ui/resolver'
 
 export default {
   plugins: [
     Components({
-      resolvers: [SeeYouUIResolver()],
-      // uni_modules 安装时可改为：SeeYouUIResolver({ uniModules: true })
+      resolvers: [SeeYouUIResolver({ uniModules: true })],
     }),
   ],
 }
 ```
 
+- **npm 安装**：请继续优先使用 pages.json `easycom`，或按上文「具名导出 / 深度路径」手动引入组件。
+
 ::: tip
-小程序端请继续优先配置 pages.json easycom；resolver 主要服务 Vite 生态。
+小程序端请继续优先配置 pages.json easycom；resolver 主要服务 Vite H5 / SPA 生态。
 :::

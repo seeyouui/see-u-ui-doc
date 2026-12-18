@@ -49,3 +49,7 @@ export default {
 :::
 
 > **_:rocket: You have completed the quick start and can now begin using the SeeYouUI component library._**
+
+::: tip Mini Program theming
+When using `useTheme` / `useThemeColor` on Mini Programs, wrap each page root with `<see-config>`. See [Precautions](/en/precautions) and [Theme](/en/theme).
+:::
