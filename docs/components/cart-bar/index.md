@@ -57,13 +57,13 @@ const onDelete = () => console.log('delete')
 | totalPrice | `number \| string` | `0` | 合计金额 |
 | currency | `string` | `'¥'` | 货币符号 |
 | isEdit | `boolean` | `false` | 是否编辑（管理）模式：隐藏合计并显示删除按钮 |
-| checkoutText | `string` | `''` | 结算按钮文案；为空时使用内置文案「结算」 |
-| deleteText | `string` | `''` | 删除按钮文案；为空时使用内置文案「删除」 |
+| checkoutText | `string` | `''` | 结算按钮文案；为空时使用语言包文案：中文「结算」，英文「Checkout」。已选件数大于 0 时文案后追加 `(件数)` |
+| deleteText | `string` | `''` | 删除按钮文案；为空时使用语言包文案：中文「删除」，英文「Delete」 |
 | isDisabled | `boolean` | `false` | 是否禁用结算/删除 |
 | isFixed | `boolean` | `true` | 是否固定在底部 |
 | isSafeArea | `boolean` | `true` | 是否适配底部安全区 |
 | zIndex | `number` | `100` | 固定定位的层级 |
-| ariaLabel | `string` | `''` | 无障碍标签；为空时使用内置文案「购物车结算栏」 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用语言包文案：中文「购物车结算栏」，英文「Cart bar」 |
 
 ## Events
 
