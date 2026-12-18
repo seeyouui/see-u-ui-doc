@@ -76,3 +76,8 @@ Path trail with in-app `to` / external `href`, custom separator, middle collapse
 ## Accessibility
 
 `role=navigation`; current page `aria-current=page`; clickable items `role=link`.
+
+## Link platform notes
+
+- If an item has `href` and no `to`: H5 opens it with `window.open(href, '_blank')`; other platforms copy it with `uni.setClipboardData`.
+- If an item has `to`, navigation stays in-app: `uni.navigateTo` by default, or `uni.redirectTo` when `replace` is true. On failure it then tries `uni.switchTab`.

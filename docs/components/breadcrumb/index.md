@@ -76,3 +76,8 @@ iframeSrc: /pages/seeBreadcrumb/index
 ## 无障碍
 
 `role=navigation`；当前页 `aria-current=page`；可点击项 `role=link`。
+
+## 链接平台差异
+
+- 点击项只有 `href`、没有 `to` 时：H5 使用 `window.open(href, '_blank')` 打开；其他平台使用 `uni.setClipboardData` 复制该地址。
+- 有 `to` 时走站内跳转：默认 `uni.navigateTo`，`replace` 为 true 时用 `uni.redirectTo`；失败后再尝试 `uni.switchTab`。

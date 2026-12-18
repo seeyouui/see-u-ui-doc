@@ -73,3 +73,10 @@ Page footer with links, copyright, and extra text. Supports fixed bottom and saf
 | links | Custom links |
 | extra | Custom extra |
 | top / bottom | Extra regions |
+
+## Link platform notes
+
+When a link is clicked and the item has a `url`:
+
+- If it starts with `http://` or `https://`: App opens it with `plus.runtime.openURL`; H5 opens it with `window.open(url, '_blank')`; mini programs copy it with `uni.setClipboardData`. The source does not show an extra success toast.
+- Any other `url` is passed to `uni.navigateTo`.
