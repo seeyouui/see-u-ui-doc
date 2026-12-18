@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> ImagePreview: cancel enter/tap timers and move raf on close/unmount to prevent active-class bounce (see-u-ui #181)
+
 > > - <Badge type="tip" text="Added" /> Add BankCard display with masked number, card type, and selected state (see-u-ui #180)
 
 > > - <Badge type="warning" text="Fixed" /> Overlay: clear close timer on unmount, cancel pending hide when reopened mid-close, add MP-WEIXIN tests (see-u-ui #179)
