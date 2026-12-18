@@ -121,3 +121,9 @@ const onBeforeClose = () => {
 | open | Open popup | - |
 | close | Close popup | - |
 | toggle | Toggle popup | - |
+
+---
+
+### Cross-Platform Notes
+
+- When `isCloseOnPressBack` is `true`, the component listens for `keydown` on `document` only on H5, and Escape closes the popup. App and mini programs do not register this listener.

@@ -115,3 +115,10 @@ Customize tag color preset with `tag-type` and field height with `size`.
 | blur | `() => void` | Blur the input |
 | clear | `() => void` | Clear all tags |
 | addTag | `(raw: string) => boolean` | Programmatically add a tag |
+
+---
+
+### Cross-Platform Notes
+
+- The keyboard confirm event (`confirm`) commits the current input as a tag on every platform, and blur also commits it.
+- On H5, Enter commits the current input, and Backspace removes the last tag when the input is empty. Both key handlers are inside `#ifdef H5`, so App and mini programs do not handle them.

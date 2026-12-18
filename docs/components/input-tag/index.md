@@ -115,3 +115,10 @@ const tags = ref(['Vue', 'uni-app'])
 | blur | `() => void` | 失焦输入框 |
 | clear | `() => void` | 清空所有标签 |
 | addTag | `(raw: string) => boolean` | 编程式添加标签，返回是否成功 |
+
+---
+
+### 跨平台说明
+
+- 输入框的键盘确认（`confirm`）在各端都会提交当前输入并生成标签，失焦也会提交。
+- H5 端按 Enter 会提交当前输入；输入为空时按 Backspace 会删除最后一个标签。这两项按键处理包在 `#ifdef H5` 中，App 与小程序端不处理。
