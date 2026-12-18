@@ -115,3 +115,9 @@ const onCenterClick = () => {
 | switchTab | name | Switch tab |
 | setBadge | name, badge | Set badge |
 | clearBadge | name | Clear badge |
+
+## Platform Differences
+
+- When `safeAreaInsetBottom` is `true`, the bottom safe area is implemented differently by platform.
+- **H5**: the safe area uses `env(safe-area-inset-bottom)`, and the placeholder height uses the same value.
+- **Non-H5**: the safe area uses a computed pixel height. On mount, the component reads `safeAreaInsets.bottom` from `uni.getSystemInfoSync()`; if that read fails, it falls back to `20` px.

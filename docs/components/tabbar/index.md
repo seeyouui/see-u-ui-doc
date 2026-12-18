@@ -115,3 +115,9 @@ const onCenterClick = () => {
 | switchTab | name | 切换 tab |
 | setBadge | name, badge | 设置徽标 |
 | clearBadge | name | 清除徽标 |
+
+## 平台差异说明
+
+- 当 `safeAreaInsetBottom` 为 `true` 时，底部安全区的实现因平台而异。
+- **H5**：安全区使用 `env(safe-area-inset-bottom)`，占位高度也按这个值计算。
+- **非 H5**：安全区高度使用计算得到的像素值。组件在挂载时读取 `uni.getSystemInfoSync()` 的 `safeAreaInsets.bottom`；读取失败时回退为 `20` px。
