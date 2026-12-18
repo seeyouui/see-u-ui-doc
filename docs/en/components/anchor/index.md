@@ -70,3 +70,8 @@ Section anchors with click-to-scroll, active highlight, vertical/horizontal layo
 ## Accessibility
 
 `role=navigation`; active item `aria-current=true`.
+
+## Scroll and platform notes
+
+- After an anchor is clicked: H5 uses `window.scrollTo` to smooth-scroll to the matching element, minus `offsetTop`. Other platforms call `uni.pageScrollTo` with selector `'#' + id` and `duration` 300; if that fails, the page scrolls to `scrollTop: 0`.
+- Highlighting the current section while scrolling happens only on H5, from each anchor element's position. The non-H5 branch does not update the active item from the scroll position, and passing `scrollTop` does not change the highlight there.
