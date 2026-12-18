@@ -43,7 +43,7 @@ Evaluates password strength from length and character classes (lower/upper/digit
 | isShowLabel | `boolean` | `true` | Show level label |
 | isShowBar | `boolean` | `true` | Show segmented bar |
 | barHeight | `number` | `4` | Bar height in px |
-| ariaLabel | `string` | `''` | Accessible label |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses the locale pack: `密码强度` in Chinese, `Password strength` in English |
 
 ## Events
 

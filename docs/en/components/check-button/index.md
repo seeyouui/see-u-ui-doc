@@ -53,7 +53,7 @@ Single/multiple option chip group for filters, quick picks, and form tags.
 | isBlock | `boolean` | `false` | Full-width equal split |
 | isRound | `boolean` | `false` | Pill shape |
 | isDisabled | `boolean` | `false` | Disable whole group |
-| ariaLabel | `string` | `''` | Accessible label |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses the locale pack: `选项按钮组` in Chinese, `Check button group` in English |
 
 ## Events
 

@@ -67,7 +67,7 @@ const value = ref('')
 | isCloseOnClickOverlay | `boolean` | `true` | 点击遮罩是否关闭 |
 | isSafeArea | `boolean` | `true` | 是否适配底部安全区 |
 | maxLength | `number` | `0` | 最大输入长度（`<=0` 表示不限制） |
-| ariaLabel | `string` | `''` | 无障碍标签 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用 `title`，`title` 也为空时使用语言包：中文「数字键盘」，英文「Number keyboard」 |
 
 ## Events
 

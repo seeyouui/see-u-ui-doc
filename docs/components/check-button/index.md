@@ -53,7 +53,7 @@ iframeSrc: /pages/seeCheckButton/index
 | isBlock | `boolean` | `false` | 是否占满整行并均分 |
 | isRound | `boolean` | `false` | 是否圆角胶囊样式 |
 | isDisabled | `boolean` | `false` | 是否禁用整组 |
-| ariaLabel | `string` | `''` | 无障碍标签 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用语言包：中文「选项按钮组」，英文「Check button group」 |
 
 ## Events
 
