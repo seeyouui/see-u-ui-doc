@@ -168,7 +168,7 @@ const afterRead = (file) => {
 | afterRead | 读取/上传完成后的回调 | `(file: UploadFileItem) => void` | `-` | - | - |
 | name | 表单字段名 | `string` | `''` | - | - |
 | size | 上传卡片尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - | - |
-| uploadText | 上传按钮文字 | `string` | `''` | - | - |
+| uploadText | 上传按钮文字；为空时使用语言包：中文「选择文件」，英文「Select File」 | `string` | `''` | - | - |
 | uploadIcon | 自定义上传区域图标名 | `string` | `''` | - | - |
 
 ### UploadFileItem 类型

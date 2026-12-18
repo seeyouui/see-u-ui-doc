@@ -41,7 +41,7 @@ iframeSrc: /pages/seeInvoice/index
 | invoiceType | `'personal' \| 'company'` | `'personal'` | 抬头类型：个人 / 企业 |
 | title | `string` | `''` | 发票抬头（为空时展示未填写态） |
 | taxNo | `string` | `''` | 税号（企业抬头） |
-| emptyText | `string` | `''` | 未填写态文案 |
+| emptyText | `string` | `''` | 未填写态文案；为空时使用语言包：中文「请填写发票信息」，英文「Add invoice details」 |
 | isDefault | `boolean` | `false` | 是否默认发票 |
 | editable | `boolean` | `true` | 是否可点击（显示右侧箭头） |
 | isDisabled | `boolean` | `false` | 是否禁用点击 |

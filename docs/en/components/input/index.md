@@ -226,7 +226,7 @@ Set `isBorder` to `false` to hide the input border.
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
 | modelValue | Bound value (`v-model`) | string \| number | '' | - | - |
 | type | Input type | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
-| placeholder | Placeholder text | string | '' | - | - |
+| placeholder | Placeholder text. Empty uses the locale pack: `请输入` in Chinese, `Please enter` in English | string | '' | - | - |
 | isDisabled | Whether disabled | boolean | false | - | - |
 | isReadonly | Whether readonly | boolean | false | - | - |
 | isClearable | Whether to show clear button | boolean | false | - | - |

@@ -65,7 +65,7 @@ const onSend = async () => {
 |------|------|---------|-------------|
 | seconds | `number` | `60` | Countdown seconds |
 | text | `string` | `''` | Idle label (falls back to i18n) |
-| countingText | `string` | `''` | Counting label template; use `{s}` for remaining seconds |
+| countingText | `string` | `''` | Counting label template; use `{s}` for remaining seconds. Empty uses the locale pack: `{s}s 后重新获取` in Chinese, `Retry in {s}s` in English |
 | variant | `'text' \| 'button'` | `'text'` | Appearance |
 | size | `'small' \| 'default' \| 'large'` | `'default'` | Size |
 | isDisabled | `boolean` | `false` | External disabled state |

@@ -52,12 +52,12 @@ iframeSrc: /pages/seeAddressEdit/index
 | isShowDelete | Show delete button | `boolean` | `false` |
 | saveButtonText | Save button text (uses i18n default when empty) | `string` | `''` |
 | deleteButtonText | Delete button text (uses i18n default when empty) | `string` | `''` |
-| namePlaceholder | Recipient name placeholder | `string` | `''` |
-| telPlaceholder | Phone number placeholder | `string` | `''` |
-| areaPlaceholder | Area picker row placeholder | `string` | `''` |
-| detailPlaceholder | Detail address placeholder | `string` | `''` |
-| postalPlaceholder | Postal code placeholder | `string` | `''` |
-| defaultSwitchLabel | Default address switch label | `string` | `''` |
+| namePlaceholder | Recipient name placeholder. Empty uses the locale pack: `收货人姓名` in Chinese, `Recipient name` in English | `string` | `''` |
+| telPlaceholder | Phone number placeholder. Empty uses the locale pack: `收货人手机号` in Chinese, `Mobile number` in English | `string` | `''` |
+| areaPlaceholder | Area picker row placeholder. Empty uses the locale pack: `选择省 / 市 / 区` in Chinese, `Select province / city / district` in English | `string` | `''` |
+| detailPlaceholder | Detail address placeholder. Empty uses the locale pack: `街道门牌、楼层房间号等信息` in Chinese, `Street, building, room…` in English | `string` | `''` |
+| postalPlaceholder | Postal code placeholder. Empty uses the locale pack: `邮政编码` in Chinese, `Postal code` in English | `string` | `''` |
+| defaultSwitchLabel | Default address switch label. Empty uses the locale pack: `设为默认收货地址` in Chinese, `Set as default address` in English | `string` | `''` |
 | isDisableSave | Disable save button | `boolean` | `false` |
 | ariaLabel | Accessibility label | `string` | `''` |
 

@@ -74,7 +74,7 @@ A custom navigation bar at the top of the page, replacing the uni-app native nav
 | rightText | string | `''` | Right side text |
 | rightIcon | string | `''` | Right icon name |
 | isSearch | boolean | `false` | Whether in search mode |
-| searchPlaceholder | string | `'Search'` | Search bar placeholder text |
+| searchPlaceholder | string | `''` | Search bar placeholder text. Empty uses the locale pack: `搜索` in Chinese, `Search` in English |
 | isFrosted | boolean | `false` | Whether to enable frosted glass effect |
 | zIndex | number | `990` | z-index |
 | safeAreaInsetTop | boolean | `true` | Whether to adapt to top safe area |

@@ -91,8 +91,8 @@ await modal.alert({
 | content | 内容文字 | String | `''` |
 | isShowHeader | 是否显示标题栏 | Boolean | `true` |
 | isShowFooter | 是否显示底部按钮区 | Boolean | `true` |
-| confirmText | 确认按钮文字 | String | `'确认'` |
-| cancelText | 取消按钮文字 | String | `'取消'` |
+| confirmText | 确认按钮文字；为空时使用语言包：中文「确定」，英文「Confirm」 | String | `''` |
+| cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | String | `''` |
 | isShowCancelBtn | 是否显示取消按钮 | Boolean | `true` |
 | confirmType | 确认按钮类型 | `'primary' \| 'danger' \| 'warning'` | `'primary'` |
 | isConfirmLoading | 确认按钮加载状态 | Boolean | `false` |

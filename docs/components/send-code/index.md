@@ -65,7 +65,7 @@ const onSend = async () => {
 |------|------|--------|------|
 | seconds | `number` | `60` | 倒计时秒数 |
 | text | `string` | `''` | 默认按钮文案（默认读取国际化配置） |
-| countingText | `string` | `''` | 倒计时文案模板，使用 `{s}` 作为剩余秒数占位 |
+| countingText | `string` | `''` | 倒计时文案模板，使用 `{s}` 作为剩余秒数占位；为空时使用语言包：中文「{s}s 后重新获取」，英文「Retry in {s}s」 |
 | variant | `'text' \| 'button'` | `'text'` | 外观 |
 | size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸 |
 | isDisabled | `boolean` | `false` | 是否禁用（不含倒计时禁用） |

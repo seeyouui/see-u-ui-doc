@@ -90,7 +90,7 @@ const onButtonClick = (payload) => console.log('点击按钮', payload)
 | title | 主标题 | `string` | `''` |
 | description | 描述 | `string` | `''` |
 | validDate | 有效期文案 | `string` | `''` |
-| buttonText | 按钮文字 | `string` | `'立即领取'` |
+| buttonText | 按钮文字；为空时使用语言包：中文「立即领取」，英文「Claim Now」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | status | 状态 | `'available' \| 'received' \| 'used' \| 'expired'` | `'available'` |
 | type | 主题色 | `'primary' \| 'warning' \| 'success' \| 'error'` | `'primary'` |

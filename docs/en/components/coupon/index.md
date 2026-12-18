@@ -93,7 +93,7 @@ const onButtonClick = (payload) => console.log('Button clicked', payload)
 | title | Main title | `string` | `''` |
 | description | Description | `string` | `''` |
 | validDate | Validity text | `string` | `''` |
-| buttonText | Button label | `string` | `'Claim'` |
+| buttonText | Button label. Empty uses the locale pack: `立即领取` in Chinese, `Claim Now` in English | `string` | `''` |
 | isDisabled | Disabled state | `boolean` | `false` |
 | status | Status | `'available' \| 'received' \| 'used' \| 'expired'` | `'available'` |
 | type | Theme color | `'primary' \| 'warning' \| 'success' \| 'error'` | `'primary'` |

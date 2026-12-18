@@ -80,7 +80,7 @@ const data = [
 | virtualHeight | number | `400` | 虚拟滚动可视区域高度（px，仅 isVirtual） |
 | nodeHeight | number | `44` | 节点高度（px，虚拟窗口行高） |
 | indent | number | `24` | 缩进量（px） |
-| emptyText | string | `'暂无数据'` | 空数据提示文字 |
+| emptyText | string | `''` | 空数据提示文字；为空时使用语言包：中文「暂无数据」，英文「No Data」 |
 | searchPlaceholder | string | `''` | 搜索框占位文字（为空时走 i18n `search`） |
 
 ## Events

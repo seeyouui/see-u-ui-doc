@@ -168,7 +168,7 @@ const afterRead = (file) => {
 | afterRead | Callback invoked after reading/uploading | `(file: UploadFileItem) => void` | `-` | - | - |
 | name | Form field name | `string` | `''` | - | - |
 | size | Upload card size | `'small' \| 'default' \| 'large'` | `'default'` | - | - |
-| uploadText | Upload button text | `string` | `''` | - | - |
+| uploadText | Upload button text. Empty uses the locale pack: `选择文件` in Chinese, `Select File` in English | `string` | `''` | - | - |
 | uploadIcon | Custom upload icon name | `string` | `''` | - | - |
 
 ### UploadFileItem Type

@@ -74,7 +74,7 @@ iframeSrc: /pages/seeNavbar/index
 | rightText | string | `''` | 右侧文字 |
 | rightIcon | string | `''` | 右侧图标名称 |
 | isSearch | boolean | `false` | 是否为搜索模式 |
-| searchPlaceholder | string | `'搜索'` | 搜索栏占位文字 |
+| searchPlaceholder | string | `''` | 搜索栏占位文字；为空时使用语言包：中文「搜索」，英文「Search」 |
 | isFrosted | boolean | `false` | 是否启用毛玻璃效果 |
 | zIndex | number | `990` | 层级 |
 | safeAreaInsetTop | boolean | `true` | 是否适配顶部安全区 |

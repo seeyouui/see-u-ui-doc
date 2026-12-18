@@ -226,7 +226,7 @@ const formatPhone = (value) => {
 | ------ | ---- | ---- | ------ | ------ | -------- |
 | modelValue | 绑定值（`v-model`） | string \| number | '' | - | - |
 | type | 输入类型 | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
-| placeholder | 占位符 | string | '' | - | - |
+| placeholder | 占位符；为空时使用语言包：中文「请输入」，英文「Please enter」 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | isClearable | 是否显示清除按钮 | boolean | false | - | - |

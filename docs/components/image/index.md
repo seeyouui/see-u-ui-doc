@@ -128,15 +128,15 @@ iframeSrc: /pages/seeImage/index
 | radius              | 圆角大小（`px`）                     | `number`                  | `0`             | -                                                                                           | -        |
 | lazyLoad            | 是否开启图片懒加载                   | `boolean`                 | `true`          | `true`、`false`                                                                           | 小程序 / App 原生支持 |
 | previewMode         | 是否开启点击全屏预览模式             | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
-| previewTip          | 预览模式下的提示文字                 | `string`                  | `''`            | -                                                                                           | -        |
+| previewTip          | 预览模式下的提示文字；为空时使用语言包：中文「点击图片预览」，英文「Click to preview」 | `string`                  | `''`            | -                                                                                           | -        |
 | showMask            | 是否显示遮罩层                       | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
 | maskColor           | 遮罩层颜色                           | `string`                  | `'#000'`        | 任意 CSS 颜色                                                                               | -        |
 | maskOpacity         | 遮罩层透明度                         | `number`                  | `0.3`           | `0 ~ 1`                                                                                     | -        |
 | fadeInDuration      | 图片加载成功后的淡入时间（`ms`）     | `number`                  | `300`           | -                                                                                           | -        |
-| loadingText         | 加载中显示的文字                     | `string`                  | `''`            | -                                                                                           | -        |
+| loadingText         | 加载中显示的文字；为空时使用语言包：中文「加载中...」，英文「Loading...」 | `string`                  | `''`            | -                                                                                           | -        |
 | showErrorImage      | 加载失败时是否显示自定义错误占位图   | `boolean`                 | `false`         | `true`、`false`                                                                           | -        |
 | errorImage          | 加载失败时显示的备用图片地址         | `string`                  | `''`            | -                                                                                           | -        |
-| errorText           | 加载失败时显示的提示文字             | `string`                  | `''`            | -                                                                                           | -        |
+| errorText           | 加载失败时显示的提示文字；为空时使用语言包：中文「图片加载失败」，英文「Failed to load image」 | `string`                  | `''`            | -                                                                                           | -        |
 | showMenuByLongpress | 长按图片是否显示识别小程序码菜单     | `boolean`                 | `true`          | `true`、`false`                                                                           | 仅微信小程序 |
 | customStyle         | 自定义容器内联样式                   | `Record<string, any> \| null` | `null`     | -                                                                                           | -        |
 

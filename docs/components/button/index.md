@@ -177,7 +177,7 @@ export default {
 | 参数名      | 说明                                                | 类型                                                       | 默认值              | 可选值                                           | 平台差异 |
 | ----------- | --------------------------------------------------- | ---------------------------------------------------------- | ------------------- | ------------------------------------------------ | -------- |
 | loading | 是否显示加载状态（加载中会禁用点击） | `boolean` | `false` | `true`、`false` | - |
-| loadingText | 加载中显示的提示文案 | `string` | `''` | - | - |
+| loadingText | 加载中显示的提示文案；为空时使用语言包：中文「加载中...」，英文「Loading...」 | `string` | `''` | - | - |
 | title       | 按钮文本内容                                        | String                                                     | `''`                | 任意字符串                                       | -        |
 | size        | 按钮尺寸                                            | `"default" \| "large" \| "small" \| "mini"`                | `'default'`         | `default`、`large`、`small`、`mini`              | -        |
 | type        | 按钮类型（预置样式）                                | `"info" \| "primary" \| "error" \| "warning" \| "success"` | `'info'`            | `info`、`primary`、`error`、`warning`、`success` | -        |
