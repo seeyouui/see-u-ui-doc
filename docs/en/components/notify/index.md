@@ -101,18 +101,18 @@ notify.info('New message')
 
 ### Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| show | Visible (v-model) | `boolean` | `false` |
-| message | Message text | `string` | `''` |
-| type | Notify type | `'success' \| 'error' \| 'warning' \| 'info'` | `'info'` |
-| duration | Duration (ms) | `number` | `3000` |
-| icon | Custom icon | `string` | `''` |
-| color | Text color | `string` | `''` |
-| background | Background color | `string` | `''` |
-| isClosable | Manual close | `boolean` | `false` |
-| zIndex | z-index | `number` | `2000` |
-| isSafeArea | Adapt safe area | `boolean` | `true` |
+| Prop | Description | Type | Default | Options |
+| --- | --- | --- | --- | --- |
+| show | Visible (v-model) | `boolean` | `false` | `true` / `false` |
+| message | Message text | `string` | `''` | any string |
+| type | Notify type | `'success' \| 'error' \| 'warning' \| 'info'` | `'info'` | - |
+| duration | Duration (ms) | `number` | `3000` | any number |
+| icon | Custom icon | `string` | `''` | icon name |
+| color | Text color | `string` | `''` | any CSS color |
+| background | Background color | `string` | `''` | any CSS color |
+| isClosable | Manual close | `boolean` | `false` | `true` / `false` |
+| zIndex | z-index | `number` | `2000` | any number |
+| isSafeArea | Adapt safe area | `boolean` | `true` | `true` / `false` |
 
 ### Events
 

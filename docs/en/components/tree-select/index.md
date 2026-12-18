@@ -25,6 +25,24 @@ iframeSrc: /pages/seeTreeSelect/index
 <see-tree-select v-model="activeId" v-model:main-active-index="mainIndex" :items="items" />
 ```
 
+```ts:line-numbers {}
+const activeId = ref(1)
+const mainIndex = ref(0)
+const items = [
+  {
+    title: 'Zhejiang',
+    children: [
+      { id: 1, title: 'Hangzhou' },
+      { id: 2, title: 'Wenzhou' }
+    ]
+  },
+  {
+    title: 'Jiangsu',
+    children: [{ id: 5, title: 'Nanjing' }]
+  }
+]
+```
+
 ### Multiple
 
 ```html:line-numbers {}

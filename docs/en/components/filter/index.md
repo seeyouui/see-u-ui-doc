@@ -26,6 +26,31 @@ Bottom multi-group filter panel with single/multiple selection, reset and confir
 <see-filter v-model:show="show" v-model="values" :groups="groups" @on-confirm="onConfirm" />
 ```
 
+```ts:line-numbers {}
+const show = ref(false)
+const values = ref({})
+const groups = [
+  {
+    name: 'brand',
+    title: 'Brand',
+    type: 'single',
+    options: [
+      { label: 'Apple', value: 'apple' },
+      { label: 'Huawei', value: 'huawei' }
+    ]
+  },
+  {
+    name: 'tag',
+    title: 'Tags',
+    type: 'multiple',
+    options: [
+      { label: 'Hot', value: 'hot' },
+      { label: 'New', value: 'new' }
+    ]
+  }
+]
+```
+
 ## API
 
 ### Props

@@ -14,20 +14,27 @@ A bottom-sheet menu that displays a list of actions for the user to choose from.
 ## Basic Usage
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+
 const show = ref(false)
 const actions = [
-  { name: 'Share', value: 'share' },
-  { name: 'Edit', value: 'edit' },
-  { name: 'Delete', value: 'delete', color: 'red' },
+  { name: 'Option 1', value: 1 },
+  { name: 'Option 2', value: 2 },
+  { name: 'Option 3', value: 3, color: '#ee0a24' },
 ]
+
+const onSelect = (action, index) => {
+  console.log('selected:', action, index)
+  show.value = false
+}
 </script>
 
 <template>
+  <see-button @click="show = true">Open ActionSheet</see-button>
   <see-action-sheet
     v-model:show="show"
-    title="Choose an action"
+    title="Title"
     :actions="actions"
     @select="onSelect"
   />
@@ -89,3 +96,14 @@ const actions = [
 |--------|-------------|------|
 | open | Open the action sheet | `() => void` |
 | close | Close the action sheet | `() => void` |
+
+### Platform Compatibility
+
+| Prop | WeChat Mini Program | H5 | App |
+|------|---------------------|-----|-----|
+| show | Supported | Supported | Supported |
+| title | Supported | Supported | Supported |
+| actions | Supported | Supported | Supported |
+| beforeClose | Supported | Supported | Supported |
+| isSafeArea | Supported | Supported | Supported |
+
