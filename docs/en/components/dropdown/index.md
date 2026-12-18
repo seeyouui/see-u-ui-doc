@@ -88,7 +88,7 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 | menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | Menu type |
 | options | DropdownOption[] | `[]` | Option list |
 | isDisabled | boolean | `false` | Whether disabled |
-| placeholder | string | `'Select'` | Placeholder text |
+| placeholder | string | `''` | Placeholder text; when both title and placeholder are empty, shows the locale text “请选择” / “Please select” |
 
 ## Props (DropdownPanel)
 

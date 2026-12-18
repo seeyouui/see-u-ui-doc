@@ -50,7 +50,7 @@ Bank card display for payment method lists: bank name, card type, masked/full nu
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| bankName | `string` | `''` | Bank name |
+| bankName | `string` | `''` | Bank name; when empty, shows the locale text “银行卡” / “Bank card” |
 | cardNumber | `string` | `''` | Card number (digits; grouped for display) |
 | cardType | `'debit' \| 'credit' \| 'savings' \| ''` | `''` | Card type |
 | holderName | `string` | `''` | Cardholder name |

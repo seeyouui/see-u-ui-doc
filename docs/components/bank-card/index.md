@@ -50,7 +50,7 @@ iframeSrc: /pages/seeBankCard/index
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| bankName | `string` | `''` | 银行名称 |
+| bankName | `string` | `''` | 银行名称；为空时显示当前语言的“银行卡”/“Bank card” |
 | cardNumber | `string` | `''` | 卡号（数字，可含空格；展示时自动分组） |
 | cardType | `'debit' \| 'credit' \| 'savings' \| ''` | `''` | 卡类型 |
 | holderName | `string` | `''` | 持卡人姓名 |

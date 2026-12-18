@@ -88,7 +88,7 @@ iframeSrc: /pages/seeDropdown/index
 | menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | 菜单类型 |
 | options | DropdownOption[] | `[]` | 选项列表 |
 | isDisabled | boolean | `false` | 是否禁用 |
-| placeholder | string | `'请选择'` | 占位文字 |
+| placeholder | string | `''` | 占位文字；title 与 placeholder 都为空时显示当前语言的“请选择”/“Please select” |
 
 ## Props (DropdownPanel)
 

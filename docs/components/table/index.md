@@ -324,7 +324,7 @@ const columns = [
 | rowKey           | 行唯一标识字段名或函数       | String / Function                          | `''`      | 字符串或 `(row, index) => string`    | -        |
 | loading          | 是否加载中                   | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | error            | 是否加载出错                 | Boolean                                    | `false`   | `true`、`false`                      | -        |
-| emptyText        | 空状态文字                   | String                                     | `''`      | 任意字符串                           | -        |
+| emptyText        | 空状态文字                   | String                                     | `''`      | 任意字符串                           | 为空时显示当前语言的“暂无数据”/“No Data” |
 | border           | 是否显示边框                 | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | stripe           | 是否显示斑马纹               | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | size             | 表格尺寸                     | `'small' \| 'medium' \| 'large'`           | `'medium'` | `small`、`medium`、`large`           | -        |
