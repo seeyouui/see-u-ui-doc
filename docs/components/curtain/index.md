@@ -98,3 +98,10 @@ iframeSrc: /pages/seeCurtain/index
 ## 无障碍
 
 根节点 role=dialog、aria-modal=true；关闭按钮带 aria-label。
+
+## 跳转平台差异
+
+点击内容时，如果设置了 `to`：
+
+- 以 `http://` 或 `https://` 开头的链接：App 使用 `plus.runtime.openURL` 打开；H5 使用 `window.open` 打开；小程序改为 `uni.setClipboardData` 复制链接，并提示「链接已复制」。
+- 其他值按站内路径处理，调用 `uni.navigateTo`。
