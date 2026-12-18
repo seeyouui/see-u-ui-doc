@@ -27,7 +27,7 @@ const rightActions = [
   <see-swipe-action
     :left-actions="leftActions"
     :right-actions="rightActions"
-    @click="onAction"
+    @on-click="onAction"
   >
     <view class="item">Swipe me left or right</view>
   </see-swipe-action>

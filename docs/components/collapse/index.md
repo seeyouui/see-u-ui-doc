@@ -25,7 +25,7 @@ const onChange = (names) => {
 </script>
 
 <template>
-  <see-collapse v-model="activeNames" @change="onChange">
+  <see-collapse v-model="activeNames" @on-change="onChange">
     <see-collapse-item title="标题1" name="1">
       代码是写出来给人看的，附带能在机器上运行。
     </see-collapse-item>
