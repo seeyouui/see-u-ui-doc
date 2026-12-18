@@ -103,6 +103,7 @@ const data = [
 | expandAll | - | Expand all |
 | collapseAll | - | Collapse all |
 | filter | query | Filter nodes |
+| scrollToNode | key | Scroll to a node (only effective when isVirtual is true) |
 | appendNode | parentKey, node | Add node |
 | removeNode | key | Remove node |
 | updateNode | key, data | Update node |

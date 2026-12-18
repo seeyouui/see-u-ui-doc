@@ -103,6 +103,14 @@ const activeName = ref(['1'])
 | right | Custom header right-side content |
 | default | Panel body |
 
+### SeeCollapse Expose
+
+| Method | Parameters | Description |
+|------|------|------|
+| toggleAll | - | Collapse all if all are expanded, otherwise expand all |
+| expandAll | - | Expand all panels |
+| collapseAll | - | Collapse all panels |
+
 ### Platform Notes
 
 | Feature | WeChat Mini Program | H5 | App |

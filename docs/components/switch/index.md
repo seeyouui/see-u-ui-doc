@@ -156,3 +156,10 @@ const value = ref(true);
 | -------- | -------------------- | ---- |
 | active   | 选中时的自定义内容   | -    |
 | inactive | 未选中时的自定义内容 | -    |
+
+### Expose
+
+| 方法名 | 返回值 | 说明 |
+| ------ | ------ | ---- |
+| isActive | `boolean` | 是否处于激活状态 |
+| isDisabled | `boolean` | 是否禁用（含表单禁用） |
