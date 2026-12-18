@@ -145,53 +145,80 @@ const afterRead = (file) => {
 
 ### Props
 
-| Parameter | Description | Type | Default | Optional Values |
-| --- | --- | --- | --- | --- |
-| modelValue | File list | `UploadFileItem[]` | `[]` | - |
-| accept | Accepted file type | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - |
-| isMultiple | Whether to enable multiple selection | `boolean` | `false` | - |
-| maxCount | Maximum file count | `number` | `9` | - |
-| maxSize | Maximum file size per file (MB) | `number` | `-` | - |
-| isDisabled | Whether disabled | `boolean` | `false` | - |
-| isReadonly | Whether readonly | `boolean` | `false` | - |
-| isDeletable | Whether to show the delete button | `boolean` | `true` | - |
-| isPreview | Whether to support preview | `boolean` | `true` | - |
-| isCompress | Whether to compress images | `boolean` | `true` | - |
-| compressQuality | Compression quality (0-100) | `number` | `80` | - |
-| upload | Custom upload function | `(file) => Promise<string>` | `-` | - |
-| beforeRead | Validation before reading | `(file) => boolean \| Promise<boolean>` | `-` | - |
-| afterRead | Callback after reading | `(file) => void` | `-` | - |
-| name | Form field name | `string` | `''` | - |
-| size | Size | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| uploadText | Upload button text | `string` | `''` | - |
+| Parameter | Description | Type | Default | Optional Values | Platform |
+| --------- | ----------- | ---- | ------- | --------------- | -------- |
+| modelValue | File list (`v-model`) | `UploadFileItem[]` | `[]` | - | - |
+| accept | Accepted file type | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | Mini Program `'file'` uses `wx.chooseMessageFile` |
+| isMultiple | Whether to enable multiple selection | `boolean` | `false` | - | - |
+| maxCount | Maximum file count | `number` | `9` | - | - |
+| maxSize | Maximum file size per file (MB) | `number` | `-` | - | - |
+| isDisabled | Whether disabled | `boolean` | `false` | - | - |
+| isReadonly | Whether readonly | `boolean` | `false` | - | - |
+| isDeletable | Whether to show the delete button | `boolean` | `true` | - | - |
+| isPreview | Whether to enable preview | `boolean` | `true` | - | - |
+| isPreviewImage | Whether tapping an image thumbnail opens fullscreen preview | `boolean` | `true` | - | - |
+| isCompress | Whether to compress images | `boolean` | `true` | - | - |
+| compressQuality | Image compression quality (0-100) | `number` | `80` | - | - |
+| isCapture | Whether to open the camera directly | `boolean` | `false` | - | H5 `capture` / Mini Program |
+| isCamera | Whether to use the front-facing camera | `boolean` | `false` | - | H5 / Mini Program |
+| sizeType | Image compression size options | `('original' \| 'compressed')[]` | `['original', 'compressed']` | - | Mini Program / App |
+| sourceType | Image/video source options | `('album' \| 'camera')[]` | `['album', 'camera']` | - | Mini Program / App |
+| upload | Custom upload handler (returns uploaded URL) | `(file: UploadFileItem) => Promise<string>` | `-` | - | - |
+| beforeRead | Validation before reading; return `false` to cancel | `(file: UploadFileItem) => boolean \| Promise<boolean>` | `-` | - | - |
+| afterRead | Callback invoked after reading/uploading | `(file: UploadFileItem) => void` | `-` | - | - |
+| name | Form field name | `string` | `''` | - | - |
+| size | Upload card size | `'small' \| 'default' \| 'large'` | `'default'` | - | - |
+| uploadText | Upload button text | `string` | `''` | - | - |
+| uploadIcon | Custom upload icon name | `string` | `''` | - | - |
 
 ### UploadFileItem Type
 
-| Parameter | Description | Type |
-| --- | --- | --- |
-| url | File URL | `string` |
+| Property | Description | Type |
+| -------- | ----------- | ---- |
+| id | Unique file identifier | `string` |
+| url | File preview / remote URL | `string` |
 | name | File name | `string` |
-| size | File size | `number` |
-| type | File type | `string` |
+| size | File size in bytes | `number` |
+| type | File MIME type or category | `string` |
 | status | Upload status | `'uploading' \| 'done' \| 'error'` |
-| message | Status message | `string` |
+| message | Status message (e.g. error reason) | `string` |
+| thumb | Video thumbnail URL | `string` |
+| file | Native `File` object (H5 only) | `File` |
+| tempFilePath | Temporary file path (Mini Program / App) | `string` |
 | progress | Upload progress (0-100) | `number` |
 
 ### Events
 
 | Event | Description | Callback Parameters |
-| --- | --- | --- |
-| onChange | Triggered when the file list changes | `files: UploadFileItem[]` |
-| onOversize | Triggered when a file exceeds the size limit | `file: UploadFileItem` |
-| onDelete | Triggered when a file is deleted | `file: UploadFileItem, index: number` |
-| onPreview | Triggered when a file is previewed | `file: UploadFileItem, index: number` |
-| onClickUpload | Triggered when the upload button is clicked | `event: Event` |
-| onError | Triggered when an upload error occurs | `error: Error` |
+| ----- | ----------- | ------------------- |
+| onChange | Triggered when the file list changes | `fileList: UploadFileItem[]` |
+| onOversize | Triggered when a file exceeds `maxSize` | `file: UploadFileItem` |
+| onDelete | Triggered when a file is deleted | `file: UploadFileItem` |
+| onPreview | Triggered when a file is previewed | `file: UploadFileItem` |
+| onClickUpload | Triggered when the upload area is clicked | `-` |
+| onError | Triggered when file selection or upload fails | `error: Error` |
+| update:modelValue | `v-model` file list update event | `fileList: UploadFileItem[]` |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| default | Custom upload area content |
-| preview | Custom preview content |
-| preview-delete | Custom delete button content |
+| Slot | Description | Scoped Props |
+| ---- | ----------- | ------------ |
+| default | Custom upload trigger area content | `-` |
+| preview | Custom preview item content | `{ file: UploadFileItem, index: number }` |
+| preview-delete | Custom delete button content | `-` |
+
+### Expose
+
+Callable via component `ref`:
+
+| Method | Description | Type |
+| ------ | ----------- | ---- |
+| getFileList | Get the current file list | `() => UploadFileItem[]` |
+| chooseFile | Programmatically open the file picker | `() => Promise<void>` |
+| clearFiles | Clear all selected files | `() => void` |
+| removeFile | Remove a file by index (revokes ObjectURL and emits `onDelete`) | `(index: number) => void` |
+
+### Cross-Platform Notes
+
+- **H5**: `UploadFileItem` includes the native `file: File` object for `FormData` uploads inside your `upload` callback; temporary `ObjectURL`s are automatically revoked on deletion.
+- **WeChat Mini Program / App**: Control album/camera and compression via `sourceType` and `sizeType`; pass `file.tempFilePath` directly to `uni.uploadFile` inside the `upload` callback.

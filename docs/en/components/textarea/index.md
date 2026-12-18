@@ -161,30 +161,53 @@ Set the keyboard confirm button text via the `confirmType` property.
 
 ### Props
 
-| Parameter | Description | Type | Default | Platform |
-| --------- | ----------- | ---- | ------- | -------- |
-| modelValue | Bound value | string | '' | - |
-| placeholder | Placeholder text | string | '' | - |
-| isDisabled | Whether disabled | boolean | false | - |
-| isReadonly | Whether readonly | boolean | false | - |
-| maxlength | Maximum input length | number | -1 | - |
-| isShowWordLimit | Whether to show word count | boolean | false | - |
-| rows | Default display rows | number | 3 | - |
-| isAutoHeight | Whether to enable auto height | boolean | false | - |
-| isBorder | Whether to show border | boolean | true | - |
-| isClearable | Whether to show clear button | boolean | false | - |
-| size | Size | string | 'default' | - |
-| name | Form field name | string | '' | - |
-| confirmType | Keyboard confirm key type | string | 'done' | - |
+| Parameter | Description | Type | Default | Optional Values | Platform |
+| --------- | ----------- | ---- | ------- | --------------- | -------- |
+| modelValue | Bound value (`v-model`) | string | '' | - | - |
+| placeholder | Placeholder text | string | '' | - | - |
+| isDisabled | Whether disabled | boolean | false | - | - |
+| isReadonly | Whether readonly | boolean | false | - | - |
+| maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |
+| isShowWordLimit | Whether to show word count | boolean | false | - | - |
+| rows | Default visible rows | number | 3 | - | - |
+| isAutoHeight | Whether to auto-grow height | boolean | false | - | - |
+| isBorder | Whether to show border | boolean | true | - | - |
+| isFocus | Whether to auto-focus | boolean | false | - | - |
+| isClearable | Whether to show clear button | boolean | false | - | - |
+| size | Size | string | 'default' | 'small' / 'default' / 'large' | - |
+| name | Form field name | string | '' | - | - |
+| inputStyle | Custom inline style for the inner textarea | `CSSProperties` | `{}` | - | - |
+| confirmType | Keyboard confirm button label | string | 'return' | 'return' / 'send' / 'search' / 'next' / 'go' | Mini Program / App |
 
 ### Events
 
-| Event | Description | Type | Platform |
-| ----- | ----------- | ---- | -------- |
-| onInput | Triggered on input | (value: string) => void | - |
-| onFocus | Triggered on focus | (event: FocusEvent) => void | - |
-| onBlur | Triggered on blur | (event: FocusEvent) => void | - |
-| onClear | Triggered when clear button is clicked | () => void | - |
-| onChange | Triggered when value changes (on blur) | (value: string) => void | - |
-| onConfirm | Triggered when confirm button is clicked | (value: string) => void | - |
-| onLineChange | Triggered when line count changes | (event: { height: number, heightRpx: number, lineCount: number }) => void | - |
+| Event | Description | Callback Parameters | Platform |
+| ----- | ----------- | ------------------- | -------- |
+| onInput | Triggered on input | `(value: string) => void` | - |
+| onFocus | Triggered on focus | `(event: TextareaInputEvent) => void` | - |
+| onBlur | Triggered on blur | `(event: TextareaInputEvent) => void` | - |
+| onClear | Triggered when clear button is clicked | `() => void` | - |
+| onChange | Triggered when value changes (on blur) | `(value: string) => void` | - |
+| onConfirm | Triggered when keyboard confirm button is pressed | `(value: string) => void` | Mini Program |
+| onKeyboardHeightChange | Triggered when soft keyboard height changes | `(height: number) => void` | Mini Program / App |
+| onLineChange | Triggered when line count changes | `(lines: number) => void` | - |
+| update:modelValue | `v-model` update event | `(value: string) => void` | - |
+
+### Expose
+
+Accessible via component `ref`:
+
+| Property / Method | Description | Type |
+| ----------------- | ----------- | ---- |
+| getValue | Get the current text value | `() => string` |
+| setValue | Programmatically set the text value (emits `update:modelValue`) | `(value: string) => void` |
+| clear | Clear the current value | `() => void` |
+| isDisabled | Check whether currently disabled (including parent Form state) | `() => boolean` |
+| isFocused | Check whether currently focused | `() => boolean` |
+| validateStatus | Current form validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current form validation message | `Ref<string>` |
+
+### Cross-Platform Notes
+
+- **WeChat Mini Program / App**: `confirmType` defaults to `'return'` (newline); set to `'send'` or `'search'` when needed. Use `onKeyboardHeightChange` to adjust fixed bottom bars when the soft keyboard opens.
+- **H5**: Both `rows` and `isAutoHeight` control textarea height; pair `maxlength` with `isShowWordLimit` for long-form fields.

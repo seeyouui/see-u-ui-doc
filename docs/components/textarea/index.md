@@ -163,39 +163,51 @@ const value = ref('')
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值 | string | '' | - | - |
+| modelValue | 绑定值（`v-model`） | string | '' | - | - |
 | placeholder | 占位符 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
-| maxlength | 最大输入长度 | number | -1 | - | - |
+| maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
 | rows | 默认显示行数 | number | 3 | - | - |
-| isAutoHeight | 是否自动高度 | boolean | false | - | - |
+| isAutoHeight | 是否自动增高 | boolean | false | - | - |
 | isBorder | 是否显示边框 | boolean | true | - | - |
+| isFocus | 是否自动聚焦 | boolean | false | - | - |
 | isClearable | 是否显示清除按钮 | boolean | false | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |
 | name | 表单字段名 | string | '' | - | - |
-| confirmType | 键盘确认键类型 | string | 'done' | 'done' / 'send' / 'search' / 'next' / 'go' | 小程序 |
+| inputStyle | 自定义文本域内联样式 | `CSSProperties` | `{}` | - | - |
+| confirmType | 键盘右下角确认按钮文字 | string | 'return' | 'return' / 'send' / 'search' / 'next' / 'go' | 小程序 / App |
 
 ### Events
 
-| 事件名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异说明 |
-| ------ | ---- | ---- | ------ | ------ | ------------ |
-| onInput | 输入时触发 | (value: string) => void | - | - | - |
-| onFocus | 获取焦点时触发 | (event: FocusEvent) => void | - | - | - |
-| onBlur | 失去焦点时触发 | (event: FocusEvent) => void | - | - | - |
-| onClear | 点击清除按钮时触发 | () => void | - | - | - |
-| onChange | 值改变时触发（失去焦点） | (value: string) => void | - | - | - |
-| onConfirm | 点击完成按钮时触发 | (value: string) => void | - | - | 小程序键盘确认 |
-| onLineChange | 行数变化时触发 | (event: { height: number, heightRpx: number, lineCount: number }) => void | - | - | - |
+| 事件名 | 说明 | 回调参数 | 平台差异说明 |
+| ------ | ---- | -------- | ------------ |
+| onInput | 输入时触发 | `(value: string) => void` | - |
+| onFocus | 获取焦点时触发 | `(event: TextareaInputEvent) => void` | - |
+| onBlur | 失去焦点时触发 | `(event: TextareaInputEvent) => void` | - |
+| onClear | 点击清除按钮时触发 | `() => void` | - |
+| onChange | 值改变时触发（失焦后） | `(value: string) => void` | - |
+| onConfirm | 点击键盘完成/确认按钮时触发 | `(value: string) => void` | 小程序键盘确认 |
+| onKeyboardHeightChange | 键盘高度变化时触发 | `(height: number) => void` | 小程序 / App |
+| onLineChange | 输入框行数变化时触发 | `(lines: number) => void` | - |
+| update:modelValue | `v-model` 绑定值更新 | `(value: string) => void` | - |
 
 ### Expose
 
-| 属性名 | 说明 | 类型 |
-| ------ | ---- | ---- |
-| validateStatus | 当前校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
-| validateMessage | 当前校验信息 | `Ref<string>` |
-| focus | 聚焦输入框 | `() => void` |
-| blur | 失焦输入框 | `() => void` |
-| isDisabled | 是否禁用 | `() => boolean` |
-| isFocused | 是否聚焦 | `() => boolean` |
+通过 `ref` 可访问组件实例暴露的方法与状态：
+
+| 属性 / 方法 | 说明 | 类型 |
+| ----------- | ---- | ---- |
+| getValue | 获取当前文本值 | `() => string` |
+| setValue | 以编程方式设置文本值（同步触发 `update:modelValue`） | `(value: string) => void` |
+| clear | 清空当前内容 | `() => void` |
+| isDisabled | 获取当前是否处于禁用状态（含 Form 继承） | `() => boolean` |
+| isFocused | 获取当前是否聚焦 | `() => boolean` |
+| validateStatus | 当前表单校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前表单校验提示信息 | `Ref<string>` |
+
+### 跨平台说明
+
+- **微信小程序 / App**：`confirmType` 默认为 `'return'`（换行），按需切换为 `'send'` / `'search'` 等；`onKeyboardHeightChange` 可用于动态调整底部操作栏位置。
+- **H5**：`isAutoHeight` 与 `rows` 均可控制高度，建议为长文本设置合理的 `maxlength` 与 `isShowWordLimit`。

@@ -57,7 +57,7 @@ const telValue = ref('')
 
 ## 密码输入
 
-设置 `type="password"` 可创建密码输入框，配合 `showPassword` 属性可切换密码可见性。
+设置 `type="password"` 可创建密码输入框，配合 `isShowPassword` 属性可切换密码可见性。
 
 ```html:line-numbers {}
 <template>
@@ -65,7 +65,7 @@ const telValue = ref('')
     v-model="password"
     type="password"
     placeholder="请输入密码"
-    show-password
+    is-show-password
   />
 </template>
 
@@ -224,32 +224,38 @@ const formatPhone = (value) => {
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值 | string \| number | '' | - | - |
+| modelValue | 绑定值（`v-model`） | string \| number | '' | - | - |
 | type | 输入类型 | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
 | placeholder | 占位符 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | isClearable | 是否显示清除按钮 | boolean | false | - | - |
-| maxlength | 最大输入长度 | number | -1 | - | - |
+| maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
 | prefixIcon | 前缀图标 | string | '' | - | - |
 | suffixIcon | 后缀图标 | string | '' | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |
 | isBorder | 是否显示边框 | boolean | true | - | - |
-| formatter | 输入格式化函数 | (value: string) => string | - | - | - |
+| isFocus | 是否自动聚焦 | boolean | false | - | - |
+| inputStyle | 自定义输入框内联样式 | `CSSProperties` | `{}` | - | - |
 | name | 表单字段名 | string | '' | - | - |
-| showPassword | 是否显示密码切换按钮 | boolean | false | - | - |
+| formatter | 输入格式化函数 | `(value: string) => string` | - | - | - |
+| parser | 格式化内容解析函数 | `(value: string) => string` | - | - | - |
+| isShowPassword | 是否显示密码切换按钮 | boolean | false | - | - |
+| autocomplete | 原生自动完成属性 | string | 'off' | - | 仅 H5 |
 
 ### Events
 
-| 事件名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异说明 |
-| ------ | ---- | ---- | ------ | ------ | ------------ |
-| onInput | 输入时触发 | (value: string \| number) => void | - | - | - |
-| onFocus | 获取焦点时触发 | (event: FocusEvent) => void | - | - | - |
-| onBlur | 失去焦点时触发 | (event: FocusEvent) => void | - | - | - |
-| onClear | 点击清除按钮时触发 | () => void | - | - | - |
-| onChange | 值改变时触发（失去焦点或回车） | (value: string \| number) => void | - | - | - |
-| onConfirm | 点击完成按钮时触发 | (value: string \| number) => void | - | - | 小程序键盘确认 |
+| 事件名 | 说明 | 回调参数 | 平台差异说明 |
+| ------ | ---- | -------- | ------------ |
+| onInput | 输入时触发 | `(value: string \| number) => void` | - |
+| onFocus | 获取焦点时触发 | `(event: InputEvent) => void` | - |
+| onBlur | 失去焦点时触发 | `(event: InputEvent) => void` | - |
+| onClear | 点击清除按钮时触发 | `() => void` | - |
+| onChange | 值改变时触发（失焦后） | `(value: string \| number) => void` | - |
+| onConfirm | 点击键盘完成/确认按钮时触发 | `(value: string \| number) => void` | 小程序键盘确认 |
+| onKeyboardHeightChange | 键盘高度变化时触发 | `(height: number) => void` | 小程序 / App |
+| update:modelValue | `v-model` 绑定值更新 | `(value: string \| number) => void` | - |
 
 ### Slots
 
@@ -257,3 +263,19 @@ const formatPhone = (value) => {
 | ------ | ---- |
 | prefix | 输入框头部内容 |
 | suffix | 输入框尾部内容 |
+
+### Expose
+
+通过 `ref` 可访问组件实例暴露的方法与表单校验状态：
+
+| 属性 / 方法 | 说明 | 类型 |
+| ----------- | ---- | ---- |
+| focus | 手动聚焦输入框 | `() => void` |
+| blur | 手动失焦输入框 | `() => void` |
+| validateStatus | 当前表单校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前表单校验提示信息 | `Ref<string>` |
+
+### 跨平台说明
+
+- **H5**：支持 `autocomplete` 属性控制浏览器自动填充；`type="password"` 搭配 `isShowPassword` 可切换明文/密文显示。
+- **微信小程序 / App**：支持 `onKeyboardHeightChange` 监听软键盘高度变化；`type="idcard"` / `type="digit"` 会拉起系统对应的数字/身份证键盘。
