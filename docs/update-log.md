@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 LicensePlate 车牌号分格输入，支持新能源 8 位与当前格高亮（see-u-ui #190）
+
 > > - <Badge type="warning" text="修复" /> ImgCropper：关闭/卸载时取消入场定时器与 move raf，异步 open 在 show 关闭后中止，并补齐小程序测试（see-u-ui #192）
 
 > > - <Badge type="warning" text="修复" /> VirtualList：卸载时清理触顶/触底防抖定时器，并补齐小程序测试（see-u-ui #189）

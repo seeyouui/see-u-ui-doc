@@ -24,7 +24,7 @@ iframeSrc: /pages/index/index
 
 ## 以 NPM 方式安装
 
-当前 npm 包版本为 **1.3.3**。已发布的 `see-u-ui@1.3.3` 包含 **84** 个组件目录，其 `web-types.json` 列出 **84** 个标签。源码 `uni_modules/see-u-ui` 当前有 **159** 个组件目录，与该 npm 包不同步。
+当前 npm 包版本为 **1.3.3**。已发布的 `see-u-ui@1.3.3` 包含 **84** 个组件目录，其 `web-types.json` 列出 **84** 个标签。源码 `uni_modules/see-u-ui` 当前有 **160** 个组件目录，与该 npm 包不同步。
 
 在项目根目录执行如下命令即可：
 
