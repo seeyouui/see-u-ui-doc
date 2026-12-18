@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 PasswordStrength 密码强度指示器，支持弱/中/强/很强等级（see-u-ui #175）
+
 > > - <Badge type="warning" text="修复" /> Notify / Toast：关闭或卸载时取消入场 raf 与 setTimeout 回退，show=true 时在挂载后打开，并补齐无障碍与测试（see-u-ui #174）
 
 > > - <Badge type="tip" text="新增" /> 新增 CheckButton 可选按钮组，支持单选/多选、max、block/round（see-u-ui #173）
