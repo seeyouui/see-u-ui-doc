@@ -19,8 +19,23 @@ iframeSrc: /pages/seeAddressEdit/index
 
 ## Basic
 
+- Bind `AddressEditInfo` with `v-model`.
+- Clicking the area row emits `onClickArea`; open `see-area` externally and write back `areaText` / `province` and related fields.
+- Save validates first: failure emits `onValidateError`, success emits `onSave`.
+
 ```html:line-numbers {}
 <see-address-edit v-model="address" @on-save="onSave" @on-click-area="openArea" />
+```
+
+## Delete & Postal Code
+
+```html:line-numbers {}
+<see-address-edit
+  v-model="address"
+  is-show-delete
+  is-show-postal
+  @on-delete="onDelete"
+/>
 ```
 
 ## API
