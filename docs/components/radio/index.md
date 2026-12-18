@@ -227,7 +227,7 @@ const formData = reactive({
 | isReadonly | 是否只读 | boolean | false | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |
 | isBorder | 是否显示边框 | boolean | false | - | - |
-| isInline | 是否行内排列 | boolean | false | - | - |
+| isInline | 是否行内排列 | boolean | true | - | - |
 | checkedColor | 选中时的颜色 | string | '' | - | - |
 | name | 表单字段名 | string | '' | - | - |
 

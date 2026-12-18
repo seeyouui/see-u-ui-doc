@@ -234,8 +234,8 @@ const checkedList = ref([])
 | modelValue | 绑定值 | (string \| number \| boolean)[] | [] | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
-| max | 最多可选数量 | number | - | - | - |
-| min | 最少可选数量 | number | - | - | - |
+| max | 最多可选数量；0 表示不限制 | number | 0 | - | - |
+| min | 最少可选数量；0 表示不限制 | number | 0 | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |
 | isBorder | 是否显示边框 | boolean | false | - | - |
 | isInline | 是否行内排列 | boolean | false | - | - |
