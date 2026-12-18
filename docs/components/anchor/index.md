@@ -70,3 +70,8 @@ iframeSrc: /pages/seeAnchor/index
 ## 无障碍
 
 `role=navigation`；激活项 `aria-current=true`。
+
+## 滚动与平台差异
+
+- 点击锚点后：H5 用 `window.scrollTo` 平滑滚动到对应元素，并减去 `offsetTop`。其他平台调用 `uni.pageScrollTo`，选择器为 `'#' + id`，`duration` 为 300；失败时滚到 `scrollTop: 0`。
+- 滚动时高亮当前节：仅 H5 会根据各锚点元素的位置更新激活项。非 H5 分支不会根据滚动位置更新激活项，`scrollTop` 传入后也不会改变当前高亮。
