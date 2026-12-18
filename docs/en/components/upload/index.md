@@ -222,3 +222,4 @@ Callable via component `ref`:
 
 - **H5**: `UploadFileItem` includes the native `file: File` object for `FormData` uploads inside your `upload` callback; temporary `ObjectURL`s are automatically revoked on deletion.
 - **WeChat Mini Program / App**: Control album/camera and compression via `sourceType` and `sizeType`; pass `file.tempFilePath` directly to `uni.uploadFile` inside the `upload` callback.
+- **H5**: Cancelling the file picker settles the selection Promise with an empty list instead of leaving it pending; `clearFiles`, deleting a file, and unmounting revoke H5 blob URLs.

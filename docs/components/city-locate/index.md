@@ -99,3 +99,8 @@ const hotCities = [
 | onSelect | city | 选择城市 |
 | onLocate | city | 定位成功 |
 | onLocateError | error | 定位失败 |
+
+## 平台差异说明
+
+- 定位调用 `uni.getLocation`（`gcj02`）。源码注释说明部分小程序端支持超时设置，组件将超时设为 `10000` ms，避免长时间停在定位中。
+- 定位失败且错误信息匹配权限拒绝（`deny` / `denied` / `disable` / `auth`）时：在微信、支付宝、百度、头条、QQ 小程序会弹出引导弹窗，确认后调用 `uni.openSetting`；同时触发 `onLocateError`。H5 / App 不会弹出该设置引导。

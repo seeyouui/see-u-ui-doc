@@ -99,3 +99,8 @@ const hotCities = [
 | onSelect | city | City selected |
 | onLocate | city | Location success |
 | onLocateError | error | Location failed |
+
+## Platform Differences
+
+- Location uses `uni.getLocation` (`gcj02`). Source comments note that some Mini Program platforms support a timeout; the component sets it to `10000` ms so the UI does not stay in the locating state indefinitely.
+- If location fails and the error message looks like a permission denial (`deny` / `denied` / `disable` / `auth`), WeChat, Alipay, Baidu, Toutiao, and QQ Mini Programs show a guide modal; confirming calls `uni.openSetting`. `onLocateError` is still emitted. H5 / App do not show that settings guide.
