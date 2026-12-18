@@ -65,14 +65,14 @@ const onImage = (index, src) => console.log(index, src)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| nickname | `string` | `''` | User nickname |
+| nickname | `string` | `''` | User nickname. Empty, or isAnonymous true, shows the locale anonymous text: `Anonymous` in English, `匿名用户` in Chinese |
 | avatar | `string` | `''` | Avatar URL |
 | isAnonymous | `boolean` | `false` | Anonymous review (shows the anonymous name and default avatar) |
 | rate | `number` | `5` | Rating (0-5, decimals allowed, rounded to whole stars) |
 | isRate | `boolean` | `true` | Show the star rating |
 | time | `string` | `''` | Review time |
 | spec | `string` | `''` | Purchased spec |
-| content | `string` | `''` | Review content. Empty shows "This user left no review" |
+| content | `string` | `''` | Review content. Empty shows the locale pack text: `This user left no review` in English, `此用户没有填写评价` in Chinese |
 | images | `string[]` | `[]` | Review images |
 | reply | `string` | `''` | Seller reply |
 | isLikeable | `boolean` | `true` | Show the like button |
