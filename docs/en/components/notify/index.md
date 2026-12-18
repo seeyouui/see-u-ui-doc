@@ -62,17 +62,23 @@ const show = ref(false)
 
 ## Custom Icon
 
+- Set a custom icon with `icon`.
+
 ```vue
 <see-notify v-model:show="show" message="Custom icon" icon="bell" />
 ```
 
 ## Duration
 
+- Set the display duration in milliseconds with `duration`.
+
 ```vue
 <see-notify v-model:show="show" message="Show 5s" :duration="5000" />
 ```
 
 ## Closable
+
+- Set `isClosable` to allow manual close.
 
 ```vue
 <see-notify v-model:show="show" message="Closable notify" :is-closable="true" />
@@ -88,12 +94,21 @@ const show = ref(false)
 
 ## Imperative API
 
+Notify can be called imperatively, without declaring the component in the template.
+
 ```ts
 import { notify } from 'see-u-ui'
 
+// Success
 notify.success('Updated')
+
+// Error
 notify.error('Network error')
+
+// Warning
 notify.warning('Warning')
+
+// Info
 notify.info('New message')
 ```
 

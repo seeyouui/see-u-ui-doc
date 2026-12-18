@@ -32,6 +32,15 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 <see-marquee text="Upward" direction="up" :height="48" is-force-scroll />
 ```
 
+### Custom slot
+
+```html:line-numbers {}
+<see-marquee :gap="40" is-force-scroll>
+  <see-tag type="primary">New</see-tag>
+  <text> SeeYouUI </text>
+</see-marquee>
+```
+
 ## API
 
 ### Props

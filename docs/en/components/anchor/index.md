@@ -45,6 +45,14 @@ Section anchors with click-to-scroll, active highlight, vertical/horizontal layo
 | is-show-ink | Vertical ink bar | boolean | true |
 | aria-label | A11y label | string | page anchors |
 
+### AnchorItem
+
+| Field | Description | Type |
+|-------|-------------|------|
+| href | Target id (may include #) | string |
+| title | Title | string |
+| children | Child anchors | AnchorItem[] |
+
 ### Events
 
 | Event | Description | Args |

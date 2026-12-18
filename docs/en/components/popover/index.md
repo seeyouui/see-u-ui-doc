@@ -89,6 +89,8 @@ iframeSrc: /pages/seePopover/index
 
 ## Title
 
+- Set the popover title with `title`.
+
 ```html:line-numbers {}
 <see-popover v-model:show="show" title="Title">
   <see-button title="With title" />
@@ -101,6 +103,8 @@ iframeSrc: /pages/seePopover/index
 ```
 
 ## Close Button
+
+- Set `isShowCloseBtn` to `true` to show the close button.
 
 ```html:line-numbers {}
 <see-popover v-model:show="show" title="Closable" is-show-close-btn>
@@ -136,6 +140,8 @@ iframeSrc: /pages/seePopover/index
 
 ## Disabled
 
+- Set `isDisabled` to `true` to disable the popover. It will not open.
+
 ```html:line-numbers {}
 <see-popover v-model:show="show" is-disabled>
   <see-button title="Disabled" />
@@ -146,6 +152,8 @@ iframeSrc: /pages/seePopover/index
 ```
 
 ## Hide Arrow
+
+- Set `isShowArrow` to `false` to hide the arrow.
 
 ```html:line-numbers {}
 <see-popover v-model:show="show" :is-show-arrow="false">

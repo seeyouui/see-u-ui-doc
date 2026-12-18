@@ -63,6 +63,8 @@ const show = ref(false)
 
 ## Custom Icon
 
+- Set a custom icon with `icon`.
+
 ```vue
 <see-toast v-model:show="show" message="Custom icon" icon="star" />
 ```
@@ -90,15 +92,27 @@ const show = ref(false)
 
 ## Imperative API
 
+Toast can be called imperatively, without declaring the component in the template.
+
 ```ts
 import { toast } from 'see-u-ui'
 
+// Success
 toast.success('Saved')
+
+// Error
 toast.error('Failed')
+
+// Warning
 toast.warning('Attention')
+
+// Info
 toast.info('Tips')
+
+// Loading
 toast.loading('Loading...')
 
+// Custom options
 toast({
   message: 'Custom toast',
   type: 'info',

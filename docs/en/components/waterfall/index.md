@@ -72,6 +72,15 @@ iframeSrc: /pages/seeWaterfall/index
 | distribute | Column strategy index/shortest | string | index |
 | estimateHeight | Estimated height for shortest (rpx) | number | 200 |
 
+### WaterfallItem
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| id | Unique id | `string \| number` | - |
+| image | Image URL | `string` | - |
+| title | Title | `string` | - |
+| height | Height used to reserve space (rpx) | `number` | - |
+
 ### Events
 
 | Event | Description | Args |
