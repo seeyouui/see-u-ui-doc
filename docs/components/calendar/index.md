@@ -206,10 +206,10 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | isShowSubtitle | 是否显示星期标题 | `boolean` | `true` |
 | isReadonly | 是否只读 | `boolean` | `false` |
 | name | 表单字段名（接入 SeeForm 时使用） | `string` | `''` |
-| title | 顶部主标题 | `string` | `'日期选择'` |
+| title | 顶部主标题；为空时使用语言包：中文「日期选择」，英文「Date Selection」 | `string` | `''` |
 | subtitle | 顶部副标题（空时范围模式选完起点后自动提示「请选择结束日期」） | `string` | `''` |
-| confirmText | 确认按钮文字 | `string` | `'确定'` |
-| confirmDisabledText | 范围未选完时按钮文字 | `string` | `'确定'` |
+| confirmText | 确认按钮文字；为空时使用语言包：中文「确定」，英文「Confirm」 | `string` | `''` |
+| confirmDisabledText | 范围未选完时按钮文字；为空时使用语言包：中文「请选择起止日期」，英文「Please select start and end dates」 | `string` | `''` |
 | isShowConfirm | 是否显示底部确认按钮 | `boolean` | `true` |
 | monthsCount | 渲染月份数量（向后） | `number` | `6` |
 

@@ -206,10 +206,10 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | isShowSubtitle | Whether to show the weekday header | `boolean` | `true` |
 | isReadonly | Readonly mode | `boolean` | `false` |
 | name | Form field name (for SeeForm integration) | `string` | `''` |
-| title | Header title text | `string` | `'Pick date'` |
+| title | Header title text. Empty uses the locale pack: `日期选择` in Chinese, `Date Selection` in English | `string` | `''` |
 | subtitle | Top subtitle (empty → auto tip after range start) | `string` | `''` |
-| confirmText | Confirm button text | `string` | `'Confirm'` |
-| confirmDisabledText | Confirm button text when range is incomplete | `string` | `'Confirm'` |
+| confirmText | Confirm button text. Empty uses the locale pack: `确定` in Chinese, `Confirm` in English | `string` | `''` |
+| confirmDisabledText | Confirm button text when range is incomplete. Empty uses the locale pack: `请选择起止日期` in Chinese, `Please select start and end dates` in English | `string` | `''` |
 | isShowConfirm | Whether to show the confirm button | `boolean` | `true` |
 | monthsCount | Number of months to render forward | `number` | `6` |
 

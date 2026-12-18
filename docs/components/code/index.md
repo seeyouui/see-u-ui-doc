@@ -97,7 +97,7 @@ const code = ref('');
 
 ## 光标动画
 
-- 通过设置 `isCursor` 为 `true` 启用光标闪烁动画，默认为 `true`。
+- 通过设置 `isCursor` 为 `true` 启用光标闪烁动画，默认为 `false`。
 
 ```html:line-numbers {}
 <see-code v-model="code" isCursor />
@@ -138,7 +138,7 @@ const code = ref('');
 | gap | 输入框间距（px） | `number` | `10` | - |
 | name | 表单字段名 | `string` | `''` | - |
 | keyboard | 键盘类型 | `'number' \| 'text'` | `'number'` | - |
-| isCursor | 是否显示光标 | `boolean` | `true` | - |
+| isCursor | 是否显示光标 | `boolean` | `false` | - |
 
 ### Events
 

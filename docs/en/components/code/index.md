@@ -97,7 +97,7 @@ const code = ref('');
 
 ## Cursor Animation
 
-- Enable cursor blinking animation by setting `isCursor` to `true`, which is enabled by default.
+- Enable cursor blinking animation by setting `isCursor` to `true`, which is disabled by default.
 
 ```html:line-numbers {}
 <see-code v-model="code" isCursor />
@@ -138,7 +138,7 @@ const code = ref('');
 | gap | Gap between input fields (px) | `number` | `10` | - |
 | name | Form field name | `string` | `''` | - |
 | keyboard | Keyboard type | `'number' \| 'text'` | `'number'` | - |
-| isCursor | Whether to show cursor | `boolean` | `true` | - |
+| isCursor | Whether to show cursor | `boolean` | `false` | - |
 
 ### Events
 

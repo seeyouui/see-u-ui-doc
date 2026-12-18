@@ -184,13 +184,13 @@ const options = [
 | --- | --- | --- | --- |
 | modelValue | Selected value path array (v-model) | `(string \| number)[]` | `[]` |
 | options | Option data (tree structure) | `CascaderOption[]` | `[]` |
-| placeholder | Placeholder text | `string` | `'Please select'` |
+| placeholder | Placeholder text. Empty uses the locale pack: `请选择` in Chinese, `Please select` in English | `string` | `''` |
 | isDisabled | Whether disabled | `boolean` | `false` |
 | isReadonly | Whether readonly | `boolean` | `false` |
 | isShowToolbar | Whether to show the top toolbar | `boolean` | `true` |
 | toolbarTitle | Toolbar title | `string` | `''` |
-| confirmText | Confirm button text | `string` | `'Confirm'` |
-| cancelText | Cancel button text | `string` | `'Cancel'` |
+| confirmText | Confirm button text. Empty uses the locale pack: `确认` in Chinese, `Confirm` in English | `string` | `''` |
+| cancelText | Cancel button text. Empty uses the locale pack: `取消` in Chinese, `Cancel` in English | `string` | `''` |
 | valueKey | Key name for value | `string` | `'value'` |
 | labelKey | Key name for label | `string` | `'text'` |
 | childrenKey | Key name for children | `string` | `'children'` |

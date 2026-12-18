@@ -184,13 +184,13 @@ const options = [
 | --- | --- | --- | --- |
 | modelValue | 选中值路径数组（v-model） | `(string \| number)[]` | `[]` |
 | options | 选项数据（树形结构） | `CascaderOption[]` | `[]` |
-| placeholder | 占位符 | `string` | `'请选择'` |
+| placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | isReadonly | 是否只读 | `boolean` | `false` |
 | isShowToolbar | 是否显示顶部工具栏 | `boolean` | `true` |
 | toolbarTitle | 工具栏标题 | `string` | `''` |
-| confirmText | 确认按钮文字 | `string` | `'确认'` |
-| cancelText | 取消按钮文字 | `string` | `'取消'` |
+| confirmText | 确认按钮文字；为空时使用语言包：中文「确认」，英文「Confirm」 | `string` | `''` |
+| cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `string` | `''` |
 | valueKey | 值键名 | `string` | `'value'` |
 | labelKey | 标签键名 | `string` | `'text'` |
 | childrenKey | 子选项键名 | `string` | `'children'` |

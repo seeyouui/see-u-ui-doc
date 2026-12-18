@@ -182,12 +182,12 @@ const value = ref('');
 | Parameter | Description | Type | Default | Optional Values | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
 | modelValue | Binding value | `string` | - | - | - |
-| placeholder | Placeholder text | `string` | `'Search'` | - | - |
+| placeholder | Placeholder text. Empty uses the locale pack: `请输入搜索内容` in Chinese, `Please enter keywords` in English | `string` | `''` | - | - |
 | isDisabled | Whether disabled | `boolean` | `false` | `true`, `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | `true`, `false` | - |
 | isClearable | Whether to show clear button | `boolean` | `true` | `true`, `false` | - |
 | isShowAction | Whether to show right action button | `boolean` | `false` | `true`, `false` | - |
-| actionText | Action button text | `string` | `'Cancel'` | - | - |
+| actionText | Action button text. Empty uses the locale pack: `取消` in Chinese, `Cancel` in English | `string` | `''` | - | - |
 | isFocus | Whether to auto focus | `boolean` | `false` | `true`, `false` | - |
 | shape | Search box shape | `"round" \| "square"` | `'round'` | `round`, `square` | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |

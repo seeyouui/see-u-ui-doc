@@ -182,12 +182,12 @@ const value = ref('');
 | 参数名        | 说明                       | 类型                           | 默认值    | 可选值                         | 平台差异 |
 | ------------- | -------------------------- | ------------------------------ | --------- | ------------------------------ | -------- |
 | modelValue    | 绑定值                     | `string`                       | -         | -                              | -        |
-| placeholder   | 占位提示文字               | `string`                       | `'搜索'`  | -                              | -        |
+| placeholder   | 占位提示文字；为空时使用语言包：中文「请输入搜索内容」，英文「Please enter keywords」 | `string`                       | `''` | -                              | -        |
 | isDisabled    | 是否禁用                   | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isReadonly    | 是否只读                   | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isClearable   | 是否显示清除按钮           | `boolean`                      | `true`    | `true`、`false`                | -        |
 | isShowAction  | 是否显示右侧操作按钮       | `boolean`                      | `false`   | `true`、`false`                | -        |
-| actionText    | 操作按钮文字               | `string`                       | `'取消'`  | -                              | -        |
+| actionText    | 操作按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `string`                       | `''` | -                              | -        |
 | isFocus       | 是否自动聚焦               | `boolean`                      | `false`   | `true`、`false`                | -        |
 | shape         | 搜索框形状                 | `"round" \| "square"`          | `'round'` | `round`、`square`              | -        |
 | size          | 尺寸                       | `"small" \| "default" \| "large"` | `'default'` | `small`、`default`、`large` | -        |
