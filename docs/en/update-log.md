@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add Logistics order tracking status card with status, latest trace, carrier and copy tracking number (see-u-ui #186)
+
 > > - <Badge type="warning" text="Fixed" /> RollingText: clear start and finish timers on unmount or restart, and guard the finish callback (see-u-ui #185)
 
 > > - <Badge type="tip" text="Added" /> Add Invoice order invoice card with personal/company title, tax number, default badge and missing-tax warning (see-u-ui #184)

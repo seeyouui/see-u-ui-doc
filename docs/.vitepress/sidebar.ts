@@ -63,6 +63,7 @@ export const commonSidebar = [
           { text: "BankCard 银行卡", link: "/components/bank-card/index.md" },
           { text: "PayButton 支付栏", link: "/components/pay-button/index.md" },
           { text: "Invoice 发票信息", link: "/components/invoice/index.md" },
+          { text: "Logistics 物流信息", link: "/components/logistics/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
