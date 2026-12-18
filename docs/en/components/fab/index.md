@@ -80,7 +80,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | magnet-gap | Edge gap when snapped (px) | `number` | `16` | - |
 | bg-color | Custom background | `string` | - | - |
 | color | Custom foreground | `string` | - | - |
-| aria-label | Accessible name (EN gloss: Floating button) | `string` | text or `(zh-CN)` | - |
+| aria-label | Accessible name (EN gloss: Floating button). Empty uses text, or 悬浮按钮 when text is also empty | `string` | `''` | - |
 | is-custom | Custom slot only | `boolean` | `false` | - |
 
 ### Events
