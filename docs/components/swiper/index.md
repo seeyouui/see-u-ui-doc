@@ -102,7 +102,7 @@ const current = ref(0)
 | loop | 是否循环播放 | `boolean` | `true` |
 | indicatorType | 指示器样式 | `'dots' \| 'digital' \| 'none'` | `'dots'` |
 | activeColor | 指示器激活颜色 | `string` | `'var(--see-primary)'` |
-| inactiveColor | 指示器默认颜色 | `string` | `'rgba(255,255,255,0.5)'` |
+| inactiveColor | 指示器默认颜色 | `string` | `'var(--see-swiper-indicator-color)'` |
 | current | 当前页码（v-model） | `number` | `0` |
 
 ## Events
