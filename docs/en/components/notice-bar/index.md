@@ -59,6 +59,9 @@ iframeSrc: /pages/seeNoticeBar/index
 
 ## Closable
 
+- Set `isClosable` to `true` to show the close button.
+- Closing emits `onClose`.
+
 ```html:line-numbers {}
 <see-notice-bar is-closable text="Closable notice." />
 ```
@@ -94,6 +97,8 @@ iframeSrc: /pages/seeNoticeBar/index
 ```
 
 ## Controlled Visibility
+
+- Use `isShow` (`v-model`) to control whether the notice bar is visible.
 
 ```html:line-numbers {}
 <see-notice-bar v-model:is-show="visible" text="Controlled notice." />

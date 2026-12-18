@@ -78,6 +78,16 @@ Image crop dialog: pan / pinch inside a fixed frame, optional rotate, and export
 | on-close | Closed | - |
 | on-error | Failed | (message) |
 
+
+### result
+
+| Field | Description |
+|------|------|
+| dataURL | H5 data URL; may be an empty string on Mini Programs and other non-H5 platforms |
+| tempFilePath | Temporary path from `uni.canvasToTempFilePath` when available; may be an empty string on H5 |
+| width / height | Output size (px) |
+
+
 ### Methods
 
 Via ref: `crop()` exports current view without closing.

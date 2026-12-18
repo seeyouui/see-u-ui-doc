@@ -86,11 +86,15 @@ iframeSrc: /pages/seeAlert/index
 
 ## Center Text
 
+- Set `isCenter` to `true` to center the text.
+
 ```html:line-numbers {}
 <see-alert type="info" is-center title="Centered" content="Centered text." />
 ```
 
 ## Animation
+
+- Animation is enabled by default. Set `isAnimated` to `false` to turn it off.
 
 ```html:line-numbers {}
 <see-alert type="success" title="Animated" content="Transition on by default." />
