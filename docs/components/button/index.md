@@ -187,8 +187,8 @@ export default {
 | rippleTime  | 水波纹扩散动画时长（毫秒）                          | Number                                                     | `500`               | 任意数字（建议 300–800）                         | -        |
 | maskTime    | 水波纹淡出遮罩时长（毫秒）                          | Number                                                     | `1000`              | 任意数字（建议为 rippleTime 的 2 倍）            | -        |
 | rippleColor | 点击产生的涟漪颜色                                  | String                                                     | `'rgba(0,0,0,.15)'` | 任意 CSS 颜色值                                  | -        |
-| rippleStyle | 涟漪的自定义 style（如透明度、动画方式等）          | String                                                     | `''`                | 任意字符串                                       | -        |
-| customStyle | 自定义按钮 style（整体覆盖外层 view + 内部 button） | String                                                     | `''`                | 任意字符串                                       | -        |
+| rippleStyle | 涟漪的自定义 style（如透明度、动画方式等）          | `CSSProperties \| null`                                          | `null`              | 样式对象                                         | -        |
+| customStyle | 自定义按钮 style（整体覆盖外层 view + 内部 button） | `CSSProperties \| null`                                          | `null`              | 样式对象                                         | -        |
 | hoverClass  | 点击时的 hover 样式（H5 & 小程序有效）              | String / Null                                              | `''`                | 传入自定义 class 名                              | -        |
 | border      | 边框开关（使用 box-shadow 模拟边框）                | `1 \| 0`                                                   | `1`                 | `1`（有边框）、`0`（无边框）                     | -        |
 | isDisabled  | 是否禁用按钮                                        | Boolean                                                    | `false`             | `true`、`false`                                  | -        |
