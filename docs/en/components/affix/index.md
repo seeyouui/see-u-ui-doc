@@ -11,6 +11,8 @@ iframeSrc: /pages/seeAffix/index
 
 Pin an element to the viewport top or bottom. Supports offsetTop / offsetBottom, container bounds, and scroll-view sync. For simple top sticky, see also [Sticky](/en/components/sticky/).
 
+> Cross-platform: H5 listens to the window scroll event. Mini programs and App use page-level onPageScroll. Inside a scroll-view, bind scroll-top, or call check() from the scroll-view @scroll handler.
+
 ## Platform support
 
 |  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
