@@ -53,20 +53,25 @@ Open a bottom Popup with CouponList on cell click; write back `chosen-id` after 
 </see-popup>
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| title | Left title | `string` | `优惠券` |
+| title | Left title (EN gloss: Coupons) | `string` | `(zh-CN)` |
 | editable | Clickable (shows arrow) | `boolean` | `true` |
 | border | Bottom border | `boolean` | `true` |
 | currency | Currency symbol | `string` | `¥` |
 | coupons | Available coupons | `CouponListItem[]` | `[]` |
 | chosen-id | Selected coupon id | `string | number` | `''` |
-| empty-text | Right text when empty | `string` | `暂无可用` |
-| count-text | Right text when available; `{count}` placeholder | `string` | `有 {count} 张可用` |
+| empty-text | Right text when empty (EN gloss: None available) | `string` | `(zh-CN)` |
+| count-text | Right text when available; `{count}` placeholder (EN gloss: {count} available) | `string` | `(zh-CN)` |
 | aria-label | Accessibility label | `string` | `''` |
 
 ### Events

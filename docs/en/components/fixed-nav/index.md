@@ -37,6 +37,11 @@ Edge-docked floating navigation with expand/collapse, optional overlay, and slot
 <see-fixed-nav v-model:show="show" :list="list" :is-overlay="false" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -48,8 +53,8 @@ Edge-docked floating navigation with expand/collapse, optional overlay, and slot
 | position | Dock side | left / right | right |
 | offset-top | Top offset | number / string | auto |
 | offset-bottom | Bottom offset | number / string | 40% |
-| active-text | Expanded button text | string | 收起导航 |
-| inactive-text | Collapsed button text | string | 快速导航 |
+| active-text | Expanded button text (EN gloss: Collapse nav) | string | `(zh-CN)` |
+| inactive-text | Collapsed button text (EN gloss: Quick nav) | string | `(zh-CN)` |
 | is-overlay | Show overlay when open | boolean | true |
 | is-close-on-click-overlay | Close on overlay tap | boolean | true |
 | is-close-on-select | Close after select | boolean | true |
@@ -57,7 +62,7 @@ Edge-docked floating navigation with expand/collapse, optional overlay, and slot
 | active-color | Button accent | string | var(--see-primary) |
 | color | Text color | string | var(--see-main-color) |
 | z-index | z-index | number | 1100 |
-| aria-label | Accessibility label | string | 悬浮导航 |
+| aria-label | Accessibility label (EN gloss: Floating nav) | string | `(zh-CN)` |
 
 ### FixedNavItem
 

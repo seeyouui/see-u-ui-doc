@@ -37,6 +37,11 @@ iframeSrc: /pages/seeContactCard/index
 <see-contact-card type="edit" name="Bob" tel="13100000000" :editable="false" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -46,7 +51,7 @@ iframeSrc: /pages/seeContactCard/index
 | type | Card type: `add` / `edit` | `ContactCardType` | `add` |
 | name | Contact name (edit) | `string` | `''` |
 | tel | Contact phone (edit) | `string` | `''` |
-| add-text | Add-state label | `string` | `添加联系人` |
+| add-text | Add-state label (EN gloss: Add contact) | `string` | `(zh-CN)` |
 | editable | Clickable (shows arrow) | `boolean` | `true` |
 | aria-label | Accessibility label | `string` | `''` |
 

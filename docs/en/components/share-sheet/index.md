@@ -31,6 +31,11 @@ iframeSrc: /pages/seeShareSheet/index
 <see-share-sheet v-model:show="show" :options="[row1, row2]" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -41,7 +46,7 @@ iframeSrc: /pages/seeShareSheet/index
 | title | Sheet title | `string` | `''` |
 | description | Sheet description | `string` | `''` |
 | options | Share options (1D or 2D array) | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
-| cancelText | Cancel button text | `string` | `'取消'` |
+| cancelText | Cancel button text (EN gloss: Cancel) | `string` | `(zh-CN)` |
 | isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
 | columnNum | Items per row (for 1D options) | `number` | `4` |
 | zIndex | z-index stacking level | `number` | `1001` |

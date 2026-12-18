@@ -23,6 +23,11 @@ iframeSrc: /pages/seeSubmitBar/index
 <see-submit-bar :price="30.5" button-text="Submit" @on-submit="onSubmit" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -32,9 +37,9 @@ iframeSrc: /pages/seeSubmitBar/index
 | price | Order total amount | `number` | `0` |
 | decimal-length | Number of decimal places | `number` | `2` |
 | currency | Currency symbol | `string` | `'¥'` |
-| label | Text before price | `string` | `'合计：'` |
+| label | Text before price (EN gloss: Total:) | `string` | `(zh-CN)` |
 | suffix-label | Text after price | `string` | `''` |
-| button-text | Submit button text | `string` | `'提交订单'` |
+| button-text | Submit button text (EN gloss: Submit order) | `string` | `(zh-CN)` |
 | button-type | Submit button theme type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'` |
 | is-disabled | Whether submit button is disabled | `boolean` | `false` |
 | is-loading | Whether submit button is loading | `boolean` | `false` |

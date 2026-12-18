@@ -27,6 +27,11 @@ iframeSrc: /pages/seeCouponList/index
 
 - Enabled rows expose `role="radio"` / `aria-checked`; tabs use `aria-controls` for panels.
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -36,11 +41,11 @@ iframeSrc: /pages/seeCouponList/index
 | v-model / model-value | Selected coupon id | `string \| number` | `''` |
 | coupons | Available coupons | `CouponListItem[]` | `[]` |
 | disabled-coupons | Unavailable coupons | `CouponListItem[]` | `[]` |
-| enabled-title | Available tab label | `string` | `可使用` |
-| disabled-title | Unavailable tab label | `string` | `不可用` |
+| enabled-title | Available tab label (EN gloss: Available) | `string` | `(zh-CN)` |
+| disabled-title | Unavailable tab label (EN gloss: Unavailable) | `string` | `(zh-CN)` |
 | is-show-count | Show counts | `boolean` | `true` |
 | is-switchable | Allow selection | `boolean` | `true` |
-| empty-text | Empty text | `string` | `暂无优惠券` |
+| empty-text | Empty text (EN gloss: No coupons) | `string` | `(zh-CN)` |
 | aria-label | Accessibility label | `string` | `''` |
 
 ### Events

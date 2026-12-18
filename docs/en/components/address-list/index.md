@@ -23,6 +23,11 @@ iframeSrc: /pages/seeAddressList/index
 <see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -32,9 +37,9 @@ iframeSrc: /pages/seeAddressList/index
 | v-model / model-value | Selected address ID | `string \| number` | `''` |
 | list | Address list | `AddressListItem[]` | `[]` |
 | disabled-list | Out-of-delivery-range address list | `AddressListItem[]` | `[]` |
-| disabled-text | Disabled section title | `string` | `'以下地址超出配送范围'` |
-| default-tag-text | Default address tag label | `string` | `'默认'` |
-| add-button-text | Add button label | `string` | `'新增地址'` |
+| disabled-text | Disabled section title (EN gloss: Addresses out of delivery range) | `string` | `(zh-CN)` |
+| default-tag-text | Default address tag label (EN gloss: Default) | `string` | `(zh-CN)` |
+| add-button-text | Add button label (EN gloss: Add address) | `string` | `(zh-CN)` |
 | is-show-add-button | Whether to show the add button | `boolean` | `true` |
 | is-switchable | Whether items can be switched/selected | `boolean` | `true` |
 | checked-color | Checked radio accent color | `string` | `''` |

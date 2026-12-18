@@ -81,6 +81,11 @@ const skuList = [
 <see-sku v-model:show="show" :is-hide-soldout="true" ... />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -96,8 +101,8 @@ const skuList = [
 | start-sale-num | Minimum purchase quantity | `number` | `1` |
 | quota | Purchase limit (`0` = unlimited aside from stock) | `number` | `0` |
 | currency | Currency symbol | `string` | `'¥'` |
-| add-cart-text | Add-to-cart button label | `string` | `'加入购物车'` |
-| buy-text | Buy-now button label | `string` | `'立即购买'` |
+| add-cart-text | Add-to-cart button label (EN gloss: Add to cart) | `string` | `(zh-CN)` |
+| buy-text | Buy-now button label (EN gloss: Buy now) | `string` | `(zh-CN)` |
 | is-show-add-cart | Whether to show add-to-cart button | `boolean` | `true` |
 | is-show-buy | Whether to show buy-now button | `boolean` | `true` |
 | is-hide-soldout | Hide spec values with zero stock | `boolean` | `false` |
@@ -105,7 +110,7 @@ const skuList = [
 | is-safe-area | Adapt bottom safe area | `boolean` | `true` |
 | z-index | z-index stacking level | `number` | `1000` |
 | duration | Transition duration (ms) | `number` | `300` |
-| aria-label | Accessibility label | `string` | `'商品规格'` |
+| aria-label | Accessibility label (EN gloss: Product specs) | `string` | `(zh-CN)` |
 
 ### SeeSkuGoods
 

@@ -49,6 +49,11 @@ iframeSrc: /pages/seeImagePreview/index
 />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -71,7 +76,7 @@ iframeSrc: /pages/seeImagePreview/index
 | is-zoomable | Enable double-tap / pinch zoom | `boolean` | `true` |
 | max-zoom | Max scale | `number` | `3` |
 | double-tap-zoom | Double-tap target scale | `number` | `2` |
-| aria-label | A11y label | `string` | `'图片预览'` |
+| aria-label | A11y label (EN gloss: Image preview) | `string` | `(zh-CN)` |
 
 ### Events
 
