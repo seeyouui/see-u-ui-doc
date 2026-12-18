@@ -103,6 +103,7 @@ const data = [
 | expandAll | - | 展开所有节点 |
 | collapseAll | - | 折叠所有节点 |
 | filter | query | 过滤节点 |
+| scrollToNode | key | 滚动到指定节点（仅 isVirtual 为 true 时生效） |
 | appendNode | parentKey, node | 添加节点 |
 | removeNode | key | 移除节点 |
 | updateNode | key, data | 更新节点 |

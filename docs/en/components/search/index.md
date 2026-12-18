@@ -214,3 +214,10 @@ const value = ref('');
 | --- | --- | --- |
 | left | Custom content on the left side of search box | - |
 | right | Custom content on the right side of search box | - |
+
+### Expose
+
+| Method | Parameters | Description |
+| --- | --- | --- |
+| focus | - | Focus the input manually |
+| blur | - | Blur the input manually (H5 only; WeChat Mini Program does not support programmatic blur) |

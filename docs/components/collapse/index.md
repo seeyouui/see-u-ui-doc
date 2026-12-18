@@ -103,6 +103,14 @@ const activeName = ref('1')
 | right | 自定义标题栏右侧内容 |
 | default | 折叠内容 |
 
+### SeeCollapse Expose
+
+| 方法名 | 参数 | 说明 |
+|------|------|------|
+| toggleAll | - | 全部展开时全部折叠，否则全部展开 |
+| expandAll | - | 展开所有面板 |
+| collapseAll | - | 折叠所有面板 |
+
 ### 平台差异
 
 | 属性 | 微信小程序 | H5 | App |

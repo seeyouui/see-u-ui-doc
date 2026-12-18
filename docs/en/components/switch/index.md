@@ -156,3 +156,10 @@ const value = ref(true);
 | --- | --- | --- |
 | active | Custom content for active state | - |
 | inactive | Custom content for inactive state | - |
+
+### Expose
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| isActive | `boolean` | Whether the switch is active |
+| isDisabled | `boolean` | Whether the switch is disabled (including form disabled) |
