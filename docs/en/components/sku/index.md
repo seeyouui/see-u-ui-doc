@@ -34,6 +34,44 @@ iframeSrc: /pages/seeSku/index
 />
 ```
 
+```ts:line-numbers {}
+const show = ref(false)
+const selected = ref<(string | number | null)[]>([])
+const num = ref(1)
+
+const goods = {
+  title: 'SeeYouUI Merch T-Shirt',
+  picture: 'https://www.seeuui.cn/logo.png',
+  price: 89,
+  originPrice: 129
+}
+
+const skuTree = [
+  {
+    name: 'Color',
+    key: 'color',
+    values: [
+      { id: 'c1', name: 'White', imgUrl: 'https://www.seeuui.cn/logo.png' },
+      { id: 'c2', name: 'Black' }
+    ]
+  },
+  {
+    name: 'Size',
+    key: 'size',
+    values: [
+      { id: 's1', name: 'S' },
+      { id: 's2', name: 'M' },
+      { id: 's3', name: 'L' }
+    ]
+  }
+]
+
+const skuList = [
+  { id: 1, price: 89, stock: 12, specs: { color: 'c1', size: 's1' } },
+  { id: 2, price: 89, stock: 0, specs: { color: 'c1', size: 's2' } },
+  { id: 3, price: 99, stock: 5, specs: { color: 'c1', size: 's3' } }
+]
+```
 
 ### Quota / buy-only / hide sold-out
 

@@ -99,6 +99,22 @@ iframeSrc: /pages/seeNoticeBar/index
 <see-notice-bar v-model:is-show="visible" text="Controlled notice." />
 ```
 
+## Custom Slots
+
+- Customize the left icon with the `left-icon` slot.
+- Customize the right icon/action with the `right-icon` slot.
+
+```html:line-numbers {}
+<see-notice-bar text="Custom left and right content.">
+  <template #left-icon>
+    <text>📢</text>
+  </template>
+  <template #right-icon>
+    <text>View</text>
+  </template>
+</see-notice-bar>
+```
+
 ## API
 
 ### Props

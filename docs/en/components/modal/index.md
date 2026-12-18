@@ -30,6 +30,33 @@ const show = ref(false)
 </template>
 ```
 
+## Button Type
+
+- Set the confirm button style with `confirmType`: `primary` (default), `danger`, or `warning`.
+
+```html
+<see-modal v-model:show="show" title="Warning" content="This action cannot be undone" confirmType="danger" />
+```
+
+## Before Close Hook
+
+- Use `beforeClose` to run async validation before confirm/cancel closes the modal. Return `false` to prevent closing.
+- The hook receives `'confirm'` or `'cancel'` indicating which action triggered it.
+
+```html
+<see-modal v-model:show="show" title="Submit" content="Confirm submission?" :beforeClose="onBeforeClose" />
+
+<script setup>
+const onBeforeClose = (action) => {
+  if (action === 'confirm') {
+    // Return false to keep the modal open
+    return submitForm().then(() => true).catch(() => false)
+  }
+  return true
+}
+</script>
+```
+
 ## Imperative Usage
 
 ```ts

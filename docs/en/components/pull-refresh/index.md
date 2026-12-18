@@ -27,6 +27,35 @@ iframeSrc: /pages/seePullRefresh/index
 </see-pull-refresh>
 ```
 
+### Custom Texts & Success State
+
+```html:line-numbers {}
+<see-pull-refresh
+  v-model:refreshing="refreshing"
+  pulling-text="Pull harder"
+  loosing-text="Release to refresh"
+  loading-text="Refreshing"
+  success-text="Refreshed"
+  @on-refresh="onRefresh"
+/>
+```
+
+### Inside scroll-view
+
+Pass the current scroll position via `scroll-top` so pull-to-refresh only triggers at the top:
+
+```html:line-numbers {}
+<scroll-view scroll-y style="height: 100vh" @scroll="onScroll">
+  <see-pull-refresh
+    v-model:refreshing="refreshing"
+    :scroll-top="scrollTop"
+    @on-refresh="onRefresh"
+  >
+    <!-- content -->
+  </see-pull-refresh>
+</scroll-view>
+```
+
 ## API
 
 ### Props
