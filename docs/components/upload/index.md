@@ -222,3 +222,4 @@ const afterRead = (file) => {
 
 - **H5**：返回的 `UploadFileItem` 包含原始 `file: File` 对象，适合直接构造 `FormData` 通过 `upload` 回调上传；删除文件时组件会自动释放临时 `ObjectURL`。
 - **微信小程序 / App**：通过 `sourceType` 与 `sizeType` 控制相册/相机及压缩行为，文件对象提供 `tempFilePath`，可在 `upload` 回调中直接配合 `uni.uploadFile` 上传。
+- **H5**：取消文件选择时会结束选择 Promise（返回空列表），避免一直悬挂；`clearFiles`、删除文件以及组件卸载时会释放 H5 的 blob URL。
