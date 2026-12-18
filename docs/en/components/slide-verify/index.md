@@ -98,3 +98,11 @@ const onPass = (duration) => console.log('verified in', duration, 'ms')
 | Method | Signature | Description |
 |--------|-----------|-------------|
 | reset | `() => void` | Reset to unverified state |
+
+---
+
+### Cross-Platform Notes
+
+- Touch dragging works on every platform.
+- Mouse dragging works only on H5: the `mousedown` handler is wrapped in `#ifdef H5`, so App and mini programs do not follow the mouse.
+- Keyboard activation works only on H5: after the slider is focused, Enter or Space completes verification and emits `onSuccess` with duration `0`. App and mini programs do not handle those keys.
