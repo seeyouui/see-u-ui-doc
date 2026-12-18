@@ -60,6 +60,7 @@ export const commonSidebar = [
           { text: "CheckButton 可选按钮组", link: "/components/check-button/index.md" },
           { text: "PasswordStrength 密码强度", link: "/components/password-strength/index.md" },
           { text: "AmountInput 金额输入", link: "/components/amount-input/index.md" },
+          { text: "BankCard 银行卡", link: "/components/bank-card/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
