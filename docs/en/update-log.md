@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> ImgCropper: cancel the enter timer on close or unmount, abort async open after close, and clear close timers and move animation frames (see-u-ui #192)
+
+
 > > - <Badge type="warning" text="Fixed" /> VirtualList: clear scroll edge debounce timers on unmount, add MP-WEIXIN tests (see-u-ui #189)
 
 > > - <Badge type="tip" text="Added" /> Add Agreement consent checkbox row with clickable links and shake hint when unchecked (see-u-ui #188)
