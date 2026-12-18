@@ -202,6 +202,7 @@ const onChange = (val: number) => {
 | onMinus     | 点击减号按钮时触发         | value: 当前值           |
 | onFocus     | 输入框获得焦点时触发       | event: 焦点事件对象     |
 | onBlur      | 输入框失去焦点时触发       | event: 焦点事件对象     |
+| update:modelValue | `v-model` 绑定值更新 | `value: number` |
 
 ### Methods
 

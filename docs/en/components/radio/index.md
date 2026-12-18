@@ -236,3 +236,4 @@ const formData = reactive({
 | Event | Description | Type | Platform |
 | ----- | ----------- | ---- | -------- |
 | onChange | Triggered when value changes | (value: string \| number \| boolean) => void | - |
+| update:modelValue | `v-model` update event | (value: string \| number \| boolean) => void | - |

@@ -184,6 +184,7 @@ const handleConfirm = () => {
 | isShowDelete | Whether to show the delete button | `boolean` | `true` | - |
 | isRandom | Whether to randomly arrange numbers (security keyboard) | `boolean` | `false` | - |
 | isOverlay | Whether to show the overlay | `boolean` | `true` | - |
+| overlayStyle | Custom inline style for the overlay | `CSSProperties` | `{}` | - |
 | isCloseOnClickOverlay | Whether to close on overlay click | `boolean` | `true` | - |
 | isSafeArea | Whether to adapt to the bottom safe area | `boolean` | `true` | - |
 | title | Toolbar title | `string` | `''` | - |
@@ -197,9 +198,18 @@ const handleConfirm = () => {
 | onConfirm | Triggered when the confirm button is pressed | - |
 | onClose | Triggered when the keyboard is closed | - |
 | onOpen | Triggered when the keyboard is opened | - |
+| update:modelValue | `v-model` visibility update event | `value: boolean` |
 
 ### Slots
 
 | Slot | Description |
 | --- | --- |
 | toolbar | Custom toolbar content |
+
+### Expose
+
+| Property / Method | Description | Type |
+| ----------------- | ----------- | ---- |
+| open | Open the keyboard | `() => void` |
+| close | Close the keyboard | `() => void` |
+| isVisible | Whether currently visible (readonly) | `Readonly<Ref<boolean>>` |

@@ -206,6 +206,7 @@ const value = ref('');
 | onClear | Triggered when clear button is clicked | - |
 | onSearch | Triggered when keyboard confirms search | value: Current input value |
 | onCancel | Triggered when action button is clicked | - |
+| update:modelValue | `v-model` update event | `value: string` |
 
 ### Slots
 

@@ -164,4 +164,12 @@ const value = ref(50);
 | ----------- | -------------------- | ----------------------- |
 | onChange    | 值变化时触发         | value: 当前值           |
 | onDragStart | 开始拖动滑块时触发   | value: 当前值           |
-| onDragEnd   | 结束拖动滑块时触发   | value: 当前值           |
+| onDragEnd   | 结束拖动滑块时触发   | -                       |
+| update:modelValue | `v-model` 绑定值更新 | `value: number \| number[]` |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+| ------ | ---- | ---- |
+| getValue | 获取当前滑块值 | `() => number \| number[]` |
+| isDisabled | 获取当前是否禁用（含 Form 继承） | `() => boolean` |

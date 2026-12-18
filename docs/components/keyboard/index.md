@@ -184,6 +184,7 @@ const handleConfirm = () => {
 | isShowDelete | 是否显示删除按钮 | `boolean` | `true` | - |
 | isRandom | 是否随机数字排列（安全键盘） | `boolean` | `false` | - |
 | isOverlay | 是否显示遮罩层 | `boolean` | `true` | - |
+| overlayStyle | 自定义遮罩层内联样式 | `CSSProperties` | `{}` | - |
 | isCloseOnClickOverlay | 点击遮罩是否关闭 | `boolean` | `true` | - |
 | isSafeArea | 是否适配底部安全区域 | `boolean` | `true` | - |
 | title | 工具栏标题 | `string` | `''` | - |
@@ -197,9 +198,18 @@ const handleConfirm = () => {
 | onConfirm | 点击确认按钮时触发 | - |
 | onClose | 键盘关闭时触发 | - |
 | onOpen | 键盘打开时触发 | - |
+| update:modelValue | `v-model` 显示状态更新 | `value: boolean` |
 
 ### Slots
 
 | 插槽名 | 说明 |
 | ------ | ---- |
 | toolbar | 自定义工具栏内容 |
+
+### Expose
+
+| 属性 / 方法 | 说明 | 类型 |
+| ----------- | ---- | ---- |
+| open | 打开键盘 | `() => void` |
+| close | 关闭键盘 | `() => void` |
+| isVisible | 当前是否显示（只读） | `Readonly<Ref<boolean>>` |

@@ -223,6 +223,7 @@ const options = [
 | onCancel | 点击取消按钮或遮罩时触发 | - |
 | onClear | 点击清除按钮时触发 | - |
 | onTabChange | 切换层级 Tab 时触发 | `index: number` |
+| update:modelValue | `v-model` 选中路径更新 | `value: (string \| number)[]` |
 
 ### Methods
 

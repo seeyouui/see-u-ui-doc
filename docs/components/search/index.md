@@ -206,6 +206,7 @@ const value = ref('');
 | onClear   | 点击清除按钮时触发           | -                       |
 | onSearch  | 键盘确认搜索时触发           | value: 当前输入值       |
 | onCancel  | 点击操作按钮时触发           | -                       |
+| update:modelValue | `v-model` 输入值更新 | `value: string` |
 
 ### Slots
 

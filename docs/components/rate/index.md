@@ -147,3 +147,12 @@ const value = ref(4.5);
 | 事件名   | 说明               | 回调参数              |
 | -------- | ------------------ | --------------------- |
 | onChange | 评分值变化时触发   | value: 当前评分值     |
+| update:modelValue | `v-model` 绑定值更新 | `value: number` |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+| ------ | ---- | ---- |
+| currentValue | 获取当前评分值 | `() => number` |
+| isDisabled | 获取当前是否禁用（含 Form 继承） | `() => boolean` |
+| isReadonly | 获取当前是否只读（含 Form 继承） | `() => boolean` |
