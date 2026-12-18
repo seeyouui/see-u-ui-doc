@@ -73,3 +73,10 @@ iframeSrc: /pages/seeFooter/index
 | links | 自定义链接区 |
 | extra | 自定义补充区 |
 | top / bottom | 上下扩展区 |
+
+## 链接平台差异
+
+点击链接且该项有 `url` 时：
+
+- 以 `http://` 或 `https://` 开头：App 使用 `plus.runtime.openURL` 打开；H5 使用 `window.open(url, '_blank')` 打开；小程序使用 `uni.setClipboardData` 复制该地址，源码没有额外的成功提示。
+- 其他 `url` 调用 `uni.navigateTo`。
