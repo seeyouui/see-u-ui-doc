@@ -60,6 +60,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | badge | Badge content | `string \| number` | `''` |
 | is-dot | Show red dot indicator | `boolean` | `false` |
 | is-disabled | Whether disabled | `boolean` | `false` |
+| aria-label | Accessibility label. Empty falls back to text, then the fixed Chinese string `操作` when text is also empty | `string` | `''` |
 
 ### GoodsActionButton Props
 
@@ -70,6 +71,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | color | Custom button background color | `string` | `''` |
 | is-disabled | Whether disabled | `boolean` | `false` |
 | is-loading | Whether loading | `boolean` | `false` |
+| aria-label | Accessibility label. Empty falls back to text, then the fixed Chinese string `操作按钮` when text is also empty | `string` | `''` |
 
 ### Events
 

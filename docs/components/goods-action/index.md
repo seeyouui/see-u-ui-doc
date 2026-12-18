@@ -60,6 +60,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | badge | 徽标内容 | `string \| number` | `''` |
 | is-dot | 红点 | `boolean` | `false` |
 | is-disabled | 禁用 | `boolean` | `false` |
+| aria-label | 无障碍标签；为空时使用 text，text 也为空时使用「操作」 | `string` | `''` |
 
 ### GoodsActionButton Props
 
@@ -70,6 +71,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | color | 自定义颜色 | `string` | `''` |
 | is-disabled | 禁用 | `boolean` | `false` |
 | is-loading | 加载中 | `boolean` | `false` |
+| aria-label | 无障碍标签；为空时使用 text，text 也为空时使用「操作按钮」 | `string` | `''` |
 
 ### Events
 
