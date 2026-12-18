@@ -151,8 +151,8 @@ const value = ref(50);
 | isRange       | 是否为范围选择         | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isVertical    | 是否为垂直模式         | `boolean`                      | `false`   | `true`、`false`                | -        |
 | barHeight     | 滑轨高度（px）         | `number`                       | `4`       | 任意正数                       | -        |
-| activeColor   | 已选中部分的滑轨颜色   | `string`                       | -         | 任意 CSS 颜色值                | -        |
-| inactiveColor | 未选中部分的滑轨颜色   | `string`                       | -         | 任意 CSS 颜色值                | -        |
+| activeColor   | 已选中部分的滑轨颜色   | `string`                       | `''` | 任意 CSS 颜色值                | -        |
+| inactiveColor | 未选中部分的滑轨颜色   | `string`                       | `''` | 任意 CSS 颜色值                | -        |
 | isShowValue   | 是否显示当前值         | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isShowStep    | 是否显示刻度标记       | `boolean`                      | `false`   | `true`、`false`                | -        |
 | size          | 尺寸                   | `"small" \| "default" \| "large"` | `'default'` | `small`、`default`、`large` | -        |

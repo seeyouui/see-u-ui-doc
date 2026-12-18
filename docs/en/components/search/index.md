@@ -181,7 +181,7 @@ const value = ref('');
 
 | Parameter | Description | Type | Default | Optional Values | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
-| modelValue | Binding value | `string` | - | - | - |
+| modelValue | Binding value | `string` | `''` | - | - |
 | placeholder | Placeholder text. Empty uses the locale pack: `请输入搜索内容` in Chinese, `Please enter keywords` in English | `string` | `''` | - | - |
 | isDisabled | Whether disabled | `boolean` | `false` | `true`, `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | `true`, `false` | - |
@@ -192,7 +192,7 @@ const value = ref('');
 | shape | Search box shape | `"round" \| "square"` | `'round'` | `round`, `square` | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |
 | isBorder | Whether to show border | `boolean` | `false` | `true`, `false` | - |
-| bgColor | Search box background color | `string` | - | Any CSS color value | - |
+| bgColor | Search box background color | `string` | `''` | Any CSS color value | - |
 | name | Form field name | `string` | `''` | - | - |
 
 ### Events

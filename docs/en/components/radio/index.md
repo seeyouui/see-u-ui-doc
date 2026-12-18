@@ -210,8 +210,8 @@ const formData = reactive({
 
 | Parameter | Description | Type | Default | Platform |
 | --------- | ----------- | ---- | ------- | -------- |
-| modelValue | Bound value (standalone use) | string \| number \| boolean | - | - |
-| label | Option value | string \| number \| boolean | - | - |
+| modelValue | Bound value (standalone use) | string \| number \| boolean | `''` | - |
+| label | Option value | string \| number \| boolean | `''` | - |
 | isDisabled | Whether disabled | boolean | false | - |
 | size | Size | string | 'default' | - |
 | isBorder | Whether to show border | boolean | false | - |
@@ -222,7 +222,7 @@ const formData = reactive({
 
 | Parameter | Description | Type | Default | Platform |
 | --------- | ----------- | ---- | ------- | -------- |
-| modelValue | Bound value | string \| number \| boolean | - | - |
+| modelValue | Bound value | string \| number \| boolean | `''` | - |
 | isDisabled | Whether disabled | boolean | false | - |
 | isReadonly | Whether readonly | boolean | false | - |
 | size | Size | string | 'default' | - |
