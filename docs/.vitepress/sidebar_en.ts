@@ -55,6 +55,7 @@ export const commonSidebarEn = [
           { text: "InputTag", link: "/en/components/input-tag/index.md" },
           { text: "SlideVerify", link: "/en/components/slide-verify/index.md" },
           { text: "AutoComplete", link: "/en/components/auto-complete/index.md" },
+          { text: "NumberKeyboard", link: "/en/components/number-keyboard/index.md" },
           { text: "Textarea", link: "/en/components/textarea/index.md" },
           { text: "Checkbox", link: "/en/components/checkbox/index.md" },
           { text: "Radio", link: "/en/components/radio/index.md" },

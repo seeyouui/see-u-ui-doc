@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 NumberKeyboard 数字键盘组件，支持 number/decimal/idcard/custom 模式与随机布局（see-u-ui #169）
+
 > > - <Badge type="warning" text="修复" /> Upload：H5 取消选择不再悬挂 Promise、clearFiles 释放 blob URL、进度条钳制 0-100，并补齐无障碍与小程序测试（see-u-ui #168）
 
 > > - <Badge type="tip" text="新增" /> 新增 AutoComplete 自动补全组件，支持静态过滤、异步防抖联想、匹配高亮与键盘导航（see-u-ui #167）

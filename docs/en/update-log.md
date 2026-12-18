@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add NumberKeyboard bottom-sheet keyboard with number/decimal/idcard/custom modes and random layout (see-u-ui #169)
+
 > > - <Badge type="warning" text="Fixed" /> Upload: settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress 0-100, add a11y and MP-WEIXIN tests (see-u-ui #168)
 
 > > - <Badge type="tip" text="Added" /> Add AutoComplete input component with local filtering, async debounce, match highlight, and keyboard navigation (see-u-ui #167)
