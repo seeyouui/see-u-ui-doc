@@ -90,7 +90,7 @@ When a component is not found, the tool returns nearby suggestions, e.g. queryin
 ## Data & Version
 
 - **Source**: library SSOT `registry.json`, synced into the MCP package `data/` at build time, read from local copy at runtime - no cross-package dependency
-- **Coverage**: published npm `see-u-ui-mcp@1.3.3` has **84** components; the GitHub main-branch registry has **153**. These match npm `see-u-ui@1.3.3` (84 component directories) and source `uni_modules/see-u-ui` (153 component directories).
+- **Coverage**: published npm `see-u-ui-mcp@1.3.3` has **84** components; the GitHub main-branch registry has **153**. The published MCP package matches npm `see-u-ui@1.3.3` (84 component directories). The GitHub main-branch registry has not been synced to source `uni_modules/see-u-ui` (154 component directories).
 - **Transport**: stdio (JSON-RPC)
 - **Node**: >= 18
 - **Dependencies**: only `@modelcontextprotocol/sdk` + `zod`
