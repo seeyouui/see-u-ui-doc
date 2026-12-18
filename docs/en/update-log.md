@@ -15,6 +15,8 @@ iframeSrc: /pages/index/index
 
 > > - <Badge type="warning" text="Fixed" /> Upload: settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress 0-100, add a11y and MP-WEIXIN tests (see-u-ui #168)
 
+> > - <Badge type="tip" text="Added" /> Add NumberKeyboard with number/decimal/idcard/custom modes and random layout (see-u-ui #169)
+
 > > - <Badge type="tip" text="Added" /> Add AutoComplete input component with local filtering, async debounce, match highlight, and keyboard navigation (see-u-ui #167)
 
 > > - <Badge type="warning" text="Fixed" /> Popover: stop MP-WEIXIN mask click bubbling, guard click-outside when closed, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #166)
@@ -237,6 +239,8 @@ iframeSrc: /pages/index/index
 > > - <Badge type="tip" text="New" /> Added GoodsAction: icon buttons (badge/dot) + primary actions, safe area and fixed bottom (see-u-ui round 27)
 
 > > - <Badge type="tip" text="New" /> Added SubmitBar order bar: price, tip, submit button, safe area (see-u-ui round 26)
+
+> > - <Badge type="tip" text="Improved" /> AI registry / web-types: separate props default field; @default supports spaces inside quotes (see-u-ui round 25)
 
 > > - <Badge type="tip" text="Improved" /> Theme semantic aliases for dark mode; retoken Image/Badge/Fab hardcoded colors (see-u-ui round 25)
 
