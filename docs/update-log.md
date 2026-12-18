@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Select：关闭或卸载时取消打开动画定时器，避免关闭后下拉回弹显示（see-u-ui #197）
+
+
 > > - <Badge type="tip" text="新增" /> 新增 Review 商品评价卡片，支持匿名、星级、图片、商家回复与点赞（see-u-ui #196）
 
 > > - <Badge type="tip" text="新增" /> 新增 OrderCard 订单列表卡片，支持订单状态、商品行、合计与按状态的默认操作（see-u-ui #194）
