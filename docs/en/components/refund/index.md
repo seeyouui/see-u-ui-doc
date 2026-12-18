@@ -57,7 +57,7 @@ const steps = [
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | status | `'applied' \| 'processing' \| 'returning' \| 'refunded' \| 'rejected'` | `'applied'` | Refund status |
-| statusText | `string` | `''` | Custom status text. Empty uses the built-in text for status |
+| statusText | `string` | `''` | Custom status text. Empty uses the built-in locale text for the status (for example `退款申请已提交` in Chinese, `Refund requested` in English) |
 | description | `string` | `''` | Status description |
 | amount | `number \| string` | `''` | Refund amount. Empty hides it |
 | currency | `string` | `'¥'` | Currency symbol |

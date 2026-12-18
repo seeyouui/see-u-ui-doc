@@ -46,7 +46,7 @@ iframeSrc: /pages/seeLogistics/index
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | status | `'pending' \| 'transit' \| 'delivering' \| 'signed' \| 'exception'` | `'transit'` | 物流状态 |
-| statusText | `string` | `''` | 自定义状态文案（空则按 status 使用内置文案） |
+| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包内置文案（如中文「运输中」，英文「In transit」） |
 | latestText | `string` | `''` | 最新轨迹描述；为空时使用语言包：中文「暂无物流信息」，英文「No tracking updates yet」 |
 | latestTime | `string` | `''` | 最新轨迹时间 |
 | company | `string` | `''` | 承运商名称 |

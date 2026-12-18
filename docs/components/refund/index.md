@@ -57,7 +57,7 @@ const steps = [
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | status | `'applied' \| 'processing' \| 'returning' \| 'refunded' \| 'rejected'` | `'applied'` | 退款状态 |
-| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用内置文案 |
+| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包内置文案（如中文「退款申请已提交」，英文「Refund requested」） |
 | description | `string` | `''` | 状态说明 |
 | amount | `number \| string` | `''` | 退款金额；为空时不显示 |
 | currency | `string` | `'¥'` | 货币符号 |

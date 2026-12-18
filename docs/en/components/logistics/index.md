@@ -46,7 +46,7 @@ Order tracking status card: shows logistics status, latest trace and time, carri
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | status | `'pending' \| 'transit' \| 'delivering' \| 'signed' \| 'exception'` | `'transit'` | Logistics status |
-| statusText | `string` | `''` | Custom status text (empty uses built-in label for status) |
+| statusText | `string` | `''` | Custom status text. Empty uses the built-in locale text for the status (for example `运输中` in Chinese, `In transit` in English) |
 | latestText | `string` | `''` | Latest trace description. Empty uses the locale pack: `暂无物流信息` in Chinese, `No tracking updates yet` in English |
 | latestTime | `string` | `''` | Latest trace time |
 | company | `string` | `''` | Carrier name |
