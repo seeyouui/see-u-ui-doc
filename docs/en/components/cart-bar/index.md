@@ -57,13 +57,13 @@ const onDelete = () => console.log('delete')
 | totalPrice | `number \| string` | `0` | Total amount |
 | currency | `string` | `'¥'` | Currency symbol |
 | isEdit | `boolean` | `false` | Edit (manage) mode: hides the total and shows the delete button |
-| checkoutText | `string` | `''` | Checkout button text. Empty uses the built-in "Checkout" |
-| deleteText | `string` | `''` | Delete button text. Empty uses the built-in "Delete" |
+| checkoutText | `string` | `''` | Checkout button text. Empty uses the locale pack: `结算` in Chinese, `Checkout` in English. When the selected count is greater than 0, `(count)` is appended |
+| deleteText | `string` | `''` | Delete button text. Empty uses the locale pack: `删除` in Chinese, `Delete` in English |
 | isDisabled | `boolean` | `false` | Disable checkout/delete |
 | isFixed | `boolean` | `true` | Fix to the bottom |
 | isSafeArea | `boolean` | `true` | Adapt to the bottom safe area |
 | zIndex | `number` | `100` | z-index when fixed |
-| ariaLabel | `string` | `''` | Accessible label. Empty uses the built-in "Cart bar" |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses the locale pack: `购物车结算栏` in Chinese, `Cart bar` in English |
 
 ## Events
 
