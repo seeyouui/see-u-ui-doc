@@ -26,10 +26,16 @@ iframeSrc: /pages/seeTour/index
 ```html:line-numbers {}
 <see-tour
   v-model="show"
+  v-model:current="current"
   :steps="steps"
   :is-scroll-into-view="true"
-  missing-strategy="skip"
+  missing-strategy="center"
+  :is-click-mask-next="true"
 />
+```
+
+```html:line-numbers {}
+<see-tour v-model="show" :steps="steps" missing-strategy="skip" />
 ```
 
 ```html:line-numbers {}

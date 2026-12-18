@@ -48,6 +48,16 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | empty-text | Empty text (EN gloss: No coupons) | `string` | `(zh-CN)` |
 | aria-label | Accessibility label | `string` | `''` |
 
+### CouponListItem
+
+| Field | Description | Type |
+|-------|-------------|------|
+| id | Unique id | `string \| number` |
+| amount / unit / discountText | Amount fields | same as SeeCoupon |
+| condition / title / description / validDate | Text fields | `string` |
+| status / type / tag | Status and theme | same as SeeCoupon |
+| reason | Unavailable reason | `string` |
+
 ### Events
 
 | Event | Description |
