@@ -37,3 +37,563 @@ iframeSrc: /pages/index/index
 > > - <Badge type="tip" text="Improved" /> Perf: Tour remasure only when layout-affecting step fields change (see-u-ui perf P23)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Anchor coalesce H5 scroll active picking per frame (see-u-ui perf P22)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Tabs coalesce scrollable-nav scrollLeft indicator corrections per frame (see-u-ui perf P21)
+
+> > - <Badge type="tip" text="Improved" /> Perf: ImgCropper coalesce pinch/pan touchmove updates per frame (see-u-ui perf P20)
+
+> > - <Badge type="tip" text="Improved" /> Perf: ImagePreview coalesce pinch/pan touchmove updates per frame (see-u-ui perf P19)
+
+> > - <Badge type="tip" text="Improved" /> Perf: ColorPicker coalesce drag touchmove updates per frame (see-u-ui perf P18)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Slider coalesce drag touchmove updates per frame (see-u-ui perf P17)
+
+> > - <Badge type="tip" text="Improved" /> Perf: FloatingPanel coalesce drag touchmove height updates per frame (see-u-ui perf P16)
+
+> > - <Badge type="tip" text="Improved" /> Perf: FloatingBubble coalesce drag touchmove updates per frame (see-u-ui perf P15)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Tree optional `isVirtual` window; large expanded mount ~12.9x faster (see-u-ui perf P14)
+
+> > - <Badge type="tip" text="Improved" /> Perf: IndexList optional `isVirtual` window; 26×50 mount ~9.5x faster (see-u-ui perf P13)
+
+> > - <Badge type="warning" text="Fix" /> Select: drop boxSizing from virtual option styles to restore typecheck (see-u-ui P12b)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Select virtualizes flat options >50; open 200 ~9.5x faster (see-u-ui perf P12)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Picker windows large column options (>30); open 3×100 ~6.8x faster (see-u-ui perf P11)
+
+> > - <Badge type="tip" text="Improved" /> Perf: omit empty locale modules from zh-CN/en aggregators; ~6.7x/~6.9x smaller vs P1 (see-u-ui perf P10)
+
+> > - <Badge type="tip" text="Improved" /> Perf: move page-only locale keys into locale-demo; ~5.3x/~5.9x smaller vs P1 (see-u-ui perf P9)
+
+> > - <Badge type="tip" text="Improved" /> Perf: strip *.demo.* keys from production locale (demo app uses locale-demo); locale ~3.2x raw / ~3.0x gzip smaller (see-u-ui perf P8)
+
+> > - <Badge type="tip" text="Improved" /> Perf: drop unnecessary Calendar/Table deep watchers (see-u-ui perf P7)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Fab coalesce drag touchmove updates per frame (see-u-ui perf P6)
+
+> > - <Badge type="tip" text="Improved" /> Perf: Drag / SwipeAction coalesce touchmove updates per frame (see-u-ui perf P5)
+
+> > - <Badge type="tip" text="Improved" /> Perf: PullRefresh coalesce touchmove updates per frame (see-u-ui perf P4)
+
+> > - <Badge type="tip" text="Improved" /> Table: auto row virtualization when height/maxHeight set for large data (see-u-ui perf P2)
+
+> > - <Badge type="warning" text="Fix" /> Table: restore height-gated auto-virtual; no forced 400px without height (compat fix for P3) (see-u-ui)
+
+> > - <Badge type="tip" text="New" /> Added Indicator: dots/line/number (see-u-ui round 129)
+
+> > - <Badge type="tip" text="Improved" /> Added Footer / TimeSelect mini-program suites (see-u-ui round 128)
+
+> > - <Badge type="tip" text="New" /> Added TimeSelect discrete slots: step/minTime/maxTime/popup (see-u-ui round 127)
+
+> > - <Badge type="tip" text="New" /> Added Footer: links/copyright/extra/fixed (see-u-ui round 126)
+
+> > - <Badge type="tip" text="Improved" /> Pagination interactive page-size options; CountDown format/ms demos; MP: Drawer/Descriptions/Affix/CheckList (see-u-ui round 125)
+
+> > - <Badge type="tip" text="New" /> Added Drawer: left/right, title/footer, size, beforeClose (see-u-ui round 124)
+
+> > - <Badge type="tip" text="Improved" /> Waterfall: shortest distribute / global click index / resetLoading (see-u-ui round 123)
+
+> > - <Badge type="tip" text="Improved" /> Docs: expand EN pages for Popover/Tooltip/Alert/NoticeBar/Toast/Notify/Popup/Collapse/Copy; CityLocate demo mode toolbar (see-u-ui round 122)
+
+> > - <Badge type="tip" text="Improved" /> MP suites: Popconfirm / Barcode (see-u-ui round 121)
+> > - <Badge type="tip" text="Added" /> Added Barcode: Code128B / SVG / human-readable text (see-u-ui round 120)
+> > - <Badge type="tip" text="Added" /> Added Popconfirm: lightweight bubble confirm / beforeClose / confirmType (see-u-ui round 119)
+> > - <Badge type="tip" text="Added" /> Added Descriptions: multi-column / bordered / horizontal-vertical layout (see-u-ui round 118)
+> > - <Badge type="tip" text="Improved" /> Unit suites: Image / Config (see-u-ui round 117)
+> > - <Badge type="tip" text="Added" /> Added Affix: offsetTop / offsetBottom / container bounds / scroll-view sync (see-u-ui round 116)
+> > - <Badge type="tip" text="Improved" /> Cell demo sections wrapped in CellGroup (see-u-ui round 115)
+> > - <Badge type="tip" text="Added" /> Added CheckList: single/multi/max/inset (see-u-ui round 114)
+> > - <Badge type="tip" text="Improved" /> MP suites: Tabs / Navbar / CellGroup (see-u-ui round 113)
+> > - <Badge type="tip" text="Added" /> Added CellGroup: title / inset card / outer border (see-u-ui round 112)
+> > - <Badge type="tip" text="Improved" /> MP suites: Anchor / Empty (see-u-ui round 111)
+> > - <Badge type="warning" text="Fixed" /> Empty image prop now renders; wire 15 entry-missing components into public exports (see-u-ui round 110)
+> > - <Badge type="tip" text="Improved" /> Empty / Link / Box demo pages enriched (see-u-ui round 110)
+> > - <Badge type="tip" text="Improved" /> On-demand Tree-Shaking: split install, SeeYouUIResolver export, npm sideEffects (see-u-ui round 109)
+> > - <Badge type="tip" text="Added" /> Anchor section navigation with scroll highlight (see-u-ui round 108)
+> > - <Badge type="tip" text="Improved" /> MP suites: Statistic / Breadcrumb (see-u-ui round 107)
+> > - <Badge type="tip" text="Added" /> Breadcrumb path trail: to/href/separator/collapse (see-u-ui round 106)
+> > - <Badge type="tip" text="Added" /> Statistic metric display: title/prefix/suffix/precision/animate/trend (see-u-ui round 105)
+> > - <Badge type="tip" text="Improved" /> MP suites: Lazyload / Filter / Drag / FixedNav (see-u-ui round 104)
+> > - <Badge type="tip" text="Added" /> Added Filter multi-group panel (see-u-ui round 103)
+> > - <Badge type="tip" text="Added" /> Added Lazyload viewport lazy-render wrapper (see-u-ui round 102)
+> > - <Badge type="tip" text="Improved" /> Unit suites: Link / Text; Avatar stub & LoadMore/Album lint cleanup (see-u-ui round 101)
+> > - <Badge type="tip" text="Improved" /> Unit suites: Input / Tag / Badge (see-u-ui round 100)
+> > - <Badge type="tip" text="Added" /> Added Drag container with axis, boundary and attract (see-u-ui round 99)
+> > - <Badge type="tip" text="Added" /> Added FixedNav edge navigation with overlay and slots (see-u-ui round 98)
+> > - <Badge type="tip" text="Added" /> Added Price (see-u-ui round 97)
+> > - <Badge type="tip" text="Improved" /> Tests: Picker / Upload / Form / DatetimePicker suites (see-u-ui round 96)
+> > - <Badge type="tip" text="Fix" /> ImgCropper: MP export canvas in-viewport / buffer size / local path and rotate edges (see-u-ui round 95)
+> > - <Badge type="warning" text="Fixed" /> Sticky: sync measure path restores MP onPageScroll suite (see-u-ui round 94)
+> > - <Badge type="tip" text="Improved" /> Sticky: scroll-view binding (scrollTop / check) + container clamp (see-u-ui round 93)
+> > - <Badge type="tip" text="Improved" /> Tests: Checkbox / Radio / Code / Keyboard suites (see-u-ui round 92)
+> > - <Badge type="tip" text="Added" /> Added Marquee (see-u-ui round 91)
+> > - <Badge type="tip" text="Added" /> Added ColorPicker (see-u-ui round 90)
+> > - <Badge type="tip" text="Added" /> Added SafeArea (see-u-ui round 89)
+> > - <Badge type="tip" text="Added" /> Added Qrcode (see-u-ui round 88)
+> > - <Badge type="tip" text="Improved" /> Tests: NumberBox / Search / Textarea / Rate suites (see-u-ui round 87)
+> > - <Badge type="tip" text="Added" /> Timeline (see-u-ui round 86)
+> > - <Badge type="tip" text="Added" /> Result status page (see-u-ui round 85)
+> > - <Badge type="tip" text="Added" /> ImgCropper image cropper (see-u-ui round 84)
+> > - <Badge type="tip" text="Improved" /> Demo: add Divider to home layout list (see-u-ui round 83)
+> > - <Badge type="tip" text="Added" /> SortButton (see-u-ui round 82)
+> > - <Badge type="tip" text="Improved" /> Tests: Select / Switch / Slider unit suites (see-u-ui round 81)
+> > - <Badge type="tip" text="Added" /> Curtain announcement overlay (see-u-ui round 80)
+> > - <Badge type="tip" text="Improved" /> CountDown: timer a11y (ariaLabel / ariaLive) (see-u-ui round 79)
+
+> > - <Badge type="tip" text="Improved" /> Theme: Select/Switch/Slider shadow tokens (see-u-ui round 78)
+
+> > - <Badge type="tip" text="Added" /> Added Divider (see-u-ui round 77)
+
+> > - <Badge type="tip" text="Improved" /> Theme: Fab/bottom-bar shadow tokens; Coupon·ScratchCard use card-shadow (see-u-ui round 76)
+
+> > - <Badge type="tip" text="Improved" /> IndexList: a11y (region/navigation/aria-current) and stickyOffsetTop; nav positioned within component (see-u-ui round 75)
+
+> > - <Badge type="tip" text="New" /> Album image grid with preview (see-u-ui round 74)
+
+> > - <Badge type="tip" text="New" /> Transition enter/leave animations (see-u-ui round 73)
+
+> > - <Badge type="tip" text="Enhance" /> theme: deeper dark shadows; FloatingBubble / FloatingPanel / Tour / Highlight use shadow & mark tokens (see-u-ui round 72)
+
+> > - <Badge type="tip" text="New" /> LoadMore list footer status (see-u-ui round 71)
+
+> > - <Badge type="tip" text="New" /> AvatarGroup stacked avatars (see-u-ui round 67)
+
+> > - <Badge type="tip" text="New" /> Avatar component (see-u-ui round 66)
+
+> > - <Badge type="tip" text="Enhance" /> demos: ProductCard linked with Sku; Sku quota/buy-only/hide-soldout (see-u-ui round 65)
+
+> > - <Badge type="tip" text="Enhance" /> Tour / FloatingPanel dialog & slider a11y (see-u-ui round 64)
+
+> > - <Badge type="tip" text="Enhance" /> demos: Fab / FloatingPanel / ContactCard linkage / AddressList linkage (see-u-ui round 63)
+
+> > - <Badge type="tip" text="Enhance" /> tests: MP coverage for FloatingPanel / Tour (see-u-ui round 62)
+
+> > - <Badge type="tip" text="Enhance" /> Tour: scroll-into-view, missing strategy, highlight slot (see-u-ui round 61)
+
+> > - <Badge type="tip" text="New" /> Tour guided walkthrough (see-u-ui round 60)
+
+> > - <Badge type="tip" text="New" /> FloatingPanel bottom draggable panel (see-u-ui round 59)
+
+> > - <Badge type="tip" text="New" /> TextEllipsis text truncate with expand/collapse (see-u-ui round 58)
+
+> > - <Badge type="tip" text="Enhance" /> tests: MP coverage for PullRefresh / Fab / ScratchCard (see-u-ui round 57)
+
+> > - <Badge type="tip" text="Enhance" /> tests: MP coverage for Signature export + ShareSheet uni.share (see-u-ui round 56)
+
+> > - <Badge type="tip" text="Enhance" /> CouponList: row radio a11y + tab aria-controls (see-u-ui round 55)
+
+> > - <Badge type="tip" text="Enhance" /> CouponCell demo: popup + CouponList picker linkage (see-u-ui round 54)
+
+> > - <Badge type="tip" text="Enhance" /> ai:gen: cross-platform doc/npm root resolution (see-u-ui round 53)
+
+> > - <Badge type="tip" text="Enhance" /> Calendar: auto subtitle while waiting for range end (see-u-ui round 52)
+
+> > - <Badge type="warning" text="Fixed" /> Signature: MP/App toDataURL via canvasToTempFilePath; add toTempFilePath (see-u-ui round 51)
+
+> > - <Badge type="tip" text="Improved" /> ShareSheet: isNativeShare / share via Web Share API and uni.share (see-u-ui round 50)
+
+> > - <Badge type="tip" text="Improved" /> Calendar: range start/end bottom labels and over-range toast (see-u-ui round 49)
+
+> > - <Badge type="tip" text="New" /> Added CouponCell coupon entry cell (see-u-ui round 48)
+
+> > - <Badge type="tip" text="New" /> New ContactEdit form (see-u-ui round 47)
+
+> > - <Badge type="tip" text="New" /> New AddressEdit form (see-u-ui round 46)
+
+> > - <Badge type="tip" text="Improved" /> Cascader: isClearable / separator / isCloseOnSelectLeaf / onClear (see-u-ui round 45)
+
+> > - <Badge type="tip" text="New" /> Fab: draggable magnet snap (isDraggable / isMagnet / onDragEnd) (see-u-ui round 44)
+
+> > - <Badge type="tip" text="New" /> Added Sku: spec tree, stock linkage, quantity, cart/buy (see-u-ui round 43)
+
+> > - <Badge type="tip" text="New" /> ImagePreview: double-tap / pinch zoom, maxZoom/doubleTapZoom, onScale (see-u-ui round 42)
+
+> > - <Badge type="tip" text="Improved" /> CircleProgress: fillColor / textColor / textSize / startPosition (see-u-ui round 41)
+
+> > - <Badge type="warning" text="Fixed" /> ScratchCard: resolve coverColor/coverTextColor CSS vars at draw time on H5 (see-u-ui round 40)
+
+> > - <Badge type="tip" text="New" /> Added ProductCard: thumb/title/tags/price (see-u-ui round 39)
+
+> > - <Badge type="tip" text="New" /> Added TreeSelect: left nav + right options, single/multiple (see-u-ui round 38)
+
+> > - <Badge type="tip" text="New" /> Added ImagePreview: fullscreen swipe preview with index and close button (see-u-ui round 37)
+
+> > - <Badge type="tip" text="New" /> PasswordInput: thin SeeCode wrapper with mask defaults (see-u-ui round 36)
+
+> > - <Badge type="tip" text="New" /> CouponList: available/disabled tabs and selection (see-u-ui round 35)
+
+> > - <Badge type="tip" text="New" /> ContactList: select, default tag, edit and add (see-u-ui round 34)
+
+> > - <Badge type="tip" text="New" /> ContactCard: add / edit states for order-page contacts (see-u-ui round 33)
+
+> > - <Badge type="tip" text="Improved" /> More on-color text uses --see-dark-text (Coupon/Table/Steps/Tabbar/Tabs/Toast/Tag/Calendar, etc.) (see-u-ui round 32)
+
+> > - <Badge type="tip" text="New" /> Added Barrage danmaku overlay (see-u-ui round 31)
+
+> > - <Badge type="tip" text="New" /> Added RollingText flip animation (see-u-ui round 30)
+
+> > - <Badge type="tip" text="New" /> Added Area region picker: areaList / tree options, 2/3 columns (see-u-ui round 29)
+
+> > - <Badge type="tip" text="New" /> Added AddressList: selection, default tag, out-of-range group, edit/add (see-u-ui round 28)
+
+> > - <Badge type="tip" text="New" /> Added GoodsAction: icon buttons (badge/dot) + primary actions, safe area and fixed bottom (see-u-ui round 27)
+
+> > - <Badge type="tip" text="New" /> Added SubmitBar order bar: price, tip, submit button, safe area (see-u-ui round 26)
+
+> > - <Badge type="tip" text="Improved" /> AI registry / web-types: separate props default field; @default supports spaces inside quotes (see-u-ui round 25)
+
+> > - <Badge type="tip" text="Improved" /> Theme semantic aliases for dark mode; retoken Image/Badge/Fab hardcoded colors (see-u-ui round 25)
+
+> > - <Badge type="tip" text="Improved" /> Cleared pages/tests vue-tsc errors; SwipeAction `primary` style; CI `typecheck:all` (see-u-ui round 24)
+
+> > - <Badge type="tip" text="New" /> Added PullRefresh: custom texts/slots, damping, success state, v-model:refreshing / finish() (see-u-ui round 23)
+
+> > - <Badge type="tip" text="New" /> Added Signature handwriting pad: pen color/width, clear and export (see-u-ui round 22)
+
+> > - <Badge type="tip" text="New" /> Added ShareSheet share panel: grid channels, 1D/multi-row options, cancel (see-u-ui round 21)
+
+> > - <Badge type="tip" text="New" /> Added Sidebar vertical navigation: badge/dot, disabled items, indicator, custom width/colors (see-u-ui round 20)
+
+> > - <Badge type="tip" text="New" /> Added Fab floating action button: edge positions, theme/size/shape, icon+text, custom slot (see-u-ui round 19)
+
+> > - <Badge type="tip" text="New" /> Accessibility: Tabbar / Rate / Steps / SwipeAction get role and common aria attrs (see-u-ui round 18)
+
+> > - <Badge type="tip" text="New" /> Added CircleProgress ring progress: status colors, custom size/stroke, center slot (see-u-ui round 17)
+
+> > - <Badge type="tip" text="New" /> Added Space spacing component: horizontal/vertical, size presets/custom, align, wrap, fill (see-u-ui round 16)
+
+> > - <Badge type="tip" text="New" /> Accessibility: Tabs / TabPane / Modal buttons / Checkbox(Group) / Radio(Group) / Slider / Navbar / Form / FormItem get role and common aria attrs (see-u-ui#18)
+
+> > - <Badge type="tip" text="Added" /> Accessibility basics: role/aria on Switch, Button, LoadingPage, NoNetwork, Empty, Overlay, Popup (see-u-ui#17)
+
+> > - <Badge type="tip" text="Improved" /> test:mp coverage expanded: NoNetwork (uni network APIs / tap), LoadingPage isShowMessage, SkeletonGlobal rows (see-u-ui#16)
+
+> > - <Badge type="warning" text="Fixed" /> AI registry / llms-full / web-types: multi-line JSDoc `@default` no longer overwrites prop descriptions (see-u-ui#15)
+
+> > - <Badge type="tip" text="Improved" /> ESLint warnings cleared (Icon `size` default empty = inherit; unused demo/test symbols removed)
+
+> > - <Badge type="warning" text="Fixed" /> Install/config docs used wrong easycom entry `index.vue`; corrected to `see-$1.vue` (matches demo pages.json)
+> > - <Badge type="tip" text="Improved" /> Library README adds a quickstart: install, register, theme, easycom, and a minimal example (see-u-ui#13)
+
+> > - <Badge type="warning" text="Fixed" /> SkeletonGlobal `rows` previously had no effect; default slot now renders N card skeletons (custom slot still overrides)
+
+> > - <Badge type="warning" text="Fixed" /> NoNetwork retry button now binds `@tap` (keeps `@click`); same gesture will not emit `onRetry` twice
+> > - <Badge type="tip" text="Added" /> LoadingPage adds `isShowMessage` (default `true`) to hide loading message text
+
+> > - <Badge type="warning" text="Fixed" /> Cross-platform: unify SelectorQuery scoping with createScopedSelectorQuery; Button / Tabs / IndexList / Sticky / Tooltip / Popover / Slider / ScratchCard always use .in(proxy) so mini-program node lookup and multi-instance isolation stay correct
+
+> > - <Badge type="tip" text="Added" /> Tooling: new `pnpm typecheck` (vue-tsc for `uni_modules/see-u-ui` only), wired into GitHub Actions CI
+> > - <Badge type="warning" text="Fixed" /> Types: Select `DisplayOption.isGroup`, Tree `searchPlaceholder`, Upload ChooseVideo/tempFiles, useSkeletonGlobal return types, Cascader/Picker dynamic children, Table tree row typing, and related vue-tsc errors
+> > - <Badge type="info" text="Modified" /> Types: all `See*Emits` converted to Vue 3.3 tuple style (TypeScript consumers of emit types only; runtime unchanged)
+
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky called the non-existent `uni.onPageScroll` / `uni.offPageScroll` on mini-program / App; it now uses the `onPageScroll` page lifecycle from `@dcloudio/uni-app`, and its SelectorQuery is scoped with `.in(component)` so nodes are found on mini-programs and multiple Sticky instances no longer interfere
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: Sticky, Toast, Notify and useScrollSpy called `requestAnimationFrame` directly, which does not exist in the mini-program / App logic layer; added cross-platform `raf` / `cancelRaf` helpers (fall back to a 16ms setTimeout)
+> > - <Badge type="warning" text="Fixed" /> Table text sorting now uses Chinese (pinyin) collation with numeric awareness ("item2" < "item10")
+> > - <Badge type="warning" text="Fixed" /> ScrollList root node was missing the `see-scroll-list` class so root styles never applied; implemented the documented but ignored `isAnimated` and `loadMoreThreshold` props
+> > - <Badge type="warning" text="Fixed" /> Docs defaults now match the implementation: LoadingIcon `size` is `100rpx`, Overlay `background` is `var(--see-overlay-bg)`
+> > - <Badge type="warning" text="Fixed" /> Cross-platform crash: useLockScroll / resetLockScroll accessed `document` on mini-program / App; DOM is now only touched on H5 (other platforms just keep the lock count). ScratchCard's pageX fallback used `window?.`, which still throws for an undeclared identifier; it now checks with typeof
+> > - <Badge type="warning" text="Fixed" /> SkeletonGlobal `bgColor` / `highlightColor` were ignored; they now override the skeleton colors when set and fall back to theme variables (dark-mode aware) otherwise. Documented defaults corrected
+> > - <Badge type="tip" text="Added" /> Tooling: GitHub Actions CI (lint / format / unit tests), fixed `pnpm install --frozen-lockfile` and ESLint errors; the unit test suite went from 44 failures to fully passing
+
+## 1.3.3 **_[`2026-07-18`](https://www.npmjs.com/package/see-u-ui/v/1.3.3)_**
+
+> [`commit: 362cb04`](https://github.com/seeyouui/see-u-ui-doc/commit/362cb042c689dae0cabda2a0135670ed1cd6b317)
+>
+> > - <Badge type="warning" text="Fixed" /> Fixed incorrect navigation links for Badge component in both Chinese and English sidebars
+> > - <Badge type="tip" text="Added" /> Completed Icon component documentation in both Chinese and English, replacing the original TODO placeholder
+> > - <Badge type="tip" text="Added" /> Added complete Badge component documentation in both Chinese and English
+> > - <Badge type="tip" text="Added" /> Added component library documentation file llms.txt
+
+## 1.3.2 **_[`2026-07-13`](https://www.npmjs.com/package/see-u-ui/v/1.3.2)_**
+
+> > - <Badge type="warning" text="Fixed" /> **Security · Three XSS attack surfaces**
+> >   - <Badge type="warning" text="Fixed" /> Parse: H5 `v-html` now runs through the tag/attribute allowlist and `isSafeUrl` protocol check, so `allowedTags` / `allowedAttrs` take effect on H5 and dangerous protocols like `javascript:` / `data:text/html` are blocked
+> >   - <Badge type="warning" text="Fixed" /> useHtmlParser: relaxed the separator matching in the `on*` event-attribute filter to block `/`-delimited bypasses such as `<img/onerror=...>`
+> >   - <Badge type="warning" text="Fixed" /> Markdown: the `highlight` callback output is now sanitized before being embedded, preventing highlight-callback injection
+> > - <Badge type="warning" text="Fixed" /> **Cross-platform crashes · missing conditional compilation**
+> >   - <Badge type="warning" text="Fixed" /> Popup: guarded `document` access in the scroll lock and fell back to nextTick instead of `requestAnimationFrame` on non-H5, so opening a popup on Mini Program / App no longer throws ReferenceError
+> >   - <Badge type="warning" text="Fixed" /> IndexList: replaced `requestAnimationFrame` with setTimeout throttling in the index nav, no longer crashing on touch on non-H5
+> >   - <Badge type="warning" text="Fixed" /> Modal: imperative calls are now reactively driven so the close animation plays correctly
+> >   - <Badge type="warning" text="Fixed" /> useGesture: added H5 runtime guards and touches null-safety
+> > - <Badge type="warning" text="Fixed" /> **Broken v-model / controlled state**
+> >   - <Badge type="warning" text="Fixed" /> Cascader: added a modelValue watcher and first-paint echo; intermediate-level clicks no longer overwrite the external value and cancel restores correctly
+> >   - <Badge type="warning" text="Fixed" /> Tree: wired up v-model (modelValue init + update write-back) and auto-expands ancestors of matches during search so hits inside collapsed subtrees become visible
+> >   - <Badge type="warning" text="Fixed" /> CityLocate: completed the `update:modelValue` loop for controlled set/echo
+> > - <Badge type="warning" text="Fixed" /> **Form validation system**
+> >   - <Badge type="warning" text="Fixed" /> useForm: full-form validation no longer mislabels rule-less fields as success (green)
+> >   - <Badge type="warning" text="Fixed" /> FormItem: wired up change / blur auto-validation so "validate on input" actually works
+> >   - <Badge type="warning" text="Fixed" /> CheckboxGroup / RadioGroup: corrected the `formContext.props` read path so form-level disabled / readonly / size propagate correctly
+> > - <Badge type="warning" text="Fixed" /> **Other component defects**
+> >   - <Badge type="warning" text="Fixed" /> Input: `number` / `digit` types now allow continuous decimal entry (no longer swallowing the decimal point)
+> >   - <Badge type="warning" text="Fixed" /> Navbar `isShowLeft` / `isShowRight` visibility now works; Tabbar fixed placeholder includes the bottom safe area and a safe-area value of `0` is no longer forced to 20px
+> >   - <Badge type="warning" text="Fixed" /> Sticky: added a placeholder element to fix the "stuck sticky" that couldn't unstick and the layout jump; Tabs scrollable-mode indicator now subtracts the horizontal scroll offset
+> >   - <Badge type="warning" text="Fixed" /> NoticeBar: the default icon is no longer rendered as the literal text "volume"
+> >   - <Badge type="warning" text="Fixed" /> Toast / Notify: fixed singleton state bleeding across instances; imperative calls no longer fire on every mounted instance
+> >   - <Badge type="warning" text="Fixed" /> Button: `onTap` now actually fires, the ripple queue memory leak is cleaned up, and H5 click coordinates are handled
+> >   - <Badge type="warning" text="Fixed" /> Config: global event listeners now register / unregister in pairs, eliminating the hide / show re-entry leak
+> >   - <Badge type="warning" text="Fixed" /> Upload: introduced an internal state copy keyed by file id, fixing status / progress / url loss caused by relying on prop write-back
+> >   - <Badge type="warning" text="Fixed" /> Image: resets loading state and remounts on `src` change; `reload()` now truly triggers a reload
+> >   - <Badge type="warning" text="Fixed" /> Waterfall: load-more no longer fires only once and supports continuous pull-to-load
+
+## 1.3.1 **_[`2026-06-11`](https://www.npmjs.com/package/see-u-ui/v/1.3.1)_**
+
+> > - <Badge type="tip" text="Added" /> **Content Parsing Component System** — 2 content parsing components fully implemented
+> >   - <Badge type="tip" text="Added" /> Parse (cross-platform HTML rich text parser & renderer with built-in XSS sanitization / image preview / link interception / tagStyle injection; uses v-html on H5 for high fidelity, rich-text + parsed nodes on App / Mini Programs)
+> >   - <Badge type="tip" text="Added" /> Markdown (zero-dependency GFM-subset Markdown parser: headings / emphasis / links / images / code blocks / lists / task lists / blockquotes / horizontal rules / tables / autolinks / backslash escapes; delegates rendering to SeeParse, reusing its XSS filtering, image preview, and link interception capabilities)
+> > - <Badge type="tip" text="Added" /> **Content Parsing Infrastructure**
+> >   - <Badge type="tip" text="Added" /> useHtmlParser Hook — HTML parsing utilities (exports 4 pure functions: parseHtml / stripHtml / sanitizeHtml / extractImgSrc; supports HTML entity decoding / tag whitelist / dangerous tag & protocol stripping / tagStyle injection)
+> >   - <Badge type="tip" text="Added" /> useMarkdownParser Hook — Markdown parsing utilities (exports 3 pure functions: markdownToHtml / stripMarkdown / extractMarkdownImages; supports GFM toggle / highlight callback / custom options)
+> > - <Badge type="info" text="Modified" /> **useField** Hook optimized import structure for better modular reuse
+> > - <Badge type="tip" text="Added" /> **index.ts** registered SeeParse and SeeMarkdown components; added type exports: `SeeParseProps`, `SeeParseEmits`, `SeeParseNode`, `SeeMarkdownProps`, `SeeMarkdownEmits`, `MarkdownParserOptions`, etc.
+
+## 1.3.0 **_[`2026-06-11`](https://www.npmjs.com/package/see-u-ui/v/1.3.0)_**
+
+> > - <Badge type="tip" text="Added" /> **Navigation Component System** — 13 navigation components fully implemented
+> >   - <Badge type="tip" text="Added" /> Navbar (supports fixed positioning / search bar embedding / frosted glass effect / safe area insets)
+> >   - <Badge type="tip" text="Added" /> NavbarMini (lightweight sub-page navigation, default height 64rpx)
+> >   - <Badge type="tip" text="Added" /> Tabbar (supports v-model / center raised button / badge system / route mode)
+> >   - <Badge type="tip" text="Added" /> BackTop (supports scroll spy / custom container / smooth scroll-to-top animation)
+> >   - <Badge type="tip" text="Added" /> Tabs (supports 3 styles / swipe switching / lazy loading / KeepAlive cache / dynamic add & remove)
+> >   - <Badge type="tip" text="Added" /> Subsection (lightweight toggle control, supports default / button / pill styles)
+> >   - <Badge type="tip" text="Added" /> Dropdown (supports single / multiple / cascade / date filter / custom panel)
+> >   - <Badge type="tip" text="Added" /> Pagination (supports button / simple / number modes)
+> >   - <Badge type="tip" text="Added" /> Steps (supports horizontal / vertical direction / 4 statuses / dot style)
+> >   - <Badge type="tip" text="Added" /> IndexList (supports A-Z indexing / pinyin search / right-side nav bar)
+> >   - <Badge type="tip" text="Added" /> Tree (supports cascade selection / indeterminate state / search filtering / 10000-node virtual scroll)
+> >   - <Badge type="tip" text="Added" /> CityLocate (supports GPS positioning / pinyin search / 150+ cities data / recent history cache)
+> >   - <Badge type="tip" text="Added" /> Empty (supports 5 built-in types / custom image and action button)
+> > - <Badge type="tip" text="Added" /> **Navigation Infrastructure**
+> >   - <Badge type="tip" text="Added" /> useRoute Hook — Cross-platform route unification (navigateTo / redirectTo / switchTab / reLaunch / navigateBack)
+> >   - <Badge type="tip" text="Added" /> useSafeArea Hook — Safe area insets (top / bottom / left / right + statusBarHeight)
+> >   - <Badge type="tip" text="Added" /> useScrollSpy Hook — Scroll position monitoring (rAF throttling / direction detection / custom container)
+> >   - <Badge type="tip" text="Added" /> useTree Hook — Tree data management (flattening / cascade algorithm / search filtering)
+> > - <Badge type="tip" text="Added" /> **theme.scss** added 55+ navigation component CSS variables with Light / Dark mode support
+> > - <Badge type="tip" text="Added" /> All navigation components support Light / Dark theme switching
+> > - <Badge type="tip" text="Added" /> All navigation components support H5 / Mini Program / App cross-platform compatibility
+> > - <Badge type="tip" text="Added" /> **index.ts** registered 16 navigation components + 4 navigation Hooks with full type exports
+
+## 1.2.0 **_[`2026-06-10`](https://www.npmjs.com/package/see-u-ui/v/1.2.0)_**
+
+> > - <Badge type="tip" text="Added" /> **Data Component System** — 6 data components fully implemented
+> >   - <Badge type="tip" text="Added" /> CountDown (supports precise wall-clock calibration / millisecond precision / custom format / server time sync)
+> >   - <Badge type="tip" text="Added" /> CountTo (supports easing functions / thousand separator / prefix & suffix / dynamic target update)
+> >   - <Badge type="tip" text="Added" /> LineProgress (supports status colors / gradient / striped animation / text inside / custom formatter)
+> >   - <Badge type="tip" text="Added" /> List (supports loading / empty / error / finished states / grouping / horizontal scroll / load more)
+> >   - <Badge type="tip" text="Added" /> Table (supports column config / sorting / row selection / expandable rows / tree data / pagination / sticky header / fixed columns / virtual scrolling)
+> >   - <Badge type="tip" text="Added" /> VirtualList (supports fixed height / dynamic height / horizontal scroll / buffer / scroll to position)
+> > - <Badge type="tip" text="Added" /> **Data Component Infrastructure**
+> >   - <Badge type="tip" text="Added" /> useCountdown Hook — Countdown management (precise wall-clock calibration / pause & resume / reset)
+> >   - <Badge type="tip" text="Added" /> useCountTo Hook — Number scrolling management (easing animation / pause & resume / dynamic update)
+> >   - <Badge type="tip" text="Added" /> useVirtualWindow Hook — Virtual scroll window management (visible area calculation / dynamic height support)
+> > - <Badge type="tip" text="Added" /> All data components support Light / Dark theme switching
+> > - <Badge type="tip" text="Added" /> All data components support H5 / Mini Program / App cross-platform compatibility
+> > - <Badge type="tip" text="Added" /> **index.ts** added type exports: `CountdownTimeData`, `SeeTableColumn`, `SeeTablePagination`, etc.
+
+## 1.1.0 **_[`2026-06-05`](https://www.npmjs.com/package/see-u-ui/v/1.1.0)_**
+
+> > - <Badge type="tip" text="Added" /> **Form Component System** — 17 form components fully implemented
+> >   - <Badge type="tip" text="Added" /> Form (supports validate / reset / clearValidate / scrollToField)
+> >   - <Badge type="tip" text="Added" /> FormItem (supports label / validation status / error message display)
+> >   - <Badge type="tip" text="Added" /> Input (supports clearable / password / formatter / prefix / suffix / count)
+> >   - <Badge type="tip" text="Added" /> Textarea (supports autoHeight / wordLimit / clearable)
+> >   - <Badge type="tip" text="Added" /> Checkbox (supports Group / indeterminate / min / max limits)
+> >   - <Badge type="tip" text="Added" /> Radio (supports Group / inline layout / border mode)
+> >   - <Badge type="tip" text="Added" /> Switch (supports custom value / color / text description)
+> >   - <Badge type="tip" text="Added" /> Rate (supports half-star / custom icon / clearable)
+> >   - <Badge type="tip" text="Added" /> Slider (supports range / vertical mode / step marks)
+> >   - <Badge type="tip" text="Added" /> NumberBox (supports step / decimal length / long-press continuous)
+> >   - <Badge type="tip" text="Added" /> Search (supports round/square shape / action button / custom slots)
+> >   - <Badge type="tip" text="Added" /> Select (supports single/multiple / filter / remote search / grouping)
+> >   - <Badge type="tip" text="Added" /> Picker (supports single / multiple / cascade columns)
+> >   - <Badge type="tip" text="Added" /> Cascader (supports infinite levels / lazy loading)
+> >   - <Badge type="tip" text="Added" /> DatetimePicker (supports date / time / datetime / year-month / month-day)
+> >   - <Badge type="tip" text="Added" /> Upload (supports image / video / file / multiple / compress / custom upload)
+> >   - <Badge type="tip" text="Added" /> Code (supports auto-focus / paste / mask / cursor animation)
+> >   - <Badge type="tip" text="Added" /> Keyboard (supports number / idcard / full / random security keyboard)
+> > - <Badge type="tip" text="Added" /> **Form Infrastructure**
+> >   - <Badge type="tip" text="Added" /> useForm Hook — Form management (validate / reset / clear / get/set values)
+> >   - <Badge type="tip" text="Added" /> useField Hook — Field management (validation state / lifecycle / Form binding)
+> >   - <Badge type="tip" text="Added" /> Validation engine (supports sync / async validation, built-in rules, custom validators)
+> > - <Badge type="tip" text="Added" /> All form components support Light / Dark theme switching
+> > - <Badge type="tip" text="Added" /> All form components support H5 / Mini Program / App cross-platform compatibility
+> > - <Badge type="info" text="Modified" /> **Button** `size` prop default changed from `'normal'` to `'default'`
+> > - <Badge type="info" text="Modified" /> **Tag** `disabled` prop renamed to `isDisabled` for naming consistency
+> > - <Badge type="tip" text="Added" /> **Radio** supports standalone `v-model` usage without RadioGroup wrapper
+> > - <Badge type="tip" text="Added" /> **Textarea** integrated with `useField`, supports form validation binding, exposes `validateStatus` / `validateMessage`
+> > - <Badge type="info" text="Modified" /> **Form** consolidated multiple watches into one for better reactive performance
+> > - <Badge type="info" text="Modified" /> **Picker** selected item now centered in viewport, improved wheel interaction
+> > - <Badge type="info" text="Modified" /> **Cascader** panel now supports safe area insets, `options` watcher changed to `deep: false` for performance
+> > - <Badge type="info" text="Modified" /> **Slider** vertical mode uses CSS variables for positioning, improved rendering stability
+> > - <Badge type="info" text="Modified" /> **NumberBox** long-press repeat uses recursive `setTimeout` with acceleration, fixed H5 mouse event leak
+> > - <Badge type="info" text="Modified" /> **Upload** added `accept` file type validation, fixed Object URL memory leak, H5 removes `chooseMedia` fallback
+> > - <Badge type="info" text="Modified" /> **Keyboard** random digit layout cached on open, avoids layout changes during input
+> > - <Badge type="info" text="Modified" /> **Link** added URL protocol whitelist validation, blocks unsafe protocol navigation
+> > - <Badge type="info" text="Modified" /> **Rate** half-star rendering uses `background-clip: text` for better cross-platform compatibility
+> > - <Badge type="info" text="Modified" /> **DatetimePicker** item height dynamically computed based on `size`, wrapped in div to fix structure
+> > - <Badge type="info" text="Modified" /> **Code** focus logic improved, mini-program uses `needFocus` toggle for re-focusing
+> > - <Badge type="info" text="Modified" /> **theme.scss** added `--see-bg-dark-color`, `--see-surface-color` theme variables
+> > - <Badge type="info" text="Modified" /> All form components `inject` unified with `InjectionKey` for type safety
+> > - <Badge type="tip" text="Added" /> **index.ts** added type exports: `FormRule`, `FormInstance`, `SelectOption`, `CascaderOption`, etc.
+
+## 1.0.014 **_[`2025-12-15`](https://www.npmjs.com/package/see-u-ui/v/1.0.14)_**
+
+> [`commit: 6524585`](https://github.com/seeyouui/see-u-ui/commit/6524585c4e974472c4a2dd60d2f7b5fd529f9528)
+>
+> > - <Badge type="warning" text="Fixed" /> BUG where the typewriter counting method in the Text component had an incorrect type
+>
+> [`commit: 3cc3700`](https://github.com/seeyouui/see-u-ui/commit/3cc370020f6ec4e6e7f9a3d241f121568e6a205a)
+>
+> > - <Badge type="tip" text="Added" /> Typewriter effect for Text component
+> > - <Badge type="tip" text="Added" /> Typewriter effect Hook
+> > - <Badge type="tip" text="Added" /> Number scrolling Hook
+>
+> [`commit: 4300ee3`](https://github.com/seeyouui/see-u-ui/commit/4300ee31539e926fbda4fbfd747237d908eff3c2)
+>
+> > - <Badge type="tip" text="Added" /> Number scrolling for Text component
+
+## 1.0.013 **_[`2025-12-13`](https://www.npmjs.com/package/see-u-ui/v/1.0.13)_**
+
+> [`commit: da12e81`](https://github.com/seeyouui/see-u-ui/commit/da12e81003f0cfa894562289e0583a5f466f22e1)
+>
+> > - <Badge type="tip" text="Added" /> Icon component examples
+> > - <Badge type="tip" text="Added" /> Icon component
+
+> [`commit: eaaf85a`](https://github.com/seeyouui/see-u-ui/commit/eaaf85a728521fbea2f6db18e9d7b43dd5d36867)
+>
+> > - <Badge type="tip" text="Added" /> `size` property in Link component Props
+> > - <Badge type="tip" text="Added" /> `size` property in Text component Props
+
+> [`commit: a5ec9bd`](https://github.com/seeyouui/see-u-ui/commit/a5ec9bd1448af0dcae809d997ae1a7004697dca1)
+>
+> > - <Badge type="info" text="Modified" /> JsDoc in some components
+> > - <Badge type="info" text="Modified" /> README.md in Dcloud
+
+## 1.0.012
+
+- Test GitHub Action to automatically pull the latest npm package
+
+## 1.0.011
+
+- Test GitHub Action to automatically pull the latest npm package
+
+## 1.0.010 **_[`2025-12-07`](https://www.npmjs.com/package/see-u-ui/v/1.0.10)_**
+
+> [`commit: 7320e8c`](https://github.com/seeyouui/see-u-ui/commit/7320e8cc6537097b976a71cd46db6722b8fee31d)
+>
+> > - <Badge type="info" text="Modified" /> Component locations to adapt to Dcloud plugin market
+
+## 1.0.009 **_[`2025-12-06`](https://www.npmjs.com/package/see-u-ui/v/1.0.9)_**
+
+> [`commit: 95acfdc`](https://github.com/seeyouui/see-u-ui/commit/95acfdc24af2e03e29fd29afa3ba3f93ce5dc25a)
+>
+> > - <Badge type="info" text="Modified" /> Component naming from camelCase to kebab-case
+
+## 1.0.009-alpha1 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.9-alpha1)_**
+
+> [`commit: a3c8efd`](https://github.com/seeyouui/see-u-ui/commit/a3c8efd5b98aa853ccb2cc969e499900d2e17180)
+>
+> > - <Badge type="tip" text="Added" /> Export for CurrencyOptions and DateFormatOptions
+
+## 1.0.008 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8)_**
+
+> [`commit: d793988`](https://github.com/seeyouui/see-u-ui/commit/d793988af3d8b39fbb913e4b40f8edb1f9fee40b)
+>
+> > - <Badge type="info" text="Modified" /> Component comment locations
+
+## 1.0.008-alpha7 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha7)_**
+
+> [`commit: 84b01af`](https://github.com/seeyouui/see-u-ui/commit/84b01af7c5bbd5775bf3c9b448846156a9a4dc3f)
+>
+> > - <Badge type="tip" text="Added" /> Component `name`
+
+## 1.0.008-alpha6 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha6)_**
+
+> [`commit: 1db701d`](https://github.com/GmhLovEDM/SeeYouUINpm/commit/1db701d5f90685a430454663c8a153d9afb4266f)
+>
+> > - <Badge type="tip" text="Added" /> Build path
+
+## 1.0.008-alpha5 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha5)_**
+
+> [`commit: f8fe7a7`](https://github.com/GmhLovEDM/SeeYouUINpm/commit/f8fe7a7734f21d8cd90fbd54ae2a009582ac2f94)
+>
+> > - <Badge type="tip" text="Added" /> Use vite for building
+
+## 1.0.008-alpha4 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha4)_**
+
+> [`commit: d0efd67`](https://github.com/GmhLovEDM/SeeYouUINpm/commit/d0efd670ff18c1c93d5fa3a8f67c614466d63ffa)
+>
+> > - <Badge type="info" text="Modified" /> Build configuration
+
+## 1.0.008-alpha3 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha3)_**
+
+> [`commit: 34c1a55`](https://github.com/GmhLovEDM/SeeYouUINpm/commit/34c1a55d899b14efa5f67b928cf2e56fa120c5c9)
+>
+> > - <Badge type="info" text="Modified" /> Build configuration
+
+## 1.0.008-alpha2 **_[`2025-12-05`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha2)_**
+
+> [`commit: 45c35b4`](https://github.com/seeyouui/see-u-ui/commit/45c35b441b465828e74e98553f0b40d613943f36)
+>
+> > - <Badge type="info" text="Modified" /> `text` type in SeeLink
+> > - <Badge type="warning" text="Fixed" /> BUG where `unref` type caused an error in `useCurrencyFormat`
+
+## 1.0.008-alpha1 **_[`2025-12-04`](https://www.npmjs.com/package/see-u-ui/v/1.0.8-alpha1)_**
+
+> [`commit: 58294e3`](https://github.com/seeyouui/see-u-ui/commit/58294e3ddbf411deb3903e251231c0416ee920cc)
+>
+> > - <Badge type="tip" text="Added" /> Date Formatting Hook
+> > - <Badge type="tip" text="Added" /> Time from now Hook
+> > - <Badge type="tip" text="Added" /> Currency Formatting Hook
+
+> [`commit: c24964f`](https://github.com/seeyouui/see-u-ui/commit/c24964fb36d7540a4b2402ae43ecef362d3e5496)
+>
+> > - <Badge type="tip" text="Added" /> New SeeText component
+> > - <Badge type="danger" text="Removed" /> Useless documentation examples for SeeButton
+
+> [`commit: dd7e18f`](https://github.com/seeyouui/see-u-ui/commit/dd7e18f22ae23fa0cefd5d1014285d185154b0a5)
+>
+> > - <Badge type="tip" text="Added" /> .gitignore file
+
+> [`commit: 8101299`](https://github.com/seeyouui/see-u-ui/commit/8101299dd35455fa3e91b112f8d8080def80dacf)
+>
+> > - <Badge type="tip" text="Added" /> SeeLink component preview page
+> > - <Badge type="tip" text="Added" /> SeeLink component
+
+> [`commit: 854d920`](https://github.com/seeyouui/see-u-ui/commit/854d9209ad9504574ec9220b7173145641f0d624)
+>
+> > - <Badge type="warning" text="Fixed" /> BUG where the SeeButton preview page had excessive spacing on APP side
+
+## 1.0.007 **_[`2025-12-02`](https://www.npmjs.com/package/see-u-ui/v/1.0.7)_**
+
+- <Badge type="info" text="Modified" /> theme.scss theme file
+- <Badge type="tip" text="Improve" /> Avatar / AvatarGroup / Tour: foreground uses --see-dark-text; AvatarGroup adds overflowTextColor
+- <Badge type="tip" text="New" /> Added Highlight: multi-keyword text highlighting with case sensitivity and auto-escape
+- <Badge type="tip" text="New" /> Added FloatingBubble: draggable bubble with axis limits, magnetic snap, controlled offset
+
+## 1.0.006 **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.6)_**
+
+- <Badge type="info" text="Modified" /> SeeButton import structure
+- <Badge type="tip" text="Added" /> Type file declaration.d.ts
+
+## 1.0.005-alpha **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.5)_**
+
+- <Badge type="info" text="Modified" /> Rolled back to **_[`1.0.3`](https://www.npmjs.com/package/see-u-ui/v/1.0.3)_**
+
+## 1.0.004-alpha **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.4)_**
+
+- <Badge type="warning" text="Fixed" /> Bug where Typescript was invalid
+- <Badge type="tip" text="Added" /> Vite build
+
+## 1.0.003-alpha **_[`2025-12-01`](https://www.npmjs.com/package/see-u-ui/v/1.0.3)_**
+
+- <Badge type="tip" text="Added" /> Typescript support
+- <Badge type="tip" text="Added" /> theme.scss
+
+## 1.0.002 **_[`2025-11-30`](https://www.npmjs.com/package/see-u-ui/v/1.0.2)_**
+
+- <Badge type="tip" text="Added" /> Button component
+
+## 1.0.001 **_[`2025-11-27`](https://www.npmjs.com/package/see-u-ui/v/1.0.1)_**
+
+- Project started
