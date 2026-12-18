@@ -192,8 +192,8 @@ export default {
 | rippleTime | Ripple diffusion animation duration (ms) | Number | `500` | Any number (suggested 300–800) | - |
 | maskTime | Ripple mask fade-out duration (ms) | Number | `1000` | Any number (suggested 2x rippleTime) | - |
 | rippleColor | Color of the generated ripple | String | `'rgba(0,0,0,.15)'` | Any CSS color value | - |
-| rippleStyle | Custom style for the ripple (e.g., opacity, animation type) | String | `''` | Any string | - |
-| customStyle | Custom button style (overrides outer view + inner button) | String | `''` | Any string | - |
+| rippleStyle | Custom style for the ripple (e.g., opacity, animation type) | `CSSProperties \| null` | `null` | Style object | - |
+| customStyle | Custom button style (overrides outer view + inner button) | `CSSProperties \| null` | `null` | Style object | - |
 | hoverClass | Hover style when clicked (valid for H5 & Mini Programs) | String / Null | `''` | Custom class name | - |
 | border | Border toggle (simulates border using box-shadow) | `1 | 0` | `1` | `1` (with border), `0` (no border) | - |
 | isDisabled | Whether the button is disabled | Boolean | `false` | `true`, `false` | - |
