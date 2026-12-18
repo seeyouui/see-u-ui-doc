@@ -53,19 +53,40 @@ Okay! Restart the project, try switching your phone's **Light/Dark** mode, and s
 
 ## Dynamic Switching
 
-SeeYouUI provides the [useTheme](https://www.google.com/search?q=../api/theme/useTheme.md) Hook. You can use the `useTheme` method in your code to switch themes.
+SeeYouUI provides the [useTheme](./api/theme/useTheme) Hook so you can switch global themes programmatically.
 
 ::: warning Note
-Due to [WeChat Mini Program limitations](https://uniapp.dcloud.net.cn/tutorial/darkmode.html#mp-weixin), `useTheme` does not currently support Mini Programs.
+Manual theme switching overrides the system preference. Unless explicitly needed, prefer the [Follow System](#global-dark-mode) mode.
 :::
 
-```ts
+::: danger WeChat Mini Program
+To switch global themes manually in WeChat Mini Programs, wrap each page with `<see-config>` as shown in [WeChat Mini Program Manual Theme Switching](#wechat-mini-program-manual-theme-switching).
+:::
+
+```vue
+<template>
+  <text>Current theme: {{ themeMode }}</text>
+  <button @click="setLightMode">Light</button>
+  <button @click="setDarkMode">Dark</button>
+  <button @click="setFollowSystem">Follow System</button>
+</template>
+
+<script lang="ts" setup>
 import { useTheme } from "see-u-ui";
+const { themeMode, setLightMode, setDarkMode, setFollowSystem } = useTheme();
+</script>
+```
 
-const theme = useTheme();
-theme.setTheme("dark");
-theme.setTheme("light");
+### WeChat Mini Program Manual Theme Switching
 
+> Because each WeChat Mini Program page runs in an isolated root without a global `<html>` class, wrap each page with `<see-config>`:
+
+```vue
+<template>
+  <see-config>
+    <!-- Your page content -->
+  </see-config>
+</template>
 ```
 
 ## Customize Theme
@@ -202,3 +223,48 @@ Each page in Mini Programs needs to be wrapped with `<see-config>` to receive th
 ::: tip
 The config page already has a complete custom theme color UI. If you're running the demo project, you can try it directly on the config page.
 :::
+
+## Core CSS Variables Reference
+
+SeeYouUI defines a complete light/dark CSS custom property system in [`theme.scss`](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/theme.scss) (151 light tokens and 89 dark-mode overrides). All components consume these tokens via `var(--see-*)`:
+
+### Brand & Semantic Colors
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-primary` | `#3ca7ff` | `#3ca7ff` | Primary brand color |
+| `--see-primary-dark` | `#208ee8` | `#1d7fd6` | Primary pressed / dark |
+| `--see-primary-disabled` | `#a8d8ff` | `#244a66` | Primary disabled |
+| `--see-primary-light` | `#e9f6ff` | `rgba(60, 167, 255, 0.15)` | Primary tint background |
+| `--see-success` | `#37d497` | `#37d497` | Success state |
+| `--see-success-dark` | `#2bb881` | `#2aa372` | Success dark |
+| `--see-success-disabled` | `#b6efd9` | `#245b4a` | Success disabled |
+| `--see-success-light` | `#f2fff9` | `rgba(55, 212, 151, 0.15)` | Success tint background |
+| `--see-warning` | `#ffb645` | `#ffb645` | Warning state |
+| `--see-warning-dark` | `#f0a233` | `#e09a2d` | Warning dark |
+| `--see-warning-disabled` | `#ffd9a6` | `#5a4424` | Warning disabled |
+| `--see-warning-light` | `#fff6e8` | `rgba(255, 182, 69, 0.15)` | Warning tint background |
+| `--see-error` | `#ff6b6b` | `#ff6b6b` | Error / danger state |
+| `--see-error-dark` | `#e85b5b` | `#d55555` | Error dark |
+| `--see-error-disabled` | `#ffbaba` | `#5a2e2e` | Error disabled |
+| `--see-error-light` | `#fff2f2` | `rgba(255, 107, 107, 0.15)` | Error tint background |
+| `--see-info` | `#f8f8f8` | `#343434` | Neutral / info surface |
+| `--see-info-text` | `#303133` | `#ffffff` | Neutral / info text |
+| `--see-info-border` | `#e5e5e5` | `#4c4c4c` | Neutral / info border |
+
+### Text, Border & Surface Colors
+
+| Variable | Light Default | Dark Default | Usage |
+| -------- | ------------- | ------------ | ----- |
+| `--see-main-color` | `#2e2f33` | `#e5e6eb` | Primary text |
+| `--see-content-color` | `#5a5c60` | `#c9cdd4` | Body / regular text |
+| `--see-tips-color` | `#8c8e93` | `#9ea3ab` | Secondary / hint text |
+| `--see-light-color` | `#c9ccd1` | `#6b7078` | Placeholder / muted text |
+| `--see-border-color` | `#aeb0b4` | `#3a3f45` | Primary border |
+| `--see-border-two-color` | `#c3c5c8` | `#2f3338` | Secondary border |
+| `--see-border-three-color` | `#d9dadc` | `#262a30` | Tertiary border |
+| `--see-border-four-color` | `#eceff1` | `#1f2328` | Hairline / divider border |
+| `--see-bg-color` | `#ffffff` | `#14171d` | Page / card background |
+| `--see-bg-dark-color` | `#14171d` | `#0a0c10` | Deep dark background |
+| `--see-surface-color` | `#fafbfc` | `#1f2328` | Interactive surface fill |
+| `--see-overlay-bg` | `rgba(0, 0, 0, 0.6)` | `rgba(0, 0, 0, 0.6)` | Overlay backdrop |

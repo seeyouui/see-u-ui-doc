@@ -12,7 +12,7 @@ iframeSrc: /pages/seeColor/index
 > SeeYouUI 定义了一套色彩系统，用于统一组件的颜色表现。
 
 ::: info 提示
-SeeYouUI 色彩已通过 [uni.scss 引入](/config.md#在-uni-scss-中引入-seeyouui-的全局-scss-主题文件) 请勿再次定义。
+SeeYouUI 色彩已通过 [uni.scss 引入](/config.md#在-uni-scss-中引入-seeyouui-的全局-scss-主题文件) 请勿再次定义。如需支持暗黑模式与运行时动态换肤，请优先使用 `var(--see-primary)` 等 CSS 自定义属性（详见 [定制主题 - 核心 CSS 变量参考](/theme#核心-css-变量参考)）。
 :::
 
 ## 主色 Primary
