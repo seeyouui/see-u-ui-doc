@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add PayButton bottom pay bar with amount, loading/disabled, and safe-area fixed layout (see-u-ui #182)
+
 > > - <Badge type="warning" text="Fixed" /> ImagePreview: cancel enter/tap timers and move raf on close/unmount to prevent active-class bounce (see-u-ui #181)
 
 > > - <Badge type="tip" text="Added" /> Add BankCard display with masked number, card type, and selected state (see-u-ui #180)
