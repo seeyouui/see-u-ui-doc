@@ -62,6 +62,7 @@ export const commonSidebarEn = [
           { text: "AmountInput", link: "/en/components/amount-input/index.md" },
           { text: "BankCard", link: "/en/components/bank-card/index.md" },
           { text: "PayButton", link: "/en/components/pay-button/index.md" },
+          { text: "Invoice", link: "/en/components/invoice/index.md" },
           { text: "Textarea", link: "/en/components/textarea/index.md" },
           { text: "Checkbox", link: "/en/components/checkbox/index.md" },
           { text: "Radio", link: "/en/components/radio/index.md" },

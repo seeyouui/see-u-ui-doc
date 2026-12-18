@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Invoice 订单发票信息卡片，支持个人/企业抬头、税号、默认标记与缺税号提示（see-u-ui #184）
+
 > > - <Badge type="warning" text="修复" /> Transition：卸载前清除动画定时器，并忽略卸载后的动画结束回调（see-u-ui #183）
 
 > > - <Badge type="tip" text="新增" /> 新增 PayButton 底部支付栏，支持金额展示、加载/禁用与安全区固定（see-u-ui #182)
