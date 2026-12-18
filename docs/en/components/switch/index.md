@@ -134,8 +134,8 @@ const value = ref(true);
 | isDisabled | Whether disabled | `boolean` | `false` | `true`, `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | `true`, `false` | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |
-| activeColor | Active background color | `string` | - | Any CSS color value | - |
-| inactiveColor | Inactive background color | `string` | - | Any CSS color value | - |
+| activeColor | Active background color | `string` | `''` | Any CSS color value | - |
+| inactiveColor | Inactive background color | `string` | `''` | Any CSS color value | - |
 | activeValue | Active value | `boolean \| string \| number` | `true` | - | - |
 | inactiveValue | Inactive value | `boolean \| string \| number` | `false` | - | - |
 | activeText | Active text description | `string` | `''` | - | - |

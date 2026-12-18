@@ -189,8 +189,8 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | --- | --- | --- | --- |
 | modelValue | 绑定值（v-model）。单选时为单个日期，多选/范围为数组 | `Date \| string \| number \| Array` | `''` |
 | mode | 选择模式 | `'single' \| 'multiple' \| 'range'` | `'single'` |
-| minDate | 最小可选日期 | `Date \| string \| number` | - |
-| maxDate | 最大可选日期 | `Date \| string \| number` | - |
+| minDate | 最小可选日期 | `Date \| string \| number` | `''` |
+| maxDate | 最大可选日期 | `Date \| string \| number` | `''` |
 | defaultDate | 默认展示月份（无 modelValue 时） | `Date \| string \| number` | 今日 |
 | firstDayOfWeek | 一周起始日（0=日，1=一，...，6=六） | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
 | formatter | 自定义日期格子 | `(day: CalendarDay) => CalendarDay` | - |

@@ -210,8 +210,8 @@ const formData = reactive({
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值（独立使用时） | string \| number \| boolean | - | - | - |
-| label | 选项的值 | string \| number \| boolean | - | - | - |
+| modelValue | 绑定值（独立使用时） | string \| number \| boolean | `''` | - | - |
+| label | 选项的值 | string \| number \| boolean | `''` | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |
 | isBorder | 是否显示边框 | boolean | false | - | - |
@@ -222,7 +222,7 @@ const formData = reactive({
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值 | string \| number \| boolean | - | - | - |
+| modelValue | 绑定值 | string \| number \| boolean | `''` | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | size | 尺寸 | string | 'default' | 'small' / 'default' / 'large' | - |

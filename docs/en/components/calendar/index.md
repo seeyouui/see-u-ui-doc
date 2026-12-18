@@ -189,8 +189,8 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | --- | --- | --- | --- |
 | modelValue | v-model value. A single date in single mode; an array in multiple/range mode | `Date \| string \| number \| Array` | `''` |
 | mode | Selection mode | `'single' \| 'multiple' \| 'range'` | `'single'` |
-| minDate | Minimum selectable date | `Date \| string \| number` | - |
-| maxDate | Maximum selectable date | `Date \| string \| number` | - |
+| minDate | Minimum selectable date | `Date \| string \| number` | `''` |
+| maxDate | Maximum selectable date | `Date \| string \| number` | `''` |
 | defaultDate | Initial month to display (when modelValue is empty) | `Date \| string \| number` | today |
 | firstDayOfWeek | First day of week (0 = Sun, 1 = Mon, ..., 6 = Sat) | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
 | formatter | Customize each day cell | `(day: CalendarDay) => CalendarDay` | - |

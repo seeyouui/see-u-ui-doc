@@ -134,8 +134,8 @@ const value = ref(true);
 | isDisabled     | 是否禁用             | `boolean`                         | `false`   | `true`、`false`                | -        |
 | isReadonly     | 是否只读             | `boolean`                         | `false`   | `true`、`false`                | -        |
 | size           | 尺寸                 | `"small" \| "default" \| "large"` | `'default'` | `small`、`default`、`large` | -        |
-| activeColor    | 选中时背景色         | `string`                          | -         | 任意 CSS 颜色值                | -        |
-| inactiveColor  | 未选中时背景色       | `string`                          | -         | 任意 CSS 颜色值                | -        |
+| activeColor    | 选中时背景色         | `string`                          | `''` | 任意 CSS 颜色值                | -        |
+| inactiveColor  | 未选中时背景色       | `string`                          | `''` | 任意 CSS 颜色值                | -        |
 | activeValue    | 选中时的值           | `boolean \| string \| number`     | `true`    | -                              | -        |
 | inactiveValue  | 未选中时的值         | `boolean \| string \| number`     | `false`   | -                              | -        |
 | activeText     | 选中时的文字描述     | `string`                          | `''`      | -                              | -        |

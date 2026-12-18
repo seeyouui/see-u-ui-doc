@@ -151,8 +151,8 @@ const value = ref(50);
 | isRange | Whether it is range selection | `boolean` | `false` | `true`, `false` | - |
 | isVertical | Whether it is vertical mode | `boolean` | `false` | `true`, `false` | - |
 | barHeight | Track height (px) | `number` | `4` | Any positive number | - |
-| activeColor | Active track color | `string` | - | Any CSS color value | - |
-| inactiveColor | Inactive track color | `string` | - | Any CSS color value | - |
+| activeColor | Active track color | `string` | `''` | Any CSS color value | - |
+| inactiveColor | Inactive track color | `string` | `''` | Any CSS color value | - |
 | isShowValue | Whether to show current value | `boolean` | `false` | `true`, `false` | - |
 | isShowStep | Whether to show tick marks | `boolean` | `false` | `true`, `false` | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |
