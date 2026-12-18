@@ -118,3 +118,10 @@ You can listen to page scroll events and dynamically modify the `bgColor` proper
 ### On which platforms does the frosted glass effect work?
 
 The frosted glass effect uses CSS `backdrop-filter: blur()`, which works on H5 and APP platforms, but may not be supported on mini-program platforms.
+
+## Top safe-area platform notes
+
+When `safeAreaInsetTop` is true:
+
+- H5 uses `padding-top: env(safe-area-inset-top)`.
+- Outside H5, the spacer height is the status bar height in px, from `uni.getSystemInfoSync().statusBarHeight`. If that value is missing or 0, it falls back to 20.
