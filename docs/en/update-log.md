@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Popup: cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests (see-u-ui #163)
+
 > > - <Badge type="tip" text="Added" /> Add InputTag multi-tag input component with delimiter/Enter/blur creation, Backspace removal, deduplication, max limit, and suggestions (see-u-ui #162)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Area sync selection without deep-watching option labels (see-u-ui perf P25)
