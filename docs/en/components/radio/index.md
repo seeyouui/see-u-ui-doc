@@ -227,7 +227,7 @@ const formData = reactive({
 | isReadonly | Whether readonly | boolean | false | - |
 | size | Size | string | 'default' | - |
 | isBorder | Whether to show border | boolean | false | - |
-| isInline | Whether to arrange inline | boolean | false | - |
+| isInline | Whether to arrange inline | boolean | true | - |
 | checkedColor | Color when checked | string | '' | - |
 | name | Form field name | string | '' | - |
 

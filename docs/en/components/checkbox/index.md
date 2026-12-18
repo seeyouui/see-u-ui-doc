@@ -234,8 +234,8 @@ Set the checked color via `checkedColor` property.
 | modelValue | Bound value | (string \| number \| boolean)[] | [] | - |
 | isDisabled | Whether disabled | boolean | false | - |
 | isReadonly | Whether readonly | boolean | false | - |
-| max | Maximum number of selectable items | number | - | - |
-| min | Minimum number of selectable items | number | - | - |
+| max | Maximum number of selectable items (0 means no limit) | number | 0 | - |
+| min | Minimum number of selectable items (0 means no limit) | number | 0 | - |
 | size | Size | string | 'default' | - |
 | isBorder | Whether to show border | boolean | false | - |
 | isInline | Whether to arrange inline | boolean | false | - |
