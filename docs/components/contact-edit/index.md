@@ -32,7 +32,7 @@ iframeSrc: /pages/seeContactEdit/index
 | telPlaceholder | 电话输入框占位文案；为空时使用语言包：中文「电话」，英文「Phone」 | `string` | `''` |
 | defaultSwitchLabel | 默认联系人开关文案；为空时使用语言包：中文「设为默认联系人」，英文「Set as default contact」 | `string` | `''` |
 | isDisableSave | 是否禁用保存按钮 | `boolean` | `false` |
-| ariaLabel | 无障碍标签 | `string` | `''` |
+| ariaLabel | 无障碍标签；为空时使用语言包：中文「联系人编辑」，英文「Contact edit」 | `string` | `''` |
 
 ### ContactEditInfo 类型
 

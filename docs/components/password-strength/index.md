@@ -43,7 +43,7 @@ iframeSrc: /pages/seePasswordStrength/index
 | isShowLabel | `boolean` | `true` | 是否显示等级文字 |
 | isShowBar | `boolean` | `true` | 是否显示进度条 |
 | barHeight | `number` | `4` | 进度条高度（px） |
-| ariaLabel | `string` | `''` | 无障碍标签 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用语言包：中文「密码强度」，英文「Password strength」 |
 
 ## Events
 

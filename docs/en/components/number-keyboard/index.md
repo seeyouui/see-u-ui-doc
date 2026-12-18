@@ -67,7 +67,7 @@ const value = ref('')
 | isCloseOnClickOverlay | `boolean` | `true` | Close when overlay is clicked |
 | isSafeArea | `boolean` | `true` | Adapt bottom safe area |
 | maxLength | `number` | `0` | Max input length (`<=0` unlimited) |
-| ariaLabel | `string` | `''` | Accessible label |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses `title`, or if `title` is also empty, the locale pack: `数字键盘` in Chinese, `Number keyboard` in English |
 
 ## Events
 

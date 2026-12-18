@@ -32,7 +32,7 @@ iframeSrc: /pages/seeContactEdit/index
 | telPlaceholder | Phone input placeholder. Empty uses the locale pack: `电话` in Chinese, `Phone` in English | `string` | `''` |
 | defaultSwitchLabel | Default contact switch label. Empty uses the locale pack: `设为默认联系人` in Chinese, `Set as default contact` in English | `string` | `''` |
 | isDisableSave | Disable save button | `boolean` | `false` |
-| ariaLabel | Accessibility label | `string` | `''` |
+| ariaLabel | Accessibility label. Empty uses the locale pack: `联系人编辑` in Chinese, `Contact edit` in English | `string` | `''` |
 
 ### ContactEditInfo Type
 

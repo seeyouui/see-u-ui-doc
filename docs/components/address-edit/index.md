@@ -59,7 +59,7 @@ iframeSrc: /pages/seeAddressEdit/index
 | postalPlaceholder | 邮政编码输入框占位文案；为空时使用语言包：中文「邮政编码」，英文「Postal code」 | `string` | `''` |
 | defaultSwitchLabel | 默认地址开关文案；为空时使用语言包：中文「设为默认收货地址」，英文「Set as default address」 | `string` | `''` |
 | isDisableSave | 是否禁用保存按钮 | `boolean` | `false` |
-| ariaLabel | 无障碍标签 | `string` | `''` |
+| ariaLabel | 无障碍标签；为空时使用语言包：中文「地址编辑」，英文「Address edit」 | `string` | `''` |
 
 ### AddressEditInfo 类型
 

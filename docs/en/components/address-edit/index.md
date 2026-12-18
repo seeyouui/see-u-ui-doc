@@ -59,7 +59,7 @@ iframeSrc: /pages/seeAddressEdit/index
 | postalPlaceholder | Postal code placeholder. Empty uses the locale pack: `邮政编码` in Chinese, `Postal code` in English | `string` | `''` |
 | defaultSwitchLabel | Default address switch label. Empty uses the locale pack: `设为默认收货地址` in Chinese, `Set as default address` in English | `string` | `''` |
 | isDisableSave | Disable save button | `boolean` | `false` |
-| ariaLabel | Accessibility label | `string` | `''` |
+| ariaLabel | Accessibility label. Empty uses the locale pack: `地址编辑` in Chinese, `Address edit` in English | `string` | `''` |
 
 ### AddressEditInfo Type
 
