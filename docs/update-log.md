@@ -14,7 +14,7 @@ iframeSrc: /pages/index/index
 ## 未发布
 
 > > - <Badge type="warning" text="修复" /> ImgCropper：关闭或卸载时取消进入动画定时器，关闭后不再继续异步打开，并清除关闭定时器与移动动画帧（see-u-ui #192）
-
+> > - <Badge type="warning" text="修复" /> ImgCropper：关闭/卸载时取消入场定时器与 move raf，异步 open 在 show 关闭后中止，并补齐小程序测试（see-u-ui #192）
 
 > > - <Badge type="warning" text="修复" /> VirtualList：卸载时清理触顶/触底防抖定时器，并补齐小程序测试（see-u-ui #189）
 
