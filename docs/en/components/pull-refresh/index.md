@@ -69,9 +69,9 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |------|------|------|--------|
 | refreshing | Refreshing state (`v-model:refreshing`) | `boolean` | `false` |
 | is-disabled | Disable pull | `boolean` | `false` |
-| pulling-text | Pulling hint (EN gloss: Pull to refresh) | `string` | `(zh-CN)` |
-| loosing-text | Release hint (EN gloss: Release to refresh) | `string` | `(zh-CN)` |
-| loading-text | Loading hint (EN gloss: Loading...) | `string` | `(zh-CN)` |
+| pulling-text | Pulling hint. Empty falls back to the fixed Chinese string `下拉即可刷新` | `string` | `''` |
+| loosing-text | Release hint. Empty falls back to the fixed Chinese string `释放即可刷新` | `string` | `''` |
+| loading-text | Loading hint. Empty falls back to the fixed Chinese string `加载中...` | `string` | `''` |
 | success-text | Success hint (empty skips success state) | `string` | `''` |
 | success-duration | Success duration (ms) | `number` | `500` |
 | pull-distance | Trigger distance (px) | `number` | `50` |
