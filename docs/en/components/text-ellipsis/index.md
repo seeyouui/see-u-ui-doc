@@ -27,6 +27,11 @@ iframeSrc: /pages/seeTextEllipsis/index
 <see-text-ellipsis :rows="3" content="Multi-line sample" expand-text="Expand" collapse-text="Collapse" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -35,8 +40,8 @@ iframeSrc: /pages/seeTextEllipsis/index
 |------|------|------|--------|
 | content | Text content | string | '' |
 | rows | Visible rows | number | 1 |
-| expand-text | Expand label | string | 展开 |
-| collapse-text | Collapse label | string | 收起 |
+| expand-text | Expand label (EN gloss: Expand) | string | `(zh-CN)` |
+| collapse-text | Collapse label (EN gloss: Collapse) | string | `(zh-CN)` |
 | dots | Ellipsis marks | string | ... |
 | position | Ellipsis position | start / middle / end | end |
 | is-expandable | Allow expand/collapse | boolean | true |

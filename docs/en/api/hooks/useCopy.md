@@ -26,6 +26,11 @@ const { copy, isCopying, lastResult } = useCopy({
 const success = await copy('text to copy')
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### `useCopy(options?)`
@@ -33,7 +38,7 @@ const success = await copy('text to copy')
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
 | options.showToast | `boolean` | `true` | Show success toast |
-| options.toastMessage | `string` | `'复制成功'` | Toast message |
+| options.toastMessage | `string` | `(zh-CN)` | Toast message (EN gloss: Copied successfully) |
 | options.toastDuration | `number` | `1500` | Toast duration (ms) |
 
 **Returns:**

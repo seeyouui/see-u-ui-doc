@@ -44,6 +44,11 @@ iframeSrc: /pages/seeFab/index
 <see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -68,7 +73,7 @@ iframeSrc: /pages/seeFab/index
 | magnet-gap | Edge gap when snapped (px) | `number` | `16` | - |
 | bg-color | Custom background | `string` | - | - |
 | color | Custom foreground | `string` | - | - |
-| aria-label | Accessible name | `string` | text or "悬浮按钮" | - |
+| aria-label | Accessible name (EN gloss: Floating button) | `string` | text or `(zh-CN)` | - |
 | is-custom | Custom slot only | `boolean` | `false` | - |
 
 ### Events

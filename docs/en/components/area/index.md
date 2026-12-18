@@ -23,6 +23,11 @@ iframeSrc: /pages/seeArea/index
 <see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -34,9 +39,9 @@ iframeSrc: /pages/seeArea/index
 | area-list | Vant-style flat area dataset | `AreaList` | `-` |
 | options | Tree-structured region options | `AreaOption[]` | `[]` |
 | columns-num | Number of columns (2 or 3) | `2 \| 3` | `3` |
-| title | Toolbar title | `string` | `'请选择地区'` |
-| confirm-text | Confirm button text | `string` | `'确认'` |
-| cancel-text | Cancel button text | `string` | `'取消'` |
+| title | Toolbar title (EN gloss: Select area) | `string` | `(zh-CN)` |
+| confirm-text | Confirm button text (EN gloss: Confirm) | `string` | `(zh-CN)` |
+| cancel-text | Cancel button text (EN gloss: Cancel) | `string` | `(zh-CN)` |
 | visible-item-count | Number of visible rows per column | `number` | `5` |
 | is-round | Rounded popup top corners | `boolean` | `true` |
 | is-safe-area | Adapt bottom safe area | `boolean` | `true` |

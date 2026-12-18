@@ -39,6 +39,11 @@ iframeSrc: /pages/seeBarcode/index
 <see-barcode value="BORDER-7788" is-bordered />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -54,7 +59,7 @@ iframeSrc: /pages/seeBarcode/index
 | quietZone | Quiet-zone modules | `number` | `10` |
 | isShowText | Show human-readable text | `boolean` | `true` |
 | isBordered | Show border | `boolean` | `false` |
-| ariaLabel | Accessibility label | `string` | `'条形码'` |
+| ariaLabel | Accessibility label (EN gloss: Barcode) | `string` | `(zh-CN)` |
 
 ### Events
 

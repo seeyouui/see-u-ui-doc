@@ -56,6 +56,11 @@ Pass the current scroll position via `scroll-top` so pull-to-refresh only trigge
 </scroll-view>
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -64,9 +69,9 @@ Pass the current scroll position via `scroll-top` so pull-to-refresh only trigge
 |------|------|------|--------|
 | refreshing | Refreshing state (`v-model:refreshing`) | `boolean` | `false` |
 | is-disabled | Disable pull | `boolean` | `false` |
-| pulling-text | Pulling hint | `string` | `'下拉即可刷新'` |
-| loosing-text | Release hint | `string` | `'释放即可刷新'` |
-| loading-text | Loading hint | `string` | `'加载中...'` |
+| pulling-text | Pulling hint (EN gloss: Pull to refresh) | `string` | `(zh-CN)` |
+| loosing-text | Release hint (EN gloss: Release to refresh) | `string` | `(zh-CN)` |
+| loading-text | Loading hint (EN gloss: Loading...) | `string` | `(zh-CN)` |
 | success-text | Success hint (empty skips success state) | `string` | `''` |
 | success-duration | Success duration (ms) | `number` | `500` |
 | pull-distance | Trigger distance (px) | `number` | `50` |

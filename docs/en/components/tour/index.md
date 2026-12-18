@@ -40,6 +40,11 @@ iframeSrc: /pages/seeTour/index
 </see-tour>
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -54,7 +59,7 @@ iframeSrc: /pages/seeTour/index
 | offset | Gap between panel and highlight | number | 12 |
 | padding | Highlight padding | number | 8 |
 | border-radius | Highlight radius | number | 8 |
-| prev-text / next-text / skip-text / finish-text | Button labels | string | 上一步 / 下一步 / 跳过 / 完成 |
+| prev-text / next-text / skip-text / finish-text | Button labels (EN gloss: Previous / Next / Skip / Done) | string | `(zh-CN)` |
 | is-click-mask-next | Tap mask to advance | boolean | false |
 | is-show-buttons | Show buttons | boolean | true |
 | z-index | z-index | number | 1100 |

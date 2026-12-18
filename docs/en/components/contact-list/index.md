@@ -25,6 +25,11 @@ iframeSrc: /pages/seeContactList/index
 <see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -33,8 +38,8 @@ iframeSrc: /pages/seeContactList/index
 |------|------|------|--------|
 | v-model / model-value | Selected contact id | `string \| number` | `''` |
 | list | Contact list | `ContactListItem[]` | `[]` |
-| default-tag-text | Default tag label | `string` | `默认` |
-| add-text | Add button text | `string` | `新建联系人` |
+| default-tag-text | Default tag label (EN gloss: Default) | `string` | `(zh-CN)` |
+| add-text | Add button text (EN gloss: New contact) | `string` | `(zh-CN)` |
 | is-show-add-button | Show add button | `boolean` | `true` |
 | checked-color | Checked color | `string` | `''` |
 | aria-label | Accessibility label | `string` | `''` |

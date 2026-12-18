@@ -43,6 +43,11 @@ General-purpose drag container with axis lock, boundary insets, attract-to-edge,
 </see-drag>
 ```
 
+
+::: tip Text prop defaults
+SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
+:::
+
 ## API
 
 ### Props
@@ -59,7 +64,7 @@ General-purpose drag container with axis lock, boundary insets, attract-to-edge,
 | height | Height for clamping | number | 48 |
 | z-index | z-index | number | 90 |
 | is-disabled | Disabled | boolean | false |
-| aria-label | A11y label | string | 可拖拽区域 |
+| aria-label | A11y label (EN gloss: Draggable area) | string | `(zh-CN)` |
 
 ### Events
 
