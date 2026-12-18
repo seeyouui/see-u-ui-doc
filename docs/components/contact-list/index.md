@@ -37,6 +37,7 @@ iframeSrc: /pages/seeContactList/index
 | add-text | 新增按钮文案 | `string` | `新建联系人` |
 | is-show-add-button | 显示新增按钮 | `boolean` | `true` |
 | checked-color | 选中色 | `string` | `''` |
+| aria-label | 无障碍标签 | `string` | `''` |
 
 ### ContactListItem
 

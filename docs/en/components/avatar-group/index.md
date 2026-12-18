@@ -33,10 +33,11 @@ iframeSrc: /pages/seeAvatarGroup/index
 | max | Max visible incl. overflow | number | 5 |
 | size | Avatar size | AvatarSize | normal |
 | shape | Shape | AvatarShape | circle |
-| spacing | Overlap gap | number | string | -16 |
+| spacing | Overlap gap | `number \| string` | `-16` |
 | border-color | Border color | string | bg |
 | border-width | Border width | string | 4rpx |
-| overflow-bg-color | Overflow bg | string | tips |
+| overflow-bg-color | Overflow bg | `string` | tips |
+| overflow-text-color | Overflow badge text color | `string` | dark-text |
 | custom-class | Class | string | empty |
 
 ### Events

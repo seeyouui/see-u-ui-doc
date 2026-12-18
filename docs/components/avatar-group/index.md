@@ -41,10 +41,11 @@ iframeSrc: /pages/seeAvatarGroup/index
 | max | 最多展示个数（含溢出徽标） | `number` | `5` |
 | size | 尺寸（透传 Avatar） | `AvatarSize` | `'normal'` |
 | shape | 形状 | `AvatarShape` | `'circle'` |
-| spacing | 重叠间距 | `number | string` | `-16` |
+| spacing | 重叠间距 | `number \| string` | `-16` |
 | border-color | 描边颜色 | `string` | bg token |
 | border-width | 描边宽度 | `string` | `'4rpx'` |
 | overflow-bg-color | 溢出徽标背景 | `string` | tips token |
+| overflow-text-color | 溢出徽标文字颜色 | `string` | dark-text token |
 | custom-class | 自定义 class | `string` | `''` |
 
 ### Events

@@ -41,6 +41,7 @@ iframeSrc: /pages/seeCouponList/index
 | is-show-count | Show counts | `boolean` | `true` |
 | is-switchable | Allow selection | `boolean` | `true` |
 | empty-text | Empty text | `string` | `暂无优惠券` |
+| aria-label | Accessibility label | `string` | `''` |
 
 ### Events
 

@@ -139,3 +139,10 @@ Custom colors are hardcoded values and will not adapt to dark/light theme change
 | Slot | Description |
 |------|-------------|
 | default | Tag content |
+
+## Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| getType | Get the current tag type | `() => TagType` |
+| isDisabled | Check whether currently disabled | `() => boolean` |

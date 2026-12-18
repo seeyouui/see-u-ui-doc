@@ -121,3 +121,10 @@ notify.info('New message')
 | onClick | Notify clicked |
 | onClose | Closed |
 | update:show | v-model sync |
+
+### Expose
+
+| Method | Description | Type |
+| --- | --- | --- |
+| show | Programmatically show the notification | `() => void` |
+| hide | Programmatically hide the notification | `() => void` |

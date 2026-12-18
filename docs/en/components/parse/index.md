@@ -183,6 +183,7 @@ Defaults already cover all standard `rich-text` tags. For stricter scenarios:
 | setContent()   | `(html: string)` | `void`          | Replace current content                    |
 | getImageUrls() | `()`             | `string[]`      | All image URLs in the content              |
 | parseHTML()    | `(html: string)` | `ParseNode[]`   | Run the underlying parser on any HTML      |
+| parsedNodes    | -                | `ComputedRef<ParseNode[]>` | Current parsed AST node list     |
 
 ### TypeScript
 

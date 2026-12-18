@@ -99,6 +99,8 @@ const activeName = ref(['1'])
 | Slot | Description |
 |--------|------|
 | title | Custom title |
+| icon | Custom leading icon |
+| right | Custom header right-side content |
 | default | Panel body |
 
 ### Platform Notes

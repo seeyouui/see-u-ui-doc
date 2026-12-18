@@ -47,6 +47,7 @@ iframeSrc: /pages/seePasswordInput/index
 | is-mask | Mask dots | `boolean` | `true` |
 | gap | Cell gap (rpx) | `number` | `16` |
 | is-cursor | Show cursor | `boolean` | `true` |
+| aria-label | Accessibility label | `string` | `''` |
 
 ### Events
 

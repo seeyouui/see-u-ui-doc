@@ -78,6 +78,7 @@ const activeTab = ref('tab1')
 | bgColor | string | `''` | Custom background color |
 | isLazy | boolean | `false` | Whether to enable lazy loading. When on, a pane's content is mounted only the first time it becomes active |
 | isCache | boolean | `false` | Whether to enable cache (KeepAlive-like). When on, a pane stays mounted after first activation and uses `v-show` to toggle visibility, preserving its state across switches |
+| isShowBadge | boolean | `true` | Whether to show tab badges and dots |
 
 ## Props (TabPane)
 

@@ -141,3 +141,10 @@ iframeSrc: /pages/seeTag/index
 | 插槽名 | 说明 |
 |--------|------|
 | default | 标签内容 |
+
+## Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| getType | 获取当前标签类型 | `() => TagType` |
+| isDisabled | 获取当前是否禁用 | `() => boolean` |

@@ -148,3 +148,10 @@ iframeSrc: /pages/seeAlert/index
 | default | 自定义内容 |
 | icon | 自定义图标 |
 | action | 自定义操作区 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| show | 显示提示框（同步触发 `update:isShow` 为 `true`） | `() => void` |
+| close | 关闭提示框 | `() => void` |
