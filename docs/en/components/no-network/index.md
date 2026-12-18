@@ -79,8 +79,8 @@ Set `retryInterval` in milliseconds to automatically trigger network checks whil
 | Prop | Description | Type | Default | Accepted Values |
 |------|-------------|------|---------|-----------------|
 | show | Visibility (v-model) | `boolean` | `false` | true / false |
-| text | Prompt message | `string` | `'Network error, please check your connection'` | - |
-| retryText | Retry button label | `string` | `'Retry'` | - |
+| text | Prompt message. Empty uses the locale pack: `网络不给力` in Chinese, `Network Error` in English | `string` | `''` | - |
+| retryText | Retry button label. Empty uses the locale pack: `点击重试` in Chinese, `Tap to retry` in English | `string` | `''` | - |
 | isFullscreen | Whether to display fullscreen | `boolean` | `false` | true / false |
 | icon | Icon name | `string` | `'📡'` | - |
 | autoCheck | Auto monitor network status | `boolean` | `true` | true / false |

@@ -79,8 +79,8 @@ iframeSrc: /pages/seeNoNetwork/index
 | 参数 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
 | show | 是否显示（v-model） | `boolean` | `false` | true / false |
-| text | 提示文案 | `string` | `'网络异常，请检查网络连接'` | - |
-| retryText | 重试按钮文案 | `string` | `'重新连接'` | - |
+| text | 提示文案；为空时使用语言包：中文「网络不给力」，英文「Network Error」 | `string` | `''` | - |
+| retryText | 重试按钮文案；为空时使用语言包：中文「点击重试」，英文「Tap to retry」 | `string` | `''` | - |
 | isFullscreen | 是否全屏显示 | `boolean` | `false` | true / false |
 | icon | 图标名称 | `string` | `'📡'` | - |
 | autoCheck | 是否自动监听网络状态 | `boolean` | `true` | true / false |
