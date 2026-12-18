@@ -93,3 +93,11 @@ Set `retryInterval` in milliseconds to automatically trigger network checks whil
 | onRetry | Emitted when the retry button is tapped/clicked (binds both @tap and @click) | - |
 | onNetworkChange | Emitted when network status changes | `online: boolean` |
 | update:show | Emitted when visibility changes (v-model) | `value: boolean` |
+
+---
+
+### Cross-Platform Notes
+
+- When `autoCheck` is `true`, H5 reads `navigator.onLine` and listens for the `online` / `offline` events on `window`.
+- App and mini programs call `uni.getNetworkType` and treat `networkType` of `none` as offline. They listen for changes with `uni.onNetworkStatusChange`.
+- Tapping the retry button emits `onRetry` and runs the same check again.
