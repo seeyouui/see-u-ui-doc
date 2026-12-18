@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Marquee: ignore measure and play after unmount and clear delay timers (see-u-ui #200)
+
 > > - <Badge type="warning" text="Fixed" /> Picker: cancel the opposing open/close timers to prevent the popup bouncing back open after a fast close and reopen (see-u-ui #199)
 
 > > - <Badge type="tip" text="Added" /> Add Refund refund progress card with amount, reason, copyable refund number and steps (see-u-ui #198)
