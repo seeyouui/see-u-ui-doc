@@ -70,3 +70,21 @@ uni.scss 具有如下一些特点：
 | 软键盘事件 | 无原生键盘高度回调 | 支持 `onKeyboardHeightChange` | 底部吸底操作栏结合键盘高度动态适配 |
 | 长列表渲染 | DOM 节点过多易掉帧 | `setData` 传输体积大易卡顿 | 对 `Select` / `IndexList` / `Tree` 等大数据场景开启 `isVirtual` 虚拟列表 |
 | 尺寸单位 | 支持 `px` / `rpx` / `rem` | 推荐统一使用 `rpx` 或数字（默认 `px`） | 避免混用不同基准单位导致跨端缩放偏差 |
+
+## 常见问题 FAQ
+
+### 1. 配置 `easycom` 后组件依然无法自动引入？
+
+- 检查 `pages.json` 中的 `easycom.custom` 正则是否与安装方式一致（npm 安装指向 `see-u-ui/src/components/...`，uni_modules 安装指向 `@/uni_modules/see-u-ui/components/...`，详见 [配置指南](/config)）。
+- 修改 `pages.json` 后，需要**重启** HBuilderX 或重新运行开发服务器使 `easycom` 规则生效。
+
+### 2. 微信小程序中手动切换主题或修改主题色不生效？
+
+- 请确认页面最外层已包裹 `<see-config>` 组件（小程序端无法向全局 `<html>` 写入 class 或 inline CSS 变量）。
+- 如使用了 `useThemeColor` 自定义主题色，请确保在 `App.vue` 的 `onLaunch` 中最早调用 `applyThemeColorOnLaunch()`，防止首屏闪烁。
+
+### 3. 长列表、高频手势或弹幕场景如何优化性能？
+
+- **虚拟窗口渲染**：当 `Select`（扁平选项）、`IndexList` 或 `Tree` 渲染数百至数千条数据时，建议开启 `isVirtual`，仅渲染可视区域内节点，显著降低 H5 DOM 数量与小程序 `setData` 体积。
+- **弹幕增量追加**：使用 `Barrage` 组件时，优先通过实例方法 `add()` 或向 `list` 尾部追加条目，避免频繁整表替换触发全量重排。
+- **避免在高频回调中做重计算**：`Slider`、`FloatingPanel`、`FloatingBubble`、`ColorPicker`、`ImagePreview`、`ImgCropper`、`Tabs` 与 `Anchor` 内部已做 `requestAnimationFrame` 帧合并；业务侧在 `onChange` / `onScroll` 回调中应避免同步复杂计算或触发无关的大面积响应式更新。

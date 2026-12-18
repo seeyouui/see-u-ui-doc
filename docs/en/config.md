@@ -88,14 +88,14 @@ After configuring easycom auto-import, you can use SeeYouUI components directly 
 
 :::
 
-> :tada: Next, you can check out [Quick Start](https://www.google.com/search?q=/quick-start) or try writing a [Button component](https://www.google.com/search?q=/components/button/index).
+> :tada: Next, you can check out [Quick Start](/en/quick-start) or try writing a [Button component](/en/components/button/index).
 
 ## Without using easycom
 
 If you do not wish to use easycom auto-import, you can manually import components in the pages where you need them.
 
 ::: danger Warning
-We strongly recommend using [easycom](https://www.google.com/search?q=%23configure-easycom-component-auto-import-in-pages-json) auto-import to avoid the tedious process of manual imports.
+We strongly recommend using [easycom](#configure-easycom-component-auto-import-in-pages-json) auto-import to avoid the tedious process of manual imports.
 :::
 
 ::: warning Notice
