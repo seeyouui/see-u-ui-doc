@@ -32,8 +32,8 @@ const show = ref(false)
     v-model:show="show"
     title="Confirm"
     content="Are you sure you want to proceed?"
-    @confirm="onConfirm"
-    @cancel="onCancel"
+    @on-confirm="onConfirm"
+    @on-cancel="onCancel"
   />
 </template>
 ```

@@ -32,7 +32,7 @@ const onClick = (action, index, side) => {
   <see-swipe-action
     :left-actions="leftActions"
     :right-actions="rightActions"
-    @click="onClick"
+    @on-click="onClick"
   >
     <view class="cell-content">
       向左或向右滑动查看操作按钮

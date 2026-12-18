@@ -36,7 +36,7 @@ const onSelect = (action, index) => {
     v-model:show="show"
     title="Title"
     :actions="actions"
-    @select="onSelect"
+    @on-select="onSelect"
   />
 </template>
 ```
