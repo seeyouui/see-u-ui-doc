@@ -129,6 +129,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | reset          | `() => void`            | 重置到起始值             |
 | update         | `(value: number) => void` | 更新目标值并重新动画   |
 | cleanup        | `() => void`            | 清理动画                 |
+| syncOptions    | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | 同步 duration、endVal、startVal；duration 在下一次 start 或 update 时生效 |
 
 ---
 
