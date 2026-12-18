@@ -49,3 +49,7 @@ export default {
 :::
 
 > **_:rocket: 你已经完成了快速上手，现在可以开始使用 SeeYouUI 组件库了。_**
+
+::: tip 小程序主题
+若在小程序端使用 `useTheme` / `useThemeColor`，请用 `<see-config>` 包裹每个页面根节点，详见 [注意事项](/precautions) 与 [主题定制](/theme)。
+:::

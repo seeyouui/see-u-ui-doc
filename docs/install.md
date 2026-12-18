@@ -24,6 +24,8 @@ iframeSrc: /pages/index/index
 
 ## 以 NPM 方式安装
 
+当前 npm 包版本为 **1.3.3**，包含 **149** 个组件（与 `uni_modules/see-u-ui` 同步）。
+
 在项目根目录执行如下命令即可：
 
 ::: code-group

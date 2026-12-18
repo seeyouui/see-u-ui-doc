@@ -24,6 +24,8 @@ iframeSrc: /pages/index/index
 
 ## Install via NPM
 
+Current npm package version is **1.3.3** with **149** components (kept in sync with `uni_modules/see-u-ui`).
+
 Run the following command in your project root directory:
 
 ::: code-group
