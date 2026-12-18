@@ -15,6 +15,8 @@ iframeSrc: /pages/index/index
 
 > > - <Badge type="warning" text="Fixed" /> Tooltip: cancel pending show timer on longpress release, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #165)
 
+> > - <Badge type="tip" text="Added" /> Add SlideVerify human verification slider component with touch/mouse drag, custom threshold & colors, duration callback, and reset (see-u-ui #164)
+
 > > - <Badge type="warning" text="Fixed" /> Popup: cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests (see-u-ui #163)
 
 > > - <Badge type="tip" text="Added" /> Add InputTag multi-tag input component with delimiter/Enter/blur creation, Backspace removal, deduplication, max limit, and suggestions (see-u-ui #162)
