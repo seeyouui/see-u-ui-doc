@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 AutoComplete 自动补全组件，支持静态过滤、异步防抖联想、匹配高亮与键盘导航（see-u-ui #167）
+
 > > - <Badge type="warning" text="修复" /> Popover：阻止小程序透明遮罩点击冒泡导致关闭后立即重开、关闭态不重复触发 click-outside、修正超宽边界负坐标并补齐无障碍与小程序测试（see-u-ui #166）
 
 > > - <Badge type="warning" text="修复" /> Tooltip：长按未到 delay 松手时取消待显示定时器、修正超宽气泡边界负坐标、补齐无障碍属性与小程序测试（see-u-ui #165）
