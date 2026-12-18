@@ -41,7 +41,7 @@ iframeSrc: /pages/seeCheckList/index
 |------|------|--------|------|
 | modelValue | Array / string / number | — | 选中值（支持 v-model） |
 | options | CheckListOption[] | [] | 选项 |
-| multiple | boolean | false→true 见组件 | 是否多选（默认 true） |
+| multiple | boolean | true | 是否多选 |
 | max | number | 0 | 多选上限（0 不限制） |
 | isInset | boolean | false | 圆角卡片分组 |
 | title | string | '' | 分组标题 |
