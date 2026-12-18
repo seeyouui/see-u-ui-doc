@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add CheckButton single/multiple option chip group with max, block, and round layouts (see-u-ui #173)
+
 > > - <Badge type="warning" text="Fixed" /> Button: null-safe MP touch points for ripple, skip ripple when disabled/loading, add MP-WEIXIN tests (see-u-ui #172)
 
 > > - <Badge type="tip" text="Added" /> Add SendCode countdown send button with beforeSend gate and manual start/reset (see-u-ui #171)
