@@ -122,3 +122,9 @@ const onBeforeClose = () => {
 | open | 打开弹出层 | - |
 | close | 关闭弹出层 | - |
 | toggle | 切换弹出层状态 | - |
+
+---
+
+### 跨平台说明
+
+- `isCloseOnPressBack` 为 `true` 时，组件只在 H5 端监听 `document` 的 `keydown`，按 Escape 会关闭弹层。App 与小程序端没有注册这个监听。
