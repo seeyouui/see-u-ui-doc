@@ -98,3 +98,11 @@ const onPass = (duration) => console.log('verified in', duration, 'ms')
 | 方法名 | 签名 | 说明 |
 |--------|------|------|
 | reset | `() => void` | 重置为未验证状态 |
+
+---
+
+### 跨平台说明
+
+- 触摸拖动在各端可用。
+- 鼠标拖动仅在 H5 生效：`mousedown` 的处理逻辑包在 `#ifdef H5` 中，App 与小程序端不会跟随鼠标移动。
+- 键盘触发仅在 H5 生效：聚焦后按 Enter 或空格会直接完成验证，并以耗时 `0` 触发 `onSuccess`。App 与小程序端不处理该按键。
