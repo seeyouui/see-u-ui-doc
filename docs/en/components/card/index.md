@@ -68,7 +68,7 @@ iframeSrc: /pages/seeCard/index
 | shadow | Shadow | `'never' \| 'always' \| 'hover'` | `'always'` | never / always / hover |
 | padding | Padding | `string` | `'30rpx'` | CSS padding value |
 | radius | Border radius | `string` | `'16rpx'` | CSS border-radius value |
-| margin | Margin | `string` | `'30rpx'` | CSS margin value |
+| margin | Margin | `string` | `'0'` | CSS margin value |
 | border | Show border | `boolean` | `true` | true / false |
 | width | Width | `string` | `'100%'` | CSS width value |
 

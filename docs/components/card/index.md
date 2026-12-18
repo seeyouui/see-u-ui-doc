@@ -68,7 +68,7 @@ iframeSrc: /pages/seeCard/index
 | shadow | 阴影 | `'never' \| 'always' \| 'hover'` | `'always'` | never / always / hover |
 | padding | 内边距 | `string` | `'30rpx'` | CSS padding 值 |
 | radius | 圆角 | `string` | `'16rpx'` | CSS 圆角值 |
-| margin | 外边距 | `string` | `'30rpx'` | CSS margin 值 |
+| margin | 外边距 | `string` | `'0'` | CSS margin 值 |
 | border | 是否显示边框 | `boolean` | `true` | true / false |
 | width | 宽度 | `string` | `'100%'` | CSS 宽度值 |
 

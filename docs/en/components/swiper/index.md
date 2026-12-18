@@ -102,7 +102,7 @@ const current = ref(0)
 | loop | Enable infinite loop | `boolean` | `true` |
 | indicatorType | Indicator style | `'dots' \| 'digital' \| 'none'` | `'dots'` |
 | activeColor | Active indicator color | `string` | `'var(--see-primary)'` |
-| inactiveColor | Inactive indicator color | `string` | `'rgba(255,255,255,0.5)'` |
+| inactiveColor | Inactive indicator color | `string` | `'var(--see-swiper-indicator-color)'` |
 | current | Current page index (v-model) | `number` | `0` |
 
 ## Events
