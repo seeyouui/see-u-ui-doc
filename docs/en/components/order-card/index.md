@@ -57,7 +57,7 @@ const onAction = (action) => console.log(action)
 |------|------|---------|-------------|
 | shopName | `string` | `''` | Shop name |
 | status | `'pending' \| 'paid' \| 'shipped' \| 'completed' \| 'cancelled'` | `'pending'` | Order status |
-| statusText | `string` | `''` | Custom status text. Empty uses the built-in text for status |
+| statusText | `string` | `''` | Custom status text. Empty uses the locale pack text for status: `Pending payment`, `To ship`, `To receive`, `Completed`, `Cancelled` in English, and `待付款`, `待发货`, `待收货`, `已完成`, `已取消` in Chinese |
 | orderNo | `string` | `''` | Order number |
 | items | `OrderCardItem[]` | `[]` | Items (`{ title, desc?, thumb?, price?, num? }`) |
 | totalPrice | `number \| string` | `''` | Total amount. Empty computes it from item price × quantity |
