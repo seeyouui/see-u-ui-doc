@@ -93,3 +93,11 @@ iframeSrc: /pages/seeNoNetwork/index
 | onRetry | 点击/轻触重试按钮时触发（内部同时绑定 @tap 与 @click） | - |
 | onNetworkChange | 网络状态变化时触发 | `online: boolean` |
 | update:show | 显示状态变化时触发（v-model） | `value: boolean` |
+
+---
+
+### 跨平台说明
+
+- `autoCheck` 为 `true` 时，H5 端使用 `navigator.onLine` 判断网络状态，并监听 `window` 的 `online` / `offline` 事件。
+- App 与小程序端使用 `uni.getNetworkType` 判断，`networkType` 为 `none` 时视为断网，并通过 `uni.onNetworkStatusChange` 监听变化。
+- 点击重试按钮会触发 `onRetry`，并再次执行上述检测。
