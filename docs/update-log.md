@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Tooltip：长按未到 delay 松手时取消待显示定时器、修正超宽气泡边界负坐标、补齐无障碍属性与小程序测试（see-u-ui #165）
+
 > > - <Badge type="warning" text="修复" /> Popup：关闭/卸载时取消入场定时器与 rAF、按实例隔离滚动锁避免未打开弹窗卸载误解锁，并补齐小程序测试（see-u-ui #163）
 
 > > - <Badge type="tip" text="新增" /> 新增 InputTag 标签输入框组件，支持回车/分隔符/失焦添加、退格移除、去重、数量上限与快捷推荐（see-u-ui #162）
