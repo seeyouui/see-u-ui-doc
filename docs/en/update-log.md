@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> RollingText: clear start and finish timers on unmount or restart, and guard the finish callback (see-u-ui #185)
+
 > > - <Badge type="tip" text="Added" /> Add Invoice order invoice card with personal/company title, tax number, default badge and missing-tax warning (see-u-ui #184)
 
 > > - <Badge type="warning" text="Fixed" /> Transition: clear the animation timer before unmount and ignore finish callbacks after unmount (see-u-ui #183)
