@@ -52,13 +52,13 @@ const submit = () => {
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | modelValue | `boolean` | `false` | 是否已勾选（v-model） |
-| prefix | `string` | `''` | 前缀文案（空则使用内置「我已阅读并同意」） |
+| prefix | `string` | `''` | 前缀文案；为空时使用语言包：中文「我已阅读并同意」，英文「I have read and agree to 」 |
 | links | `AgreementLink[]` | `[]` | 协议链接列表（`{ text, value? }`） |
-| separator | `string` | `''` | 链接之间的分隔符（空则使用内置「、」） |
+| separator | `string` | `''` | 链接之间的分隔符；为空时使用语言包：中文「、」，英文「 and 」 |
 | suffix | `string` | `''` | 后缀文案 |
 | checkedColor | `string` | `''` | 勾选颜色 |
 | isDisabled | `boolean` | `false` | 是否禁用 |
-| ariaLabel | `string` | `''` | 无障碍标签 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时由前缀文案、各链接文案与后缀文案中的非空项以空格拼接而成 |
 
 ## Events
 

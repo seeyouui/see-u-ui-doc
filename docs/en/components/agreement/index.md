@@ -52,13 +52,13 @@ const submit = () => {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | modelValue | `boolean` | `false` | Checked state (v-model) |
-| prefix | `string` | `''` | Prefix text (empty uses built-in "I have read and agree to") |
+| prefix | `string` | `''` | Prefix text. Empty uses the locale pack: `我已阅读并同意` in Chinese, `I have read and agree to ` in English |
 | links | `AgreementLink[]` | `[]` | Agreement links (`{ text, value? }`) |
-| separator | `string` | `''` | Separator between links (empty uses built-in) |
+| separator | `string` | `''` | Separator between links. Empty uses the locale pack: `、` in Chinese, ` and ` in English |
 | suffix | `string` | `''` | Suffix text |
 | checkedColor | `string` | `''` | Checked color |
 | isDisabled | `boolean` | `false` | Disabled |
-| ariaLabel | `string` | `''` | Accessible label |
+| ariaLabel | `string` | `''` | Accessible label. Empty joins the non-empty prefix, link texts and suffix with spaces |
 
 ## Events
 
