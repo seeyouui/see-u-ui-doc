@@ -52,6 +52,7 @@ export const commonSidebarEn = [
         items: [
           { text: "Form", link: "/en/components/form/index.md" },
           { text: "Input", link: "/en/components/input/index.md" },
+          { text: "InputTag", link: "/en/components/input-tag/index.md" },
           { text: "Textarea", link: "/en/components/textarea/index.md" },
           { text: "Checkbox", link: "/en/components/checkbox/index.md" },
           { text: "Radio", link: "/en/components/radio/index.md" },

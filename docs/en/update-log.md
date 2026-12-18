@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add InputTag multi-tag input component with delimiter/Enter/blur creation, Backspace removal, deduplication, max limit, and suggestions (see-u-ui #162)
+
 > > - <Badge type="tip" text="Improved" /> Perf: Area sync selection without deep-watching option labels (see-u-ui perf P25)
 
 > > - <Badge type="tip" text="Improved" /> Perf: Barrage append list by ref/length instead of deep watch (see-u-ui perf P24)

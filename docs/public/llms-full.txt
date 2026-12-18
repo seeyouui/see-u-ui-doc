@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 146 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 147 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1077,6 +1077,43 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-input v-model="pwd" type="password" is-show-password is-clearable placeholder="请输入密码" />
+```
+
+### InputTag 标签输入框 `<see-input-tag>`
+
+多标签输入框：支持回车/分隔符/失焦生成标签、退格移除、去重、数量上限与快捷推荐标签。
+文档: https://www.seeuui.cn/components/input-tag/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string[]` | 否 | [] | 标签数组（v-model） |
+| placeholder | `string` | 否 | '' | 占位文字 |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| tagType | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 'primary' | 标签样式类型 |
+| max | `number` | 否 | 0 | 最大标签数量（<=0 表示不限制） |
+| maxLength | `number` | 否 | 0 | 单个标签最大字符数（<=0 表示不限制） |
+| delimiter | `string` | 否 | ',' | 触发生成标签的分隔符（如 ',' 或 ' '，为空时不按分隔符拆分） |
+| isSaveOnBlur | `boolean` | 否 | true | 失焦时是否自动提交当前输入 |
+| isAllowDuplicate | `boolean` | 否 | false | 是否允许重复标签 |
+| isTrim | `boolean` | 否 | true | 是否自动去除首尾空白 |
+| isClearable | `boolean` | 否 | false | 是否显示一键清空按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读 |
+| suggestions | `string[]` | 否 | [] | 可选的快捷推荐标签 |
+| validate | `(value: string) => boolean` | 否 | - | 自定义校验函数，返回 false 时阻止添加 |
+| ariaLabel | `string` | 否 | '' | 容器无障碍标签 |
+
+**Slots**: `tag`
+
+**示例**
+
+```html
+<see-input-tag v-model="tags" placeholder="输入后回车或逗号添加" is-clearable />
+```
+```html
+<see-input-tag v-model="tags" :max="5" :suggestions="['Vue', 'TypeScript', 'uni-app']" />
 ```
 
 ### Keyboard 键盘 `<see-keyboard>`
@@ -2913,7 +2950,8 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | indent | `number` | 否 | - | 树形缩进量（Phase 4） |
 | defaultExpandAll | `boolean` | 否 | - | 是否默认展开所有（Phase 4） |
 | pagination | `false \| SeeTablePagination` | 否 | - | 分页配置（Phase 4） |
-| virtual | `boolean` | 否 | - | 是否开启虚拟行（Phase 5） |
+| virtual | `boolean` | 否 | - | 是否开启虚拟行（Phase 5）。 - true：强制开启 - false：强制关闭 - 未传：当设置了 height/maxHeight 且数据量 >= virtualThreshold 且非 tree 时自动开启 |
+| virtualThreshold | `number` | 否 | 100 | 自动开启虚拟行的数据量阈值（仅 virtual 未显式传入时生效） |
 | virtualX | `boolean` | 否 | - | 是否开启虚拟列（Phase 5） |
 | rowHeight | `number` | 否 | - | 行高，虚拟滚动时必填（Phase 5） |
 | estimatedRowHeight | `number` | 否 | - | 预估行高，动态高度虚拟滚动使用（Phase 5） |
@@ -4229,7 +4267,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isStickyHeader | `boolean` | 否 | - | 分组标题是否吸顶 |
 | stickyOffsetTop | `number` | 否 | 0 | 吸顶偏移（px），用于避开自定义导航栏等 |
 | height | `string \| number` | 否 | - | 列表高度 |
-| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动（默认 false；开启后吸顶用浮动标题，索引导航用 scrollTop） |
 | ariaLabel | `string` | 否 | - | 根区域无障碍标签 |
 | ariaNavLabel | `string` | 否 | - | 右侧索引导航无障碍标签 |
 
@@ -4675,9 +4713,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isExpandAll | `boolean` | 否 | - | 是否默认展开所有节点 |
 | isFilterable | `boolean` | 否 | - | 是否可搜索 |
 | isLazy | `boolean` | 否 | - | 是否启用懒加载 |
-| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
-| virtualHeight | `number` | 否 | - | 虚拟滚动可视区域高度 |
-| nodeHeight | `number` | 否 | - | 节点高度（虚拟滚动用） |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动（默认 false；开启后仅渲染可视窗口内的可见节点） |
+| virtualHeight | `number` | 否 | - | 虚拟滚动可视区域高度（px，仅 isVirtual 时生效） |
+| nodeHeight | `number` | 否 | - | 节点高度 px（虚拟滚动行高；仅 isVirtual 时用于窗口计算） |
 | indent | `number` | 否 | - | 缩进量（px） |
 | emptyText | `string` | 否 | - | 空数据提示文字 |
 | searchPlaceholder | `string` | 否 | - | 搜索框占位文字 |
