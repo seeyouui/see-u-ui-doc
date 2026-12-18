@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> RollingText：卸载或重新开始时清除开始与结束定时器，并保护结束回调（see-u-ui #185）
+
 > > - <Badge type="tip" text="新增" /> 新增 Invoice 订单发票信息卡片，支持个人/企业抬头、税号、默认标记与缺税号提示（see-u-ui #184）
 
 > > - <Badge type="warning" text="修复" /> Transition：卸载前清除动画定时器，并忽略卸载后的动画结束回调（see-u-ui #183）
