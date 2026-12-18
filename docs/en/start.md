@@ -21,7 +21,7 @@ iframeSrc: /pages/index/index
   </div>
 
   <div style="font-size: 12px; color: var(--vp-c-text-2); text-align: center;">
-    To learn how to install,see 
+    To learn how to install, see 
     <a href="/en/install" style="color: var(--vp-c-brand); text-decoration: none;">
       Installation
     </a>
@@ -31,7 +31,7 @@ iframeSrc: /pages/index/index
 
 ## Features
 
-- 🧩 100+ Components (Coming soon), hoping to help you write less code.
+- 🧩 145+ cross-platform components covering basic, form, feedback, navigation, and e-commerce scenarios.
 - 🔍 Supports [TypeScript](https://www.typescriptlang.org/), providing complete type definition files.
 - 🔧 Full-link development and design tool system.
 - 🔨 Deep [theme customization](./theme) capabilities in every detail.
@@ -45,7 +45,7 @@ We **sincerely, urgently, and wholeheartedly welcome** you to submit [Pull Reque
 Whether it's fixing a typo, adding a comment, proposing a small optimization, or submitting an amazing new feature—**it is all incredibly important to us**.
 Every contribution you make genuinely helps this project become better.
 
-For more details, please refer to our [Contributing Guide]() 🙏❤️
+For more details, please refer to our [Contributing Guide](./contributing.md) 🙏❤️
 
 ## About AI
 

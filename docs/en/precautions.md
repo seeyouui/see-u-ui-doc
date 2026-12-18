@@ -70,3 +70,21 @@ WeChat Mini Program custom components enable style isolation by default, so pare
 | Soft keyboard events | No native keyboard height callback | Supports `onKeyboardHeightChange` | Adjust fixed bottom bars dynamically on MP/App |
 | Large lists | Too many DOM nodes degrade frame rate | Large `setData` payloads cause jank | Enable `isVirtual` virtualization on `Select`, `IndexList`, and `Tree` for large datasets |
 | CSS units | Supports `px` / `rpx` / `rem` | Prefer consistent `rpx` or numeric `px` values | Avoid mixing incompatible unit bases across breakpoints |
+
+## FAQ & Performance Tips
+
+### 1. Components are not auto-imported after configuring `easycom`?
+
+- Verify that `easycom.custom` in `pages.json` matches your installation method (`see-u-ui/src/components/...` for npm vs. `@/uni_modules/see-u-ui/components/...` for `uni_modules`; see [Configuration](/en/config)).
+- Always **restart** HBuilderX or the Vite dev server after editing `pages.json` so the updated `easycom` rules take effect.
+
+### 2. Manual theme switching or custom theme colors don't apply in WeChat Mini Programs?
+
+- Ensure each page's root content is wrapped in `<see-config>` (Mini Programs have no global `<html>` element for theme classes or inline CSS variables).
+- When using `useThemeColor`, call `applyThemeColorOnLaunch()` as early as possible inside `App.vue`'s `onLaunch` hook to prevent an initial color flash.
+
+### 3. How to optimize large lists, frequent gestures, or barrage feeds?
+
+- **Virtual window rendering**: When rendering hundreds or thousands of items in `Select` (flat options), `IndexList`, or `Tree`, enable `isVirtual` to render only visible rows and keep both H5 DOM nodes and Mini Program `setData` payloads small.
+- **Incremental barrage updates**: With `Barrage`, prefer calling the `add()` method or appending to `list` instead of replacing the entire array on every tick.
+- **Keep high-frequency callbacks lightweight**: `Slider`, `FloatingPanel`, `FloatingBubble`, `ColorPicker`, `ImagePreview`, `ImgCropper`, `Tabs`, and `Anchor` already coalesce touchmove/scroll updates via `requestAnimationFrame`; avoid heavy synchronous work or unrelated reactive state mutations inside their event handlers.

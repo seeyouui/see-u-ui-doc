@@ -66,4 +66,4 @@ When you change a component API, please also update its Chinese and English page
 
 If your contribution level is significant and you wish to participate in maintenance work alongside the SeeYouUI team, you can [apply to become a community collaborator](mailto:GmhLovEDM@gmail.com).
 
-You can also learn about the current main collaborators in [About Us](https://www.google.com/search?q=./about.md).
+You can also learn about the current main collaborators in [About Us](./about.md).

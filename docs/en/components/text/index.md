@@ -44,7 +44,7 @@ iframeSrc: /pages/seeText/index
 
 ::: warning Notice
 
-For more complete functionality, please check the [Link](https://www.google.com/search?q=../link/index.md) component.
+For more complete functionality, please check the [Link](../link/index.md) component.
 
 :::
 
