@@ -17,10 +17,23 @@ iframeSrc: /pages/seeAddressList/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
-## Example
+## Examples
+
+### Basic
 
 ```html:line-numbers {}
 <see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
+```
+
+### Out-of-range addresses
+
+```html:line-numbers {}
+<see-address-list
+  v-model="chosenId"
+  :list="list"
+  :disabled-list="disabledList"
+  disabled-text="Addresses out of delivery range"
+/>
 ```
 
 

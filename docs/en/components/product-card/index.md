@@ -24,6 +24,21 @@ iframeSrc: /pages/seeProductCard/index
 ```
 
 
+### Basic
+
+```html:line-numbers {}
+<see-product-card
+  title="SeeYouUI T-shirt"
+  desc="Cotton / multiple colors"
+  thumb="https://www.seeuui.cn/logo.png"
+  :price="89"
+  :origin-price="129"
+  :num="2"
+  :tags="['Free shipping', 'Hot']"
+  @on-click="onClick"
+/>
+```
+
 ### Linked Sku
 
 Open Sku from ProductCard; write back price/thumb/desc.

@@ -42,6 +42,14 @@ Operation result page: success / error / info / warning / waiting, with primary/
 />
 ```
 
+### Custom content
+
+```html:line-numbers {}
+<see-result status="info" title="Custom">
+  <view>Order ID: SY001</view>
+</see-result>
+```
+
 ## API
 
 ### Props
@@ -67,7 +75,11 @@ Operation result page: success / error / info / warning / waiting, with primary/
 
 ### Slots
 
-default / icon / extra
+| Slot | Description |
+|------|-------------|
+| default | Extra body content |
+| icon | Custom icon area |
+| extra | Custom bottom actions |
 
 ## Accessibility
 
