@@ -26,6 +26,13 @@ iframeSrc: /pages/seeLink/index
 - Set the jump address via `href`.
 - After clicking, adaptation will be handled based on different platforms.
 
+When `href` is set:
+
+- The protocol allowlist is `http:`, `https:`, `tel:`, and `mailto:`. If the value parses as a URL and the protocol is not allowed, the component calls `console.warn` and does not navigate. Values that cannot be parsed as a URL, such as relative paths, continue.
+- App opens it with `plus.runtime.openURL`.
+- H5 opens it with `window.open`.
+- Mini programs copy `href` with `uni.setClipboardData` and show `链接已复制，请在浏览器打开` in Chinese, or `Link copied, please open in browser` in English.
+
 ```html:line-numbers {}
 <see-link text="This is SeeYouUI's official documentation" type="primary" href="https://www.baidu.com" />
 <see-link text="Custom text color" color="#52f7bd" href="https://www.baidu.com" />
