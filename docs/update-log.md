@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> ImagePreview：关闭/卸载时取消入场与单击定时器，清理 move raf，避免 active 回弹（see-u-ui #181）
+
 > > - <Badge type="tip" text="新增" /> 新增 BankCard 银行卡展示卡片，支持掩码卡号、卡类型与选中态（see-u-ui #180)
 
 > > - <Badge type="warning" text="修复" /> Overlay：卸载时清理关闭定时器，关闭动画中再次打开取消待隐藏，并补齐小程序测试（see-u-ui #179）
