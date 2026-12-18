@@ -77,3 +77,13 @@ const rightActions = [
 | open | Programmatically open the left or right actions | `(side?: 'left' \| 'right') => void` |
 | close | Close open actions | `() => void` |
 | toggle | Toggle open/close state for the given side | `(side?: 'left' \| 'right') => void` |
+
+### Platform Notes
+
+| Feature | WeChat Mini Program | H5 | App |
+|---------|---------------------|----|-----|
+| leftActions | Supported | Supported | Supported |
+| rightActions | Supported | Supported | Supported |
+| threshold | Supported | Supported | Supported |
+| isAnimated | Supported | Supported | Supported |
+| name (group mutual exclusion) | Supported | Supported | Supported |

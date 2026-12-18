@@ -107,16 +107,16 @@ iframeSrc: /pages/seeNoticeBar/index
 
 ## 自定义插槽
 
-- 通过 `left` 插槽自定义左侧内容。
-- 通过 `right` 插槽自定义右侧内容。
+- 通过 `left-icon` 插槽自定义左侧图标内容。
+- 通过 `right-icon` 插槽自定义右侧图标/操作内容。
 
 ```html:line-numbers {}
 <see-notice-bar text="自定义左侧和右侧内容。">
-  <template #left>
-    <text>自定义左侧</text>
+  <template #left-icon>
+    <text>📢</text>
   </template>
-  <template #right>
-    <text>自定义右侧</text>
+  <template #right-icon>
+    <text>查看</text>
   </template>
 </see-notice-bar>
 ```

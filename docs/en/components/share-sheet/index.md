@@ -11,10 +11,24 @@ iframeSrc: /pages/seeShareSheet/index
 
 > Bottom share panel with a grid of channels. Supports 1D or multi-row options and a cancel button (built on `see-popup`).
 
+## Platform Compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :------------: |
+|     ✅    |     ✅     |  ✅  |       ✅       |
+
 ## Examples
+
+### Basic
 
 ```html:line-numbers {}
 <see-share-sheet v-model:show="show" title="Share" :options="options" @on-select="onSelect" />
+```
+
+### Multi-row Options
+
+```html:line-numbers {}
+<see-share-sheet v-model:show="show" :options="[row1, row2]" />
 ```
 
 ## API

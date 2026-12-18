@@ -11,10 +11,19 @@ iframeSrc: /pages/seeSignature/index
 
 > Handwriting signature pad with pen color/width, clear, and image export.
 
+## Platform Compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :------------: |
+|     ✅    |     ✅     |  ✅  |       ✅       |
+
 ## Examples
 
+### Basic
+
 ```html:line-numbers {}
-<see-signature ref="signRef" placeholder="Sign here" />
+<see-signature ref="signRef" placeholder="Sign here" @on-change="onChange" />
+<see-button title="Clear" @click="signRef?.clear()" />
 ```
 
 ## API
@@ -31,6 +40,14 @@ iframeSrc: /pages/seeSignature/index
 | is-disabled | Disabled | `boolean` | `false` |
 | export-type | Export type | `'png' \| 'jpg'` | `'png'` |
 | placeholder | Empty hint | `string` | `''` |
+
+### Events
+
+| Event | Description | Callback Parameters |
+|------|-------------|---------------------|
+| on-start / on-end | Writing started / ended | `-` |
+| on-clear | Cleared | `-` |
+| on-change | Whether the pad has ink | `(hasContent: boolean)` |
 
 ### Methods
 
