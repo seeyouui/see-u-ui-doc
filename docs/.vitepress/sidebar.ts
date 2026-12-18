@@ -52,6 +52,7 @@ export const commonSidebar = [
         items: [
           { text: "Form 表单", link: "/components/form/index.md" },
           { text: "Input 输入框", link: "/components/input/index.md" },
+          { text: "InputTag 标签输入框", link: "/components/input-tag/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
