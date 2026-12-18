@@ -17,10 +17,18 @@ iframeSrc: /pages/seeSubmitBar/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
-## Example
+## Examples
+
+### Basic
 
 ```html:line-numbers {}
 <see-submit-bar :price="30.5" button-text="Submit" @on-submit="onSubmit" />
+```
+
+### With tip
+
+```html:line-numbers {}
+<see-submit-bar :price="128" tip="Your shipping address is outside the delivery area" button-text="Checkout" />
 ```
 
 

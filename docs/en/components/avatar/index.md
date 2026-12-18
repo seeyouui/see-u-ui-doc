@@ -19,9 +19,11 @@ iframeSrc: /pages/seeAvatar/index
 
 ## Examples
 
+### Basic usage
+
 ```html:line-numbers {}
 <see-avatar src="https://www.seeuui.cn/logo.png" />
-<see-avatar text="AB" />
+<see-avatar text="AB" bg-color="#07c160" />
 <see-avatar />
 ```
 
