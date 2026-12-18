@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Popover: stop MP-WEIXIN mask click bubbling, guard click-outside when closed, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #166)
+
 > > - <Badge type="warning" text="Fixed" /> Tooltip: cancel pending show timer on longpress release, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #165)
 
 > > - <Badge type="tip" text="Added" /> Add SlideVerify human verification slider component with touch/mouse drag, custom threshold & colors, duration callback, and reset (see-u-ui #164)
