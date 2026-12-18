@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 SendCode 发送验证码按钮，支持倒计时、beforeSend 校验与手动 start/reset（see-u-ui #171）
+
 > > - <Badge type="warning" text="修复" /> NumberBox：长按到达边界后停止重复定时器、钳制 NaN，并补齐无障碍与小程序测试（see-u-ui #170）
 
 > > - <Badge type="tip" text="新增" /> 新增 NumberKeyboard 数字键盘组件，支持 number/decimal/idcard/custom 模式与随机布局（see-u-ui #169）
