@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 OrderCard 订单列表卡片，支持订单状态、商品行、合计与按状态的默认操作（see-u-ui #194）
+
 > > - <Badge type="warning" text="修复" /> IndexList：卸载时清除导航节流与气泡提示定时器（see-u-ui #193）
 
 
