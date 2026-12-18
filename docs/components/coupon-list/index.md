@@ -41,7 +41,7 @@ iframeSrc: /pages/seeCouponList/index
 | is-show-count | 显示数量 | `boolean` | `true` |
 | is-switchable | 是否可切换选中 | `boolean` | `true` |
 | empty-text | 空状态文案 | `string` | `暂无优惠券` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「优惠券列表」 | `string` | `''` |
 
 ### CouponListItem
 

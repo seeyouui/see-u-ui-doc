@@ -58,7 +58,7 @@ iframeSrc: /pages/seeAvatar/index
 | color | 文字/图标颜色 | string | #fff |
 | bg-color | 背景色 | string | primary |
 | is-lazy-load | 图片是否懒加载 | boolean | true |
-| aria-label | 无障碍标签 | string | empty |
+| aria-label | 无障碍标签；为空时使用 text，text 也为空时：有 src 使用「头像」，否则使用「默认头像」 | string | empty |
 | custom-class | 自定义根节点 class | string | empty |
 
 ### Events

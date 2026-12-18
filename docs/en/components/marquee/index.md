@@ -57,7 +57,7 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 | is-paused | Controlled pause | boolean | false |
 | is-pause-on-touch | Pause on touch | boolean | true |
 | is-force-scroll | Scroll even when content fits | boolean | false |
-| aria-label | Accessibility label | string | '' |
+| aria-label | Accessibility label. Empty falls back to text, then the fixed Chinese string `跑马灯` when text is also empty | string | '' |
 
 ### Events
 

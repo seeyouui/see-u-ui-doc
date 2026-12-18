@@ -48,7 +48,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | is-fixed | 固定底部 | `boolean` | `true` |
 | is-safe-area | 底部安全区 | `boolean` | `true` |
 | z-index | 层级 | `number` | `100` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「商品导航」 | `string` | `''` |
 
 ### GoodsActionIcon Props
 

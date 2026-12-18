@@ -59,7 +59,7 @@ iframeSrc: /pages/seeFloatingBubble/index
 | bg-color | 背景色 | string | primary token |
 | color | 前景色 | string | dark-text token |
 | is-disabled | 禁用 | boolean | false |
-| aria-label | 无障碍 | string | 浮动气泡 |
+| aria-label | 无障碍；为空时使用「浮动气泡」 | string | '' |
 | right / bottom / left / top | 初始贴边距离（px） | number | right/bottom 24 |
 
 ### Events

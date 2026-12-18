@@ -58,7 +58,7 @@ iframeSrc: /pages/seeAvatar/index
 | color | Color | string | #fff |
 | bg-color | Background | string | primary |
 | is-lazy-load | Lazy load | boolean | true |
-| aria-label | A11y | string | empty |
+| aria-label | A11y. Empty falls back to text; when text is also empty, the fixed Chinese string `头像` if src is set, otherwise `默认头像` | string | empty |
 | custom-class | Class | string | empty |
 
 ### Events

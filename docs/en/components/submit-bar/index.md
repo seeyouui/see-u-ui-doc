@@ -55,7 +55,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | is-safe-area | Adapt bottom safe area | `boolean` | `true` |
 | is-fixed | Fix bar to bottom of viewport | `boolean` | `true` |
 | z-index | z-index stacking level | `number` | `100` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `提交订单栏` | `string` | `''` |
 
 ### Events
 

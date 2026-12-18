@@ -41,7 +41,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | is-paused | 暂停 | `boolean` | `false` |
 | font-size | 字号 rpx | `number` | `28` |
 | color | 默认颜色 | `string` | `''` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「弹幕」 | `string` | `''` |
 
 ### Events
 

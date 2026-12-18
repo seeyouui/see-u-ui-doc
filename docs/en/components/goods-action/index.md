@@ -48,7 +48,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | is-fixed | Fix bar to bottom | `boolean` | `true` |
 | is-safe-area | Adapt bottom safe area | `boolean` | `true` |
 | z-index | z-index stacking level | `number` | `100` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `商品导航` | `string` | `''` |
 
 ### GoodsActionIcon Props
 

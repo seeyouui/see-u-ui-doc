@@ -57,7 +57,7 @@ iframeSrc: /pages/seeFooter/index
 | isSafeArea | boolean | true | 是否适配安全区 |
 | background | string | 'transparent' | 背景色 |
 | textColor | string | 'var(--see-tips-color)' | 文字颜色 |
-| ariaLabel | string | '' | 无障碍标签 |
+| ariaLabel | string | '' | 无障碍标签；为空时使用「页脚」 |
 
 ## Events
 

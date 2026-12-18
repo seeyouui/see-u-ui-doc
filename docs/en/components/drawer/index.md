@@ -81,7 +81,7 @@ Side drawer panel that slides in from the left or right. Supports title bar, clo
 | zIndex | number | 1000 | z-index |
 | duration | number | 300 | Animation duration (ms) |
 | beforeClose | `() => boolean \| Promise<boolean>` \| null | null | Hook before close; return false to prevent |
-| ariaLabel | string | `''` | Dialog aria-label |
+| ariaLabel | string | `''` | Dialog aria-label. Empty falls back to title, then the fixed Chinese string `抽屉` when title is also empty |
 
 ## Events
 

@@ -37,7 +37,7 @@ iframeSrc: /pages/seeBarrage/index
 | is-paused | Pause | `boolean` | `false` |
 | font-size | Font size (rpx) | `number` | `28` |
 | color | Default text color | `string` | `''` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `弹幕` | `string` | `''` |
 
 ### Events
 

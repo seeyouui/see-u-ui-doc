@@ -47,7 +47,7 @@ iframeSrc: /pages/seeIndicator/index
 | inactiveColor | string | var(--see-border-color) | 未激活色 |
 | size | string | 16rpx | 尺寸 |
 | gap | string | 12rpx | 间距 |
-| ariaLabel | string | '' | 无障碍标签 |
+| ariaLabel | string | '' | 无障碍标签；为空时使用「指示器」 |
 
 ## Events
 

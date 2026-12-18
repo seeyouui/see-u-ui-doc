@@ -47,7 +47,7 @@ iframeSrc: /pages/seePasswordInput/index
 | is-mask | 遮罩（圆点） | `boolean` | `true` |
 | gap | 格子间距 rpx | `number` | `16` |
 | is-cursor | 显示光标 | `boolean` | `true` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「密码输入」 | `string` | `''` |
 
 ### Events
 

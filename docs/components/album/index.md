@@ -52,7 +52,7 @@ iframeSrc: /pages/seeAlbum/index
 | fit | 裁剪模式 | AlbumFit | `aspectFill` |
 | is-preview | 点击打开预览 | boolean | `true` |
 | radius | 圆角 | string | `8rpx` |
-| aria-label | 无障碍 | string | empty |
+| aria-label | 无障碍；为空时使用「相册，共 N 张」，N 为图片数量 | string | empty |
 
 ### Events
 

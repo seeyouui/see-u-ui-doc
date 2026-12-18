@@ -50,7 +50,7 @@ iframeSrc: /pages/seeSubmitBar/index
 | is-safe-area | 底部安全区 | `boolean` | `true` |
 | is-fixed | 固定底部 | `boolean` | `true` |
 | z-index | 层级 | `number` | `100` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「提交订单栏」 | `string` | `''` |
 
 ### Events
 
