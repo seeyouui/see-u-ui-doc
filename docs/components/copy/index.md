@@ -38,10 +38,10 @@ iframeSrc: /pages/seeCopy/index
 ## 命令式调用
 
 ```ts
-import { copy } from 'see-u-ui'
+import { seeCopy } from 'see-u-ui'
 
 // 直接调用复制函数
-await copy('要复制的文字')
+const success = await seeCopy.copy('要复制的文字')
 ```
 
 ## API
@@ -52,7 +52,7 @@ await copy('要复制的文字')
 |--------|------|------|--------|
 | text | 要复制的文字 | `String` | `''` |
 | isShowToast | 复制成功后是否显示提示 | `Boolean` | `true` |
-| toastMessage | 成功提示文字 | `String` | `'复制成功'` |
+| toastMessage | 成功提示文字；为空时使用语言包 copy.success（中文「复制成功」，英文「Copied successfully」） | `String` | `''` |
 | toastDuration | 提示显示时长(ms) | `Number` | `1500` |
 | isDisabled | 是否禁用复制 | `Boolean` | `false` |
 | isHighlight | 点击时是否高亮文字 | `Boolean` | `false` |
@@ -74,14 +74,15 @@ await copy('要复制的文字')
 ### 命令式 API
 
 ```ts
-import { copy } from 'see-u-ui'
+import { seeCopy } from 'see-u-ui'
 
 /**
  * 复制文字到剪贴板
  * @param text 要复制的文字
- * @returns Promise<void>
+ * @param options 可选：showToast、toastMessage
+ * @returns Promise<boolean> 是否复制成功
  */
-await copy('要复制的文字')
+const success = await seeCopy.copy('要复制的文字')
 ```
 
 ### 平台差异
@@ -92,4 +93,6 @@ await copy('要复制的文字')
 | isShowToast | 支持 | 支持 | 支持 |
 | toastMessage | 支持 | 支持 | 支持 |
 | isHighlight | 支持 | 支持 | 支持 |
-| copy() 命令式 | 支持 | 支持 | 支持 |
+| seeCopy.copy() 命令式 | 支持 | 支持 | 支持 |
+
+H5 优先使用 navigator.clipboard.writeText()（需要安全上下文），失败后回退 document.execCommand('copy')。非 H5（小程序 / App）使用 uni.setClipboardData。
