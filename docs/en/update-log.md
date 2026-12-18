@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add OrderCard order list card with status, item rows, total and default actions per status (see-u-ui #194)
+
 > > - <Badge type="warning" text="Fixed" /> IndexList: clear nav throttle and bubble timers on unmount (see-u-ui #193)
 
 
