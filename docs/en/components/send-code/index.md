@@ -94,3 +94,10 @@ const onSend = async () => {
 |--------|-----------|-------------|
 | start | `(seconds?: number) => void` | Start countdown |
 | reset | `() => void` | Reset to idle |
+
+---
+
+### Cross-Platform Notes
+
+- Tapping or clicking the button sends on every platform.
+- Keyboard activation works only on H5: when the button can be focused, Enter or Space acts like a click. App and mini programs do not handle those keys.
