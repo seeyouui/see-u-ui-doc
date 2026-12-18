@@ -47,31 +47,31 @@ iframeSrc: /pages/seeAvatar/index
 
 ### Props
 
-| Prop | Desc | Type | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| src | image url | string | empty |
-| size | mini/small/normal/large or custom | AvatarSize | normal |
-| shape | circle/square/round | AvatarShape | circle |
-| fit | image fit | AvatarFit | aspectFill |
-| text | text fallback | string | empty |
-| icon | icon fallback | string | user emoji |
-| color | text/icon color | string | #fff |
-| bg-color | background | string | primary |
-| is-lazy-load | lazy load | boolean | true |
-| aria-label | a11y | string | empty |
-| custom-class | class | string | empty |
+| src | 图片地址 | string | empty |
+| size | 尺寸：预设 large/normal/small/mini，或数字(rpx)/CSS 长度 | AvatarSize | normal |
+| shape | 形状：circle / square / round | AvatarShape | circle |
+| fit | 图片裁剪模式 | AvatarFit | aspectFill |
+| text | 无图片时的文字（如姓名首字母） | string | empty |
+| icon | 无图片时的图标（Unicode / 图片路径，走 see-icon） | string | user emoji |
+| color | 文字/图标颜色 | string | #fff |
+| bg-color | 背景色 | string | primary |
+| is-lazy-load | 图片是否懒加载 | boolean | true |
+| aria-label | 无障碍标签 | string | empty |
+| custom-class | 自定义根节点 class | string | empty |
 
 ### Events
 
-| Event | Desc |
+| 事件名 | 说明 |
 |------|------|
-| on-click | click |
-| on-load | image loaded |
-| on-error | image failed |
+| on-click | 点击时触发 |
+| on-load | 图片加载成功时触发 |
+| on-error | 图片加载失败时触发 |
 
 ### Slots
 
-| Name | Desc |
+| 名称 | 说明 |
 |------|------|
-| default | custom content |
+| default | 自定义内容 |
 
