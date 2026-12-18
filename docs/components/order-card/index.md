@@ -57,7 +57,7 @@ const onAction = (action) => console.log(action)
 |------|------|--------|------|
 | shopName | `string` | `''` | 店铺名称 |
 | status | `'pending' \| 'paid' \| 'shipped' \| 'completed' \| 'cancelled'` | `'pending'` | 订单状态 |
-| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用内置文案 |
+| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包文案：中文依次为「待付款」「待发货」「待收货」「已完成」「已取消」，英文依次为 `Pending payment`、`To ship`、`To receive`、`Completed`、`Cancelled` |
 | orderNo | `string` | `''` | 订单号 |
 | items | `OrderCardItem[]` | `[]` | 商品列表（`{ title, desc?, thumb?, price?, num? }`） |
 | totalPrice | `number \| string` | `''` | 合计金额；为空时按商品单价 × 数量计算 |
