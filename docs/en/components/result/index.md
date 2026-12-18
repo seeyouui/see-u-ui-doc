@@ -57,14 +57,14 @@ Operation result page: success / error / info / warning / waiting, with primary/
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | status | Status | success / error / info / warning / waiting | info |
-| title | Title | string | preset |
+| title | Title. Empty uses the preset text for the status (for example success shows 操作成功) | string | `''` |
 | description | Description | string | empty |
 | icon | Custom icon char | string | empty |
 | image | Custom image | string | empty |
 | icon-size | Icon size | string | 200rpx |
 | primary-text | Primary action | string | empty |
 | secondary-text | Secondary action | string | empty |
-| aria-label | A11y label | string | title |
+| aria-label | A11y label. Empty uses the displayed title | string | `''` |
 
 ### Events
 

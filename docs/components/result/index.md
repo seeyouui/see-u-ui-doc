@@ -57,14 +57,14 @@ iframeSrc: /pages/seeResult/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | status | 状态 | success / error / info / warning / waiting | info |
-| title | 标题 | string | 状态预设 |
+| title | 标题；为空时按 status 显示预设文案（如 success 为「操作成功」） | string | `''` |
 | description | 描述 | string | empty |
 | icon | 自定义图标字符 | string | empty |
 | image | 自定义图片 | string | empty |
 | icon-size | 图标尺寸 | string | 200rpx |
 | primary-text | 主按钮文案 | string | empty |
 | secondary-text | 次按钮文案 | string | empty |
-| aria-label | 无障碍标签 | string | title |
+| aria-label | 无障碍标签；为空时使用展示的标题 | string | `''` |
 
 ### Events
 

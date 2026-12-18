@@ -105,7 +105,7 @@ const onComplete = (percent: number) => console.log('揭晓', percent, '%')
 | threshold | 揭晓阈值百分比（0-100） | `number` | `60` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | autoReveal | 达到阈值是否自动揭晓 | `boolean` | `true` |
-| canvasId | Canvas ID（多实例时需唯一） | `string` | 自动生成 |
+| canvasId | Canvas ID（多实例时需唯一）；为空时自动生成 | `string` | `''` |
 
 ### Events
 

@@ -104,7 +104,7 @@ const onComplete = (percent: number) => console.log('Revealed', percent, '%')
 | threshold | Reveal threshold percentage (0-100) | `number` | `60` |
 | isDisabled | Disabled | `boolean` | `false` |
 | autoReveal | Auto-reveal on threshold | `boolean` | `true` |
-| canvasId | Canvas ID (unique when multiple instances) | `string` | auto-generated |
+| canvasId | Canvas ID (unique when multiple instances). Auto-generated when empty | `string` | `''` |
 
 ### Events
 

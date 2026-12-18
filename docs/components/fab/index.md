@@ -75,7 +75,7 @@ iframeSrc: /pages/seeFab/index
 | magnet-gap | 吸边时距屏幕边缘间距（px） | `number` | `16` | - |
 | bg-color | 自定义背景色 | `string` | - | - |
 | color | 自定义前景色 | `string` | - | - |
-| aria-label | 无障碍标签 | `string` | text 或「悬浮按钮」 | - |
+| aria-label | 无障碍标签；为空时使用 text，text 也为空时为「悬浮按钮」 | `string` | `''` | - |
 | is-custom | 是否纯插槽 | `boolean` | `false` | - |
 
 ### Events
