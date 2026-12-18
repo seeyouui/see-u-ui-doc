@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 AmountInput 金额输入，默认联动 decimal 数字键盘，支持货币符号、小数位与最大/最小值（see-u-ui #177）
+
 > > - <Badge type="warning" text="修复" /> Keyboard：允许 open/close 打断动画定时器、拆分长按删除 delay/interval 句柄，并补齐 dialog 无障碍与小程序测试（see-u-ui #178）
 
 > > - <Badge type="warning" text="修复" /> Curtain：关闭/卸载时取消入场定时器，避免 panel show 回弹，并补齐小程序测试（see-u-ui #176）
