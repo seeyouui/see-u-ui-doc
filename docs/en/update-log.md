@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> CountTo: sync live duration, endVal and startVal changes, and ignore animation frames and finish callbacks after unmount (see-u-ui #187)
+
+
 > > - <Badge type="tip" text="Added" /> Add Logistics order tracking status card with status, latest trace, carrier and copy tracking number (see-u-ui #186)
 
 > > - <Badge type="warning" text="Fixed" /> RollingText: clear start and finish timers on unmount or restart, and guard the finish callback (see-u-ui #185)

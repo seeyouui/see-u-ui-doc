@@ -13,6 +13,9 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> CountTo：同步运行中的 duration、endVal、startVal 变更，并忽略卸载后的动画帧与结束回调（see-u-ui #187）
+
+
 > > - <Badge type="tip" text="新增" /> 新增 Logistics 订单物流状态卡片，支持状态、最新轨迹、承运商与复制运单号（see-u-ui #186）
 
 > > - <Badge type="warning" text="修复" /> RollingText：卸载或重新开始时清除开始与结束定时器，并保护结束回调（see-u-ui #185）
