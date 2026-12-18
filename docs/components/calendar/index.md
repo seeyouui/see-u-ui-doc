@@ -137,7 +137,10 @@ const maxDate = new Date(2026, 11, 31)
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import type { CalendarDay } from 'see-u-ui'
+// uni_modules 安装；CalendarDay 未从 see-u-ui 入口再导出
+import type { CalendarDay } from '@/uni_modules/see-u-ui/components/see-calendar'
+// npm 安装
+// import type { CalendarDay } from 'see-u-ui/src/components/see-calendar'
 
 const value = ref<Date | ''>('')
 

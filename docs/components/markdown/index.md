@@ -244,10 +244,13 @@ import type { SeeMarkdownProps, SeeMarkdownEmits, MarkdownParserOptions } from '
 
 ## 工具函数
 
-如果你只想直接调用解析逻辑（不需要组件），可单独使用工具函数：
+如果你只想直接调用解析逻辑（不需要组件），请从解析模块导入工具函数。它们没有从 `see-u-ui` 入口再导出：
 
 ```ts
-import { markdownToHtml, stripMarkdown, extractMarkdownImages } from 'see-u-ui'
+// uni_modules 安装
+import { markdownToHtml, stripMarkdown, extractMarkdownImages } from '@/uni_modules/see-u-ui/utils/hooks/useMarkdownParser'
+// npm 安装
+// import { markdownToHtml, stripMarkdown, extractMarkdownImages } from 'see-u-ui/src/utils/hooks/useMarkdownParser'
 
 const html = markdownToHtml('# Hello **World**')
 // → "<h1>Hello <strong>World</strong></h1>"

@@ -244,10 +244,13 @@ import type { SeeMarkdownProps, SeeMarkdownEmits, MarkdownParserOptions } from '
 
 ## Utility Functions
 
-If you only want the parser without the component, the utility functions are exported standalone:
+If you only want the parser without the component, import the utility functions from the parser module. They are not re-exported from the `see-u-ui` entry:
 
 ```ts
-import { markdownToHtml, stripMarkdown, extractMarkdownImages } from 'see-u-ui'
+// uni_modules install
+import { markdownToHtml, stripMarkdown, extractMarkdownImages } from '@/uni_modules/see-u-ui/utils/hooks/useMarkdownParser'
+// npm install
+// import { markdownToHtml, stripMarkdown, extractMarkdownImages } from 'see-u-ui/src/utils/hooks/useMarkdownParser'
 
 const html = markdownToHtml('# Hello **World**')
 // → "<h1>Hello <strong>World</strong></h1>"
