@@ -11,6 +11,8 @@ iframeSrc: /pages/seeAffix/index
 
 将元素固钉在视口顶部或底部。支持 offsetTop / offsetBottom、容器边界与 scroll-view 联动。简单吸顶也可使用 [Sticky](/components/sticky/)。
 
+> 跨端支持：H5 监听 window 的 scroll 事件；小程序 / App 使用 onPageScroll 页面滚动。scroll-view 内请绑定 scroll-top，或在 scroll-view 的 @scroll 时调用 check()。
+
 ## 平台兼容性
 
 |  App(vue)  |  App(nvue)  |  H5  |  小程序  |
