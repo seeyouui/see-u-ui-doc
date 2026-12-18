@@ -176,22 +176,53 @@ We have encapsulated a Hook for `Time Ago`. See [Time Ago (useTimeAgo)](../../ap
 
 ### Props
 
-| Parameter | Description | Type | Default | Optional Values | Platform Differences |
-| --- | --- | --- | --- | --- | --- |
-| text | Text content | `String | Number` | `''` | Any string / number | - |
-| mode | Text processing mode | `"text" | "link" | "phone" | "price" | "date" | "timeago"` | `'text'` | `text`, `link`, `phone`, `price`, `date`, `timeago` | - |
-| type | Text preset theme style | `"info" | "primary" | "error" | "warning" | "success"` | `'info'` | `info`, `primary`, `error`, `warning`, `success` | - |
-| color | Custom text color (overrides `type`) | `String` | `''` | Any CSS color value | - |
-| size | **Text font size** | `String | Number` | `16` | Number (default `px`) or legal CSS size (e.g., `14px`, `32rpx`) | - |
-| href | Link address (valid when `mode="link"`) | `String` | `''` | Legal URL | - |
-| phoneNumber | Phone number (valid when `mode="phone"`) | `String` | `''` | Legal mobile number | H5 does not support |
-| date | Date data (valid when `mode="date"` / `mode="timeago"`) | `String | Number | Date` | `''` | Timestamp / Date object | - |
-| dateFormat | Date formatting rules (valid when `mode="date"`) | `String` | `'YYYY-MM-DD'` | Any legal date format string | - |
+| Parameter   | Description                                                    | Type                                                                               | Default                                                              | Optional Values                                                   | Platform Differences  |
+| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------- |
+| text        | Text content                                                   | `string \| number`                                                               | `''`                                                                 | Any string / number                                               | -                     |
+| mode        | Text processing mode                                           | `'text' \| 'link' \| 'phone' \| 'price' \| 'date' \| 'timeago'`                 | `'text'`                                                             | `text`, `link`, `phone`, `price`, `date`, `timeago`                | -                     |
+| type        | Preset theme style                                             | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'`                        | `'info'`                                                             | `info`, `primary`, `error`, `warning`, `success`                   | -                     |
+| color       | Custom text color (overrides `type`)                           | `string`                                                                           | `''`                                                                 | Any valid CSS color                                               | -                     |
+| size        | Text font size                                                 | `string \| number`                                                               | `16`                                                                 | Number (defaults to `px`) or CSS unit (e.g. `14px`, `32rpx`)     | -                     |
+| href        | Link URL (active when `mode="link"`)                           | `string`                                                                           | `''`                                                                 | Valid URL                                                         | -                     |
+| phoneNumber | Phone number (active when `mode="phone"`)                      | `string`                                                                           | `''`                                                                 | Valid phone number                                                | Not supported on H5   |
+| date        | Date value (active when `mode="date"` / `mode="timeago"`)      | `string \| number \| Date`                                                        | `''`                                                                 | Timestamp / Date object                                           | -                     |
+| dateFormat  | Date format pattern (active when `mode="date"`)                | `string`                                                                           | `'YYYY-MM-DD'`                                                       | Any valid date format string                                      | -                     |
+| isCountUp   | Enable number count-up animation                               | `boolean`                                                                          | `false`                                                              | -                                                                 | -                     |
+| countUp     | Number count-up animation options                              | `{ duration?: number; animateDuration?: number; decimals?: number; thousand?: boolean }` | `{ duration: 300, animateDuration: 1000, decimals: 2, thousand: true }` | -                                                                 | -                     |
+| isTextUp    | Enable typewriter text animation                               | `boolean`                                                                          | `false`                                                              | -                                                                 | -                     |
+| textUp      | Typewriter animation options                                   | `{ speed?: number; showCursor?: boolean; autoStart?: boolean }`                   | `{ speed: 100, showCursor: true, autoStart: true }`                  | -                                                                 | -                     |
 
 ---
 
 ### Events
 
-| Event Name | Description | Callback Parameters | Return Value | Platform Differences |
-| --- | --- | --- | --- | --- |
-| onClick | Triggered when text is clicked | None | None | - |
+| Event Name       | Description                                               | Callback Parameters     | Platform Differences |
+| ---------------- | --------------------------------------------------------- | ----------------------- | -------------------- |
+| onClick          | Triggered when text is clicked                            | `-`                     | -                    |
+| onTextUpComplete | Triggered when the typewriter animation finishes          | `-`                     | -                    |
+| onTextUpTyping   | Triggered on each character typed in typewriter mode      | `currentText: string`   | -                    |
+
+---
+
+### Expose
+
+Control typewriter and count-up animations via component `ref`:
+
+| Method       | Description                                                        | Type                         |
+| ------------ | ------------------------------------------------------------------ | ---------------------------- |
+| startTyping  | Start typewriter animation (defaults to `props.text`)              | `(text?: string) => void`    |
+| stopTyping   | Stop typewriter animation                                          | `() => void`                 |
+| resetTyping  | Reset typewriter state                                             | `() => void`                 |
+| showAllText  | Immediately reveal all text                                        | `(text?: string) => void`    |
+| pauseTyping  | Pause typewriter animation                                         | `() => void`                 |
+| resumeTyping | Resume typewriter animation                                        | `(text?: string) => void`    |
+| startCount   | Start number count-up animation (defaults to `Number(props.text)`) | `(target?: number) => void`  |
+| stopCount    | Stop count-up animation                                            | `() => void`                 |
+| resetCount   | Reset count-up state                                               | `() => void`                 |
+
+---
+
+### Cross-Platform Notes
+
+- **Phone mode (`mode="phone"`)**: Calls `uni.makePhoneCall` on App and Mini Programs; H5 does not support direct native dialing.
+- **Link mode (`mode="link"`)**: Works directly on H5; on Mini Programs, external URLs are restricted by host domain rules, so handle navigation or copy links via `onClick` if needed.
