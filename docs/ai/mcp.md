@@ -90,7 +90,7 @@ AI 拿到这个，就能直接生成正确的 `<see-button type="primary" @click
 ## 数据与版本
 
 - **数据来源**：组件库 SSOT `registry.json`，构建期同步进 MCP 包 `data/`，运行时读本地副本，无跨包依赖
-- **当前覆盖**：已发布的 npm `see-u-ui-mcp@1.3.3` 为 **84** 个组件；GitHub 主分支 registry 为 **155** 个组件。这与 npm see-u-ui@1.3.3 的 84 个组件目录、源码 uni_modules/see-u-ui 的 154 个组件目录分别对应（npm 包尚未发到与源码同数）。
+- **当前覆盖**：已发布的 npm `see-u-ui-mcp@1.3.3` 为 **84** 个组件；GitHub 主分支 registry 为 **155** 个组件。这与 npm see-u-ui@1.3.3 的 84 个组件目录、源码 uni_modules/see-u-ui 的 155 个组件目录分别对应（npm 包尚未发到与源码同数）。
 - **传输**：stdio（JSON-RPC）
 - **Node 要求**：>= 18
 - **依赖**：仅 `@modelcontextprotocol/sdk` + `zod`
