@@ -13,8 +13,6 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
-> > - <Badge type="warning" text="Fixed" /> Notify/Toast: cancel enter raf on close/unmount, open on mount when show=true, add a11y and MP-WEIXIN tests (see-u-ui #174)
-
 > > - <Badge type="warning" text="Fixed" /> Notify / Toast: cancel enter raf and setTimeout fallback on close/unmount, open on mount when show=true, add a11y and tests (see-u-ui #174)
 
 > > - <Badge type="tip" text="Added" /> Add CheckButton single/multiple option chip group with max, block, and round layouts (see-u-ui #173)
