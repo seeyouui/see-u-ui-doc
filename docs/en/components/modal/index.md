@@ -11,7 +11,15 @@ iframeSrc: /pages/seeModal/index
 
 A modal dialog that displays content in a layer above the page. Supports confirmation/cancel actions and imperative invocation.
 
+## Platform Differences
+
+| App (vue) | App (nvue) | H5 | Mini Program |
+| --------- | ---------- | -- | ------------ |
+| √ | √ | √ | √ |
+
 ## Basic Usage
+
+- Use `show` to control whether the modal is visible. It supports `v-model` two-way binding.
 
 ```vue
 <script setup>
@@ -59,24 +67,31 @@ const onBeforeClose = (action) => {
 
 ## Imperative Usage
 
+- Call `modal.confirm()` or `modal.alert()`. On H5, the real component instance is mounted automatically.
+
 ```ts
-import { useModal } from 'see-u-ui'
+import { modal } from 'see-u-ui'
 
-const modal = useModal()
-
-// Confirmation dialog
-modal.confirm({
+// Confirmation dialog (confirm and cancel buttons)
+const result = await modal.confirm({
   title: 'Confirm',
-  content: 'Are you sure?',
-  onConfirm: () => console.log('confirmed'),
+  content: 'Are you sure you want to delete?',
+  confirmType: 'danger'
 })
+if (result.confirm) {
+  // User clicked confirm
+}
 
-// Alert dialog
-modal.alert({
+// Alert dialog (confirm button only)
+await modal.alert({
   title: 'Notice',
-  content: 'Operation successful.',
+  content: 'Operation successful.'
 })
 ```
+
+::: tip Note
+On H5, the imperative API mounts the real SeeModal component with `createApp`, so all props are supported, including `confirmType` and `beforeClose`. On Mini Program / App it falls back to `uni.showModal`, and some custom props are unavailable.
+:::
 
 ## API
 
@@ -107,9 +122,11 @@ modal.alert({
 | Event | Description | Callback Parameters |
 |-------|-------------|---------------------|
 | onConfirm | Triggered when confirm button is clicked | `-` |
-| onCancel | Triggered when cancel button or overlay is clicked | `-` |
+| onCancel | Triggered when the cancel button is clicked | `-` |
 | onOpen | Triggered when opened | `-` |
+| onOpened | Triggered when the open animation ends | `-` |
 | onClose | Triggered when closed | `-` |
+| onClosed | Triggered when the close animation ends | `-` |
 | update:show | `v-model:show` update event | `(value: boolean)` |
 
 ### Slots
