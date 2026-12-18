@@ -185,10 +185,10 @@ iframeSrc: /pages/seeList/index
 | loading       | 是否加载中                              | Boolean                             | `false`   | `true`、`false`            | -        |
 | finished      | 是否全部加载完成                        | Boolean                             | `false`   | `true`、`false`            | -        |
 | error         | 是否加载出错                            | Boolean                             | `false`   | `true`、`false`            | -        |
-| emptyText     | 空状态文字                              | String                              | `''`      | 任意字符串                 | -        |
-| errorText     | 错误状态文字                            | String                              | `''`      | 任意字符串                 | -        |
-| loadingText   | 加载中文字                              | String                              | `''`      | 任意字符串                 | -        |
-| finishedText  | 加载完成文字                            | String                              | `''`      | 任意字符串                 | -        |
+| emptyText     | 空状态文字                              | String                              | `''`      | 任意字符串                 | 为空时显示当前语言的“暂无数据”/“No data” |
+| errorText     | 错误状态文字                            | String                              | `''`      | 任意字符串                 | 为空时显示当前语言的“加载失败，点击重试”/“Failed to load, tap to retry” |
+| loadingText   | 加载中文字                              | String                              | `''`      | 任意字符串                 | 为空时显示当前语言的“加载中...”/“Loading...” |
+| finishedText  | 加载完成文字                            | String                              | `''`      | 任意字符串                 | 为空时显示当前语言的“没有更多了”/“No more” |
 | immediateCheck | 是否立即检查加载更多（内容不足一屏时自动触发） | Boolean                             | `true`    | `true`、`false`            | -        |
 | offset        | 触发加载更多的距离阈值（px）            | Number                              | `50`      | 任意正数                   | -        |
 | direction     | 列表方向                                | `'vertical' \| 'horizontal'`        | `'vertical'` | `vertical`、`horizontal`   | -        |

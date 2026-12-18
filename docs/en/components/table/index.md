@@ -324,7 +324,7 @@ const columns = [
 | rowKey             | Unique row identifier or function    | String / Function                          | `''`         | String or `(row, index) => string`        | -              |
 | loading            | Whether loading                      | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | error              | Whether error state                  | Boolean                                    | `false`      | `true`, `false`                           | -              |
-| emptyText          | Empty state text                     | String                                     | `''`         | Any string                                | -              |
+| emptyText          | Empty state text                     | String                                     | `''`         | Any string                                | When empty, shows the locale text “暂无数据” / “No Data” |
 | border             | Whether to show borders              | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | stripe             | Whether to show stripes              | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | size               | Table size                           | `'small' \| 'medium' \| 'large'`           | `'medium'`   | `small`, `medium`, `large`                | -              |

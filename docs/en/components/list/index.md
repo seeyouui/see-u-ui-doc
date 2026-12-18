@@ -185,10 +185,10 @@ iframeSrc: /pages/seeList/index
 | loading        | Whether loading                                      | Boolean                             | `false`      | `true`, `false`                  | -              |
 | finished       | Whether all data is loaded                           | Boolean                             | `false`      | `true`, `false`                  | -              |
 | error          | Whether loading error occurred                       | Boolean                             | `false`      | `true`, `false`                  | -              |
-| emptyText      | Empty state text                                     | String                              | `''`         | Any string                       | -              |
-| errorText      | Error state text                                     | String                              | `''`         | Any string                       | -              |
-| loadingText    | Loading text                                         | String                              | `''`         | Any string                       | -              |
-| finishedText   | Finished text                                        | String                              | `''`         | Any string                       | -              |
+| emptyText      | Empty state text                                     | String                              | `''`         | Any string                       | When empty, shows the locale text “暂无数据” / “No data” |
+| errorText      | Error state text                                     | String                              | `''`         | Any string                       | When empty, shows the locale text “加载失败，点击重试” / “Failed to load, tap to retry” |
+| loadingText    | Loading text                                         | String                              | `''`         | Any string                       | When empty, shows the locale text “加载中...” / “Loading...” |
+| finishedText   | Finished text                                        | String                              | `''`         | Any string                       | When empty, shows the locale text “没有更多了” / “No more” |
 | immediateCheck | Whether to check load more immediately (auto-trigger when content is less than one screen) | Boolean | `true` | `true`, `false` | - |
 | offset         | Distance threshold to trigger load more (px)         | Number                              | `50`         | Any positive number              | -              |
 | direction      | List direction                                       | `'vertical' \| 'horizontal'`        | `'vertical'` | `vertical`, `horizontal`         | -              |
