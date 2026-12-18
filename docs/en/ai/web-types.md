@@ -23,7 +23,7 @@ SeeYouUI ships this capability built-in - the npm package registers it via `"web
 
 - **160 component tags** (`<see-button>` etc.)
 - The count above is the current source registry. The `web-types.json` inside published npm `see-u-ui@1.3.3` lists **84** tags.
-- **1792 props** (with type, default, required)
+- **1800 props** (with type, default, required)
 - **152 events**
 - **219 slots**
 

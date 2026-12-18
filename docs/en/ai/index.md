@@ -48,7 +48,7 @@ Change one source (component source + `meta.ts`), run `pnpm ai:gen`, and every A
 ## Coverage
 
 - **160 components** 100% covered, each with full metadata (`withMeta = 160 / 160`)
-- **1792 props** / **152 events** / **219 slots**, all structured and exposed
+- **1800 props** / **152 events** / **219 slots**, all structured and exposed
 - **Union literals inlined**: legal values like `'primary' | 'error' | 'warning'` are directly visible to AI - no guessing
 - **Consistency checks**: `missingMeta` / `metaError` / `noProps` / `noVue` validated at generation time, data you can trust
 
