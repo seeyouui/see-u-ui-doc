@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Picker: cancel the opposing open/close timers to prevent the popup bouncing back open after a fast close and reopen (see-u-ui #199)
+
 > > - <Badge type="tip" text="Added" /> Add Refund refund progress card with amount, reason, copyable refund number and steps (see-u-ui #198)
 
 > > - <Badge type="warning" text="Fixed" /> Select: cancel the open animation timer on close or unmount to prevent the dropdown bouncing back open (see-u-ui #197)
