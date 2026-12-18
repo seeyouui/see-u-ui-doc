@@ -129,6 +129,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | reset           | `() => void`            | Reset to start value                |
 | update          | `(value: number) => void` | Update target and restart animation |
 | cleanup         | `() => void`            | Cleanup animation                   |
+| syncOptions     | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | Sync duration, endVal and startVal; duration takes effect on the next start or update |
 
 ---
 
