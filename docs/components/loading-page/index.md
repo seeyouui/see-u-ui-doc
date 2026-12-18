@@ -73,7 +73,7 @@ const isLoading = ref(true)
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | loading | 是否加载中 | `boolean` | `true` |
-| message | 加载提示文字 | `string` | `'加载中...'` |
+| message | 加载提示文字；为空时使用语言包：中文「加载中...」，英文「Loading...」 | `string` | `''` |
 | isShowMessage | 是否显示加载提示文字 | `boolean` | `true` |
 | iconType | 加载图标类型 | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
 | iconSize | 加载图标大小 | `string` | `'80rpx'` |

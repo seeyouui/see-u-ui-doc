@@ -98,7 +98,7 @@ const onComplete = (percent: number) => console.log('揭晓', percent, '%')
 | height | 高度（数值默认 rpx） | `number \| string` | `300` |
 | coverColor | 覆盖层纯色（H5 支持 CSS 变量，绘制时解析） | `string` | `'#b8b8b8'` |
 | coverImage | 覆盖图片地址（优先于 coverColor） | `string` | `''` |
-| coverText | 覆盖层文字 | `string` | `'刮一刮'` |
+| coverText | 覆盖层文字；为空时使用语言包：中文「刮一刮」，英文「Scratch Here」 | `string` | `''` |
 | coverTextColor | 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） | `string` | `'#ffffff'` |
 | coverTextSize | 覆盖层文字字号（rpx） | `number` | `40` |
 | brushSize | 笔刷半径（rpx） | `number` | `40` |

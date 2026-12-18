@@ -97,7 +97,7 @@ const onComplete = (percent: number) => console.log('Revealed', percent, '%')
 | height | Height (number = rpx) | `number \| string` | `300` |
 | coverColor | Cover color (H5 resolves CSS vars at draw time) | `string` | `'#c0c0c0'` |
 | coverImage | Coating image URL (overrides coverColor) | `string` | `''` |
-| coverText | Coating text | `string` | `'Scratch here'` |
+| coverText | Coating text. Empty uses the locale pack: `刮一刮` in Chinese, `Scratch Here` in English | `string` | `''` |
 | coverTextColor | Cover text color (H5 resolves CSS vars at draw time; use hex/rgb on MP) | `string` | `'#ffffff'` |
 | coverTextSize | Coating text font size (rpx) | `number` | `40` |
 | brushSize | Scratch brush radius (rpx) | `number` | `40` |

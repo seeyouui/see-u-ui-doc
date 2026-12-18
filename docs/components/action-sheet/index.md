@@ -51,7 +51,7 @@ const onSelect = (action, index) => {
 | title | 标题 | `String` | `''` |
 | description | 描述文字 | `String` | `''` |
 | actions | 选项列表 | `ActionSheetAction[]` | `[]` |
-| cancelText | 取消按钮文字 | `String` | `'取消'` |
+| cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `String` | `''` |
 | isShowCancelBtn | 是否显示取消按钮 | `Boolean` | `true` |
 | zIndex | z-index 层级 | `Number` | `1001` |
 | duration | 动画时长(ms) | `Number` | `300` |

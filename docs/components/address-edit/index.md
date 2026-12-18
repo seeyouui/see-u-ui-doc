@@ -52,12 +52,12 @@ iframeSrc: /pages/seeAddressEdit/index
 | isShowDelete | 是否显示删除按钮 | `boolean` | `false` |
 | saveButtonText | 保存按钮文案（留空使用 i18n 默认值） | `string` | `''` |
 | deleteButtonText | 删除按钮文案（留空使用 i18n 默认值） | `string` | `''` |
-| namePlaceholder | 收货人输入框占位文案 | `string` | `''` |
-| telPlaceholder | 手机号输入框占位文案 | `string` | `''` |
-| areaPlaceholder | 地区选择行占位文案 | `string` | `''` |
-| detailPlaceholder | 详细地址输入框占位文案 | `string` | `''` |
-| postalPlaceholder | 邮政编码输入框占位文案 | `string` | `''` |
-| defaultSwitchLabel | 默认地址开关文案 | `string` | `''` |
+| namePlaceholder | 收货人输入框占位文案；为空时使用语言包：中文「收货人姓名」，英文「Recipient name」 | `string` | `''` |
+| telPlaceholder | 手机号输入框占位文案；为空时使用语言包：中文「收货人手机号」，英文「Mobile number」 | `string` | `''` |
+| areaPlaceholder | 地区选择行占位文案；为空时使用语言包：中文「选择省 / 市 / 区」，英文「Select province / city / district」 | `string` | `''` |
+| detailPlaceholder | 详细地址输入框占位文案；为空时使用语言包：中文「街道门牌、楼层房间号等信息」，英文「Street, building, room…」 | `string` | `''` |
+| postalPlaceholder | 邮政编码输入框占位文案；为空时使用语言包：中文「邮政编码」，英文「Postal code」 | `string` | `''` |
+| defaultSwitchLabel | 默认地址开关文案；为空时使用语言包：中文「设为默认收货地址」，英文「Set as default address」 | `string` | `''` |
 | isDisableSave | 是否禁用保存按钮 | `boolean` | `false` |
 | ariaLabel | 无障碍标签 | `string` | `''` |
 

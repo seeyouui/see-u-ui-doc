@@ -73,8 +73,8 @@ const fetchRemote = (query) =>
 | size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸 |
 | placement | `'bottom' \| 'top'` | `'bottom'` | 候选面板展开方向 |
 | placeholder | `string` | `''` | 占位文字（默认读取国际化配置） |
-| emptyText | `string` | `''` | 无匹配结果提示文字 |
-| loadingText | `string` | `''` | 异步加载提示文字 |
+| emptyText | `string` | `''` | 无匹配结果提示文字；为空时使用语言包：中文「暂无匹配项」，英文「No matching results」 |
+| loadingText | `string` | `''` | 异步加载提示文字；为空时使用语言包：中文「加载中...」，英文「Loading...」 |
 | isClearable | `boolean` | `false` | 是否显示清空按钮 |
 | isDisabled | `boolean` | `false` | 是否禁用 |
 | isReadonly | `boolean` | `false` | 是否只读 |

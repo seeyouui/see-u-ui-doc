@@ -41,7 +41,7 @@ Order-page invoice info card with empty and filled states. Supports personal/com
 | invoiceType | `'personal' \| 'company'` | `'personal'` | Title type: personal / company |
 | title | `string` | `''` | Invoice title (empty shows the empty state) |
 | taxNo | `string` | `''` | Tax number (company title) |
-| emptyText | `string` | `''` | Empty-state text |
+| emptyText | `string` | `''` | Empty-state text. Empty uses the locale pack: `请填写发票信息` in Chinese, `Add invoice details` in English |
 | isDefault | `boolean` | `false` | Show default badge |
 | editable | `boolean` | `true` | Clickable (shows right arrow) |
 | isDisabled | `boolean` | `false` | Disable click |

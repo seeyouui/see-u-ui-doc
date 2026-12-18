@@ -164,7 +164,7 @@ const value = ref('')
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
 | modelValue | 绑定值（`v-model`） | string | '' | - | - |
-| placeholder | 占位符 | string | '' | - | - |
+| placeholder | 占位符；为空时使用语言包：中文「请输入内容」，英文「Please enter content」 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |

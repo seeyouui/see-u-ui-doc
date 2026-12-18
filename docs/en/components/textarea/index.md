@@ -164,7 +164,7 @@ Set the keyboard confirm button text via the `confirmType` property.
 | Parameter | Description | Type | Default | Optional Values | Platform |
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
 | modelValue | Bound value (`v-model`) | string | '' | - | - |
-| placeholder | Placeholder text | string | '' | - | - |
+| placeholder | Placeholder text. Empty uses the locale pack: `请输入内容` in Chinese, `Please enter content` in English | string | '' | - | - |
 | isDisabled | Whether disabled | boolean | false | - | - |
 | isReadonly | Whether readonly | boolean | false | - | - |
 | maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |

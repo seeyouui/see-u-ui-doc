@@ -89,8 +89,8 @@ const hotCities = [
 | isShowHistory | boolean | `true` | Whether to show recent visits |
 | isInternational | boolean | `false` | Whether international cities |
 | maxHistory | number | `10` | Max recent visits |
-| searchPlaceholder | string | `'Search city'` | Search placeholder |
-| locateText | string | `'Locating...'` | Locate button text |
+| searchPlaceholder | string | `''` | Search placeholder. Empty uses the locale pack: `搜索城市` in Chinese, `Search City` in English |
+| locateText | string | `''` | Locate button text. Empty uses the locale pack: `定位中...` in Chinese, `Locating...` in English |
 
 ## Events
 

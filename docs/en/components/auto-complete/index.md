@@ -73,8 +73,8 @@ const fetchRemote = (query) =>
 | size | `'small' \| 'default' \| 'large'` | `'default'` | Control size |
 | placement | `'bottom' \| 'top'` | `'bottom'` | Panel placement |
 | placeholder | `string` | `''` | Placeholder text (falls back to i18n) |
-| emptyText | `string` | `''` | Empty-state text |
-| loadingText | `string` | `''` | Loading-state text |
+| emptyText | `string` | `''` | Empty-state text. Empty uses the locale pack: `暂无匹配项` in Chinese, `No matching results` in English |
+| loadingText | `string` | `''` | Loading-state text. Empty uses the locale pack: `加载中...` in Chinese, `Loading...` in English |
 | isClearable | `boolean` | `false` | Show clear button |
 | isDisabled | `boolean` | `false` | Disable interaction |
 | isReadonly | `boolean` | `false` | Readonly mode |

@@ -70,7 +70,7 @@ Set the mask background color via `background`.
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | loading | Whether loading | `boolean` | `true` |
-| message | Loading message text | `string` | `'Loading...'` |
+| message | Loading message text. Empty uses the locale pack: `加载中...` in Chinese, `Loading...` in English | `string` | `''` |
 | isShowMessage | Whether to show loading message text | `boolean` | `true` |
 | iconType | Loading icon type | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | `'spinner'` |
 | iconSize | Loading icon size | `string` | `'80rpx'` |

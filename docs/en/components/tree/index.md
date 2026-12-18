@@ -80,7 +80,7 @@ const data = [
 | virtualHeight | number | `400` | Virtual viewport height in px (isVirtual only) |
 | nodeHeight | number | `44` | Node row height in px (virtual window) |
 | indent | number | `24` | Indent (px) |
-| emptyText | string | `'No data'` | Empty text |
+| emptyText | string | `''` | Empty text. Empty uses the locale pack: `暂无数据` in Chinese, `No Data` in English |
 | searchPlaceholder | string | `''` | Search placeholder (falls back to i18n `search`) |
 
 ## Events

@@ -28,9 +28,9 @@ iframeSrc: /pages/seeContactEdit/index
 | isShowDelete | Show delete button | `boolean` | `false` |
 | saveButtonText | Save button text (uses i18n default when empty) | `string` | `''` |
 | deleteButtonText | Delete button text (uses i18n default when empty) | `string` | `''` |
-| namePlaceholder | Name input placeholder | `string` | `''` |
-| telPlaceholder | Phone input placeholder | `string` | `''` |
-| defaultSwitchLabel | Default contact switch label | `string` | `''` |
+| namePlaceholder | Name input placeholder. Empty uses the locale pack: `姓名` in Chinese, `Name` in English | `string` | `''` |
+| telPlaceholder | Phone input placeholder. Empty uses the locale pack: `电话` in Chinese, `Phone` in English | `string` | `''` |
+| defaultSwitchLabel | Default contact switch label. Empty uses the locale pack: `设为默认联系人` in Chinese, `Set as default contact` in English | `string` | `''` |
 | isDisableSave | Disable save button | `boolean` | `false` |
 | ariaLabel | Accessibility label | `string` | `''` |
 
