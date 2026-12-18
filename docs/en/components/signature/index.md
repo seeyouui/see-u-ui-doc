@@ -36,7 +36,7 @@ iframeSrc: /pages/seeSignature/index
 | height | Height | `string` | `'400rpx'` |
 | pen-color | Stroke color. Empty falls back to `var(--see-text-color, #323233)` | `string` | `''` |
 | pen-width | Stroke width (px) | `number` | `3` |
-| background-color | Background | `string` | `#ffffff` |
+| background-color | Background | `string` | `var(--see-bg-color, #ffffff)` |
 | is-disabled | Disabled | `boolean` | `false` |
 | export-type | Export type | `'png' \| 'jpg'` | `'png'` |
 | placeholder | Empty hint | `string` | `''` |
