@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 BankCard 银行卡展示卡片，支持掩码卡号、卡类型与选中态（see-u-ui #180)
+
 > > - <Badge type="warning" text="修复" /> Overlay：卸载时清理关闭定时器，关闭动画中再次打开取消待隐藏，并补齐小程序测试（see-u-ui #179）
 
 > > - <Badge type="tip" text="新增" /> 新增 AmountInput 金额输入，默认联动 decimal 数字键盘，支持货币符号、小数位与最大/最小值（see-u-ui #177）
