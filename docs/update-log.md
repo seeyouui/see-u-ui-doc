@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Button：小程序空 touches 安全读取水波纹坐标、禁用/loading 跳过水波纹查询，并补齐小程序测试（see-u-ui #172）
+
 > > - <Badge type="tip" text="新增" /> 新增 SendCode 发送验证码按钮，支持倒计时、beforeSend 校验与手动 start/reset（see-u-ui #171）
 
 > > - <Badge type="warning" text="修复" /> NumberBox：长按到达边界后停止重复定时器、钳制 NaN，并补齐无障碍与小程序测试（see-u-ui #170）
