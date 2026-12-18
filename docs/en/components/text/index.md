@@ -53,8 +53,8 @@ For more complete functionality, please check the [Link](../link/index.md) compo
 * Set the target URL via the `href` parameter.
 
 ```html:line-numbers {}
-<see-text text="This is the official documentation of SeeYouUI" type="primary" mode="link" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-text text="For more complete functionality, please check the Link component" type="warning" mode="link" href="[https://www.baidu.com](https://www.baidu.com)" />
+<see-text text="This is the official documentation of SeeYouUI" type="primary" mode="link" href="https://www.baidu.com" />
+<see-text text="For more complete functionality, please check the Link component" type="warning" mode="link" href="https://www.baidu.com" />
 
 ```
 
