@@ -53,6 +53,16 @@ iframeSrc: /pages/seeSidebar/index
 | bg-color | Background | `string` | - |
 | show-indicator | Show indicator bar | `boolean` | `true` |
 
+### SidebarItem
+
+| Field | Description | Type |
+|-------|-------------|------|
+| title | Label | `string` |
+| name | Unique key (falls back to index) | `string \| number` |
+| is-disabled | Whether disabled | `boolean` |
+| badge | Badge content | `string \| number` |
+| dot | Red dot | `boolean` |
+
 ### Events
 
 | Event | Description | Params |

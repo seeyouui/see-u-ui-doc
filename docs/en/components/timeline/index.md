@@ -44,13 +44,25 @@ Vertical timeline for events: nodes, time, content; reverse and hollow/icon dots
 | is-reverse | Reverse | boolean | false |
 | aria-label | A11y label | string | Timeline |
 
+### TimelineItem
+
+| Field | Description |
+|-------|-------------|
+| title / content / time | Text fields |
+| color / icon | Node color / icon |
+| isHollow | Hollow dot |
+
 ### Events
 
-on-click (item, index)
+| Event | Description | Params |
+|-------|-------------|--------|
+| on-click | Item clicked | `(item, index)` |
 
 ### Slots
 
-item `{ item, index }`
+| Slot | Description |
+|------|-------------|
+| item | Custom item `{ item, index }` |
 
 ## Accessibility
 

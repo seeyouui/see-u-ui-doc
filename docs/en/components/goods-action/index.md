@@ -17,7 +17,9 @@ iframeSrc: /pages/seeGoodsAction/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
-## Example
+## Examples
+
+### Basic
 
 ```html:line-numbers {}
 <see-goods-action>
@@ -25,6 +27,15 @@ iframeSrc: /pages/seeGoodsAction/index
   <see-goods-action-icon icon="🛒" text="Cart" :badge="5" @on-click="onCart" />
   <see-goods-action-button type="warning" text="Add to Cart" @on-click="onAdd" />
   <see-goods-action-button type="error" text="Buy Now" @on-click="onBuy" />
+</see-goods-action>
+```
+
+### Icon red dot
+
+```html:line-numbers {}
+<see-goods-action>
+  <see-goods-action-icon icon="⭐" text="Favorite" is-dot @on-click="onFav" />
+  <see-goods-action-button text="Buy Now" @on-click="onBuy" />
 </see-goods-action>
 ```
 

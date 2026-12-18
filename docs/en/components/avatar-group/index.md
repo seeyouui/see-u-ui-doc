@@ -19,6 +19,14 @@ iframeSrc: /pages/seeAvatarGroup/index
 
 ## Examples
 
+### Basic
+
+```html:line-numbers {}
+<see-avatar-group :avatars="[{ text: 'A' }, { text: 'B' }, { src: 'https://www.seeuui.cn/logo.png' }]" />
+```
+
+### Limit count
+
 ```html:line-numbers {}
 <see-avatar-group :max="3" :avatars="list" />
 ```
@@ -45,3 +53,9 @@ iframeSrc: /pages/seeAvatarGroup/index
 | Event | Description |
 |------|------|
 | on-click | Item index or -1 for overflow |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom stacked content |
