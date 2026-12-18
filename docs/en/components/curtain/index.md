@@ -98,3 +98,10 @@ Promo / announcement curtain: centered image or custom content, configurable clo
 ## Accessibility
 
 Root uses role=dialog and aria-modal=true; close button has aria-label.
+
+## Link platform notes
+
+When content is clicked and `to` is set:
+
+- A link starting with `http://` or `https://`: App opens it with `plus.runtime.openURL`; H5 opens it with `window.open`; mini programs copy the link with `uni.setClipboardData` and show the toast `链接已复制`.
+- Any other value is treated as an in-app path and passed to `uni.navigateTo`.
