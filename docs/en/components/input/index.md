@@ -57,7 +57,7 @@ const telValue = ref('')
 
 ## Password Input
 
-Set `type="password"` to create a password input. Use the `showPassword` property to toggle password visibility.
+Set `type="password"` to create a password input. Use the `isShowPassword` property to toggle password visibility.
 
 ```html:line-numbers {}
 <template>
@@ -65,7 +65,7 @@ Set `type="password"` to create a password input. Use the `showPassword` propert
     v-model="password"
     type="password"
     placeholder="Please enter password"
-    show-password
+    is-show-password
   />
 </template>
 
@@ -222,34 +222,40 @@ Set `isBorder` to `false` to hide the input border.
 
 ### Props
 
-| Parameter | Description | Type | Default | Platform |
-| --------- | ----------- | ---- | ------- | -------- |
-| modelValue | Bound value | string \| number | '' | - |
-| type | Input type | string | 'text' | - |
-| placeholder | Placeholder text | string | '' | - |
-| isDisabled | Whether disabled | boolean | false | - |
-| isReadonly | Whether readonly | boolean | false | - |
-| isClearable | Whether to show clear button | boolean | false | - |
-| maxlength | Maximum input length | number | -1 | - |
-| isShowWordLimit | Whether to show word count | boolean | false | - |
-| prefixIcon | Prefix icon | string | '' | - |
-| suffixIcon | Suffix icon | string | '' | - |
-| size | Size | string | 'default' | - |
-| isBorder | Whether to show border | boolean | true | - |
-| formatter | Input formatter function | (value: string) => string | - | - |
-| name | Form field name | string | '' | - |
-| showPassword | Whether to show password toggle button | boolean | false | - |
+| Parameter | Description | Type | Default | Optional Values | Platform |
+| --------- | ----------- | ---- | ------- | --------------- | -------- |
+| modelValue | Bound value (`v-model`) | string \| number | '' | - | - |
+| type | Input type | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
+| placeholder | Placeholder text | string | '' | - | - |
+| isDisabled | Whether disabled | boolean | false | - | - |
+| isReadonly | Whether readonly | boolean | false | - | - |
+| isClearable | Whether to show clear button | boolean | false | - | - |
+| maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |
+| isShowWordLimit | Whether to show word count | boolean | false | - | - |
+| prefixIcon | Prefix icon | string | '' | - | - |
+| suffixIcon | Suffix icon | string | '' | - | - |
+| size | Size | string | 'default' | 'small' / 'default' / 'large' | - |
+| isBorder | Whether to show border | boolean | true | - | - |
+| isFocus | Whether to auto-focus | boolean | false | - | - |
+| inputStyle | Custom inline style for the inner input | `CSSProperties` | `{}` | - | - |
+| name | Form field name | string | '' | - | - |
+| formatter | Input formatter function | `(value: string) => string` | - | - | - |
+| parser | Parser function to reverse `formatter` | `(value: string) => string` | - | - | - |
+| isShowPassword | Whether to show password visibility toggle | boolean | false | - | - |
+| autocomplete | Native autocomplete attribute | string | 'off' | - | H5 only |
 
 ### Events
 
-| Event | Description | Type | Platform |
-| ----- | ----------- | ---- | -------- |
-| onInput | Triggered on input | (value: string \| number) => void | - |
-| onFocus | Triggered on focus | (event: FocusEvent) => void | - |
-| onBlur | Triggered on blur | (event: FocusEvent) => void | - |
-| onClear | Triggered when clear button is clicked | () => void | - |
-| onChange | Triggered when value changes (on blur or enter) | (value: string \| number) => void | - |
-| onConfirm | Triggered when confirm button is clicked | (value: string \| number) => void | - |
+| Event | Description | Callback Parameters | Platform |
+| ----- | ----------- | ------------------- | -------- |
+| onInput | Triggered on input | `(value: string \| number) => void` | - |
+| onFocus | Triggered on focus | `(event: InputEvent) => void` | - |
+| onBlur | Triggered on blur | `(event: InputEvent) => void` | - |
+| onClear | Triggered when clear button is clicked | `() => void` | - |
+| onChange | Triggered when value changes (on blur) | `(value: string \| number) => void` | - |
+| onConfirm | Triggered when keyboard confirm button is pressed | `(value: string \| number) => void` | Mini Program |
+| onKeyboardHeightChange | Triggered when soft keyboard height changes | `(height: number) => void` | Mini Program / App |
+| update:modelValue | `v-model` update event | `(value: string \| number) => void` | - |
 
 ### Slots
 
@@ -257,3 +263,19 @@ Set `isBorder` to `false` to hide the input border.
 | ---- | ----------- |
 | prefix | Content at the beginning of the input |
 | suffix | Content at the end of the input |
+
+### Expose
+
+Accessible via component `ref`:
+
+| Property / Method | Description | Type |
+| ----------------- | ----------- | ---- |
+| focus | Programmatically focus the input | `() => void` |
+| blur | Programmatically blur the input | `() => void` |
+| validateStatus | Current form validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current form validation message | `Ref<string>` |
+
+### Cross-Platform Notes
+
+- **H5**: Supports `autocomplete` to control browser autofill; combine `type="password"` with `isShowPassword` to toggle password visibility.
+- **WeChat Mini Program / App**: Supports `onKeyboardHeightChange` to track soft keyboard height; `type="idcard"` and `type="digit"` open native numeric/ID keyboards.

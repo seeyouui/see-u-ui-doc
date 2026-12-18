@@ -145,53 +145,80 @@ const afterRead = (file) => {
 
 ### Props
 
-| 参数名 | 说明 | 类型 | 默认值 | 可选值 |
-| ------ | ---- | ---- | ------ | ------ |
-| modelValue | 文件列表 | `UploadFileItem[]` | `[]` | - |
-| accept | 接受的文件类型 | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - |
-| isMultiple | 是否支持多选 | `boolean` | `false` | - |
-| maxCount | 最大文件数量 | `number` | `9` | - |
-| maxSize | 单个文件大小限制（MB） | `number` | `-` | - |
-| isDisabled | 是否禁用 | `boolean` | `false` | - |
-| isReadonly | 是否只读 | `boolean` | `false` | - |
-| isDeletable | 是否显示删除按钮 | `boolean` | `true` | - |
-| isPreview | 是否支持预览 | `boolean` | `true` | - |
-| isCompress | 是否压缩图片 | `boolean` | `true` | - |
-| compressQuality | 压缩质量 0-100 | `number` | `80` | - |
-| upload | 自定义上传函数 | `(file) => Promise<string>` | `-` | - |
-| beforeRead | 上传前校验 | `(file) => boolean \| Promise<boolean>` | `-` | - |
-| afterRead | 上传后回调 | `(file) => void` | `-` | - |
-| name | 表单字段名 | `string` | `''` | - |
-| size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| uploadText | 上传按钮文字 | `string` | `''` | - |
+| 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
+| ------ | ---- | ---- | ------ | ------ | -------- |
+| modelValue | 文件列表（`v-model`） | `UploadFileItem[]` | `[]` | - | - |
+| accept | 接受的文件类型 | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | 小程序端 `'file'` 依赖 `wx.chooseMessageFile` |
+| isMultiple | 是否支持多选 | `boolean` | `false` | - | - |
+| maxCount | 最大文件数量 | `number` | `9` | - | - |
+| maxSize | 单个文件大小限制（MB） | `number` | `-` | - | - |
+| isDisabled | 是否禁用 | `boolean` | `false` | - | - |
+| isReadonly | 是否只读 | `boolean` | `false` | - | - |
+| isDeletable | 是否显示删除按钮 | `boolean` | `true` | - | - |
+| isPreview | 是否支持预览 | `boolean` | `true` | - | - |
+| isPreviewImage | 点击图片缩略图是否支持全屏预览 | `boolean` | `true` | - | - |
+| isCompress | 是否压缩图片 | `boolean` | `true` | - | - |
+| compressQuality | 图片压缩质量（0-100） | `number` | `80` | - | - |
+| isCapture | 是否直接调用摄像头 | `boolean` | `false` | - | H5 `capture` / 小程序 |
+| isCamera | 是否使用前置摄像头 | `boolean` | `false` | - | H5 / 小程序 |
+| sizeType | 图片压缩类型 | `('original' \| 'compressed')[]` | `['original', 'compressed']` | - | 小程序 / App |
+| sourceType | 图片/视频来源 | `('album' \| 'camera')[]` | `['album', 'camera']` | - | 小程序 / App |
+| upload | 自定义上传函数（返回上传后的 URL） | `(file: UploadFileItem) => Promise<string>` | `-` | - | - |
+| beforeRead | 读取/上传前校验，返回 `false` 取消 | `(file: UploadFileItem) => boolean \| Promise<boolean>` | `-` | - | - |
+| afterRead | 读取/上传完成后的回调 | `(file: UploadFileItem) => void` | `-` | - | - |
+| name | 表单字段名 | `string` | `''` | - | - |
+| size | 上传卡片尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - | - |
+| uploadText | 上传按钮文字 | `string` | `''` | - | - |
+| uploadIcon | 自定义上传区域图标名 | `string` | `''` | - | - |
 
 ### UploadFileItem 类型
 
-| 参数名 | 说明 | 类型 |
+| 属性名 | 说明 | 类型 |
 | ------ | ---- | ---- |
-| url | 文件地址 | `string` |
+| id | 文件唯一标识 | `string` |
+| url | 文件预览/访问地址 | `string` |
 | name | 文件名 | `string` |
-| size | 文件大小 | `number` |
-| type | 文件类型 | `string` |
+| size | 文件大小（字节） | `number` |
+| type | 文件 MIME 类型或类别 | `string` |
 | status | 上传状态 | `'uploading' \| 'done' \| 'error'` |
-| message | 状态提示信息 | `string` |
-| progress | 上传进度 0-100 | `number` |
+| message | 状态提示信息（如失败原因） | `string` |
+| thumb | 视频缩略图地址 | `string` |
+| file | 原始 `File` 对象（仅 H5） | `File` |
+| tempFilePath | 临时文件路径（小程序 / App） | `string` |
+| progress | 上传进度（0-100） | `number` |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 | ------ | ---- | -------- |
-| onChange | 文件列表变化时触发 | `files: UploadFileItem[]` |
-| onOversize | 文件大小超出限制时触发 | `file: UploadFileItem` |
-| onDelete | 删除文件时触发 | `file: UploadFileItem, index: number` |
-| onPreview | 预览文件时触发 | `file: UploadFileItem, index: number` |
-| onClickUpload | 点击上传按钮时触发 | `event: Event` |
-| onError | 上传出错时触发 | `error: Error` |
+| onChange | 文件列表变化时触发 | `fileList: UploadFileItem[]` |
+| onOversize | 文件大小超出 `maxSize` 限制时触发 | `file: UploadFileItem` |
+| onDelete | 删除文件时触发 | `file: UploadFileItem` |
+| onPreview | 预览文件时触发 | `file: UploadFileItem` |
+| onClickUpload | 点击上传区域时触发 | `-` |
+| onError | 选择或上传出错时触发 | `error: Error` |
+| update:modelValue | `v-model` 文件列表更新 | `fileList: UploadFileItem[]` |
 
 ### Slots
 
-| 插槽名 | 说明 |
-| ------ | ---- |
-| default | 自定义上传区域内容 |
-| preview | 自定义预览内容 |
-| preview-delete | 自定义删除按钮内容 |
+| 插槽名 | 说明 | 作用域参数 |
+| ------ | ---- | ---------- |
+| default | 自定义上传触发区域内容 | `-` |
+| preview | 自定义单个已上传项的预览内容 | `{ file: UploadFileItem, index: number }` |
+| preview-delete | 自定义删除按钮内容 | `-` |
+
+### Expose
+
+通过 `ref` 可调用以下实例方法：
+
+| 方法名 | 说明 | 类型 |
+| ------ | ---- | ---- |
+| getFileList | 获取当前文件列表 | `() => UploadFileItem[]` |
+| chooseFile | 手动触发文件选择流程 | `() => Promise<void>` |
+| clearFiles | 清空全部已选文件 | `() => void` |
+| removeFile | 按索引删除指定文件（同时释放 ObjectURL 并触发 `onDelete`） | `(index: number) => void` |
+
+### 跨平台说明
+
+- **H5**：返回的 `UploadFileItem` 包含原始 `file: File` 对象，适合直接构造 `FormData` 通过 `upload` 回调上传；删除文件时组件会自动释放临时 `ObjectURL`。
+- **微信小程序 / App**：通过 `sourceType` 与 `sizeType` 控制相册/相机及压缩行为，文件对象提供 `tempFilePath`，可在 `upload` 回调中直接配合 `uni.uploadFile` 上传。
