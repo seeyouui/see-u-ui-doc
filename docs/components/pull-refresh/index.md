@@ -64,9 +64,9 @@ iframeSrc: /pages/seePullRefresh/index
 |------|------|------|--------|
 | refreshing | 是否刷新中（支持 `v-model:refreshing`） | `boolean` | `false` |
 | is-disabled | 是否禁用 | `boolean` | `false` |
-| pulling-text | 下拉过程提示 | `string` | `'下拉即可刷新'` |
-| loosing-text | 释放即可刷新提示 | `string` | `'释放即可刷新'` |
-| loading-text | 加载中提示 | `string` | `'加载中...'` |
+| pulling-text | 下拉过程提示；为空时使用固定中文「下拉即可刷新」 | `string` | `''` |
+| loosing-text | 释放即可刷新提示；为空时使用固定中文「释放即可刷新」 | `string` | `''` |
+| loading-text | 加载中提示；为空时使用固定中文「加载中...」 | `string` | `''` |
 | success-text | 成功提示（空则跳过成功态） | `string` | `''` |
 | success-duration | 成功提示展示时长（ms） | `number` | `500` |
 | pull-distance | 触发刷新的下拉距离（px） | `number` | `50` |

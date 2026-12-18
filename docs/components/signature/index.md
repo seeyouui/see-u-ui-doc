@@ -34,7 +34,7 @@ iframeSrc: /pages/seeSignature/index
 |------|------|------|--------|
 | width | 宽度 | `string` | `'100%'` |
 | height | 高度 | `string` | `'400rpx'` |
-| pen-color | 笔触颜色 | `string` | `#323233` |
+| pen-color | 笔触颜色；为空时使用 `var(--see-text-color, #323233)` | `string` | `''` |
 | pen-width | 笔触宽度（px） | `number` | `3` |
 | background-color | 背景色 | `string` | `#ffffff` |
 | is-disabled | 是否禁用 | `boolean` | `false` |
