@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Curtain: cancel enter timer on close/unmount to prevent show-class bounce, add MP-WEIXIN tests (see-u-ui #176)
+
 > > - <Badge type="tip" text="Added" /> Add PasswordStrength meter with weak/medium/strong/very-strong levels (see-u-ui #175)
 
 > > - <Badge type="warning" text="Fixed" /> Notify / Toast: cancel enter raf and setTimeout fallback on close/unmount, open on mount when show=true, add a11y and tests (see-u-ui #174)
