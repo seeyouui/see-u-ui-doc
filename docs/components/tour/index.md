@@ -110,3 +110,10 @@ iframeSrc: /pages/seeTour/index
 |------|------|
 | content | 自定义说明内容（`step` / `current` / `total`） |
 | highlight | 自定义高亮镂空（`rect` / `step` / `padding`） |
+
+---
+
+### 跨平台说明
+
+- `isScrollIntoView` 为 `true` 且目标不在视口内时，H5 端优先调用目标元素的 `scrollIntoView`（平滑滚动、居中），等待时间最多为 `scrollDuration` 与 320ms 中的较小值。
+- 其他端，以及 H5 上无法使用 `scrollIntoView` 时，使用 `uni.pageScrollTo` 把目标滚动到视口中央，动画时长为 `scrollDuration`。

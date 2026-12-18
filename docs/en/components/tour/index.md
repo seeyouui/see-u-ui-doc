@@ -106,3 +106,10 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |------|------|
 | content | Custom tip (`step` / `current` / `total`) |
 | highlight | Custom highlight (`rect` / `step` / `padding`) |
+
+---
+
+### Cross-Platform Notes
+
+- When `isScrollIntoView` is `true` and the target is outside the viewport, H5 first calls the target element's `scrollIntoView` (smooth, centered) and waits at most the smaller of `scrollDuration` and 320ms.
+- On other platforms, and on H5 when `scrollIntoView` is unavailable, `uni.pageScrollTo` scrolls the target to the center of the viewport with a duration of `scrollDuration`.
