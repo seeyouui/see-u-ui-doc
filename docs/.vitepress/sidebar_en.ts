@@ -69,6 +69,7 @@ export const commonSidebarEn = [
           { text: "OrderCard", link: "/en/components/order-card/index.md" },
           { text: "Review", link: "/en/components/review/index.md" },
           { text: "Refund", link: "/en/components/refund/index.md" },
+          { text: "CartBar", link: "/en/components/cart-bar/index.md" },
           { text: "Textarea", link: "/en/components/textarea/index.md" },
           { text: "Checkbox", link: "/en/components/checkbox/index.md" },
           { text: "Radio", link: "/en/components/radio/index.md" },
