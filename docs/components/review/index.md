@@ -65,14 +65,14 @@ const onImage = (index, src) => console.log(index, src)
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| nickname | `string` | `''` | 用户昵称 |
+| nickname | `string` | `''` | 用户昵称；为空或 isAnonymous 为 true 时显示语言包匿名文案：中文「匿名用户」，英文「Anonymous」 |
 | avatar | `string` | `''` | 用户头像地址 |
 | isAnonymous | `boolean` | `false` | 是否匿名评价（显示匿名昵称与默认头像） |
 | rate | `number` | `5` | 评分（0-5，支持小数，四舍五入到整星展示） |
 | isRate | `boolean` | `true` | 是否显示评分星级 |
 | time | `string` | `''` | 评价时间 |
 | spec | `string` | `''` | 已购规格描述 |
-| content | `string` | `''` | 评价内容；为空时显示「此用户没有填写评价」 |
+| content | `string` | `''` | 评价内容；为空时显示语言包文案：中文「此用户没有填写评价」，英文「This user left no review」 |
 | images | `string[]` | `[]` | 评价图片列表 |
 | reply | `string` | `''` | 商家回复 |
 | isLikeable | `boolean` | `true` | 是否显示点赞 |
