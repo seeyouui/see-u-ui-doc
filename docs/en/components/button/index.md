@@ -181,6 +181,8 @@ export default {
 
 | Parameter | Description | Type | Default | Optional Values | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
+| loading | Show loading state (disables clicks while loading) | `boolean` | `false` | `true`, `false` | - |
+| loadingText | Text displayed while loading | `string` | `''` | - | - |
 | title | Button text content | String | `''` | Any string | - |
 | size | Button size | `"default" | "large" | "small" | "mini"` | `'default'` | `default`, `large`, `small`, `mini` | - |
 | type | Button type (preset styles) | `"info" | "primary" | "error" | "warning" | "success"` | `'info'` | `info`, `primary`, `error`, `warning`, `success` | - |

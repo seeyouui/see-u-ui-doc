@@ -240,6 +240,7 @@ const options = [
 | onRemoveTag | Triggered when a tag is removed in multiple mode | `value: string \| number` |
 | onClear | Triggered when cleared | - |
 | onSearch | Triggered on search input | `query: string` |
+| update:modelValue | `v-model` update event | `value: string \| number \| (string \| number)[]` |
 
 ### Slots
 
@@ -256,3 +257,5 @@ const options = [
 | open | Open the dropdown | - |
 | close | Close the dropdown | - |
 | clear | Clear the selected value | - |
+| validateStatus | Current form validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current form validation message | `Ref<string>` |

@@ -236,3 +236,4 @@ const formData = reactive({
 | 事件名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异说明 |
 | ------ | ---- | ---- | ------ | ------ | ------------ |
 | onChange | 值变化时触发 | (value: string \| number \| boolean) => void | - | - | - |
+| update:modelValue | `v-model` 绑定值更新 | (value: string \| number \| boolean) => void | - | - | - |

@@ -148,6 +148,7 @@ const code = ref('');
 | onComplete | 验证码输入完成时触发 | `value: string` |
 | onFocus | 输入框聚焦时触发 | `event: Event` |
 | onBlur | 输入框失焦时触发 | `event: Event` |
+| update:modelValue | `v-model` 绑定值更新 | `value: string` |
 
 ### Expose
 

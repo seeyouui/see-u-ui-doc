@@ -68,7 +68,11 @@ iframeSrc: /pages/seeFab/index
 | size | 尺寸 | `'small' \| 'middle' \| 'large'` | `'middle'` | - |
 | shape | 形状 | `'circle' \| 'square'` | `'circle'` | - |
 | z-index | 层级 | `number` | `999` | - |
-| is-disabled | 是否禁用 | `boolean` | `false` | - |
+| is-disabled | 是否禁用 | `boolean` | `false` |
+| is-draggable | 是否允许自由拖拽 | `boolean` | `false` |
+| drag-axis | 拖拽轴向（`'x' \| 'y' \| 'both'`） | `FabDragAxis` | `'both'` |
+| is-magnet | 拖拽结束后是否自动吸边 | `boolean` | `true` |
+| magnet-gap | 吸边时距屏幕边缘间距（px） | `number` | `16` | - |
 | bg-color | 自定义背景色 | `string` | - | - |
 | color | 自定义前景色 | `string` | - | - |
 | aria-label | 无障碍标签 | `string` | text 或「悬浮按钮」 | - |
@@ -79,6 +83,7 @@ iframeSrc: /pages/seeFab/index
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
 | on-click | 点击 | - |
+| on-drag-end | 拖拽结束（含吸边后坐标） | `offset: { left, top, right, bottom }` |
 
 ### Slots
 

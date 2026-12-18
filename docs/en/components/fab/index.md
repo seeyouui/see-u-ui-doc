@@ -61,7 +61,11 @@ iframeSrc: /pages/seeFab/index
 | size | Size | `'small' \| 'middle' \| 'large'` | `'middle'` | - |
 | shape | Shape | `'circle' \| 'square'` | `'circle'` | - |
 | z-index | z-index | `number` | `999` | - |
-| is-disabled | Disabled | `boolean` | `false` | - |
+| is-disabled | Disabled | `boolean` | `false` |
+| is-draggable | Enable drag positioning | `boolean` | `false` |
+| drag-axis | Drag axis (`'x' \| 'y' \| 'both'`) | `FabDragAxis` | `'both'` |
+| is-magnet | Snap to nearest horizontal edge on release | `boolean` | `true` |
+| magnet-gap | Edge gap when snapped (px) | `number` | `16` | - |
 | bg-color | Custom background | `string` | - | - |
 | color | Custom foreground | `string` | - | - |
 | aria-label | Accessible name | `string` | text or "悬浮按钮" | - |
@@ -72,6 +76,7 @@ iframeSrc: /pages/seeFab/index
 | Event | Description | Params |
 |------|-------------|--------|
 | on-click | Click | - |
+| on-drag-end | Triggered when dragging ends (after snap) | `offset: { left, top, right, bottom }` |
 
 ### Slots
 

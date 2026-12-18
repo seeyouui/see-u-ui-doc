@@ -240,6 +240,7 @@ const options = [
 | onRemoveTag | 多选移除标签时触发 | `value: string \| number` |
 | onClear | 清除时触发 | - |
 | onSearch | 搜索输入时触发 | `query: string` |
+| update:modelValue | `v-model` 绑定值更新 | `value: string \| number \| (string \| number)[]` |
 
 ### Slots
 
@@ -256,3 +257,5 @@ const options = [
 | open | 打开下拉框 | - |
 | close | 关闭下拉框 | - |
 | clear | 清除选中值 | - |
+| validateStatus | 当前表单校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前表单校验提示信息 | `Ref<string>` |

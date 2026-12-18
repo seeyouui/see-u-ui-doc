@@ -147,7 +147,8 @@ const value = ref(true);
 | 事件名   | 说明                         | 回调参数              |
 | -------- | ---------------------------- | --------------------- |
 | onChange | 开关状态变化时触发           | value: 当前绑定的值   |
-| onClick  | 点击开关时触发（在 onChange 之前） | event: 点击事件对象 |
+| onClick  | 点击开关时触发（在 onChange 之前） | - |
+| update:modelValue | `v-model` 绑定值更新 | `value: boolean \| string \| number` |
 
 ### Slots
 

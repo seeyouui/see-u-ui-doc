@@ -148,6 +148,7 @@ const code = ref('');
 | onComplete | Triggered when the verification code input is complete | `value: string` |
 | onFocus | Triggered when the input field gains focus | `event: Event` |
 | onBlur | Triggered when the input field loses focus | `event: Event` |
+| update:modelValue | `v-model` update event | `value: string` |
 
 ### Expose
 

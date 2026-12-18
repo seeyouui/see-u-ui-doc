@@ -223,6 +223,7 @@ const options = [
 | onCancel | Triggered when the cancel button or overlay is clicked | - |
 | onClear | Emitted when the clear button is clicked | - |
 | onTabChange | Triggered when switching level tabs | `index: number` |
+| update:modelValue | `v-model` selected path update | `value: (string \| number)[]` |
 
 ### Methods
 

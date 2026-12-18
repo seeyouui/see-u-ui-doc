@@ -164,4 +164,12 @@ const value = ref(50);
 | --- | --- | --- |
 | onChange | Triggered when value changes | value: Current value |
 | onDragStart | Triggered when starting to drag the slider thumb | value: Current value |
-| onDragEnd | Triggered when ending drag of the slider thumb | value: Current value |
+| onDragEnd | Triggered when ending drag of the slider thumb | - |
+| update:modelValue | `v-model` update event | `value: number \| number[]` |
+
+### Expose
+
+| Method | Description | Type |
+| ------ | ----------- | ---- |
+| getValue | Get the current slider value | `() => number \| number[]` |
+| isDisabled | Check whether disabled (including parent Form) | `() => boolean` |

@@ -147,3 +147,12 @@ const value = ref(4.5);
 | Event Name | Description | Callback Parameters |
 | --- | --- | --- |
 | onChange | Triggered when rating value changes | value: Current rating value |
+| update:modelValue | `v-model` update event | `value: number` |
+
+### Expose
+
+| Method | Description | Type |
+| ------ | ----------- | ---- |
+| currentValue | Get the current rating value | `() => number` |
+| isDisabled | Check whether disabled (including parent Form) | `() => boolean` |
+| isReadonly | Check whether readonly (including parent Form) | `() => boolean` |

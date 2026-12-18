@@ -147,7 +147,8 @@ const value = ref(true);
 | Event Name | Description | Callback Parameters |
 | --- | --- | --- |
 | onChange | Triggered when switch state changes | value: Current binding value |
-| onClick | Triggered when switch is clicked (before onChange) | event: Click event object |
+| onClick | Triggered when switch is clicked (before onChange) | - |
+| update:modelValue | `v-model` update event | `value: boolean \| string \| number` |
 
 ### Slots
 

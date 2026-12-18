@@ -202,6 +202,7 @@ const onChange = (val: number) => {
 | onMinus | Triggered when minus button is clicked | value: Current value |
 | onFocus | Triggered when input gains focus | event: Focus event object |
 | onBlur | Triggered when input loses focus | event: Focus event object |
+| update:modelValue | `v-model` update event | `value: number` |
 
 ### Methods
 
