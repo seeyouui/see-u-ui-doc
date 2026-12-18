@@ -42,7 +42,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | add-text | Add button text (EN gloss: New contact) | `string` | `(zh-CN)` |
 | is-show-add-button | Show add button | `boolean` | `true` |
 | checked-color | Checked color | `string` | `''` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `联系人列表` | `string` | `''` |
 
 ### ContactListItem
 

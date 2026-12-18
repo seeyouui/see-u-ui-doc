@@ -51,7 +51,7 @@ iframeSrc: /pages/seeAddressList/index
 | is-show-add-button | 显示新增按钮 | `boolean` | `true` |
 | is-switchable | 是否可切换选中 | `boolean` | `true` |
 | checked-color | 选中色 | `string` | `''` |
-| aria-label | 无障碍标签 | `string` | `''` |
+| aria-label | 无障碍标签；为空时使用「地址列表」 | `string` | `''` |
 
 ### AddressListItem
 

@@ -46,7 +46,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | is-show-count | Show counts | `boolean` | `true` |
 | is-switchable | Allow selection | `boolean` | `true` |
 | empty-text | Empty text (EN gloss: No coupons) | `string` | `(zh-CN)` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `优惠券列表` | `string` | `''` |
 
 ### CouponListItem
 

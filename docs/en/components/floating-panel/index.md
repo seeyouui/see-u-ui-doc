@@ -45,8 +45,8 @@ iframeSrc: /pages/seeFloatingPanel/index
 | is-safe-area | Bottom safe area | boolean | true |
 | z-index | z-index | number | 999 |
 | custom-class | Custom class | string | '' |
-| aria-label | Root aria-label | string | '' |
-| aria-header-label | Drag handle aria-label | string | '' |
+| aria-label | Root aria-label. Empty falls back to the fixed Chinese string `浮动面板` | string | '' |
+| aria-header-label | Drag handle aria-label. Empty falls back to the fixed Chinese string `拖动调整高度` | string | '' |
 
 ### Events
 

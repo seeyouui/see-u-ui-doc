@@ -56,7 +56,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | is-show-add-button | Whether to show the add button | `boolean` | `true` |
 | is-switchable | Whether items can be switched/selected | `boolean` | `true` |
 | checked-color | Checked radio accent color | `string` | `''` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `地址列表` | `string` | `''` |
 
 ### AddressListItem
 

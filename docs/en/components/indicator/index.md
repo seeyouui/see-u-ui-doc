@@ -47,7 +47,7 @@ Standalone page/carousel indicator with dots, line, or number styles. Supports h
 | inactiveColor | string | var(--see-border-color) | Inactive color |
 | size | string | 16rpx | Size |
 | gap | string | 12rpx | Gap |
-| ariaLabel | string | '' | Aria label |
+| ariaLabel | string | '' | Aria label. Empty falls back to the fixed Chinese string `指示器` |
 
 ## Events
 

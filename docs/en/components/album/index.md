@@ -52,7 +52,7 @@ iframeSrc: /pages/seeAlbum/index
 | fit | Image mode | AlbumFit | `aspectFill` |
 | is-preview | Open preview on tap | boolean | `true` |
 | radius | Border radius | string | `8rpx` |
-| aria-label | Accessibility | string | empty |
+| aria-label | Accessibility. Empty falls back to the fixed Chinese string `相册，共 N 张`, where N is the image count | string | empty |
 
 ### Events
 

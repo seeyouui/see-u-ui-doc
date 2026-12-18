@@ -59,7 +59,7 @@ iframeSrc: /pages/seeFloatingBubble/index
 | bg-color | background | string | primary |
 | color | foreground | string | dark-text |
 | is-disabled | disabled | boolean | false |
-| aria-label | a11y | string | Floating bubble |
+| aria-label | a11y. Empty falls back to the fixed Chinese string `浮动气泡` | string | '' |
 | right / bottom / left / top | initial edge offsets (px) | number | right/bottom 24 |
 
 ### Events

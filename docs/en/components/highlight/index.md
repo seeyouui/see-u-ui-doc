@@ -58,7 +58,7 @@ iframeSrc: /pages/seeHighlight/index
 | text-color | plain text color | string | empty |
 | highlight-class | highlight class | string | empty |
 | unhighlight-class | plain class | string | empty |
-| aria-label | a11y | string | empty |
+| aria-label | a11y. Empty falls back to sourceString, then the fixed Chinese string `高亮文本` when sourceString is also empty | string | empty |
 
 ### Events
 

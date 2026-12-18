@@ -78,8 +78,8 @@ Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.
 | stickyOffsetTop | number | `0` | Sticky top offset (px) |
 | height | string \| number | `'100%'` | List height |
 | isVirtual | boolean | `false` | Enable virtual window (default off; sticky uses floating header, index nav uses scrollTop) |
-| ariaLabel | string | `''` | Root region label |
-| ariaNavLabel | string | `''` | Side navigation label |
+| ariaLabel | string | `''` | Root region label. Empty falls back to the fixed Chinese string `索引列表` |
+| ariaNavLabel | string | `''` | Side navigation label. Empty falls back to the fixed Chinese string `索引导航` |
 
 ## Events
 

@@ -58,7 +58,7 @@ iframeSrc: /pages/seeHighlight/index
 | text-color | 未高亮文本色 | string | empty |
 | highlight-class | 高亮 class | string | empty |
 | unhighlight-class | 未高亮 class | string | empty |
-| aria-label | 无障碍 | string | empty |
+| aria-label | 无障碍；为空时使用 sourceString，sourceString 也为空时使用「高亮文本」 | string | empty |
 
 ### Events
 

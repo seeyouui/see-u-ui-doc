@@ -47,7 +47,7 @@ iframeSrc: /pages/seePasswordInput/index
 | is-mask | Mask dots | `boolean` | `true` |
 | gap | Cell gap (rpx) | `number` | `16` |
 | is-cursor | Show cursor | `boolean` | `true` |
-| aria-label | Accessibility label | `string` | `''` |
+| aria-label | Accessibility label. Empty falls back to the fixed Chinese string `密码输入` | `string` | `''` |
 
 ### Events
 

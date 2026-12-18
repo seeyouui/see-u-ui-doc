@@ -57,7 +57,7 @@ Page footer with links, copyright, and extra text. Supports fixed bottom and saf
 | isSafeArea | boolean | true | Adapt safe area |
 | background | string | 'transparent' | Background |
 | textColor | string | 'var(--see-tips-color)' | Text color |
-| ariaLabel | string | '' | Aria label |
+| ariaLabel | string | '' | Aria label. Empty falls back to the fixed Chinese string `页脚` |
 
 ## Events
 

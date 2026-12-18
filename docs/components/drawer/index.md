@@ -81,7 +81,7 @@ iframeSrc: /pages/seeDrawer/index
 | zIndex | number | 1000 | 层级 |
 | duration | number | 300 | 动画时长 (ms) |
 | beforeClose | `() => boolean \| Promise<boolean>` \| null | null | 关闭前钩子，返回 false 阻止关闭 |
-| ariaLabel | string | `''` | 对话框无障碍标签 |
+| ariaLabel | string | `''` | 对话框无障碍标签；为空时使用 title，title 也为空时使用「抽屉」 |
 
 ## Events
 

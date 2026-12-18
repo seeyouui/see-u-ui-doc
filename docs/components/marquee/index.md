@@ -57,7 +57,7 @@ iframeSrc: /pages/seeMarquee/index
 | is-paused | 受控暂停 | boolean | false |
 | is-pause-on-touch | 触摸暂停 | boolean | true |
 | is-force-scroll | 不足一屏仍滚动 | boolean | false |
-| aria-label | 无障碍 | string | '' |
+| aria-label | 无障碍；为空时使用 text，text 也为空时使用「跑马灯」 | string | '' |
 
 ### Events
 

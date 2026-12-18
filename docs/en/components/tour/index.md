@@ -70,8 +70,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | is-show-buttons | Show buttons | boolean | true |
 | z-index | z-index | number | 1100 |
 | custom-class | Custom class | string | '' |
-| aria-label | Root aria-label | string | '' |
-| aria-actions-label | Actions group aria-label | string | '' |
+| aria-label | Root aria-label. Empty falls back to the fixed Chinese string `引导` | string | '' |
+| aria-actions-label | Actions group aria-label. Empty falls back to the fixed Chinese string `引导操作` | string | '' |
 | is-scroll-into-view | Auto-scroll off-screen targets | boolean | true |
 | scroll-duration | Scroll animation duration (ms) | number | 280 |
 | missing-strategy | When target missing: center / skip / finish / wait | string | center |
