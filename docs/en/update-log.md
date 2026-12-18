@@ -13,7 +13,6 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
-> > - <Badge type="warning" text="Fixed" /> Overlay: clear the close timer on unmount, and cancel a pending close when reopened (see-u-ui #179)
 > > - <Badge type="warning" text="Fixed" /> Overlay: clear close timer on unmount, cancel pending hide when reopened mid-close, add MP-WEIXIN tests (see-u-ui #179)
 
 > > - <Badge type="tip" text="Added" /> Add AmountInput with decimal NumberKeyboard, currency symbol, decimal places, and min/max (see-u-ui #177)
