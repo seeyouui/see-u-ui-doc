@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Marquee：卸载后忽略测量与播放，并清除延迟定时器（see-u-ui #200）
+
 > > - <Badge type="warning" text="修复" /> Picker：取消对立的打开/关闭定时器，避免快速关闭后重开时弹层回弹显示（see-u-ui #199）
 
 > > - <Badge type="tip" text="新增" /> 新增 Refund 退款进度卡片，支持退款金额、原因、可复制单号与进度节点（see-u-ui #198）
