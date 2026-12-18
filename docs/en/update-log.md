@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> NumberBox: stop long-press repeats at bounds, clamp NaN values, add a11y and MP-WEIXIN tests (see-u-ui #170)
+
 > > - <Badge type="tip" text="Added" /> Add NumberKeyboard bottom-sheet keyboard with number/decimal/idcard/custom modes and random layout (see-u-ui #169)
 
 > > - <Badge type="warning" text="Fixed" /> Upload: settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress 0-100, add a11y and MP-WEIXIN tests (see-u-ui #168)

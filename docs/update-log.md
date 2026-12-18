@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> NumberBox：长按到达边界后停止重复定时器、钳制 NaN，并补齐无障碍与小程序测试（see-u-ui #170）
+
 > > - <Badge type="tip" text="新增" /> 新增 NumberKeyboard 数字键盘组件，支持 number/decimal/idcard/custom 模式与随机布局（see-u-ui #169）
 
 > > - <Badge type="warning" text="修复" /> Upload：H5 取消选择不再悬挂 Promise、clearFiles 释放 blob URL、进度条钳制 0-100，并补齐无障碍与小程序测试（see-u-ui #168）
