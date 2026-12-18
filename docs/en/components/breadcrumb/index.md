@@ -48,7 +48,7 @@ Path trail with in-app `to` / external `href`, custom separator, middle collapse
 | max-count | Collapse middle when exceeded (0 off) | number | 0 |
 | size | Size | small / default / large | default |
 | is-replace | Use redirectTo globally | boolean | false |
-| aria-label | A11y label | string | breadcrumb |
+| aria-label | A11y label (zh-CN: 面包屑导航) | string | (zh-CN) |
 
 ### BreadcrumbItem
 

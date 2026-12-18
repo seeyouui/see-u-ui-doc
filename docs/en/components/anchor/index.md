@@ -43,7 +43,7 @@ Section anchors with click-to-scroll, active highlight, vertical/horizontal layo
 | scroll-top | External scroll (MP) | number | — |
 | direction | Layout | vertical / horizontal | vertical |
 | is-show-ink | Vertical ink bar | boolean | true |
-| aria-label | A11y label | string | page anchors |
+| aria-label | A11y label (zh-CN: 页面锚点导航) | string | (zh-CN) |
 
 ### AnchorItem
 

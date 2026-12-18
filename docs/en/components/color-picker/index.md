@@ -44,7 +44,7 @@ HSV panel + hue bar; optional alpha and swatches; hex output.
 | width | Width | number \| string | 100% |
 | panel-height | Panel height | number \| string | 160 |
 | is-disabled | Disabled | boolean | false |
-| aria-label | A11y | string | Color picker |
+| aria-label | A11y (zh-CN: 颜色选择器) | string | (zh-CN) |
 
 ### Events
 
