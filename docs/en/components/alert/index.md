@@ -141,3 +141,10 @@ iframeSrc: /pages/seeAlert/index
 | default | Custom body |
 | icon | Custom icon |
 | action | Custom action area |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| show | Show the alert (emits `update:isShow` as `true`) | `() => void` |
+| close | Close the alert | `() => void` |

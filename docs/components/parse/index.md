@@ -191,6 +191,7 @@ const text = parseRef.value?.getText()
 | setContent()   | 动态设置内容                               | `(html: string)`      | `void`         |
 | getImageUrls() | 获取图片 URL 列表                          | `()`                  | `string[]`     |
 | parseHTML()    | 调用底层 parser 解析任意 HTML              | `(html: string)`      | `ParseNode[]`  |
+| parsedNodes    | 当前解析后的只读 AST 节点列表              | -                     | `ComputedRef<ParseNode[]>` |
 
 ### TypeScript 类型
 

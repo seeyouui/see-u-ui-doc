@@ -35,6 +35,15 @@ iframeSrc: /pages/seeBarrage/index
 | duration | Base duration ms | `number` | `8000` |
 | auto-play | Auto play list | `boolean` | `true` |
 | is-paused | Pause | `boolean` | `false` |
+| font-size | Font size (rpx) | `number` | `28` |
+| color | Default text color | `string` | `''` |
+| aria-label | Accessibility label | `string` | `''` |
+
+### Events
+
+| Event | Description |
+|------|-------------|
+| on-end | Triggered when a single barrage item finishes |
 
 ### Methods
 

@@ -34,7 +34,11 @@ iframeSrc: /pages/seeRollingText/index
 | duration | Duration ms | `number` | `1000` |
 | direction | Direction | `'up' \| 'down'` | `up` |
 | stop-order | Stop order | `'ltr' \| 'rtl'` | `ltr` |
+| height | Column height (rpx) | `number` | `40` |
 | auto-start | Auto start | `boolean` | `true` |
+| color | Text color | `string` | `''` |
+| font-size | Font size (rpx) | `number` | `40` |
+| font-weight | Font weight | `number \| string` | `600` |
 
 ### Events
 

@@ -78,6 +78,7 @@ const activeTab = ref('tab1')
 | bgColor | string | `''` | 自定义背景色 |
 | isLazy | boolean | `false` | 是否启用懒加载。开启后，标签内容仅在首次激活时挂载 |
 | isCache | boolean | `false` | 是否启用缓存（类 KeepAlive）。开启后，标签首次激活后保持挂载，切换时用 `v-show` 控制显示，再次切回不会丢失状态 |
+| isShowBadge | boolean | `true` | 是否显示标签徽标与红点 |
 
 ## Props (TabPane)
 

@@ -137,3 +137,10 @@ notify.info('新消息')
 | onClick | 点击通知时触发 |
 | onClose | 关闭时触发 |
 | update:show | v-model 更新时触发 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+| --- | --- | --- |
+| show | 手动显示消息通知 | `() => void` |
+| hide | 手动关闭消息通知 | `() => void` |

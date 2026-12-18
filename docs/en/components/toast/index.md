@@ -128,3 +128,10 @@ toast({
 | --- | --- |
 | onClose | Closed |
 | update:show | v-model sync |
+
+### Expose
+
+| Method | Description | Type |
+| --- | --- | --- |
+| show | Programmatically show the toast | `() => void` |
+| hide | Programmatically hide the toast | `() => void` |
