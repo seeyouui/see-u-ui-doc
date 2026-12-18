@@ -27,8 +27,8 @@ iframeSrc: /pages/seeLink/index
 - After clicking, adaptation will be handled based on different platforms.
 
 ```html:line-numbers {}
-<see-link text="This is SeeYouUI's official documentation" type="primary" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Custom text color" color="#52f7bd" href="[https://www.baidu.com](https://www.baidu.com)" />
+<see-link text="This is SeeYouUI's official documentation" type="primary" href="https://www.baidu.com" />
+<see-link text="Custom text color" color="#52f7bd" href="https://www.baidu.com" />
 
 ```
 
@@ -38,11 +38,11 @@ iframeSrc: /pages/seeLink/index
 * Five built-in themes: `primary` `error` `success` `warning` `info`.
 
 ```html:line-numbers {}
-<see-link text="A Poem" type="" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Moonlight before my bed," type="primary" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Could it be frost on the ground?" type="error" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Looking up at the bright moon," type="warning" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Bowing my head, I think of home." type="success" href="[https://www.baidu.com](https://www.baidu.com)" />
+<see-link text="A Poem" type="" href="https://www.baidu.com" />
+<see-link text="Moonlight before my bed," type="primary" href="https://www.baidu.com" />
+<see-link text="Could it be frost on the ground?" type="error" href="https://www.baidu.com" />
+<see-link text="Looking up at the bright moon," type="warning" href="https://www.baidu.com" />
+<see-link text="Bowing my head, I think of home." type="success" href="https://www.baidu.com" />
 
 ```
 
@@ -53,8 +53,8 @@ iframeSrc: /pages/seeLink/index
 * Custom underline color via `line-color` (overrides theme color after setting).
 
 ```html:line-numbers {}
-<see-link text="Since you're here, can you give me a Star?" isLine type="primary" href="[https://www.baidu.com](https://www.baidu.com)" />
-<see-link text="Custom underline color" isLine line-color="#52f7bd" type="primary" href="[https://www.baidu.com](https://www.baidu.com)" />
+<see-link text="Since you're here, can you give me a Star?" isLine type="primary" href="https://www.baidu.com" />
+<see-link text="Custom underline color" isLine line-color="#52f7bd" type="primary" href="https://www.baidu.com" />
 
 ```
 
