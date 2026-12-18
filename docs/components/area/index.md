@@ -38,7 +38,7 @@ iframeSrc: /pages/seeArea/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | v-model:show | 是否显示 | `boolean` | `false` |
-| v-model | 选中码路径 | `(string \| number)[]` | `[]` |
+| v-model / model-value | 选中码路径 | `(string \| number)[]` | `[]` |
 | area-list | Vant 风格地区数据 | `AreaList` | — |
 | options | 树形选项 | `AreaOption[]` | `[]` |
 | columns-num | 列数 2/3 | `2 \| 3` | `3` |

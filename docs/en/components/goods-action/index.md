@@ -33,33 +33,45 @@ iframeSrc: /pages/seeGoodsAction/index
 ### GoodsAction Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
-| is-fixed | Fixed bottom | `boolean` | `true` |
-| is-safe-area | Safe area | `boolean` | `true` |
-| z-index | z-index | `number` | `100` |
+|------|-------------|------|---------|
+| is-fixed | Fix bar to bottom | `boolean` | `true` |
+| is-safe-area | Adapt bottom safe area | `boolean` | `true` |
+| z-index | z-index stacking level | `number` | `100` |
+| aria-label | Accessibility label | `string` | `''` |
 
 ### GoodsActionIcon Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
-| icon | Icon | `string` | `''` |
-| text | Text | `string` | `''` |
-| badge | Badge | `string \| number` | `''` |
-| is-dot | Red dot | `boolean` | `false` |
-| is-disabled | Disabled | `boolean` | `false` |
+|------|-------------|------|---------|
+| icon | Icon (emoji / icon name) | `string` | `''` |
+| text | Label text | `string` | `''` |
+| color | Custom icon color | `string` | `''` |
+| badge | Badge content | `string \| number` | `''` |
+| is-dot | Show red dot indicator | `boolean` | `false` |
+| is-disabled | Whether disabled | `boolean` | `false` |
 
 ### GoodsActionButton Props
 
 | Prop | Description | Type | Default |
-|------|------|------|--------|
+|------|-------------|------|---------|
 | text | Button text | `string` | `''` |
-| type | Button type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `primary` |
-| is-disabled | Disabled | `boolean` | `false` |
-| is-loading | Loading | `boolean` | `false` |
+| type | Preset button type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'` |
+| color | Custom button background color | `string` | `''` |
+| is-disabled | Whether disabled | `boolean` | `false` |
+| is-loading | Whether loading | `boolean` | `false` |
 
 ### Events
 
 | Component | Event | Description |
-|------|------|------|
-| GoodsActionIcon | on-click | Icon click |
-| GoodsActionButton | on-click | Button click |
+|-----------|-------|-------------|
+| GoodsActionIcon | on-click | Triggered when icon item is clicked |
+| GoodsActionButton | on-click | Triggered when action button is clicked |
+
+### Slots
+
+| Component | Slot | Description |
+|-----------|------|-------------|
+| GoodsAction | default | Action icons and buttons |
+| GoodsActionIcon | icon | Custom icon content |
+| GoodsActionIcon | default | Custom label text |
+| GoodsActionButton | default | Custom button content |

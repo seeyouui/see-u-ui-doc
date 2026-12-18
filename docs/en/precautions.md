@@ -53,3 +53,20 @@ uni.scss has the following characteristics:
 > In summary, we can see that `uni.scss` primarily utilizes `scss` features to define global variables for use by any style tag that declares `lang=scss`. However, this introduces a problem:
 >
 > > Everything written in uni.scss will be injected into every file that declares scss. This means if your uni.scss has several hundred lines and is about 10k in size, that 10k will be injected into all other scss files (pages). If your application has 50 pages, this could potentially increase the overall package size by 50 \* 10 = 500k. This might result in the Mini Program package being too large to preview or publish. Therefore, we suggest you only place scss variable-related content in uni.scss.
+
+## Mini Program Style Isolation & Custom Styling
+
+WeChat Mini Program custom components enable style isolation by default, so parent page CSS selectors targeting inner component classes will not apply directly:
+
+- **Prefer component Props and CSS variables**: Override styles via theme variables (e.g., `--see-primary`) or props like `customStyle` / `inputStyle` for consistent behavior across H5, App, and Mini Programs.
+- **When deep overrides are required**: Set `styleIsolation: 'shared'` in the Mini Program page/component `options` before using `:deep()` selectors.
+- **Dynamic theming in Mini Programs**: Mini Programs cannot inject inline CSS variables onto a global `<html>` root. Always wrap each page root with `<see-config>` when using `useTheme` or `useThemeColor` (see [Theme](/en/theme) and [useThemeColor](/en/api/theme/useThemeColor)).
+
+## H5 vs. Mini Program Cross-Platform Checklist
+
+| Scenario | H5 Behavior | WeChat Mini Program / App Behavior | Recommended Approach |
+| --- | --- | --- | --- |
+| Phone dialing & sharing | Browsers restrict native dialing; Web Share API supported | Uses `uni.makePhoneCall` / `uni.share` | Handle platform differences inside click/share callbacks |
+| Soft keyboard events | No native keyboard height callback | Supports `onKeyboardHeightChange` | Adjust fixed bottom bars dynamically on MP/App |
+| Large lists | Too many DOM nodes degrade frame rate | Large `setData` payloads cause jank | Enable `isVirtual` virtualization on `Select`, `IndexList`, and `Tree` for large datasets |
+| CSS units | Supports `px` / `rpx` / `rem` | Prefer consistent `rpx` or numeric `px` values | Avoid mixing incompatible unit bases across breakpoints |
