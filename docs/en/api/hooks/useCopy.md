@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # useCopy
 
 > Cross-platform clipboard copy hook. H5 uses Clipboard API with execCommand fallback; mini-programs use uni API.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/useCopy/index.ts)
 
 ## Usage
 

@@ -45,6 +45,15 @@ Bottom multi-group filter panel with single/multiple selection, reset and confir
 | is-safe-area | Safe area | boolean | true |
 | aria-label | A11y label | string | empty |
 
+### FilterGroup
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| name | Result object key | `string` | — |
+| title | Group heading | `string` | — |
+| type | Single or multiple selection | `'single' \| 'multiple'` | `'single'` |
+| options | Option items | `FilterOption[]` | — |
+
 ### Events
 
 | Event | Description | Payload |

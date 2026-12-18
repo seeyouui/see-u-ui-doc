@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # useZIndex
 
 > Global z-index management hook. Maintains a monotonically increasing counter (starting at 1000) for coordinating layer ordering across multiple popup components.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/useZIndex/index.ts)
 
 ## Usage
 
@@ -40,3 +42,7 @@ next() // 2000
 | nextZIndex | `() => number` | Get next incrementing z-index |
 | releaseZIndex | `() => void` | Release instance (counter stays monotonic) |
 | getCurrentZIndex | `() => number` | Read current z-index |
+
+::: tip Note
+The global counter increases monotonically; calling `releaseZIndex` does not decrement it, preventing z-index collisions between older and newly mounted overlays.
+:::

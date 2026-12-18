@@ -32,6 +32,29 @@ Wraps multiple [Cell](/en/components/cell/) items with an optional title, inset 
 </template>
 ```
 
+## Without Outer Border
+
+```vue
+<template>
+  <see-cell-group title="Settings" :border="false">
+    <see-cell title="Nickname" value="Mike" />
+  </see-cell-group>
+</template>
+```
+
+## Custom Title
+
+```vue
+<template>
+  <see-cell-group is-inset>
+    <template #title>
+      <text style="color: var(--see-primary); font-weight: 600">My Services</text>
+    </template>
+    <see-cell title="About" is-link />
+  </see-cell-group>
+</template>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

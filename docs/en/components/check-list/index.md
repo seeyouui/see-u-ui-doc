@@ -27,6 +27,14 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 </template>
 ```
 
+## Max Selection
+
+```vue
+<template>
+  <see-check-list v-model="checked" :max="2" :options="options" />
+</template>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -39,6 +47,23 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 | title | string | '' | Group title |
 | checkedColor | string | var(--see-primary) | Check mark color |
 | ariaLabel | string | '' | Accessibility label |
+
+### CheckListOption
+
+| Field | Type | Description |
+|-------|------|-------------|
+| value | `string \| number` | Option value |
+| title | `string` | Option title |
+| label | `string` | Secondary description |
+| isDisabled | `boolean` | Whether disabled |
+
+## Events
+
+| Event | Description |
+|-------|-------------|
+| update:modelValue | `v-model` update event |
+| onChange | Triggered when selection changes, params `(value, option)` |
+| onDisabledClick | Triggered when a disabled option is clicked |
 
 ## Accessibility
 

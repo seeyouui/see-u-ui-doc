@@ -46,6 +46,23 @@ iframeSrc: /pages/seeTreeSelect/index
 | sidebar-width | Sidebar width | `string` | `'180rpx'` |
 | active-color | Active color | `string` | `''` |
 
+### TreeSelectItem
+
+| Field | Description | Type |
+|-------|-------------|------|
+| title | Left navigation label | `string` |
+| children | Right-side selectable items | `TreeSelectChild[]` |
+| is-disabled | Disable this category | `boolean` |
+| badge / dot | Badge text / red dot indicator | `string \| number` / `boolean` |
+
+### TreeSelectChild
+
+| Field | Description | Type |
+|-------|-------------|------|
+| id | Unique option ID | `string \| number` |
+| title | Option label | `string` |
+| is-disabled | Disable this option | `boolean` |
+
 ### Events
 
 | Event | Description | Params |
