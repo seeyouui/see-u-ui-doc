@@ -220,3 +220,48 @@ onLaunch(() => {
 ::: tip 提示
 配置页已内置了完整的自定义主题色 UI，如果你已经运行了示例项目，可以直接在配置页体验此功能。
 :::
+
+## 核心 CSS 变量参考
+
+SeeYouUI 在 [`theme.scss`](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/theme.scss) 中提供了完整的浅色与暗黑双模式 CSS 自定义属性（共 151 个浅色变量、89 个暗黑模式覆写），所有组件默认通过 `var(--see-*)` 消费以下核心 Token：
+
+### 语义品牌色
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-primary` | `#3ca7ff` | `#3ca7ff` | 主色 |
+| `--see-primary-dark` | `#208ee8` | `#1d7fd6` | 主色（深 / 按压态） |
+| `--see-primary-disabled` | `#a8d8ff` | `#244a66` | 主色（禁用态） |
+| `--see-primary-light` | `#e9f6ff` | `rgba(60, 167, 255, 0.15)` | 主色（浅背景） |
+| `--see-success` | `#37d497` | `#37d497` | 成功色 |
+| `--see-success-dark` | `#2bb881` | `#2aa372` | 成功色（深） |
+| `--see-success-disabled` | `#b6efd9` | `#245b4a` | 成功色（禁用态） |
+| `--see-success-light` | `#f2fff9` | `rgba(55, 212, 151, 0.15)` | 成功色（浅背景） |
+| `--see-warning` | `#ffb645` | `#ffb645` | 警告色 |
+| `--see-warning-dark` | `#f0a233` | `#e09a2d` | 警告色（深） |
+| `--see-warning-disabled` | `#ffd9a6` | `#5a4424` | 警告色（禁用态） |
+| `--see-warning-light` | `#fff6e8` | `rgba(255, 182, 69, 0.15)` | 警告色（浅背景） |
+| `--see-error` | `#ff6b6b` | `#ff6b6b` | 错误 / 危险色 |
+| `--see-error-dark` | `#e85b5b` | `#d55555` | 错误色（深） |
+| `--see-error-disabled` | `#ffbaba` | `#5a2e2e` | 错误色（禁用态） |
+| `--see-error-light` | `#fff2f2` | `rgba(255, 107, 107, 0.15)` | 错误色（浅背景） |
+| `--see-info` | `#f8f8f8` | `#343434` | 默认 / 信息背景 |
+| `--see-info-text` | `#303133` | `#ffffff` | 默认 / 信息文字 |
+| `--see-info-border` | `#e5e5e5` | `#4c4c4c` | 默认 / 信息边框 |
+
+### 文字、边框与背景色
+
+| 变量名 | 浅色默认值 | 暗黑默认值 | 说明 |
+| ------ | ---------- | ---------- | ---- |
+| `--see-main-color` | `#2e2f33` | `#e5e6eb` | 主要文字色 |
+| `--see-content-color` | `#5a5c60` | `#c9cdd4` | 常规内容文字色 |
+| `--see-tips-color` | `#8c8e93` | `#9ea3ab` | 提示 / 辅助文字色 |
+| `--see-light-color` | `#c9ccd1` | `#6b7078` | 占位 / 弱提示文字色 |
+| `--see-border-color` | `#aeb0b4` | `#3a3f45` | 一级边框色 |
+| `--see-border-two-color` | `#c3c5c8` | `#2f3338` | 二级边框色 |
+| `--see-border-three-color` | `#d9dadc` | `#262a30` | 三级边框色 |
+| `--see-border-four-color` | `#eceff1` | `#1f2328` | 四级分割线色 |
+| `--see-bg-color` | `#ffffff` | `#14171d` | 页面 / 卡片主背景色 |
+| `--see-bg-dark-color` | `#14171d` | `#0a0c10` | 深色底背景 |
+| `--see-surface-color` | `#fafbfc` | `#1f2328` | 交互元素次级表面背景 |
+| `--see-overlay-bg` | `rgba(0, 0, 0, 0.6)` | `rgba(0, 0, 0, 0.6)` | 遮罩层背景色 |
