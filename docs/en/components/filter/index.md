@@ -58,11 +58,11 @@ const groups = [
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | show | Visibility (v-model:show) | boolean | false |
-| title | Title | string | Filter |
+| title | Title (zh-CN: 筛选) | string | (zh-CN) |
 | groups | Groups | FilterGroup[] | [] |
 | model-value | Selected values (v-model) | FilterValues | — |
-| reset-text | Reset label | string | Reset |
-| confirm-text | Confirm label | string | Confirm |
+| reset-text | Reset label (zh-CN: 重置) | string | (zh-CN) |
+| confirm-text | Confirm label (zh-CN: 确认) | string | (zh-CN) |
 | z-index | z-index | number | 1001 |
 | duration | Duration | number | 300 |
 | is-close-on-click-overlay | Close on overlay | boolean | true |

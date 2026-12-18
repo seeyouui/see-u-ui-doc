@@ -42,7 +42,7 @@ Vertical timeline for events: nodes, time, content; reverse and hollow/icon dots
 | active-color | Dot color | string | primary |
 | line-color | Axis color | string | border |
 | is-reverse | Reverse | boolean | false |
-| aria-label | A11y label | string | Timeline |
+| aria-label | A11y label (zh-CN: 时间轴) | string | (zh-CN) |
 
 ### TimelineItem
 

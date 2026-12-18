@@ -58,14 +58,14 @@ Image crop dialog: pan / pinch inside a fixed frame, optional rotate, and export
 | export-type | Export type | png / jpg | png |
 | quality | JPG quality | number | 0.92 |
 | output-width | Output width px | number | 0 |
-| cancel-text | Cancel label | string | Cancel |
-| confirm-text | Confirm label | string | Done |
-| title | Title | string | Crop |
+| cancel-text | Cancel label (zh-CN: 取消) | string | (zh-CN) |
+| confirm-text | Confirm label (zh-CN: 完成) | string | (zh-CN) |
+| title | Title (zh-CN: 裁剪) | string | (zh-CN) |
 | overlay-background | Overlay color | string | rgba(0,0,0,0.9) |
 | z-index | z-index | number | 2100 |
 | duration | Animation ms | number | 280 |
 | is-lock-scroll | Lock scroll | boolean | true |
-| aria-label | A11y label | string | Image cropper |
+| aria-label | A11y label (zh-CN: 图片裁剪) | string | (zh-CN) |
 
 ### Events
 

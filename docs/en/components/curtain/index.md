@@ -73,8 +73,8 @@ Promo / announcement curtain: centered image or custom content, configurable clo
 | overlay-background | Overlay color | string | overlay token |
 | z-index | z-index | number | 2000 |
 | duration | Animation ms | number | 300 |
-| close-aria-label | Close a11y label | string | Close |
-| aria-label | Dialog a11y label | string | Curtain |
+| close-aria-label | Close a11y label (zh-CN: 关闭) | string | (zh-CN) |
+| aria-label | Dialog a11y label (zh-CN: 活动弹窗) | string | (zh-CN) |
 
 ### Events
 
