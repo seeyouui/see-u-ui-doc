@@ -118,3 +118,10 @@ iframeSrc: /pages/seeNavbar/index
 ### 毛玻璃效果在哪些平台生效？
 
 毛玻璃效果使用 CSS `backdrop-filter: blur()`，在 H5 和 APP 端生效，小程序端可能不支持。
+
+## 顶部安全区平台差异
+
+当 `safeAreaInsetTop` 为 true 时：
+
+- H5 使用 `padding-top: env(safe-area-inset-top)`。
+- 非 H5 使用状态栏高度，单位 px。高度来自 `uni.getSystemInfoSync().statusBarHeight`；取不到或为 0 时回退为 20。
