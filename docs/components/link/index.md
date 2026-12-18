@@ -26,6 +26,13 @@ iframeSrc: /pages/seeLink/index
 - 通过 `href` 设置跳转地址
 - 点击后会根据不同平台进行适配处理
 
+设置了 `href` 时：
+
+- 协议白名单为 `http:`、`https:`、`tel:`、`mailto:`。能解析成 URL 且协议不在白名单内时，会 `console.warn` 并停止跳转。相对路径等无法按 URL 解析的值会继续处理。
+- App 使用 `plus.runtime.openURL` 打开。
+- H5 使用 `window.open` 打开。
+- 小程序使用 `uni.setClipboardData` 复制 `href`，并提示「链接已复制，请在浏览器打开」。
+
 ```html:line-numbers {}
 <see-link text="这是SeeYouUI的官方文档" type="primary" href="https://www.baidu.com" />
 <see-link text="自定义文字颜色" color="#52f7bd" href="https://www.baidu.com" />
