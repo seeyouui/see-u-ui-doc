@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Keyboard: allow open/close to interrupt an in-progress animation, and split long-press delete delay/interval timers (see-u-ui #178)
+
 > > - <Badge type="warning" text="Fixed" /> Curtain: cancel enter timer on close/unmount to prevent show-class bounce, add MP-WEIXIN tests (see-u-ui #176)
 
 > > - <Badge type="tip" text="Added" /> Add PasswordStrength meter with weak/medium/strong/very-strong levels (see-u-ui #175)

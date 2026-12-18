@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Keyboard：打开/关闭可打断进行中的动画，并拆分长按删除的 delay/interval 定时器（see-u-ui #178）
+
 > > - <Badge type="warning" text="修复" /> Curtain：关闭/卸载时取消入场定时器，避免 panel show 回弹，并补齐小程序测试（see-u-ui #176）
 
 > > - <Badge type="tip" text="新增" /> 新增 PasswordStrength 密码强度指示器，支持弱/中/强/很强等级（see-u-ui #175）
