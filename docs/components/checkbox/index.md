@@ -244,12 +244,31 @@ const checkedList = ref([])
 
 ### Events
 
-| 事件名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异说明 |
-| ------ | ---- | ---- | ------ | ------ | ------------ |
-| onChange | 值变化时触发 | Checkbox: (value: boolean) => void; Group: (value: (string \| number \| boolean)[]) => void | - | - | - |
+| 事件名 | 说明 | 回调参数 | 平台差异说明 |
+| ------ | ---- | -------- | ------------ |
+| onChange | 值变化时触发 | Checkbox: `(value: boolean) => void`；CheckboxGroup: `(values: (string \| number \| boolean)[]) => void` | - |
+| update:modelValue | `v-model` 绑定值更新 | Checkbox: `(value: boolean) => void`；CheckboxGroup: `(values: (string \| number \| boolean)[]) => void` | - |
 
 ### Slots
 
 | 插槽名 | 说明 |
 | ------ | ---- |
-| default | CheckboxGroup 的子节点（Checkbox 组件） |
+| default | Checkbox 标签内容 / CheckboxGroup 的子节点（Checkbox 组件） |
+
+### Checkbox Expose
+
+| 方法名 | 说明 | 类型 |
+| ------ | ---- | ---- |
+| isChecked | 获取当前是否选中 | `() => boolean` |
+| isDisabled | 获取当前是否禁用（含 CheckboxGroup / Form 继承） | `() => boolean` |
+
+### CheckboxGroup Expose
+
+| 方法名 | 说明 | 类型 |
+| ------ | ---- | ---- |
+| getRegisteredLabels | 获取所有已注册的子 Checkbox `label` 列表 | `() => (string \| number \| boolean)[]` |
+| getCheckedValues | 获取当前选中的值列表 | `() => (string \| number \| boolean)[]` |
+| checkAll | 全选（受 `max` 与禁用/只读状态限制） | `() => void` |
+| uncheckAll | 取消全选（受 `min` 与禁用/只读状态限制） | `() => void` |
+| isAllChecked | 获取是否已全部选中 | `() => boolean` |
+| isIndeterminate | 获取是否处于半选状态 | `() => boolean` |

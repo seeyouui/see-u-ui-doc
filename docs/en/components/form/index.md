@@ -257,16 +257,17 @@ const handleLogin = async () => {
 
 ### FormItem Props
 
-| Parameter | Description | Type | Default | Platform |
-| --------- | ----------- | ---- | ------- | -------- |
-| prop | Form field name | string | - | - |
-| label | Label text | string | '' | - |
-| labelWidth | Label width | string \| number | - | - |
-| required | Whether the field is required | boolean | - | - |
-| rules | Form validation rules | FormRule \| FormRule[] | - | - |
-| error | Form field validation error message | string | - | - |
-| showMessage | Whether to show validation error messages | boolean | true | - |
-| size | Size | string | - | - |
+| Parameter | Description | Type | Default | Optional Values | Platform |
+| --------- | ----------- | ---- | ------- | --------------- | -------- |
+| field | Form field name (used for validation and reset) | string | '' | - | - |
+| label | Label text | string | '' | - | - |
+| labelWidth | Label width (overrides Form setting) | string \| number | - | - | - |
+| labelPosition | Label position (overrides Form setting) | string | - | 'left' / 'right' / 'top' | - |
+| isDisabled | Whether this item is disabled | boolean | false | - | - |
+| isReadonly | Whether this item is readonly | boolean | false | - | - |
+| rules | Validation rules for this field (overrides Form setting) | FormRule \| FormRule[] | - | - | - |
+| isShowMessage | Whether to show validation error messages | boolean | - | - | - |
+| isRequired | Whether required (overrides automatic rule detection) | boolean | - | - | - |
 
 ### Form Expose Methods
 
@@ -274,11 +275,22 @@ const handleLogin = async () => {
 | ------ | ----------- | ---------- | ------------ |
 | validate | Validate the entire form | callback?: (valid: boolean) => void | Promise&lt;boolean&gt; |
 | validateField | Validate specific fields | props: string \| string[], callback?: (valid: boolean) => void | Promise&lt;void&gt; |
-| Reset form field values | Reset form field values | props?: string \| string[] | void |
+| resetFields | Reset form field values | props?: string \| string[] | void |
 | clearValidate | Clear form validation messages | props?: string \| string[] | void |
 | scrollToField | Scroll to the specified form field | prop: string | void |
 | getFieldsValue | Get all form field values | - | Record&lt;string, unknown&gt; |
 | setFieldsValue | Set form field values | values: Record&lt;string, unknown&gt; | void |
+
+### FormItem Expose
+
+| Property / Method | Description | Type |
+| ----------------- | ----------- | ---- |
+| field | Current form item field name | `string` |
+| validateStatus | Current validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | Current validation error message | `Ref<string>` |
+| validate | Validate this field | `() => Promise<boolean>` |
+| resetField | Reset this field value and validation state | `() => void` |
+| clearValidate | Clear this field validation state | `() => void` |
 
 ### FormRule Type
 

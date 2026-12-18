@@ -44,30 +44,53 @@ iframeSrc: /pages/seeAddressEdit/index
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 地址信息（v-model） | `AddressEditInfo` | `{}` |
-| isShowArea | 是否显示地区行 | `boolean` | `true` |
-| isShowDetail | 是否显示详细地址 | `boolean` | `true` |
-| isShowPostal | 是否显示邮编 | `boolean` | `false` |
-| isShowSetDefault | 是否显示默认地址开关 | `boolean` | `true` |
+| modelValue | 地址信息（`v-model`） | `AddressEditInfo` | `{}` |
+| isShowArea | 是否显示地区选择行 | `boolean` | `true` |
+| isShowDetail | 是否显示详细地址输入框 | `boolean` | `true` |
+| isShowPostal | 是否显示邮政编码输入框 | `boolean` | `false` |
+| isShowSetDefault | 是否显示设为默认地址开关 | `boolean` | `true` |
 | isShowDelete | 是否显示删除按钮 | `boolean` | `false` |
-| saveButtonText | 保存按钮文案 | `string` | `'保存'` |
-| deleteButtonText | 删除按钮文案 | `string` | `'删除'` |
-| isDisableSave | 是否禁用保存 | `boolean` | `false` |
+| saveButtonText | 保存按钮文案（留空使用 i18n 默认值） | `string` | `''` |
+| deleteButtonText | 删除按钮文案（留空使用 i18n 默认值） | `string` | `''` |
+| namePlaceholder | 收货人输入框占位文案 | `string` | `''` |
+| telPlaceholder | 手机号输入框占位文案 | `string` | `''` |
+| areaPlaceholder | 地区选择行占位文案 | `string` | `''` |
+| detailPlaceholder | 详细地址输入框占位文案 | `string` | `''` |
+| postalPlaceholder | 邮政编码输入框占位文案 | `string` | `''` |
+| defaultSwitchLabel | 默认地址开关文案 | `string` | `''` |
+| isDisableSave | 是否禁用保存按钮 | `boolean` | `false` |
+| ariaLabel | 无障碍标签 | `string` | `''` |
+
+### AddressEditInfo 类型
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| id | 地址 ID（编辑场景） | `string \| number` |
+| name | 收货人姓名 | `string` |
+| tel | 手机号 | `string` |
+| areaCode | 省市区地区码路径 | `(string \| number)[]` |
+| province | 省 | `string` |
+| city | 市 | `string` |
+| county | 区/县 | `string` |
+| areaText | 地区展示文案 | `string` |
+| addressDetail | 详细地址 | `string` |
+| postalCode | 邮政编码 | `string` |
+| isDefault | 是否默认地址 | `boolean` |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 | --- | --- | --- |
-| onChange | 字段变化 | `AddressEditInfo` |
-| onSave | 保存成功 | `AddressEditInfo` |
-| onDelete | 点击删除 | `AddressEditInfo` |
-| onClickArea | 点击地区行 | `AddressEditInfo` |
-| onValidateError | 校验失败 | `string` |
+| update:modelValue | `v-model` 绑定值更新 | `AddressEditInfo` |
+| onChange | 任意字段变化时触发 | `AddressEditInfo` |
+| onSave | 校验通过并点击保存时触发 | `AddressEditInfo` |
+| onDelete | 点击删除按钮时触发 | `AddressEditInfo` |
+| onClickArea | 点击地区选择行时触发（通常用于拉起 `see-area`） | `AddressEditInfo` |
+| onValidateError | 保存校验失败时触发 | `message: string` |
 
-### Methods
+### Expose
 
 | 方法名 | 说明 | 返回值 |
 | --- | --- | --- |
-| validate | 手动校验 | `string \| null` |
-| getValues | 当前快照 | `AddressEditInfo` |
-
+| validate | 手动触发校验，通过返回 `null`，失败返回错误文案 | `string \| null` |
+| getValues | 获取当前表单数据快照 | `AddressEditInfo` |

@@ -227,12 +227,18 @@ function filter(type: string, values: string[]) {
 | --- | --- | --- |
 | onChange | 选中值变化时触发 | `value: Date` |
 | onConfirm | 点击确认按钮时触发 | `value: Date` |
-| onCancel | 点击取消按钮或遮罩时触发 | - |
+| onCancel | 点击取消按钮或遮罩时触发 | `-` |
+| update:modelValue | `v-model` 绑定值更新 | `value: Date` |
 
 ### Expose
 
-| 方法 | 说明 | 参数 |
+| 属性 / 方法 | 说明 | 类型 |
 | --- | --- | --- |
-| open | 打开选择器 | - |
-| close | 关闭选择器 | - |
-| isVisible | 获取当前是否展开 | - |
+| open | 打开选择器 | `() => void` |
+| close | 关闭选择器 | `() => void` |
+| isVisible | 获取当前是否展开 | `() => boolean` |
+| validateStatus | 当前表单校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
+| validateMessage | 当前表单校验提示信息 | `Ref<string>` |
+| validate | 手动校验该字段 | `() => Promise<boolean>` |
+| resetField | 重置该字段值与校验状态 | `() => void` |
+| clearValidate | 清除该字段校验状态 | `() => void` |

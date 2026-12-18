@@ -244,12 +244,31 @@ Set the checked color via `checkedColor` property.
 
 ### Events
 
-| Event | Description | Type | Platform |
-| ----- | ----------- | ---- | -------- |
-| onChange | Triggered when value changes | Checkbox: (value: boolean) => void; Group: (value: (string \| number \| boolean)[]) => void | - |
+| Event | Description | Callback Parameters | Platform |
+| ----- | ----------- | ------------------- | -------- |
+| onChange | Triggered when value changes | Checkbox: `(value: boolean) => void`; CheckboxGroup: `(values: (string \| number \| boolean)[]) => void` | - |
+| update:modelValue | `v-model` update event | Checkbox: `(value: boolean) => void`; CheckboxGroup: `(values: (string \| number \| boolean)[]) => void` | - |
 
 ### Slots
 
 | Slot | Description |
 | ---- | ----------- |
-| default | Child nodes of CheckboxGroup (Checkbox components) |
+| default | Checkbox label content / Child Checkbox items inside CheckboxGroup |
+
+### Checkbox Expose
+
+| Method | Description | Type |
+| ------ | ----------- | ---- |
+| isChecked | Check whether currently checked | `() => boolean` |
+| isDisabled | Check whether currently disabled (including Group / Form state) | `() => boolean` |
+
+### CheckboxGroup Expose
+
+| Method | Description | Type |
+| ------ | ----------- | ---- |
+| getRegisteredLabels | Get all registered child Checkbox `label` values | `() => (string \| number \| boolean)[]` |
+| getCheckedValues | Get currently selected values | `() => (string \| number \| boolean)[]` |
+| checkAll | Select all items (respects `max`, disabled, and readonly) | `() => void` |
+| uncheckAll | Deselect all items (respects `min`, disabled, and readonly) | `() => void` |
+| isAllChecked | Check whether all items are selected | `() => boolean` |
+| isIndeterminate | Check whether partially selected | `() => boolean` |
