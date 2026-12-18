@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Notify / Toast: cancel enter raf and setTimeout fallback on close/unmount, open on mount when show=true, add a11y and tests (see-u-ui #174)
+
 > > - <Badge type="tip" text="Added" /> Add CheckButton single/multiple option chip group with max, block, and round layouts (see-u-ui #173)
 
 > > - <Badge type="warning" text="Fixed" /> Button: null-safe MP touch points for ripple, skip ripple when disabled/loading, add MP-WEIXIN tests (see-u-ui #172)

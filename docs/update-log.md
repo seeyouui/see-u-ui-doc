@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Notify / Toast：关闭或卸载时取消入场 raf 与 setTimeout 回退，show=true 时在挂载后打开，并补齐无障碍与测试（see-u-ui #174）
+
 > > - <Badge type="tip" text="新增" /> 新增 CheckButton 可选按钮组，支持单选/多选、max、block/round（see-u-ui #173）
 
 > > - <Badge type="warning" text="修复" /> Button：小程序空 touches 安全读取水波纹坐标、禁用/loading 跳过水波纹查询，并补齐小程序测试（see-u-ui #172）
