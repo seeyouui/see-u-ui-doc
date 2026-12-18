@@ -20,7 +20,7 @@ iframeSrc: /pages/index/index
 
 1. Create a new uni-app (Vue 3) project in HBuilder X.
 2. Go to the [Plugin Marketplace](https://ext.dcloud.net.cn/plugin?id=26088), download the plugin, and import it into HBuilder X.
-3. [Configure the SeeYouUI component library]()
+3. [Configure the SeeYouUI component library](/en/config)
 
 ## Install via NPM
 
@@ -111,7 +111,7 @@ pnpm add sass-loader@10.4.1 -D
 
 ## Configuration
 
-> This section covers the minimum required configuration. For more details, see [Configuration]().
+> This section covers the minimum required configuration. For more details, see [Configuration](/en/config).
 
 ### Import SeeYouUI in `main.js`
 
@@ -143,7 +143,7 @@ export function createApp() {
 ::: tip Tip
 After enabling easycom auto-import, you can use SeeYouUI components directly in your project without manual imports.
 
-**_If you prefer manual imports, see [Configuration – Without easycom](/config#without-easycom)_**
+**_If you prefer manual imports, see [Configuration – Without easycom](/en/config#without-using-easycom)_**
 :::
 
 ```json
@@ -164,4 +164,4 @@ After enabling easycom auto-import, you can use SeeYouUI components directly in 
 
 > :tada: All set! You have successfully configured the SeeYouUI component library.
 >
-> > Next, check out [Quick Start](/quick-start) or try creating a [Button component](/components/button/index).
+> > Next, check out [Quick Start](/en/quick-start) or try creating a [Button component](/en/components/button/index).

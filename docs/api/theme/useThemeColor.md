@@ -202,7 +202,7 @@ const PRIMARY_PRESETS: ThemeColorPreset[] = [
 
 ---
 
-### `applyThemeColorOnLaunch()**
+### `applyThemeColorOnLaunch()`
 
 应用启动时从 storage 恢复自定义主题色。在 `App.vue` 的 `onLaunch` 中最早期调用，避免颜色闪烁：
 
