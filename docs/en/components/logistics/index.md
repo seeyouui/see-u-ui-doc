@@ -47,13 +47,13 @@ Order tracking status card: shows logistics status, latest trace and time, carri
 |------|------|---------|-------------|
 | status | `'pending' \| 'transit' \| 'delivering' \| 'signed' \| 'exception'` | `'transit'` | Logistics status |
 | statusText | `string` | `''` | Custom status text (empty uses built-in label for status) |
-| latestText | `string` | `''` | Latest trace description |
+| latestText | `string` | `''` | Latest trace description. Empty uses the locale pack: `暂无物流信息` in Chinese, `No tracking updates yet` in English |
 | latestTime | `string` | `''` | Latest trace time |
 | company | `string` | `''` | Carrier name |
 | trackingNo | `string` | `''` | Tracking number |
 | isCopyable | `boolean` | `true` | Show copy tracking number |
 | isDisabled | `boolean` | `false` | Disable tap to view details |
-| ariaLabel | `string` | `''` | Accessible label |
+| ariaLabel | `string` | `''` | Accessible label. Empty joins the non-empty status label, latestText, carrier and tracking number with spaces |
 
 ## Events
 

@@ -47,13 +47,13 @@ iframeSrc: /pages/seeLogistics/index
 |------|------|--------|------|
 | status | `'pending' \| 'transit' \| 'delivering' \| 'signed' \| 'exception'` | `'transit'` | 物流状态 |
 | statusText | `string` | `''` | 自定义状态文案（空则按 status 使用内置文案） |
-| latestText | `string` | `''` | 最新轨迹描述 |
+| latestText | `string` | `''` | 最新轨迹描述；为空时使用语言包：中文「暂无物流信息」，英文「No tracking updates yet」 |
 | latestTime | `string` | `''` | 最新轨迹时间 |
 | company | `string` | `''` | 承运商名称 |
 | trackingNo | `string` | `''` | 运单号 |
 | isCopyable | `boolean` | `true` | 是否显示复制运单号 |
 | isDisabled | `boolean` | `false` | 是否禁用点击查看详情 |
-| ariaLabel | `string` | `''` | 无障碍标签 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时由状态文案、latestText、承运商与运单号中的非空项以空格拼接而成 |
 
 ## Events
 
