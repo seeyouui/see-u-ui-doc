@@ -134,7 +134,7 @@ iframeSrc: /pages/seeNoticeBar/index
 | delay | 滚动开始前停顿（ms） | Number | `1000` |
 | isClosable | 是否可关闭 | Boolean | `false` |
 | isShowIcon | 是否显示左侧图标 | Boolean | `true` |
-| icon | 自定义左侧图标 | String | `'🔊'` |
+| icon | 自定义左侧图标 | String | `''`（为空时按 type 显示：info 为 `i`，warning 为 `!`，error 为 `✕`） |
 | rightIcon | 右侧图标 | String | `''` |
 | isShow | 是否显示（v-model） | Boolean | `true` |
 | isPauseOnTouch | 触摸时是否暂停滚动 | Boolean | `true` |

@@ -134,7 +134,7 @@ iframeSrc: /pages/seeNoticeBar/index
 | isPauseOnTouch | Pause while touching | `boolean` | `true` |
 | isClosable | Show close button | `boolean` | `false` |
 | isShowIcon | Show left icon | `boolean` | `true` |
-| icon | Left icon | `string` | `'🔊'` |
+| icon | Left icon | `string` | `''` (empty shows a type icon: `i` for info, `!` for warning, `✕` for error) |
 | rightIcon | Right icon | `string` | `''` |
 | isShow | Visible (v-model) | `boolean` | `true` |
 | vertical | Vertical carousel mode | `boolean` | `false` |
