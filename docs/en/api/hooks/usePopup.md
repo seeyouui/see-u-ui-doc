@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # usePopup
 
 > Popup lifecycle management hook. Manages open/close state with animation timing and async `beforeClose` guard.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/usePopup/index.ts)
 
 ## Usage
 

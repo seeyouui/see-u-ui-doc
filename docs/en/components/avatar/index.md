@@ -25,6 +25,22 @@ iframeSrc: /pages/seeAvatar/index
 <see-avatar />
 ```
 
+### Size
+
+```html:line-numbers {}
+<see-avatar size="mini" src="https://www.seeuui.cn/logo.png" />
+<see-avatar size="large" src="https://www.seeuui.cn/logo.png" />
+<see-avatar :size="160" src="https://www.seeuui.cn/logo.png" />
+```
+
+### Shape
+
+```html:line-numbers {}
+<see-avatar shape="circle" src="https://www.seeuui.cn/logo.png" />
+<see-avatar shape="round" src="https://www.seeuui.cn/logo.png" />
+<see-avatar shape="square" src="https://www.seeuui.cn/logo.png" />
+```
+
 ## API
 
 ### Props
@@ -50,3 +66,9 @@ iframeSrc: /pages/seeAvatar/index
 | on-click | Clicked |
 | on-load | Loaded |
 | on-error | Failed |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom avatar content |

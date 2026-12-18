@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # useOverlay
 
 > Overlay/mask state management hook. Computes full-screen fixed overlay styles and handles show/hide lifecycle.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/useOverlay/index.ts)
 
 ## Usage
 

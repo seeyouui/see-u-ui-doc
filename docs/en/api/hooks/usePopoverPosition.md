@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # usePopoverPosition
 
 > Popover/tooltip positioning hook. Supports 12 directional positions with automatic boundary detection and flipping.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/usePopoverPosition/index.ts)
 
 ## Usage
 
@@ -63,3 +65,13 @@ bottom-left bottom bottom-right
 ::: tip
 Auto-flips to opposite side when overflowing viewport (16px padding). rpx values auto-convert to px.
 :::
+
+### `PopoverPosition`
+
+```ts
+type PopoverPosition =
+  | 'top' | 'top-left' | 'top-right'
+  | 'bottom' | 'bottom-left' | 'bottom-right'
+  | 'left' | 'left-top' | 'left-bottom'
+  | 'right' | 'right-top' | 'right-bottom'
+```

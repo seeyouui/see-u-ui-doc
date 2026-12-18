@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # useTransition
 
 > Animation state machine hook. Manages CSS enter/leave transitions with a 6-state lifecycle.
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/useTransition/index.ts)
 
 ## Usage
 
@@ -59,3 +61,9 @@ leave → leaving  → left     (leave animation)
 | enter | `() => void` | Trigger enter |
 | leave | `() => void` | Trigger leave |
 | cleanup | `() => void` | Cleanup timers |
+
+### `TransitionState`
+
+```ts
+type TransitionState = 'enter' | 'entering' | 'entered' | 'leave' | 'leaving' | 'left'
+```

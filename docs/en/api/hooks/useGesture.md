@@ -10,6 +10,8 @@ iframeSrc: /pages/index/index
 # useGesture
 
 > Touch gesture detection hook. Supports directional swipe and long-press detection (mutually exclusive).
+>
+> > Source code: [GitHub](https://github.com/seeyouui/see-u-ui/blob/main/uni_modules/see-u-ui/utils/hooks/useGesture/index.ts)
 
 ## Usage
 
@@ -54,3 +56,13 @@ onMounted(() => bindEvents())
 | bindEvents | `() => void` | Bind event listeners |
 | unbindEvents | `() => void` | Unbind event listeners |
 | reset | `() => void` | Reset state |
+
+### Type Definitions
+
+```ts
+type SwipeDirection = 'left' | 'right' | 'up' | 'down' | null
+```
+
+::: tip Note
+You must call `bindEvents()` manually to attach touch listeners; they are cleaned up automatically on unmount. Swiping past the movement threshold cancels any pending long-press callback.
+:::
