@@ -55,6 +55,7 @@ export const commonSidebar = [
           { text: "InputTag 标签输入框", link: "/components/input-tag/index.md" },
           { text: "SlideVerify 滑动验证", link: "/components/slide-verify/index.md" },
           { text: "AutoComplete 自动补全", link: "/components/auto-complete/index.md" },
+          { text: "NumberKeyboard 数字键盘", link: "/components/number-keyboard/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
