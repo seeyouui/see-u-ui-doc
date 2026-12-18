@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add AutoComplete input component with local filtering, async debounce, match highlight, and keyboard navigation (see-u-ui #167)
+
 > > - <Badge type="warning" text="Fixed" /> Popover: stop MP-WEIXIN mask click bubbling, guard click-outside when closed, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #166)
 
 > > - <Badge type="warning" text="Fixed" /> Tooltip: cancel pending show timer on longpress release, clamp oversized bounds, add a11y attributes and MP-WEIXIN tests (see-u-ui #165)

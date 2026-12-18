@@ -1,0 +1,107 @@
+---
+layout: doc
+outline: deep
+title: AutoComplete
+titleTemplate: SeeYouUI - AutoComplete
+description: SeeYouUI seeAutoComplete autocomplete input component
+iframeSrc: /pages/seeAutoComplete/index
+---
+
+# AutoComplete
+
+Autocomplete input supporting local option filtering, async debounced suggestions, match-segment highlight, H5 keyboard navigation, and custom option slots.
+
+## Platform Compatibility
+
+|  App(vue)  |  App(nvue)  |  H5  |  Mini Program  |
+| :-------: | :--------: | :--: | :------------: |
+|     ✅    |     ✅     |  ✅  |       ✅       |
+
+## Basic Usage (Local Filtering)
+
+Pass `options` to enable case-insensitive local filtering with match highlight.
+
+```vue
+<template>
+  <see-auto-complete v-model="keyword" :options="options" is-clearable />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const keyword = ref('')
+const options = ['Vue 3', 'TypeScript', 'uni-app', 'Vite']
+</script>
+```
+
+## Async Debounced Suggestions
+
+Provide `fetchSuggestions` for remote lookup and tune request frequency with `debounce`.
+
+```vue
+<template>
+  <see-auto-complete
+    v-model="keyword"
+    :fetch-suggestions="fetchRemote"
+    :debounce="200"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const keyword = ref('')
+const fetchRemote = (query) =>
+  Promise.resolve(
+    ['Vue 3', 'Vite', 'uni-app'].filter((item) =>
+      item.toLowerCase().includes(query.toLowerCase())
+    )
+  )
+</script>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| modelValue | `string` | `''` | Input value (v-model) |
+| options | `(string \| AutoCompleteOption)[]` | `[]` | Static suggestion list |
+| fetchSuggestions | `(query: string) => AutoCompleteOptionInput[] \| Promise<...>` | `-` | Sync/async suggestion fetcher (takes precedence over options) |
+| debounce | `number` | `150` | Debounce interval in ms (only for fetchSuggestions) |
+| isFilterLocal | `boolean` | `true` | Apply local case-insensitive filtering to static options |
+| isHighlight | `boolean` | `true` | Highlight matched segments in option labels |
+| isTriggerOnFocus | `boolean` | `true` | Open panel immediately on focus |
+| maxSuggestions | `number` | `0` | Max visible suggestions (`<=0` unlimited) |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | Control size |
+| placement | `'bottom' \| 'top'` | `'bottom'` | Panel placement |
+| placeholder | `string` | `''` | Placeholder text (falls back to i18n) |
+| emptyText | `string` | `''` | Empty-state text |
+| loadingText | `string` | `''` | Loading-state text |
+| isClearable | `boolean` | `false` | Show clear button |
+| isDisabled | `boolean` | `false` | Disable interaction |
+| isReadonly | `boolean` | `false` | Readonly mode |
+| ariaLabel | `string` | `''` | Accessible label |
+
+## Events
+
+| Event | Payload | Description |
+|-------|---------|-------------|
+| update:modelValue | `(value: string)` | v-model update |
+| onSelect | `(option: AutoCompleteOption)` | Emitted when a suggestion is selected |
+| onChange | `(value: string)` | Emitted when input value changes |
+| onFocus | `-` | Input focused |
+| onBlur | `-` | Input blurred |
+| onClear | `-` | Clear button clicked |
+
+## Slots
+
+| Slot | Scope | Description |
+|------|-------|-------------|
+| option | `{ option: AutoCompleteOption, index: number, active: boolean }` | Custom option renderer |
+| empty | `-` | Custom empty state |
+
+## Expose
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| open | `() => void` | Open suggestion panel |
+| close | `() => void` | Close suggestion panel |
+| clear | `() => void` | Clear input value |

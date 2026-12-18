@@ -1,0 +1,107 @@
+---
+layout: doc
+outline: deep
+title: AutoComplete 自动补全
+titleTemplate: SeeYouUI - AutoComplete 自动补全
+description: SeeYouUI 组件库 seeAutoComplete 自动补全输入框组件
+iframeSrc: /pages/seeAutoComplete/index
+---
+
+# AutoComplete 自动补全
+
+自动补全输入框，支持静态候选项过滤、异步防抖联想、匹配片段高亮、H5 键盘导航与自定义选项插槽。
+
+## 平台兼容性
+
+|  App(vue)  |  App(nvue)  |  H5  |  小程序  |
+| :-------: | :--------: | :--: | :-----: |
+|     ✅    |     ✅     |  ✅  |   ✅    |
+
+## 基础用法（静态筛选）
+
+传入 `options` 后，输入时会按忽略大小写规则本地过滤，并高亮匹配片段。
+
+```vue
+<template>
+  <see-auto-complete v-model="keyword" :options="options" is-clearable />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const keyword = ref('')
+const options = ['Vue 3', 'TypeScript', 'uni-app', 'Vite']
+</script>
+```
+
+## 异步防抖联想
+
+通过 `fetchSuggestions` 提供异步查询，可用 `debounce` 控制请求频率。
+
+```vue
+<template>
+  <see-auto-complete
+    v-model="keyword"
+    :fetch-suggestions="fetchRemote"
+    :debounce="200"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const keyword = ref('')
+const fetchRemote = (query) =>
+  Promise.resolve(
+    ['Vue 3', 'Vite', 'uni-app'].filter((item) =>
+      item.toLowerCase().includes(query.toLowerCase())
+    )
+  )
+</script>
+```
+
+## Props
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| modelValue | `string` | `''` | 输入值（v-model） |
+| options | `(string \| AutoCompleteOption)[]` | `[]` | 静态候选项列表 |
+| fetchSuggestions | `(query: string) => AutoCompleteOptionInput[] \| Promise<...>` | `-` | 异步/同步联想查询函数（优先于 options） |
+| debounce | `number` | `150` | 输入防抖间隔（ms，仅 fetchSuggestions 生效） |
+| isFilterLocal | `boolean` | `true` | 是否对静态 options 执行本地忽略大小写筛选 |
+| isHighlight | `boolean` | `true` | 是否高亮候选文案中匹配输入的片段 |
+| isTriggerOnFocus | `boolean` | `true` | 聚焦时是否立即展开候选面板 |
+| maxSuggestions | `number` | `0` | 最大展示候选条数（`<=0` 表示不限制） |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸 |
+| placement | `'bottom' \| 'top'` | `'bottom'` | 候选面板展开方向 |
+| placeholder | `string` | `''` | 占位文字（默认读取国际化配置） |
+| emptyText | `string` | `''` | 无匹配结果提示文字 |
+| loadingText | `string` | `''` | 异步加载提示文字 |
+| isClearable | `boolean` | `false` | 是否显示清空按钮 |
+| isDisabled | `boolean` | `false` | 是否禁用 |
+| isReadonly | `boolean` | `false` | 是否只读 |
+| ariaLabel | `string` | `''` | 无障碍标签 |
+
+## Events
+
+| 事件名 | 参数 | 说明 |
+|--------|------|------|
+| update:modelValue | `(value: string)` | v-model 更新 |
+| onSelect | `(option: AutoCompleteOption)` | 选中候选项 |
+| onChange | `(value: string)` | 输入值变化 |
+| onFocus | `-` | 获得焦点 |
+| onBlur | `-` | 失去焦点 |
+| onClear | `-` | 点击清空按钮 |
+
+## Slots
+
+| 插槽名 | 参数 | 说明 |
+|--------|------|------|
+| option | `{ option: AutoCompleteOption, index: number, active: boolean }` | 自定义候选项渲染 |
+| empty | `-` | 自定义空状态内容 |
+
+## Expose
+
+| 方法名 | 签名 | 说明 |
+|--------|------|------|
+| open | `() => void` | 打开候选面板 |
+| close | `() => void` | 关闭候选面板 |
+| clear | `() => void` | 清空输入值 |
