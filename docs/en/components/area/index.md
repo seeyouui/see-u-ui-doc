@@ -17,10 +17,18 @@ iframeSrc: /pages/seeArea/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
-## Example
+## Examples
+
+### Tree options
 
 ```html:line-numbers {}
 <see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />
+```
+
+### Vant areaList
+
+```html:line-numbers {}
+<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
 ```
 
 

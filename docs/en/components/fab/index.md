@@ -35,6 +35,13 @@ iframeSrc: /pages/seeFab/index
 
 ```html:line-numbers {}
 <see-fab position="left-bottom" icon="☎" type="info" />
+<see-fab position="right-top" :top="24" :right="16" icon="+" />
+```
+
+### Size and shape
+
+```html:line-numbers {}
+<see-fab size="small" shape="square" type="warning" icon="★" />
 ```
 
 

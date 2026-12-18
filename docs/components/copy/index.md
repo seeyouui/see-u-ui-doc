@@ -35,6 +35,18 @@ iframeSrc: /pages/seeCopy/index
 </template>
 ```
 
+## 关闭提示 / 禁用状态
+
+```vue
+<see-copy text="silent" :is-show-toast="false">
+  <text>复制但不提示</text>
+</see-copy>
+
+<see-copy text="disabled" is-disabled>
+  <text>已禁用</text>
+</see-copy>
+```
+
 ## 命令式调用
 
 ```ts
