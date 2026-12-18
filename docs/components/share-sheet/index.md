@@ -64,7 +64,7 @@ const options = [
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
 | on-select | 选择选项 | `(option, index)` |
-| on-share-success | 原生分享成功 |
-| on-share-fail | 原生分享失败或不可用 |
+| on-share-success | 原生分享成功 | `(option, index)` |
+| on-share-fail | 原生分享失败或不可用 | `(error, option, index)` |
 | on-cancel | 取消 | - |
 | on-open / on-close | 打开/关闭 | - |

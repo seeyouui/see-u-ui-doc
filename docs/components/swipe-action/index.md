@@ -77,6 +77,14 @@ const onClick = (action, index, side) => {
 | onOpen | 滑动打开时触发 | `(side: 'left' \| 'right')` |
 | onClose | 关闭时触发 | - |
 
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| open | 以编程方式打开指定方向的操作按钮 | `(side?: 'left' \| 'right') => void` |
+| close | 关闭当前展开的操作按钮 | `() => void` |
+| toggle | 切换指定方向的展开/收起状态 | `(side?: 'left' \| 'right') => void` |
+
 ### 平台差异
 
 | 属性 | 微信小程序 | H5 | App |

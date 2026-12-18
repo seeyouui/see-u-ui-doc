@@ -34,23 +34,58 @@ const actions = [
 </template>
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| show | `boolean` | `false` | Whether to show the action sheet |
-| title | `string` | `''` | Title text |
-| actions | `object[]` | `[]` | Array of action items `{ name, value, color?, disabled? }` |
-| cancelText | `string` | `'Cancel'` | Cancel button text |
-| isShowCancelBtn | `boolean` | `true` | Whether to show cancel button |
-| beforeClose | `function` | `undefined` | Callback before closing, return `false` to prevent close |
+### Props
 
-## Events
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| show | Whether visible (`v-model:show`) | `boolean` | `false` |
+| title | Title text | `string` | `''` |
+| description | Description text | `string` | `''` |
+| actions | Action item list | `ActionSheetAction[]` | `[]` |
+| cancelText | Cancel button text (uses i18n default when empty) | `string` | `''` |
+| isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
+| zIndex | z-index stacking level | `number` | `1001` |
+| duration | Transition duration (ms) | `number` | `300` |
+| isCloseOnClickOverlay | Whether clicking the overlay closes the sheet | `boolean` | `true` |
+| isRound | Whether to apply rounded top corners | `boolean` | `true` |
+| isSafeArea | Whether to adapt bottom safe area | `boolean` | `true` |
+| beforeClose | Hook called before closing; return `false` to cancel | `(() => boolean \| Promise<boolean>) \| null` | `null` |
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onSelect | `(action: object, index: number)` | Triggered when an action is selected |
-| onCancel | - | Triggered when cancel button is clicked |
-| onOpen | - | Triggered when action sheet opens |
-| onClose | - | Triggered when action sheet closes |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+### ActionSheetAction
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| name | Action label | `string` | `-` |
+| description | Secondary description | `string` | `-` |
+| icon | Leading icon name | `string` | `-` |
+| color | Text color | `string` | `-` |
+| isDisabled | Whether disabled | `boolean` | `false` |
+| loading | Whether showing loading indicator | `boolean` | `false` |
+| value | Custom payload value | `any` | `-` |
+
+### Events
+
+| Event | Description | Callback Parameters |
+|-------|-------------|---------------------|
+| onSelect | Triggered when an action is selected | `(action: ActionSheetAction, index: number)` |
+| onCancel | Triggered when cancel is clicked | `-` |
+| onOpen | Triggered when opened | `-` |
+| onClose | Triggered when closed | `-` |
+| update:show | `v-model:show` update event | `(value: boolean)` |
+
+### Slots
+
+| Slot | Description | Scoped Props |
+|------|-------------|--------------|
+| default | Custom body content | `-` |
+| header | Custom header area | `-` |
+| action | Custom single action item | `{ action: ActionSheetAction, index: number }` |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| open | Open the action sheet | `() => void` |
+| close | Close the action sheet | `() => void` |

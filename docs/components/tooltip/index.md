@@ -177,3 +177,11 @@ iframeSrc: /pages/seeTooltip/index
 |--------|------|
 | default | 触发元素 |
 | content | 自定义提示内容 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| show | 手动显示提示框 | `() => void` |
+| hide | 手动隐藏提示框 | `() => void` |
+| updatePosition | 重新计算提示框位置 | `() => void` |

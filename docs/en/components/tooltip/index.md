@@ -170,3 +170,11 @@ iframeSrc: /pages/seeTooltip/index
 |------|-------------|
 | default | Trigger element |
 | content | Custom tip body |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| show | Programmatically show the tooltip | `() => void` |
+| hide | Programmatically hide the tooltip | `() => void` |
+| updatePosition | Recalculate tooltip position | `() => void` |

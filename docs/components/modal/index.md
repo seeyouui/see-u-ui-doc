@@ -123,3 +123,10 @@ await modal.alert({
 | header | 标题栏内容 |
 | default | 内容区域 |
 | footer | 底部按钮区内容 |
+
+### Expose
+
+| 方法名 | 说明 | 类型 |
+|--------|------|------|
+| open | 打开模态框（触发 `update:show` 为 `true`） | `() => void` |
+| close | 关闭模态框（触发 `update:show` 为 `false`） | `() => void` |

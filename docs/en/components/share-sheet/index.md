@@ -23,23 +23,27 @@ iframeSrc: /pages/seeShareSheet/index
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| show / v-model:show | Visible | `boolean` | `false` |
-| title | Title | `string` | `''` |
-| description | Description | `string` | `''` |
-| options | Options (1D or 2D) | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
-| cancel-text | Cancel label | `string` | `'取消'` |
-| is-show-cancel-btn | Show cancel | `boolean` | `true` |
-| column-num | Columns for 1D list | `number` | `4` |
-| share | Default native share payload | `ShareSheetNativePayload` | - |
-
-
-Options support `isNativeShare` / `share`: when enabled, tries H5 Web Share API or App uni.share, then still emits on-select.
+| show / v-model:show | Whether visible | `boolean` | `false` |
+| title | Sheet title | `string` | `''` |
+| description | Sheet description | `string` | `''` |
+| options | Share options (1D or 2D array) | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
+| cancelText | Cancel button text | `string` | `'取消'` |
+| isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
+| columnNum | Items per row (for 1D options) | `number` | `4` |
+| zIndex | z-index stacking level | `number` | `1001` |
+| duration | Transition duration (ms) | `number` | `300` |
+| isCloseOnClickOverlay | Whether clicking the overlay closes the sheet | `boolean` | `true` |
+| isRound | Whether to apply rounded top corners | `boolean` | `true` |
+| isSafeArea | Whether to adapt bottom safe area | `boolean` | `true` |
+| share | Default native share payload | `ShareSheetNativePayload` | `-` |
 
 ### Events
 
-| Event | Description |
-|------|-------------|
-| on-select | Option selected |
-| on-share-success | Native share succeeded |
-| on-share-fail | Native share failed or unavailable |
-| on-cancel | Cancel pressed |
+| Event | Description | Callback Parameters |
+|-------|-------------|---------------------|
+| onSelect | Triggered when an option is selected | `(option, index)` |
+| onShareSuccess | Triggered when native share succeeds | `(option, index)` |
+| onShareFail | Triggered when native share fails or is unavailable | `(error, option, index)` |
+| onCancel | Triggered when cancel is clicked | `-` |
+| onOpen / onClose | Triggered on open / close | `-` |
+| update:show | `v-model:show` update event | `(value: boolean)` |

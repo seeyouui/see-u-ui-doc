@@ -51,29 +51,51 @@ modal.alert({
 })
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| show | `boolean` | `false` | Whether to show the modal |
-| title | `string` | `''` | Modal title |
-| content | `string` | `''` | Modal body content |
-| isShowHeader | `boolean` | `true` | Whether to show header |
-| isShowFooter | `boolean` | `true` | Whether to show footer buttons |
-| confirmText | `string` | `'Confirm'` | Confirm button text |
-| cancelText | `string` | `'Cancel'` | Cancel button text |
-| isShowCancelBtn | `boolean` | `true` | Whether to show cancel button |
-| confirmType | `string` | `'primary'` | Confirm button style: `primary`, `danger`, `warning` |
-| isConfirmLoading | `boolean` | `false` | Whether confirm button shows loading state |
-| width | `string` | `''` | Custom modal width |
-| beforeClose | `function` | `undefined` | Callback before closing, return `false` to prevent close |
+### Props
 
-## Events
+| Prop | Description | Type | Default |
+|------|-------------|------|---------|
+| show | Whether visible (`v-model:show`) | `boolean` | `false` |
+| title | Modal title | `string` | `''` |
+| content | Modal body text | `string` | `''` |
+| isShowHeader | Whether to show the header | `boolean` | `true` |
+| isShowFooter | Whether to show the footer buttons | `boolean` | `true` |
+| confirmText | Confirm button text (uses i18n default when empty) | `string` | `''` |
+| cancelText | Cancel button text (uses i18n default when empty) | `string` | `''` |
+| isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
+| confirmType | Confirm button style type | `'primary' \| 'danger' \| 'warning'` | `'primary'` |
+| isConfirmLoading | Confirm button loading state | `boolean` | `false` |
+| isConfirmDisabled | Confirm button disabled state | `boolean` | `false` |
+| width | Modal width | `string` | `'600rpx'` |
+| zIndex | z-index stacking level | `number` | `1001` |
+| duration | Transition duration (ms) | `number` | `300` |
+| isCloseOnClickOverlay | Whether clicking the overlay closes the modal | `boolean` | `false` |
+| isLockScroll | Whether to lock background scrolling while open | `boolean` | `true` |
+| beforeClose | Hook called before closing; return `false` to prevent | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | `null` |
 
-| Event | Parameters | Description |
-|-------|-----------|-------------|
-| onConfirm | - | Triggered when confirm button is clicked |
-| onCancel | - | Triggered when cancel button is clicked |
-| onOpen | - | Triggered when modal opens |
-| onClose | - | Triggered when modal closes |
-| update:show | `(value: boolean)` | Triggered when show state changes |
+### Events
+
+| Event | Description | Callback Parameters |
+|-------|-------------|---------------------|
+| onConfirm | Triggered when confirm button is clicked | `-` |
+| onCancel | Triggered when cancel button or overlay is clicked | `-` |
+| onOpen | Triggered when opened | `-` |
+| onClose | Triggered when closed | `-` |
+| update:show | `v-model:show` update event | `(value: boolean)` |
+
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom modal body content |
+| header | Custom header content |
+| footer | Custom footer action bar |
+
+### Expose
+
+| Method | Description | Type |
+|--------|-------------|------|
+| open | Open the modal | `() => void` |
+| close | Close the modal | `() => void` |
