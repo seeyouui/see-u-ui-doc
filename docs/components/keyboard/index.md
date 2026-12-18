@@ -179,7 +179,7 @@ const handleConfirm = () => {
 | modelValue | 是否显示键盘 | `boolean` | `false` | - |
 | type | 键盘类型 | `'number' \| 'idcard' \| 'keyboard'` | `'number'` | - |
 | isShowToolbar | 是否显示工具栏 | `boolean` | `true` | - |
-| confirmText | 确认按钮文字 | `string` | `'完成'` | - |
+| confirmText | 确认按钮文字；为空时使用语言包：中文「完成」，英文「Done」 | `string` | `''` | - |
 | isShowConfirm | 是否显示确认按钮 | `boolean` | `true` | - |
 | isShowDelete | 是否显示删除按钮 | `boolean` | `true` | - |
 | isRandom | 是否随机数字排列（安全键盘） | `boolean` | `false` | - |

@@ -205,7 +205,7 @@ const options = [
 | --- | --- | --- | --- |
 | modelValue | 绑定值（v-model） | `string \| number \| (string\|number)[]` | `[]` |
 | options | 选项列表 | `SelectOption[]` | `[]` |
-| placeholder | 占位符 | `string` | `'请选择'` |
+| placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | isReadonly | 是否只读 | `boolean` | `false` |
 | isClearable | 是否可清除 | `boolean` | `false` |

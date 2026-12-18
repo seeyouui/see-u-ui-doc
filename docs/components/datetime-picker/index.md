@@ -201,13 +201,13 @@ function filter(type: string, values: string[]) {
 | --- | --- | --- | --- |
 | modelValue | 绑定值（v-model） | `Date \| string \| number` | `''` |
 | type | 选择器类型 | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | `'datetime'` |
-| placeholder | 占位符 | `string` | `'请选择'` |
+| placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | isReadonly | 是否只读 | `boolean` | `false` |
 | isShowToolbar | 是否显示顶部工具栏 | `boolean` | `true` |
 | toolbarTitle | 工具栏标题 | `string` | `''` |
-| confirmText | 确认按钮文字 | `string` | `'确认'` |
-| cancelText | 取消按钮文字 | `string` | `'取消'` |
+| confirmText | 确认按钮文字；为空时使用语言包：中文「确定」，英文「Confirm」 | `string` | `''` |
+| cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `string` | `''` |
 | minDate | 最小日期 | `Date \| string \| number` | `''` |
 | maxDate | 最大日期 | `Date \| string \| number` | `''` |
 | minHour | 最小小时 | `number` | `0` |

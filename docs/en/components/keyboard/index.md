@@ -179,7 +179,7 @@ const handleConfirm = () => {
 | modelValue | Whether to show the keyboard | `boolean` | `false` | - |
 | type | Keyboard type | `'number' \| 'idcard' \| 'keyboard'` | `'number'` | - |
 | isShowToolbar | Whether to show the toolbar | `boolean` | `true` | - |
-| confirmText | Confirm button text | `string` | `'Done'` | - |
+| confirmText | Confirm button text. Empty uses the locale pack: `完成` in Chinese, `Done` in English | `string` | `''` | - |
 | isShowConfirm | Whether to show the confirm button | `boolean` | `true` | - |
 | isShowDelete | Whether to show the delete button | `boolean` | `true` | - |
 | isRandom | Whether to randomly arrange numbers (security keyboard) | `boolean` | `false` | - |

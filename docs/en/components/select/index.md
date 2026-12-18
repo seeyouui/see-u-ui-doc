@@ -205,7 +205,7 @@ const options = [
 | --- | --- | --- | --- |
 | modelValue | Bound value (v-model) | `string \| number \| (string\|number)[]` | `[]` |
 | options | Option list | `SelectOption[]` | `[]` |
-| placeholder | Placeholder text | `string` | `'Please select'` |
+| placeholder | Placeholder text. Empty uses the locale pack: `请选择` in Chinese, `Please select` in English | `string` | `''` |
 | isDisabled | Whether disabled | `boolean` | `false` |
 | isReadonly | Whether readonly | `boolean` | `false` |
 | isClearable | Whether clearable | `boolean` | `false` |
