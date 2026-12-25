@@ -52,6 +52,7 @@ iframeSrc: /pages/seeBackTop/index
 | duration | number | `300` | 滚动动画时长（ms） |
 | target | string | `''` | 指定滚动容器选择器（保留字段，当前实现以页面/window 滚动为准） |
 | isCustom | boolean | `false` | 是否使用自定义插槽 |
+| ariaLabel / aria-label | string | `'回到顶部'` | 无障碍标签 |
 
 ## Events
 
@@ -64,3 +65,7 @@ iframeSrc: /pages/seeBackTop/index
 | 插槽名 | 说明 |
 |--------|------|
 | default | 自定义按钮内容 |
+
+## 无障碍
+
+按钮带有 `role=button` 与 `aria-label`；显示时可聚焦（`tabindex=0`，隐藏时为 `-1`），H5 下聚焦后按 Enter 或空格键等同于点击。`visibilityHeight` 变化后会按最近一次滚动位置重新判断是否显示（see-u-ui #236）。

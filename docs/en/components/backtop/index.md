@@ -52,6 +52,7 @@ A floating "back to top" button for long pages. Automatically shows when scroll 
 | duration | number | `300` | Scroll animation duration (ms) |
 | target | string | `''` | Target scroll container selector (reserved field, current implementation tracks page/window scroll) |
 | isCustom | boolean | `false` | Whether to use custom slot |
+| ariaLabel / aria-label | string | `'回到顶部'` | Accessible label |
 
 ## Events
 
@@ -64,3 +65,7 @@ A floating "back to top" button for long pages. Automatically shows when scroll 
 | Slot Name | Description |
 |-----------|-------------|
 | default | Custom button content |
+
+## Accessibility
+
+The button has `role=button` and `aria-label`. It is focusable while visible (`tabindex=0`, or `-1` while hidden), and on H5 pressing Enter or Space while focused works like a click. When `visibilityHeight` changes, visibility is re-evaluated from the latest scroll position (see-u-ui #236).
