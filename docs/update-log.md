@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 AttendanceCard 考勤卡片，支持日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长、备注、待打卡/正常/迟到/早退/缺勤/请假状态，待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮（see-u-ui #272）
 > > - <Badge type="warning" text="修复" /> Calendar：每月日期区增加 grid 语义，日期格子增加 gridcell 语义、aria-selected、aria-disabled 与 aria-label，日期格子使用 roving tabindex，仅第一个选中且可用的日期（没有时为第一个可用日期）进入 Tab 顺序，禁用、只读或范围外的日期移出 Tab 顺序；H5 下支持 Enter / 空格键选择日期，方向键、Home / End 在可用日期间移动焦点而不改变选中日期；确认按钮增加 button 语义与 aria-disabled，H5 下支持 Enter / 空格键确认；monthsCount 为 NaN、无穷大、0 或负数时回退为默认 6 个月，为小数时向下取整，最多渲染 120 个月；firstDayOfWeek 超出 0-6 时按 7 取模；minDate 晚于 maxDate 时交换两者，不再禁用所有日期；formatter 返回 null 或非对象时保留默认日期格子；范围模式 modelValue 起止颠倒时按时间顺序显示，超过两个日期时只取前两个（see-u-ui #271）
 
 > > - <Badge type="warning" text="修复" /> ActionSheet：选项与取消按钮增加 button 语义，禁用或加载中的选项标记 aria-disabled，加载中的选项标记 aria-busy，禁用与加载中的选项移出 Tab 顺序；H5 下支持 Enter / 空格键选择可用选项或点击取消，并阻止空格键滚动页面，长按产生的重复按键不会重复触发；actions 为 null 或非数组时不渲染选项，不再把字符串按字符逐个渲染；actions 中为 null 或非对象的选项会被隐藏，后续选项在 onSelect 中的索引保持不变，不再因读取 null 选项而报错（see-u-ui #270）
