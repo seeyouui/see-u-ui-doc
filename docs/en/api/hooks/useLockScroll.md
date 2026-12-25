@@ -43,6 +43,8 @@ const { locked, lock, unlock } = useLockScroll(isShow)
 
 Force-reset the global lock state: set the lock count to 0 and restore the body styles. Use on page navigation or keep-alive scenarios.
 
+On H5, the first lock saves `document.documentElement.scrollTop` or `document.body.scrollTop`, and sets `body` to `overflow: hidden`, `position: fixed`, `top` to the negative scroll position, and `width: 100%`. The last unlock restores those styles and writes the saved scroll position back. `resetLockScroll()` restores the `body` styles only and does not write the saved scroll position back.
+
 ::: info Cross-platform
 Only H5 modifies `body` styles to lock scrolling. Mini-program / App have no DOM, so `useLockScroll` / `resetLockScroll` only track lock state and counts and are safe to call (use `@touchmove.stop.prevent` on the overlay or `page-meta` to prevent scroll-through).
 :::
