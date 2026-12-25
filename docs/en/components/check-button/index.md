@@ -62,6 +62,14 @@ Single/multiple option chip group for filters, quick picks, and form tags.
 | isDisabled | `boolean` | `false` | Disable whole group |
 | ariaLabel | `string` | `''` | Accessible label. Empty uses the locale pack: `选项按钮组` in Chinese, `Check button group` in English |
 
+## CheckButtonOption
+
+| Field | Type | Description |
+|-------|------|-------------|
+| value | `string \| number` | Option value |
+| label | `string` | Display text |
+| isDisabled | `boolean` | Whether this option is disabled. When true, a click or keyboard activation does not toggle the selection, and the option is removed from the tab order |
+
 ## Events
 
 | Event | Payload | Description |

@@ -62,6 +62,14 @@ iframeSrc: /pages/seeCheckButton/index
 | isDisabled | `boolean` | `false` | 是否禁用整组 |
 | ariaLabel | `string` | `''` | 无障碍标签；为空时使用语言包：中文「选项按钮组」，英文「Check button group」 |
 
+## CheckButtonOption
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| value | `string \| number` | 选项值 |
+| label | `string` | 显示文案 |
+| isDisabled | `boolean` | 是否禁用该项。为 true 时点击或键盘激活不会切换选中，该项也不进入 Tab 顺序 |
+
 ## Events
 
 | 事件名 | 参数 | 说明 |
