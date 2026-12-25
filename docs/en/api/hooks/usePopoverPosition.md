@@ -56,7 +56,7 @@ bottom-left bottom bottom-right
 
 | Property | Type | Description |
 |----------|------|-------------|
-| computedPosition | `Ref<PopoverPosition>` | Computed position (may flip) |
+| computedPosition | `Ref<PopoverPosition>` | Computed position (may flip). When `position` changes, it is set to the new requested value, but the coordinates are not recalculated. Call `updatePosition` again to move the popover and run the boundary flip |
 | popoverStyle | `ComputedRef<CSSProperties>` | Contains only `position: fixed` and `zIndex: 2000`, not `top` / `left`. `updatePosition` writes the coordinates directly to the popover element's `style.top` and `style.left` |
 | arrowStyle | `ComputedRef<CSSProperties>` | Arrow styles |
 | updatePosition | `() => void` | Recalculates the position and writes `top` / `left` onto the popover element. Does nothing when `popoverRef` is empty |
