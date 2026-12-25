@@ -119,6 +119,6 @@ console.log(currentRoute.value.params)
 
 | 平台 | 实现方式 |
 |------|----------|
-| H5 | vue-router（条件编译） |
+| H5 | uni.navigateTo / uni.redirectTo 等。源码没有按平台切换到 vue-router |
 | 小程序 | uni.navigateTo / uni.redirectTo 等 |
 | APP | uni.navigateTo / uni.redirectTo 等 |

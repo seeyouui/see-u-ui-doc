@@ -118,6 +118,6 @@ console.log(currentRoute.value.params)
 
 | Platform | Implementation |
 |----------|----------------|
-| H5 | vue-router (conditional compilation) |
+| H5 | uni.navigateTo / uni.redirectTo etc. The source does not switch to vue-router on any platform |
 | Mini Program | uni.navigateTo / uni.redirectTo etc. |
 | APP | uni.navigateTo / uni.redirectTo etc. |
