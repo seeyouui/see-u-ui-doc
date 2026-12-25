@@ -60,10 +60,10 @@ const onBenefits = () => console.log('benefits')
 |------|------|--------|------|
 | level | `string` | `''` | 会员等级名称；为空时使用内置文案「普通会员」 |
 | name | `string` | `''` | 会员昵称或卡号 |
-| points | `number` | `0` | 当前积分（按千分位展示） |
+| points | `number` | `0` | 当前积分（按千分位展示）。无法转成有限数字时按 0 处理 |
 | pointsLabel | `string` | `''` | 积分标签文案；为空时使用内置文案「积分」 |
-| growth | `number` | `0` | 当前成长值 |
-| nextGrowth | `number` | `0` | 升级所需成长值；小于等于 0 时不显示进度 |
+| growth | `number` | `0` | 当前成长值。无法转成有限数字时按 0 处理 |
+| nextGrowth | `number` | `0` | 升级所需成长值；小于等于 0 时不显示进度。无法转成有限数字时按 0 处理 |
 | growthText | `string` | `''` | 成长值说明；为空且 nextGrowth 大于 0 时显示「成长值 growth/nextGrowth」 |
 | expireText | `string` | `''` | 有效期说明 |
 | isAction | `boolean` | `true` | 是否显示操作按钮 |
