@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> ContactList：联系人条目带有 roving tabindex，isDisabled 为 true 的联系人移出 Tab 顺序；编辑与新增按钮可聚焦；H5 下按 Enter 或 Space 可选中联系人、编辑或新增，Space 不会滚动页面，长按重复按键会被忽略，方向键、Home 与 End 只移动焦点而不改变选中项；点击或键盘激活禁用的联系人仍触发 onClickItem，但不会改变选中；list 不是数组时按空列表处理，null 或非对象的条目会被忽略（see-u-ui #306)
 > > - <Badge type="warning" text="修复" /> AddressList：地址条目带有 roving tabindex，禁用条目移出 Tab 顺序；编辑与新增按钮可聚焦；H5 下按 Enter 或 Space 可选中地址、编辑或新增，Space 不会滚动页面，长按重复按键会被忽略，方向键、Home 与 End 只移动焦点而不改变选中项；list 或 disabledList 不是数组时按空列表处理，null 或非对象的条目会被忽略（see-u-ui #304)
 > > - <Badge type="warning" text="修复" /> CartBar：全选复选框与结算、删除按钮带有 tabindex，禁用或不可用时移出 Tab 顺序，复选框带有 aria-disabled；H5 下按 Enter 或 Space 可切换全选、结算或删除，Space 不会滚动页面，长按重复按键会被忽略；禁用时点击全选不再切换，通过暴露的 toggleAll 调用也会被忽略；checkedCount 为 NaN、Infinity 或负数时按 0 处理，小数向下取整；totalPrice 为负数、NaN、Infinity 或非数字时显示 0.00；currency 为 null 时渲染为空（see-u-ui #303）
 > > - <Badge type="tip" text="新增" /> 新增 PrescriptionCard 处方卡片，支持处方标题/诊断、处方编号与复制、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额、待审核/已审核/已配药/已过期/已驳回状态，已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮（see-u-ui #301）
