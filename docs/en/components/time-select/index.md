@@ -53,7 +53,7 @@ const time = ref('09:30')
 | modelValue | string | '' | Current time (HH:mm), v-model |
 | start | string | '09:00' | Start time |
 | end | string | '18:00' | End time |
-| step | number | 30 | Step in minutes |
+| step | number | 30 | Step in minutes. When generating slots it is floored, and values below 1 are treated as 1; 0 or a non-numeric value is treated as 30 |
 | minTime | string | '' | Disable slots earlier than this |
 | maxTime | string | '' | Disable slots later than this |
 | placeholder | string | '' | Placeholder |
