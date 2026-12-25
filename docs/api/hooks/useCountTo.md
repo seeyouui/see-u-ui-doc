@@ -123,7 +123,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | currentValue   | `Ref<number>`           | 当前数值                 |
 | displayValue   | `ComputedRef<string>`   | 格式化后的显示值         |
 | isRunning      | `Ref<boolean>`          | 是否正在运行             |
-| start          | `() => void`            | 开始动画                 |
+| start          | `() => void`            | 开始动画。从当前的 `currentValue` 动画到 `endVal`，而不是总是从 `startVal` 开始。已经在运行时不执行。会触发 `onStart` |
 | pause          | `() => void`            | 暂停动画                 |
 | resume         | `() => void`            | 继续动画。从当前值继续走向暂停前的目标值，但重新按完整 `duration` 计时，而不是只使用剩余时间。不会再次触发 `onStart`。已经在运行时不执行；若暂停时已经到达目标值则不继续 |
 | reset          | `() => void`            | 重置到起始值             |
