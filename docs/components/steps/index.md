@@ -83,7 +83,7 @@ const steps = [
 | steps | StepItem[] | `[]` | 步骤列表。不是数组（如 null）时按空列表处理；为 null 或非对象的步骤会替换为标题为空的占位，后续步骤的索引保持不变 |
 | direction | `'horizontal' \| 'vertical'` | `'horizontal'` | 方向 |
 | activeColor | string | `''` | 激活时颜色 |
-| inactiveColor | string | `''` | 未激活时颜色 |
+| inactiveColor | string | `''` | 未激活时颜色。当前实现不会读取该属性，未激活步骤仍使用默认颜色 |
 | isDotStyle | boolean | `false` | 是否使用圆点样式 |
 | isClickable | boolean | `false` | 是否可点击切换 |
 | isFreeJump | boolean | `false` | 是否允许自由跳转。默认 `false` 时只能回退到已完成步骤，`true` 时可任意跳转 |
