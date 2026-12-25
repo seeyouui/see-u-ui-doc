@@ -55,7 +55,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | direction | Drag axis | x / y / both / lock | both |
-| is-attract | Snap to horizontal edge | boolean | false |
+| is-attract | Snap to a horizontal edge. When `true`, the side is chosen from the element center after a drag ends: if the center is in the left half of the screen, the element moves to `boundary.left`; otherwise it moves to `boundary.right` from the right edge. Snapping does not depend on `direction`, so a drag with `direction` set to `y` still snaps left or right on release. When `direction` is `lock` or the component is disabled, dragging is not possible, so snapping does not run | boolean | false |
 | boundary | Screen-edge padding | DragBoundary | {0,0,0,0} |
 | offset | Controlled offset (v-model:offset) | DragOffset | - |
 | left | Initial left | number | 24 |

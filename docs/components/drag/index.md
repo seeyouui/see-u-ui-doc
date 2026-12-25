@@ -50,7 +50,7 @@ iframeSrc: /pages/seeDrag/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | direction | 拖拽轴向 | x / y / both / lock | both |
-| is-attract | 松手水平吸边 | boolean | false |
+| is-attract | 松手水平吸边。为 `true` 时，拖拽结束后按元素中心判断左右：中心在屏幕左半边时贴到 `boundary.left`，否则贴到距右边 `boundary.right` 的位置。吸边不看 `direction`，`direction` 为 `y` 时松手仍会左右吸边。`direction` 为 `lock` 或组件禁用时不能拖拽，因此不会触发吸边 | boolean | false |
 | boundary | 屏幕边缘内边距 | DragBoundary | {0,0,0,0} |
 | offset | 受控偏移（v-model:offset） | DragOffset | - |
 | left | 初始 left | number | 24 |
