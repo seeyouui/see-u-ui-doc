@@ -14,6 +14,9 @@ iframeSrc: /pages/index/index
 ## 未发布
 
 > > - <Badge type="tip" text="新增" /> 新增 ExpenseCard 报销卡片，支持报销标题、报销单号及复制、申请人、费用类别、费用日期、报销金额、明细条数、备注、草稿/审批中/已通过/已驳回/已打款状态，草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮（see-u-ui #265）
+
+> > - <Badge type="warning" text="修复" /> CheckButton：可用按钮可聚焦，禁用按钮与禁用组移出 Tab 顺序；H5 下支持 Enter / 空格键切换按钮，并阻止空格键滚动页面，长按产生的重复按键不会再次切换；options 为 null 或非数组时渲染为空，options 中为 null 或非对象的选项会被隐藏；多选时 modelValue 为标量会视为选中一项，再选其他按钮时会保留该项并计入 max；单选时 modelValue 误传数组只将第一个值显示为选中（see-u-ui #264）
+
 > > - <Badge type="tip" text="新增" /> 新增 ApprovalCard 审批卡片，支持审批标题、审批单号及复制、申请人、申请时间、金额、申请事由、待审批/已通过/已驳回/已撤回状态，待审批时显示驳回与同意按钮，其他状态显示查看详情按钮（see-u-ui #263）
 
 > > - <Badge type="warning" text="修复" /> Subsection：根节点增加 tablist 语义，选项增加 tab 语义、aria-selected 与 aria-disabled，并使用 roving tabindex，仅选中的可用选项（选中项不可用时为第一个可用选项）进入 Tab 顺序；H5 下支持方向键、Home / End 在选项间移动并跳过禁用选项、循环切换，Enter / 空格键激活选项，并阻止空格键滚动页面；options 为 null 或非数组时渲染为空列表，options 中为 null 或非对象的选项会被隐藏；pill 模式滑块按可见选项等分，隐藏的选项不再导致滑块偏移（see-u-ui #262）
