@@ -56,8 +56,8 @@ iframeSrc: /pages/seeAlbum/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-click | 点击图片 |
-| on-preview-open | 打开预览 |
-| on-preview-close | 关闭预览 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-click | 点击图片 | `(payload: { index: number; url: string })` |
+| on-preview-open | 打开预览 | `(index: number)` |
+| on-preview-close | 关闭预览 | - |

@@ -56,8 +56,8 @@ iframeSrc: /pages/seeAlbum/index
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-click | Image tapped |
-| on-preview-open | Preview opened |
-| on-preview-close | Preview closed |
+| Event | Description | Callback args |
+|------|------|------|
+| on-click | Image tapped | `(payload: { index: number; url: string })` |
+| on-preview-open | Preview opened | `(index: number)` |
+| on-preview-close | Preview closed | - |

@@ -62,9 +62,9 @@ iframeSrc: /pages/seeHighlight/index
 
 ### Events
 
-| Event | Desc |
-|------|------|
-| on-click-highlight | highlight segment clicked |
+| Event | Description | Callback args |
+|------|------|------|
+| on-click-highlight | highlight segment clicked | `(payload: { text: string; index: number })` |
 
 ## Theming
 

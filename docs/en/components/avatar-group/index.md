@@ -50,9 +50,9 @@ iframeSrc: /pages/seeAvatarGroup/index
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-click | Item index or -1 for overflow |
+| Event | Description | Callback args |
+|------|------|------|
+| on-click | Item index or -1 for overflow | `(index: number, item: AvatarGroupItem \| null)` |
 
 ### Slots
 

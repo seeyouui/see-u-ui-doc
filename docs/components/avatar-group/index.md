@@ -50,9 +50,9 @@ iframeSrc: /pages/seeAvatarGroup/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-click | 点击头像（index）或溢出徽标（-1） |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-click | 点击头像（index）或溢出徽标（-1） | `(index: number, item: AvatarGroupItem \| null)` |
 
 ### Slots
 
