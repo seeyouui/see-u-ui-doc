@@ -83,7 +83,7 @@ By default (when `isClickable=true`), users can only step back to previously com
 | steps | StepItem[] | `[]` | Step list. A non-array value such as null is treated as an empty list. A null or non-object entry is replaced with a placeholder whose title is empty, and later indexes stay the same |
 | direction | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction |
 | activeColor | string | `''` | Color when active |
-| inactiveColor | string | `''` | Color when inactive |
+| inactiveColor | string | `''` | Color when inactive. The current implementation does not read this prop, so inactive steps keep the default color |
 | isDotStyle | boolean | `false` | Whether to use dot style |
 | isClickable | boolean | `false` | Whether clickable |
 | isFreeJump | boolean | `false` | Whether to allow free jumping. When `false`, only allows stepping back to completed steps; when `true`, any step can be activated |
