@@ -455,6 +455,10 @@ export const commonSidebarEn = [
             link: "/en/components/parcel-card/index.md",
           },
           {
+            text: "ShiftCard",
+            link: "/en/components/shift-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },

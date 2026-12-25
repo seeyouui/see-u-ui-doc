@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ShiftCard 排班卡片，支持班次名称、班次编号与复制、日期与星期、开始/结束时间与时长、地点/岗位、值班人、交接备注、待上班/值班中/已完成/已换班/休息状态，待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮（see-u-ui #288）
+
 > > - <Badge type="warning" text="修复" /> CountDown：time 为 NaN、Infinity、非数字或负数时显示 00:00:00，不再显示 NaN:NaN:NaN；endTime 为非有限数时视为未传入；reset 传入 NaN 或 Infinity 时按 0 处理；倒计时运行中 time、endTime 或 serverTime 变化后会继续计时，不再停在新的时长上，暂停中变化时保持暂停，从未开始时不会自动开始；format 按连续相同字母整体匹配占位符，sss 这类未知写法原样显示，不再被拆成 ss 加 s，SS 显示百分之一秒（see-u-ui #287）
 
 > > - <Badge type="tip" text="新增" /> 新增 ParcelCard 包裹卡片，支持快递公司、运单号与复制、取件码、快递柜/驿站位置、收件人、到达时间、逾期时间、运输中/待取件/已取件/已逾期/已退回状态，运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮（see-u-ui #286）

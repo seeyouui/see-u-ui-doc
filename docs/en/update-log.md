@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ShiftCard with shift title, shift code and copy, date and weekday, start/end time and duration, location/post, assignee, handoff note, upcoming/onDuty/completed/swapped/off statuses, request change and swap buttons while upcoming, handoff and check in buttons while on duty, and a view details button while completed, swapped or off (see-u-ui #288)
+
 > > - <Badge type="warning" text="Fixed" /> CountDown: shows 00:00:00 instead of NaN:NaN:NaN when time is NaN, Infinity, not a number or negative; a non-finite endTime is treated as not provided; reset treats NaN or Infinity as 0; when time, endTime or serverTime changes while the countdown is running it keeps counting instead of stopping at the new duration, stays paused when it changes while paused, and does not start when it never started; format matches tokens as whole runs of the same letter, so unknown runs such as sss are shown literally instead of being split into ss plus s, and SS shows centiseconds (see-u-ui #287)
 
 > > - <Badge type="tip" text="Added" /> Add ParcelCard with courier, tracking number and copy, pickup code, locker/station location, recipient, arrival and overdue time, inTransit/arrived/pickedUp/overdue/returned statuses, a track button while in transit, show code and pick up buttons while arrived or overdue, and a view details button while picked up or returned (see-u-ui #286)

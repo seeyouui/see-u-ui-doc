@@ -455,6 +455,10 @@ export const commonSidebar = [
             link: "/components/parcel-card/index.md",
           },
           {
+            text: "ShiftCard 排班卡片",
+            link: "/components/shift-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
