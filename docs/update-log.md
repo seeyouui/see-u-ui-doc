@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ChargingCard 充电卡片，支持充电站名称、充电枪编号与复制、接口类型、功率、电池 SOC 百分比与进度条、已充电量、已充时长、费用、空闲/充电中/已完成/故障/已预约状态，空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮（see-u-ui #296）
+
 > > - <Badge type="warning" text="修复" /> Code：容器可通过 Tab 聚焦，禁用时移出 Tab 顺序，并带有 aria-disabled 与 aria-readonly；隐藏输入框不再单独进入 Tab 顺序，容器获得焦点时将焦点交给隐藏输入框；H5 下容器获得焦点时按 Backspace 删除最后一位，按 Escape 或 Delete 清空，禁用或只读时忽略这些按键；length 为 NaN、Infinity、0、负数或 null 时回退为 4，小数向下取整，不再抛出 Invalid array length；数字 modelValue 可以正常显示，null 或 NaN 按空值处理，超过 length 的值会被截断；gap 为 NaN、Infinity 或负数时回退为 10；size 或 type 为未知值时分别回退为 default 与 box（see-u-ui #297）
 
 > > - <Badge type="warning" text="修复" /> Textarea：清除按钮带有 button 语义、aria-label 与 tabindex，H5 下按 Enter 或 Space 可清除，按下清除按钮时不会让文本域失焦；null、undefined 或 NaN 的 modelValue 按空值处理，数字 modelValue 会以文本显示；maxlength 为 NaN、Infinity、null 或非正数时视为不限制，小数向下取整，输入内容会截断到规范化后的 maxlength；rows 为 NaN、Infinity 或小于 1 时回退为 3，小数向下取整（see-u-ui #295）

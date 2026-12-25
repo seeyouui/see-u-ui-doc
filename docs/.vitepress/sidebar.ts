@@ -471,6 +471,10 @@ export const commonSidebar = [
             link: "/components/course-card/index.md",
           },
           {
+            text: "ChargingCard 充电卡片",
+            link: "/components/charging-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
