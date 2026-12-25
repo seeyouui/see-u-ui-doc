@@ -110,7 +110,23 @@ notify.warning('Warning')
 
 // Info
 notify.info('New message')
+
+// Custom options
+notify.show({
+  message: 'Custom notification',
+  type: 'info',
+  duration: 3000
+})
+
+// Hide the current notification
+notify.hide()
 ```
+
+| Method | Description |
+| --- | --- |
+| `notify.show(options)` | Show a notification. `options` can be a message string, or an object with `message`, `type`, `duration`, `icon`, `color`, `background`, `isClosable`, `onClick`, and `onClose` |
+| `notify.success(message, duration?)` / `notify.error` / `notify.warning` / `notify.info` | Show a notification of that type. The second argument is an optional duration |
+| `notify.hide()` | Hide the current notification |
 
 ## API
 

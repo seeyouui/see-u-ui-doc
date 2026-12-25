@@ -111,7 +111,23 @@ notify.warning('警告信息')
 
 // 信息通知
 notify.info('新消息')
+
+// 自定义配置
+notify.show({
+  message: '自定义通知',
+  type: 'info',
+  duration: 3000
+})
+
+// 关闭当前通知
+notify.hide()
 ```
+
+| 方法 | 说明 |
+| --- | --- |
+| `notify.show(options)` | 显示通知。`options` 可以是消息字符串，或包含 `message`、`type`、`duration`、`icon`、`color`、`background`、`isClosable`、`onClick`、`onClose` 的对象 |
+| `notify.success(message, duration?)` / `notify.error` / `notify.warning` / `notify.info` | 按类型显示通知，第二个参数是可选的显示时长 |
+| `notify.hide()` | 隐藏当前通知 |
 
 ## API
 
