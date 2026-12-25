@@ -124,6 +124,13 @@ const value = ref(true);
 </script>
 ```
 
+## 键盘与可聚焦状态
+
+- 开关可聚焦，`tabindex` 为 `0`。禁用或只读时（包括来自父级 Form 的禁用或只读）`tabindex` 为 `-1`，不进入 Tab 顺序。
+- 只读时（包括来自父级 Form 的只读）会标记 `aria-readonly`。禁用或只读时会标记 `aria-disabled`。
+- 仅 H5：聚焦后按 Enter 或空格会切换开关，并依次触发 `onClick`、`update:modelValue` 和 `onChange`。空格会阻止默认的页面滚动。长按产生的重复 keydown 不会反复切换。禁用或只读时键盘不切换。
+- 组件卸载后的点击不会再切换，也不会再触发事件。
+
 ## API
 
 ### Props
