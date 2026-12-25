@@ -90,3 +90,5 @@ formatCurrency(1234.567, {
 | options | `CurrencyOptions`  | `{}`   | 格式化配置 |
 
 **返回：** `string`
+
+无法转成数字时返回空字符串，不会使用 `placeholder`。`placeholder` 只在 `useCurrencyFormat` 中生效：值为 `null`、`undefined`、空字符串，或格式化结果为空字符串时，显示 `placeholder`。

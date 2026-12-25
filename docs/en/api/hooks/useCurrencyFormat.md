@@ -92,3 +92,5 @@ formatCurrency(1234.567, {
 | options | `CurrencyOptions` | `{}` | Formatting configuration |
 
 **Returns:** `string`
+
+If the value cannot be converted to a number, the function returns an empty string and does not use `placeholder`. `placeholder` applies only to `useCurrencyFormat`: it is shown when the value is `null`, `undefined`, or an empty string, or when the formatted result is an empty string.
