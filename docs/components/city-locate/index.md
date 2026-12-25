@@ -72,6 +72,7 @@ const hotCities = [
 | nameEn | string | 英文名称 |
 | pinyin | string | 拼音 |
 | firstLetter | string | 首字母 |
+| parentId | string | 父级 ID |
 | level | `'country' \| 'province' \| 'city' \| 'district'` | 层级 |
 | latitude | number | 纬度 |
 | longitude | number | 经度 |
