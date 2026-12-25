@@ -82,6 +82,16 @@ const onCenterClick = () => {
 | isCenter | boolean | Whether it's a center raised button |
 | centerIcon | string | Center button icon |
 
+## Keyboard and Switching
+
+- A roving tabindex is used: only the selected enabled tab is focusable. If the selected tab is missing or disabled, the first enabled tab is focusable. The other tabs, including disabled tabs, have `tabindex` `-1`.
+- H5 only: Enter or Space activates the current tab and prevents the default behavior. Repeated keydown events from a held key do not activate it again.
+- H5 only: arrow keys move and activate among enabled tabs, skipping disabled tabs and wrapping around. Home moves to the first enabled tab, and End moves to the last enabled tab. Focus moves to the reached tab.
+- Activating a center raised button only emits `onClick` and `onCenterClick`, and does not change the current value.
+- `switchTab` ignores a disabled tab and the currently selected tab. When called for a center raised button, it only emits `onClick` and `onCenterClick` and does not change the current value, matching a tap.
+- When `tabs` is `null` or not an array, it is treated as an empty list and an empty bar is rendered.
+- A tap, keyboard action, or `switchTab` after unmount has no effect.
+
 ## Props
 
 | Property | Type | Default | Description |

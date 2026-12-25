@@ -82,6 +82,16 @@ const onCenterClick = () => {
 | isCenter | boolean | 是否为中央凸起按钮 |
 | centerIcon | string | 中央按钮图标 |
 
+## 键盘与切换行为
+
+- 使用 roving tabindex：只有已选中且可用的 tab 可聚焦；选中项不存在或已禁用时，第一个可用 tab 可聚焦。其余 tab（包括禁用项）`tabindex` 为 `-1`。
+- 仅 H5：按 Enter 或空格会激活当前 tab，并阻止默认行为。长按产生的重复 keydown 不会再次激活。
+- 仅 H5：方向键在可用 tab 之间移动并激活，跳过禁用项，并在首尾循环。Home 跳到第一个可用 tab，End 跳到最后一个可用 tab。焦点会移到到达的 tab。
+- 激活中央凸起按钮时只触发 `onClick` 和 `onCenterClick`，不会改变当前值。
+- `switchTab` 会忽略禁用项和当前已选中的 tab。对中央凸起按钮调用时，只触发 `onClick` 和 `onCenterClick`，不会改变当前值，与点击一致。
+- `tabs` 为 `null` 或不是数组时按空列表处理，渲染空的导航栏。
+- 组件卸载后的点击、键盘操作和 `switchTab` 不会再生效。
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
