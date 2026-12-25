@@ -68,7 +68,7 @@ uni.scss 具有如下一些特点：
 | --- | --- | --- | --- |
 | 拨号与分享 | 浏览器限制直接拨号；支持 Web Share API | 调用 `uni.makePhoneCall` / `uni.share` | 监听点击事件按平台分支处理 |
 | 软键盘事件 | 无原生键盘高度回调 | 支持 `onKeyboardHeightChange` | 底部吸底操作栏结合键盘高度动态适配 |
-| 长列表渲染 | DOM 节点过多易掉帧 | `setData` 传输体积大易卡顿 | 对 `Select` / `IndexList` / `Tree` 等大数据场景开启 `isVirtual` 虚拟列表 |
+| 长列表渲染 | DOM 节点过多易掉帧 | `setData` 传输体积大易卡顿 | 对 `IndexList` / `Tree` 等大数据场景开启 `isVirtual` 虚拟列表；`Select` 在扁平选项超过 50 条且不含分组时自动启用虚拟渲染 |
 | 尺寸单位 | 支持 `px` / `rpx` / `rem` | 推荐统一使用 `rpx` 或数字（默认 `px`） | 避免混用不同基准单位导致跨端缩放偏差 |
 
 ## 常见问题 FAQ
@@ -85,6 +85,6 @@ uni.scss 具有如下一些特点：
 
 ### 3. 长列表、高频手势或弹幕场景如何优化性能？
 
-- **虚拟窗口渲染**：当 `Select`（扁平选项）、`IndexList` 或 `Tree` 渲染数百至数千条数据时，建议开启 `isVirtual`，仅渲染可视区域内节点，显著降低 H5 DOM 数量与小程序 `setData` 体积。
+- **虚拟窗口渲染**：当 `IndexList` 或 `Tree` 渲染数百至数千条数据时，建议开启 `isVirtual`，仅渲染可视区域内节点；`Select` 没有 `isVirtual` 属性，扁平选项超过 50 条且不含分组时会自动启用虚拟渲染，显著降低 H5 DOM 数量与小程序 `setData` 体积。
 - **弹幕增量追加**：使用 `Barrage` 组件时，优先通过实例方法 `add()` 或向 `list` 尾部追加条目，避免频繁整表替换触发全量重排。
 - **避免在高频回调中做重计算**：`Slider`、`FloatingPanel`、`FloatingBubble`、`ColorPicker`、`ImagePreview`、`ImgCropper`、`Tabs` 与 `Anchor` 内部已做 `requestAnimationFrame` 帧合并；业务侧在 `onChange` / `onScroll` 回调中应避免同步复杂计算或触发无关的大面积响应式更新。
