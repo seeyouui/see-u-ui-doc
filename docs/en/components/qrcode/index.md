@@ -57,7 +57,7 @@ Dependency-free QR code: byte mode, L/M/Q/H ECC, SVG cross-platform render; size
 | margin | Quiet zone modules | number | 2 |
 | is-bordered | Border | boolean | false |
 | icon | Center icon | string | - |
-| icon-size | Icon size | number \| string | 40 |
+| icon-size | Icon size. A number is suffixed with `px`; a string is used as the CSS size as-is | number \| string | 40 |
 | aria-label | A11y label (zh-CN: 二维码) | string | (zh-CN) |
 
 ### Events

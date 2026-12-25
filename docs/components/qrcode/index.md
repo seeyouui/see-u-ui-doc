@@ -57,7 +57,7 @@ iframeSrc: /pages/seeQrcode/index
 | margin | 静区模块数 | number | 2 |
 | is-bordered | 边框 | boolean | false |
 | icon | 中心图标 | string | - |
-| icon-size | 图标尺寸 | number \| string | 40 |
+| icon-size | 图标尺寸。数字会拼上 `px`；字符串原样作为 CSS 尺寸 | number \| string | 40 |
 | aria-label | 无障碍标签 | string | 二维码 |
 
 ### Events
