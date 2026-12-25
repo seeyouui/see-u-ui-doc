@@ -42,12 +42,12 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| price | Order total amount. Converted to a number; a value of 0, an empty value, or a value that cannot be converted to a number is shown as 0 | `number` | `0` |
-| decimal-length | Number of decimal places. A value below 0 is treated as 0; the decimal part is hidden when this is not greater than 0 | `number` | `2` |
-| currency | Currency symbol | `string` | `'¥'` |
-| label | Text before price (EN gloss: Total:) | `string` | `(zh-CN)` |
+| price | Order total amount. Converted to a number; a value of 0, an empty value, or a value that cannot be converted to a number is shown as 0. A negative, `NaN`, or infinite value is shown as `0.00` | `number` | `0` |
+| decimal-length | Number of decimal places. A value below 0 is treated as 0; the decimal part is hidden when this is not greater than 0. `NaN`, `Infinity`, or a non-numeric value falls back to 2; a fractional value is floored, and the maximum is 100 | `number` | `2` |
+| currency | Currency symbol. `null` shows the default `¥` | `string` | `'¥'` |
+| label | Text before price (EN gloss: Total:). `null` shows the default | `string` | `(zh-CN)` |
 | suffix-label | Text after price | `string` | `''` |
-| button-text | Submit button text (EN gloss: Submit order) | `string` | `(zh-CN)` |
+| button-text | Submit button text (EN gloss: Submit order). `null` shows the default | `string` | `(zh-CN)` |
 | button-type | Submit button theme type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'` |
 | is-disabled | Whether submit button is disabled | `boolean` | `false` |
 | is-loading | Whether submit button is loading | `boolean` | `false` |
@@ -56,6 +56,10 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | is-fixed | Fix bar to bottom of viewport | `boolean` | `true` |
 | z-index | z-index stacking level | `number` | `100` |
 | aria-label | Accessibility label. Empty falls back to the fixed Chinese string `提交订单栏` | `string` | `''` |
+
+### Keyboard and accessibility
+
+The submit control is a native `button` and can be focused with Tab. When disabled or loading it exposes `aria-disabled` and does not emit `on-submit`. On H5, Enter or Space submits while the button is focused.
 
 ### Events
 
