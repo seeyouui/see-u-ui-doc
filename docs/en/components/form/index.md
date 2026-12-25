@@ -247,7 +247,7 @@ const handleLogin = async () => {
 | model | Form data object (required) | Record&lt;string, unknown&gt; | - | - |
 | rules | Validation rules | Record&lt;string, FormRule \| FormRule[]&gt; | {} | - |
 | labelPosition | Label position | string | 'right' | - |
-| labelWidth | Label width | string \| number | 'auto' | - |
+| labelWidth | Label width. A number is suffixed with `rpx`; a string is used as-is | string \| number | 'auto' | - |
 | isDisabled | Whether to disable the entire form | boolean | false | - |
 | isReadonly | Whether the entire form is readonly | boolean | false | - |
 | isRequiredAsterisk | Whether to show required asterisk | boolean | true | - |
@@ -261,7 +261,7 @@ const handleLogin = async () => {
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
 | field | Form field name (used for validation and reset) | string | '' | - | - |
 | label | Label text | string | '' | - | - |
-| labelWidth | Label width (overrides Form setting) | string \| number | - | - | - |
+| labelWidth | Label width (overrides Form setting). A number is suffixed with `rpx`; a string is used as-is | string \| number | - | - | - |
 | labelPosition | Label position (overrides Form setting) | string | - | 'left' / 'right' / 'top' | - |
 | isDisabled | Whether this item is disabled | boolean | false | - | - |
 | isReadonly | Whether this item is readonly | boolean | false | - | - |
