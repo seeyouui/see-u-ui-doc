@@ -212,6 +212,15 @@ const checkedList = ref([])
 </template>
 ```
 
+## 键盘与分组选择
+
+- 复选框可聚焦，`tabindex` 为 `0`。禁用或只读时（包括来自父级 CheckboxGroup 或 Form 的禁用或只读）`tabindex` 为 `-1`，不进入 Tab 顺序。只读时会标记 `aria-readonly`。
+- 仅 H5：聚焦后按 Enter 或空格会切换复选框。空格会阻止默认的页面滚动。长按产生的重复 keydown 不会反复切换。禁用、只读，或切换会超出数量限制时，键盘不切换。组件卸载后的点击和键盘操作不会再切换。
+- CheckboxGroup 的 `v-model` 为 `null`、`undefined` 或空字符串时按空数组处理；传入单个非数组值时按只含该值的数组处理。
+- `checkAll` 受 `max` 限制时，优先保留已选中的已注册项，再按注册顺序补足到 `max` 个。未注册但仍在绑定值中的项保持不变。
+- `uncheckAll` 在 `min` 大于 0 时保留前 `min` 个已选中的项，否则清空。
+- `isAllChecked` 和 `isIndeterminate` 只统计已注册的子项。
+
 ## API
 
 ### Checkbox Props
