@@ -38,7 +38,7 @@ const {
 | switchTab | `(options: RouteOptions) => Promise<void>` | 切换 Tab 页。只使用 `url`，不会拼接 `params` |
 | reLaunch | `(options: RouteOptions) => Promise<void>` | 关闭所有页面并打开新页面 |
 | navigateBack | `(delta?: number) => Promise<void>` | 返回上一页，默认 delta=1 |
-| currentRoute | `Ref<{ path: string; params: Record<string, any> }>` | 当前路由信息 |
+| currentRoute | `Ref<{ path: string; params: Record<string, any> }>` | 当前路由信息。每次调用 `useRoute` 都会创建独立的记录，初始为 `{ path: '', params: {} }`，不会读取当前页面。`navigateTo`、`redirectTo` 或 `reLaunch` 成功后，写入这次调用的 `url` 和 `params`（未传 `params` 时为 `{}`）。`switchTab` 成功后写入 `url`，并把 `params` 设为 `{}`。跳转失败时不更新。`navigateBack` 成功后也不会更新 |
 | getQuery | `<T = Record<string, string>>() => T` | 返回当前页面的 `options`（或 `$page.options`）。不会解析 `navigateTo` 写入的 `params` 查询串；该值是 JSON 字符串，需要自行 `JSON.parse`。读取失败时返回空对象 |
 
 ### RouteOptions

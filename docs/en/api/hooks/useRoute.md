@@ -38,7 +38,7 @@ const {
 | switchTab | (options: RouteOptions) => Promise&lt;void&gt; | Switch tab page. Uses only `url` and does not append `params` |
 | reLaunch | (options: RouteOptions) => Promise&lt;void&gt; | Close all pages and open new page |
 | navigateBack | (delta?: number) => Promise&lt;void&gt; | Go back, default delta=1 |
-| currentRoute | Ref&lt;{ path: string; params: Record&lt;string, any&gt; }&gt; | Current route info |
+| currentRoute | Ref&lt;{ path: string; params: Record&lt;string, any&gt; }&gt; | Current route info. Each `useRoute` call creates its own record, initially `{ path: '', params: {} }`, and does not read the current page. After `navigateTo`, `redirectTo`, or `reLaunch` succeeds, it stores that call's `url` and `params` (`{}` when `params` is omitted). After `switchTab` succeeds, it stores `url` and sets `params` to `{}`. A failed navigation does not update it. A successful `navigateBack` does not update it either |
 | getQuery | &lt;T = Record&lt;string, string&gt;&gt;() =&gt; T | Returns the current page `options` (or `$page.options`). It does not parse the `params` query written by `navigateTo`; that value is a JSON string and must be parsed with `JSON.parse`. Returns an empty object if reading fails |
 
 ### RouteOptions
