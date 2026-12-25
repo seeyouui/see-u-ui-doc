@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add FlashSale with image, sale price, original price, sold progress, time hint, buy button and four statuses (see-u-ui #228)
+
 > > - <Badge type="tip" text="Added" /> Add RedPacket with sender, blessing, claimed amount, open button, four statuses and two themes (see-u-ui #226)
 
 > > - <Badge type="warning" text="Fixed" /> Sticky: cancel the pending scroll measure frame on unmount, ignore measure callbacks after unmount on both H5 and mini programs, re-measure the latest scroll position that arrived during a pending measure, and re-measure when offsetTop or container changes (see-u-ui #225)
