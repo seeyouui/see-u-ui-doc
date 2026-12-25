@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add PickupCode pickup code card with grouped code, copy, status and pickup point info (see-u-ui #207)
+
 > > - <Badge type="tip" text="Added" /> Add PayMethod payment method selector with icon, description, tag and disabled options (see-u-ui #206)
 
 > > - <Badge type="warning" text="Fixed" /> Agreement: the checkbox is keyboard focusable and toggles with Space or Enter on H5, is removed from the tab order when disabled, and shake no longer creates timers after unmount (see-u-ui #205)
