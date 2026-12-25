@@ -47,7 +47,7 @@ iframeSrc: /pages/seeAlbum/index
 | column | Columns per row (1-5). The column count actually used is clamped between 1 and 5; 0 or another falsy value is treated as 3 | number | `3` |
 | max-count | Max visible; 0 = unlimited | number | `0` |
 | single-size | Single image size | string | `360rpx` |
-| multiple-size | Multi tile size | string | empty |
+| multiple-size | Multi tile size. Empty means the tile size is adaptive, with a 1:1 aspect ratio | string | empty |
 | space | Gap | string | `8rpx` |
 | fit | Image mode | AlbumFit | `aspectFill` |
 | is-preview | Open preview on tap | boolean | `true` |
