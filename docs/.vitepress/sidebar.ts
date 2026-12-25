@@ -407,6 +407,10 @@ export const commonSidebar = [
             link: "/components/contract-card/index.md",
           },
           {
+            text: "InsuranceCard 保单卡片",
+            link: "/components/insurance-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
