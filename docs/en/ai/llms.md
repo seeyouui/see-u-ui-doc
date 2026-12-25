@@ -46,6 +46,6 @@ You can also download `llms-full.txt` into your project as AI reference material
 | Form | Static text file | Runtime service |
 | Granularity | Full (all at once) | On demand (per query) |
 | Best for | One-shot context loading, global awareness | Precise lookup across turns |
-| Context cost | Large (211KB) | Small (one component) |
+| Context cost | Large (237KB) | Small (one component) |
 
 They complement each other: llms.txt gives AI a quick global picture, MCP gives precise verification while coding. Best used together with [Agent Rules](./agents).
