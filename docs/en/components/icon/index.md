@@ -102,7 +102,7 @@ Image paths must start with `/`, `http`, `data:`, or contain an image extension 
 | Property | Description | Type | Default | Options |
 |----------|-------------|------|---------|---------|
 | name | Icon name or image path | String | `''` | - |
-| size | Icon size | String \| Number | - | - |
+| size | Icon size. A number is suffixed with `px`; a string is used as-is. Image icons also use this value as width and height | String \| Number | - | - |
 | color | Icon color | String | `''` | - |
 | customPrefix | Custom icon class prefix | String | `''` | - |
 | customFont | Custom icon font name | String | `''` | - |
