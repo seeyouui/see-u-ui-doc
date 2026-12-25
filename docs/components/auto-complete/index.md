@@ -105,3 +105,7 @@ const fetchRemote = (query) =>
 | open | `() => void` | 打开候选面板 |
 | close | `() => void` | 关闭候选面板 |
 | clear | `() => void` | 清空输入值 |
+
+## 键盘操作
+
+键盘导航仅在 H5 生效。ArrowDown / ArrowUp 会在面板关闭时打开候选面板，并移动到下一个或上一个未禁用选项，到达两端后循环。面板打开且已有高亮选项时，Enter 选中该选项。Escape 关闭候选面板。
