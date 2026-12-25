@@ -25,7 +25,7 @@ const { scrollTop, isScrolling, scrollDirection } = useScrollSpy()
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 |------|------|------|--------|------|
-| target | string | 否 | `''` | 滚动容器选择器（H5 专用）；缺省时监听 window/页面滚动 |
+| target | string | 否 | `''` | 滚动容器选择器（H5 专用）；缺省时监听 window/页面滚动。H5 上选择器没有匹配到元素时，也会改为监听 `window` |
 | throttle | number | 否 | `0` | 节流间隔（ms）。`0`（默认）使用 `requestAnimationFrame` 节流；`> 0` 使用 setTimeout 节流（leading + trailing） |
 
 ### 返回值
@@ -99,7 +99,7 @@ const { scrollTop } = useScrollSpy({ target: '.container' })
 
 ## 实现细节
 
-- H5 平台：在 `onMounted` 中注册 `scroll` 监听，在 `onUnmounted` 中自动解绑；指定 `target` 时监听该元素，否则监听 `window`
+- H5 平台：在 `onMounted` 中注册 `scroll` 监听，在 `onUnmounted` 中自动解绑；指定 `target` 且选择器匹配到元素时监听该元素，否则监听 `window`
 - 非 H5 平台：使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期（仅在页面组件中有效）
 - 默认使用 `requestAnimationFrame` 节流；`throttle > 0` 时切换为 setTimeout 节流（leading + trailing 双触发，最新值不会被丢弃）
 - 方向判断不被节流影响，每次原生事件都参与对比

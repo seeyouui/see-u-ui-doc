@@ -25,7 +25,7 @@ const { scrollTop, isScrolling, scrollDirection } = useScrollSpy()
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| target | string | No | `''` | Scroll container selector (H5 only); falls back to window/page scroll when empty |
+| target | string | No | `''` | Scroll container selector (H5 only); falls back to window/page scroll when empty. On H5, if the selector matches no element, it also falls back to `window` |
 | throttle | number | No | `0` | Throttle interval (ms). `0` (default) uses `requestAnimationFrame`; `> 0` uses setTimeout throttling (leading + trailing) |
 
 ### Returns
@@ -99,7 +99,7 @@ const { scrollTop } = useScrollSpy({ target: '.container' })
 
 ## Implementation Details
 
-- H5 platform: registers a `scroll` listener in `onMounted` and unbinds it in `onUnmounted`; listens to the element specified by `target`, or `window` when `target` is empty
+- H5 platform: registers a `scroll` listener in `onMounted` and unbinds it in `onUnmounted`; listens to the element matched by `target`, or `window` when `target` is empty or the selector matches no element
 - Non-H5 platform: uses the `onPageScroll` page-level lifecycle from `@dcloudio/uni-app` (only effective inside page components)
 - Defaults to `requestAnimationFrame` throttling; when `throttle > 0`, switches to setTimeout throttling (leading + trailing, so the latest value is never dropped)
 - Direction detection is not affected by throttling — every native event participates in the comparison
