@@ -48,7 +48,7 @@ iframeSrc: /pages/seeRollingText/index
 
 | Event | Description |
 |------|------|
-| on-finish | Animation finished |
+| on-finish | Animation finished. After a start, scrolling begins 30ms later, and the event fires `duration * 2` milliseconds after that, so it fires about `30 + duration * 2` milliseconds after the start. Column stop delays are spread across the column count, and the latest column delay is less than `duration` |
 
 ### Methods
 

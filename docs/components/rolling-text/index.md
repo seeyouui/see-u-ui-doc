@@ -48,7 +48,7 @@ iframeSrc: /pages/seeRollingText/index
 
 | 事件名 | 说明 |
 |------|------|
-| on-finish | 动画结束 |
+| on-finish | 动画结束。开始动画后先等待 30ms 再滚动，然后在 `duration * 2` 毫秒后触发，因此从调用开始到触发大约是 `30 + duration * 2` 毫秒。各列的停止延迟按列数分配，最晚一列的延迟小于 `duration` |
 
 ### Methods
 
