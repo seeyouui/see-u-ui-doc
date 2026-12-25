@@ -72,7 +72,7 @@ Set `is-show-size-changer` to show tappable page-size options. Selection emits `
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | modelValue | number | `1` | Current page number |
-| total | number | `0` | Total items |
+| total | number | `0` | Total items. The page count is `ceil(total / pageSize)` and is at least 1; when `total` is 0, one page is still shown |
 | pageSize | number | `10` | Items per page. When the page size is changed from the size changer, the page is recalculated from the first item of the current page so that item stays on the new page, and the page is at least 1 |
 | mode | `'button' \| 'simple' \| 'number'` | `'number'` | Display mode |
 | maxPages | number | `7` | Max visible page numbers |
