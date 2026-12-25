@@ -50,6 +50,8 @@ iframeSrc: /pages/seeCoupon/index
 - `received` — already claimed (button text changes).
 - `used` — shows a "used" stamp and disables interactions.
 - `expired` — shows an "expired" stamp and disables interactions.
+- An unknown `status` falls back to `available`, and an unknown `type` falls back to `primary`.
+- When the coupon is disabled, used, or expired, the card exposes `aria-disabled="true"` and a card click does not emit `onClick`. A received coupon can still be clicked.
 
 ```html:line-numbers {}
 <see-coupon :amount="10" title="Available" status="available" />
@@ -68,8 +70,14 @@ iframeSrc: /pages/seeCoupon/index
 
 ## Events
 
-- `onClick` fires when the entire card is tapped.
-- `onButtonClick` fires when the button is tapped (only when `status` is `'available'` and not disabled).
+- `onClick` fires when the entire card is tapped. It does not fire when the coupon is disabled, used, or expired. The card responds to both `click` and `tap`. On H5, if both fire for the same click, it is handled only once within 50ms. The `status` in the payload is the normalized status.
+- `onButtonClick` fires when the button is tapped (only when `status` is `'available'` and not disabled). The button responds to both `click` and `tap`, and stops propagation, so the card `onClick` is not emitted. On H5, the same click is handled only once within 50ms.
+
+## Keyboard and accessibility
+
+The built-in action button has `role="button"`, `aria-disabled`, and a `tabindex`. When the coupon is available and not disabled, `tabindex` is `0`. When it is disabled, received, used, or expired, `tabindex` is `-1`, the button leaves the tab order, and `aria-disabled` is `true`.
+
+On H5, Enter or Space on the button activates it the same way as a click, and Space does not scroll the page. Repeated keydown events are ignored. A custom `button` slot replaces the built-in button, and this keyboard handling applies only to the built-in button.
 
 ```html:line-numbers {}
 <see-coupon :amount="15" title="Claim now" @on-click="onClick" @on-button-click="onButtonClick" />
@@ -86,25 +94,25 @@ const onButtonClick = (payload) => console.log('Button clicked', payload)
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| amount | Main amount | `string \| number` | `''` |
-| unit | Amount unit prefix | `string` | `'¥'` |
+| amount | Main amount. `NaN` or `Infinity` is shown as empty; `null` or `undefined` is shown as empty | `string \| number` | `''` |
+| unit | Amount unit prefix. `null`, `undefined`, `NaN`, or `Infinity` is shown as empty | `string` | `'¥'` |
 | discountText | Discount text (overrides amount display) | `string` | `''` |
 | condition | Usage condition | `string` | `''` |
-| title | Main title | `string` | `''` |
-| description | Description | `string` | `''` |
-| validDate | Validity text | `string` | `''` |
-| buttonText | Button label. Empty uses the locale pack: `立即领取` in Chinese, `Claim Now` in English | `string` | `''` |
+| title | Main title. `null`, `undefined`, `NaN`, or `Infinity` is shown as empty | `string` | `''` |
+| description | Description. `null`, `undefined`, `NaN`, or `Infinity` is shown as empty | `string` | `''` |
+| validDate | Validity text. `null`, `undefined`, `NaN`, or `Infinity` is shown as empty | `string` | `''` |
+| buttonText | Button label. Empty uses the locale pack: `立即领取` in Chinese, `Claim Now` in English. `null`, `undefined`, `NaN`, or `Infinity` is treated as empty | `string` | `''` |
 | isDisabled | Disabled state | `boolean` | `false` |
-| status | Status | `'available' \| 'received' \| 'used' \| 'expired'` | `'available'` |
-| type | Theme color | `'primary' \| 'warning' \| 'success' \| 'error'` | `'primary'` |
-| tag | Top-right tag text | `string` | `''` |
+| status | Status. An unknown value falls back to `available` | `'available' \| 'received' \| 'used' \| 'expired'` | `'available'` |
+| type | Theme color. An unknown value falls back to `primary` | `'primary' \| 'warning' \| 'success' \| 'error'` | `'primary'` |
+| tag | Top-right tag text. `null`, `undefined`, `NaN`, or `Infinity` is shown as empty | `string` | `''` |
 
 ### Events
 
 | Event | Description | Payload |
 | --- | --- | --- |
-| onClick | Card tapped | `{ amount, status }` |
-| onButtonClick | Button tapped | `{ amount, status }` |
+| onClick | Card tapped. Not emitted when the coupon is disabled, used, or expired | `{ amount, status }` |
+| onButtonClick | Button tapped, or activated with Enter / Space on H5. Emitted only when the coupon is available and not disabled | `{ amount, status }` |
 
 ### Slots
 
