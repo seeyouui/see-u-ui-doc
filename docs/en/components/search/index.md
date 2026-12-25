@@ -219,5 +219,5 @@ const value = ref('');
 
 | Method | Parameters | Description |
 | --- | --- | --- |
-| focus | - | Focus the input manually |
+| focus | - | Focus the input manually. Does nothing while disabled or readonly (including disabled/readonly inherited from Form) |
 | blur | - | Blur the input manually (H5 only; WeChat Mini Program does not support programmatic blur) |
