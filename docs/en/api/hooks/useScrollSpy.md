@@ -102,5 +102,5 @@ const { scrollTop } = useScrollSpy({ target: '.container' })
 - H5 platform: registers a `scroll` listener in `onMounted` and unbinds it in `onUnmounted`; listens to the element matched by `target`, or `window` when `target` is empty or the selector matches no element
 - Non-H5 platform: uses the `onPageScroll` page-level lifecycle from `@dcloudio/uni-app` (only effective inside page components)
 - Defaults to `requestAnimationFrame` throttling; when `throttle > 0`, switches to setTimeout throttling (leading + trailing, so the latest value is never dropped)
-- Direction detection is not affected by throttling — every native event participates in the comparison
+- Direction is updated only when a scroll position is applied, by comparing that position with the previously applied position. Native events that are coalesced by throttling and not applied on their own do not each update the direction. If the position is unchanged, the previous direction is kept
 - Cleans up event listeners, timers, and `requestAnimationFrame` on unmount to prevent memory leaks

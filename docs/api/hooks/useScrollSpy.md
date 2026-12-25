@@ -102,5 +102,5 @@ const { scrollTop } = useScrollSpy({ target: '.container' })
 - H5 平台：在 `onMounted` 中注册 `scroll` 监听，在 `onUnmounted` 中自动解绑；指定 `target` 且选择器匹配到元素时监听该元素，否则监听 `window`
 - 非 H5 平台：使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期（仅在页面组件中有效）
 - 默认使用 `requestAnimationFrame` 节流；`throttle > 0` 时切换为 setTimeout 节流（leading + trailing 双触发，最新值不会被丢弃）
-- 方向判断不被节流影响，每次原生事件都参与对比
+- 方向只在滚动位置被应用时更新，用本次应用的位置和上一次已应用的位置比较。节流期间被合并、没有单独应用的原生事件不会各自更新方向。位置与上一次相同时，保持原来的方向
 - 组件卸载时自动清理事件监听、定时器与 `requestAnimationFrame`，避免内存泄漏
