@@ -38,7 +38,7 @@ iframeSrc: /pages/seeAvatarGroup/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | avatars | 头像数据 | `AvatarGroupItem[]` | `[]` |
-| max | 最多展示个数（含溢出徽标） | `number` | `5` |
+| max | 最多展示个数（含溢出徽标）。`0` 或小于 1 时按 1 处理 | `number` | `5` |
 | size | 尺寸（透传 Avatar） | `AvatarSize` | `'normal'` |
 | shape | 形状 | `AvatarShape` | `'circle'` |
 | spacing | 重叠间距 | `number \| string` | `-16` |
