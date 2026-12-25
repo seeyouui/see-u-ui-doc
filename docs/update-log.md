@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Tabs：动态修改 pane 属性时保持标签顺序，移除激活标签后跳过禁用项选择相邻可用标签，补充 role=tab 的 roving tabindex 与 H5 方向键/Home/End 键盘导航，并忽略卸载后的测量与滚动帧（see-u-ui #221）
+
 > > - <Badge type="tip" text="新增" /> 新增 CheckIn 签到，支持连续签到天数、每日状态与奖励、签到按钮与已签到状态（see-u-ui #220）
 
 > > - <Badge type="warning" text="修复" /> Slider：快速点击在轨道测量完成前抬手时补发结束事件，测量失败时不重置为最小值，兼容 pageX/pageY 触点，禁用时移除 document 鼠标监听，修正小数步长浮点误差，并支持 H5 键盘方向键/Home/End 调整（see-u-ui #219）

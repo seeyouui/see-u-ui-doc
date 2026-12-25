@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Tabs: keep tab order when pane props change, skip disabled tabs when selecting a neighbor after removing the active tab, add roving tabindex and H5 arrow/Home/End keyboard navigation on role=tab items, and ignore measure and scroll frames after unmount (see-u-ui #221)
+
 > > - <Badge type="tip" text="Added" /> Add CheckIn daily check-in card with streak, daily status and rewards, check-in button and checked state (see-u-ui #220)
 
 > > - <Badge type="warning" text="Fixed" /> Slider: finish a quick tap released before track measurement completes, keep the value when measurement fails, support pageX/pageY touch points, remove document mouse listeners when disabled, fix decimal step floating point drift, and support H5 arrow/Home/End keyboard adjustment (see-u-ui #219)
