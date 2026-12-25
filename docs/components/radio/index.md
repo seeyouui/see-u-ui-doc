@@ -204,6 +204,15 @@ const formData = reactive({
 </script>
 ```
 
+## 键盘与可聚焦状态
+
+- 独立使用的单选框可聚焦，`tabindex` 为 `0`。禁用或只读时 `tabindex` 为 `-1`。
+- 在 RadioGroup 中使用 roving tabindex：只有已选中且可用的项可聚焦；该项不可用或尚未选中时，第一个可用项可聚焦。其余项 `tabindex` 为 `-1`。
+- 只读时（包括来自 RadioGroup 或父级 Form 的只读）会标记 `aria-readonly`。禁用或只读时会标记 `aria-disabled`。
+- 仅 H5：按 Enter 或空格会选中当前项。空格会阻止默认的页面滚动。长按产生的重复 keydown 不会再次选中。在 Group 中，通过键盘再次选择已选中项时不会重复触发 Group 更新。
+- 仅 H5，且在 RadioGroup 中：方向键在可用项之间移动并选中，跳过禁用或只读项，并在首尾循环。Home 跳到第一个可用项，End 跳到最后一个可用项。焦点会移到新选中的项。
+- 组件卸载后的点击和键盘操作不会再选中。
+
 ## API
 
 ### Radio Props

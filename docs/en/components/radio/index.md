@@ -204,6 +204,15 @@ const formData = reactive({
 </script>
 ```
 
+## Keyboard and Focus
+
+- A standalone radio is focusable with `tabindex` `0`. When it is disabled or readonly, `tabindex` is `-1`.
+- Inside a RadioGroup, a roving tabindex is used: only the checked enabled radio is focusable. If that radio is unavailable, or none is checked, the first enabled radio is focusable. The other radios have `tabindex` `-1`.
+- When a radio is readonly, including readonly inherited from the RadioGroup or a parent Form, it is marked `aria-readonly`. When it is disabled or readonly, it is marked `aria-disabled`.
+- H5 only: Enter or Space selects the current radio. Space prevents the default page scroll. Repeated keydown events from a held key do not select again. Inside a group, choosing the already selected radio again from the keyboard does not emit the group update again.
+- H5 only, and only inside a RadioGroup: arrow keys move and select among enabled radios, skipping disabled or readonly radios and wrapping around. Home moves to the first enabled radio, and End moves to the last enabled radio. Focus moves to the newly selected radio.
+- A click or keyboard action after unmount no longer selects the radio.
+
 ## API
 
 ### Radio Props
