@@ -9,7 +9,7 @@ iframeSrc: /pages/seeDelivery/index
 
 # Delivery 配送方式
 
-配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。
+配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（运费为 0 或负数时显示免运费），支持禁用单项或整体禁用。
 
 ## 平台兼容性
 
@@ -43,11 +43,11 @@ const onChange = (value, option) => console.log(value, option)
 |------|------|--------|------|
 | modelValue | `string \| number` | `''` | 当前选中的配送方式（v-model） |
 | options | `DeliveryOption[]` | `[]` | 配送方式列表（`{ value, label, desc?, fee?, disabled? }`） |
-| title | `string` | `''` | 标题；为空时使用内置文案「配送方式」 |
+| title | `string` | `''` | 标题；为空时使用语言包文案：中文「配送方式」，英文「Delivery method」 |
 | isTitle | `boolean` | `true` | 是否显示标题 |
 | currency | `string` | `'¥'` | 货币符号 |
 | isDisabled | `boolean` | `false` | 是否禁用整个组件 |
-| ariaLabel | `string` | `''` | 无障碍标签；为空时使用标题 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用标题（标题为空时即语言包标题文案） |
 
 ## Events
 

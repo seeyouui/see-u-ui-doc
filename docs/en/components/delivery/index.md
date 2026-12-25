@@ -9,7 +9,7 @@ iframeSrc: /pages/seeDelivery/index
 
 # Delivery
 
-Delivery method selector: a radio list of options such as express, local delivery and in-store pickup, showing a description and fee (0 shows free), with per-option or whole-group disabled state.
+Delivery method selector: a radio list of options such as express, local delivery and in-store pickup, showing a description and fee (a fee of 0 or less shows free), with per-option or whole-group disabled state.
 
 ## Platform Compatibility
 
@@ -43,11 +43,11 @@ const onChange = (value, option) => console.log(value, option)
 |------|------|---------|-------------|
 | modelValue | `string \| number` | `''` | Selected delivery method (v-model) |
 | options | `DeliveryOption[]` | `[]` | Delivery options (`{ value, label, desc?, fee?, disabled? }`) |
-| title | `string` | `''` | Title. Empty uses the built-in "Delivery method" |
+| title | `string` | `''` | Title. Empty uses the locale pack text: `配送方式` in Chinese, `Delivery method` in English |
 | isTitle | `boolean` | `true` | Show the title |
 | currency | `string` | `'¥'` | Currency symbol |
 | isDisabled | `boolean` | `false` | Disable the whole component |
-| ariaLabel | `string` | `''` | Accessible label. Empty uses the title |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses the title (the locale title text when title is also empty) |
 
 ## Events
 
