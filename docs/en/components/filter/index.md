@@ -79,6 +79,14 @@ const groups = [
 | type | Single or multiple selection | `'single' \| 'multiple'` | `'single'` |
 | options | Option items | `FilterOption[]` | — |
 
+### FilterOption
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| label | Display text | `string` | — |
+| value | Option value | `string \| number` | — |
+| isDisabled | Whether the option is disabled. When true, clicking it does not change the selection | `boolean` | — |
+
 ### Events
 
 | Event | Description | Payload |
