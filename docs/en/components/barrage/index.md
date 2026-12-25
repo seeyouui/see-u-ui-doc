@@ -63,4 +63,4 @@ barrageRef.value?.add({ text: 'New barrage', speed: 1.2 })
 
 | Method | Description |
 |------|------|
-| add | Append a barrage |
+| add | Append a barrage (`string` or `BarrageItem`) |
