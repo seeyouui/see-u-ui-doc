@@ -38,7 +38,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
 | options.showToast | `boolean` | `true` | Show success toast |
-| options.toastMessage | `string` | `(zh-CN)` | Toast message (EN gloss: Copied successfully) |
+| options.toastMessage | `string` | `t('text.copySuccess')` | Toast message. Defaults to the locale pack: `复制成功` in Chinese, `Copied` in English |
 | options.toastDuration | `number` | `1500` | Toast duration (ms) |
 
 **Returns:**

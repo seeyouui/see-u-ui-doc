@@ -44,7 +44,7 @@ const handleCopy = async () => {
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | options.showToast | `boolean` | `true` | 复制成功后是否显示提示 |
-| options.toastMessage | `string` | `'复制成功'` | 成功提示文字 |
+| options.toastMessage | `string` | `t('text.copySuccess')` | 成功提示文字；默认取语言包：中文「复制成功」，英文「Copied」 |
 | options.toastDuration | `number` | `1500` | 提示显示时长(ms) |
 
 **返回值：**
