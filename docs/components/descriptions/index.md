@@ -41,7 +41,7 @@ iframeSrc: /pages/seeDescriptions/index
 |------|------|--------|------|
 | title | string | '' | 标题 |
 | items | DescriptionsItem[] | [] | 描述项 |
-| column | number | 1 | 一行数量 |
+| column | number | 1 | 一行数量。小于 1、为 0 或无法转成数字时按 1 处理 |
 | bordered | boolean | false | 边框 |
 | size | small / default / large | default | 尺寸 |
 | layout | horizontal / vertical | horizontal | 排版 |
@@ -57,7 +57,7 @@ iframeSrc: /pages/seeDescriptions/index
 |------|------|------|
 | label | string | 标签 |
 | value | string / number | 内容 |
-| span | number | 占据列数 |
+| span | number | 占据列数。未传或为 0 时按 1 处理，小于 1 时按 1 处理，大于 column 时按 column 处理 |
 | isHidden | boolean | 隐藏 |
 | key | string / number | 键 |
 
