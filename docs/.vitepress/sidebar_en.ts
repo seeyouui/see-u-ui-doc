@@ -375,6 +375,10 @@ export const commonSidebarEn = [
             link: "/en/components/ticket-card/index.md",
           },
           {
+            text: "RedPacket",
+            link: "/en/components/red-packet/index.md",
+          },
+          {
             text: "ContactCard",
             link: "/en/components/contact-card/index.md",
           },

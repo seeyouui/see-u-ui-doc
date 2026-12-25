@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add RedPacket with sender, blessing, claimed amount, open button, four statuses and two themes (see-u-ui #226)
+
 > > - <Badge type="warning" text="Fixed" /> Sticky: cancel the pending scroll measure frame on unmount, ignore measure callbacks after unmount on both H5 and mini programs, re-measure the latest scroll position that arrived during a pending measure, and re-measure when offsetTop or container changes (see-u-ui #225)
 
 > > - <Badge type="tip" text="Added" /> Add TicketCard with time, venue, seat, grouped ticket code, four statuses, copy, use button and three themes (see-u-ui #224)
