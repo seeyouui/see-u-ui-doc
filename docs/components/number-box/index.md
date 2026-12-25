@@ -188,7 +188,7 @@ const onChange = (val: number) => {
 | isDisabledMinus   | 是否禁用减号按钮       | `boolean`                      | `false`     | `true`、`false`                | -        |
 | decimalLength     | 小数位数               | `number`                       | -           | 任意非负整数                   | -        |
 | size              | 尺寸                   | `"small" \| "default" \| "large"` | `'default'` | `small`、`default`、`large` | -        |
-| inputWidth        | 输入框宽度（px）       | `number`                       | `60`        | 任意正数                       | -        |
+| inputWidth        | 输入框宽度（rpx）       | `number`                       | `60`        | 任意正数                       | -        |
 | isAsync           | 是否为异步变更模式     | `boolean`                      | `false`     | `true`、`false`                | -        |
 | name              | 表单字段名             | `string`                       | `''`        | -                              | -        |
 
