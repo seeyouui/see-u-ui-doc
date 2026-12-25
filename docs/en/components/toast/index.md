@@ -113,7 +113,7 @@ toast.info('Tips')
 toast.loading('Loading...')
 
 // Custom options
-toast({
+toast.show({
   message: 'Custom toast',
   type: 'info',
   duration: 3000
