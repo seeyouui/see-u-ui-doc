@@ -232,7 +232,7 @@ const formatPhone = (value) => {
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | isClearable | 是否显示清除按钮 | boolean | false | - | - |
-| maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |
+| maxlength | 最大输入长度。不大于 0 时不限制（默认 `-1`） | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
 | prefixIcon | 前缀图标 | string | '' | - | - |
 | suffixIcon | 后缀图标 | string | '' | - | - |
