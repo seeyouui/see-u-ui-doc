@@ -119,6 +119,12 @@ const code = ref('');
 </script>
 ```
 
+## 输入与粘贴
+
+- 输入内容会截取到 `length` 长度。达到 `length` 时触发 `onComplete`。
+- 粘贴内容会先去掉首尾空白，再按 `keyboard` 过滤，并截取到 `length`。粘贴内容会接在已输入内容后面，合并结果再截取到 `length`，不会覆盖已输入的字符。
+- 禁用或只读时，输入和粘贴都不会更新值。
+
 ## API
 
 ### Props
@@ -135,7 +141,7 @@ const code = ref('');
 | isMask | 是否遮罩模式 | `boolean` | `false` | - |
 | gap | 输入框间距（rpx） | `number` | `10` | - |
 | name | 表单字段名 | `string` | `''` | - |
-| keyboard | 键盘类型 | `'number' \| 'text'` | `'number'` | - |
+| keyboard | 键盘类型 | `'number' \| 'text'` | `'number'` | `number` 时输入和粘贴都会去掉非数字字符；`text` 时不过滤字符 |
 | isCursor | 是否显示光标 | `boolean` | `false` | - |
 
 ### Events
