@@ -51,8 +51,8 @@ iframeSrc: /pages/seeMarquee/index
 | direction | 方向 | left \| right \| up \| down | left |
 | speed | 速度 px/s。小于 1 时按 1 计算；单次滚动时长最短为 0.5 秒 | number | 50 |
 | delay | 开始前延迟 ms | number | 0 |
-| gap | 两段内容间距 | number \| string | 24 |
-| height | 垂直方向高度 | number \| string | 40 |
+| gap | 两段内容间距。数字会拼上 `px`；字符串原样使用 | number \| string | 24 |
+| height | 垂直方向高度。数字会拼上 `px`；字符串原样使用 | number \| string | 40 |
 | is-loop | 循环 | boolean | true |
 | is-paused | 受控暂停 | boolean | false |
 | is-pause-on-touch | 触摸暂停 | boolean | true |

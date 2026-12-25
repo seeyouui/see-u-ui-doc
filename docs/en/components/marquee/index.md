@@ -51,8 +51,8 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 | direction | Direction | left \| right \| up \| down | left |
 | speed | Speed in px/s. A value below 1 is treated as 1. One scroll cycle lasts at least 0.5 seconds | number | 50 |
 | delay | Start delay ms | number | 0 |
-| gap | Gap between copies | number \| string | 24 |
-| height | Height for vertical mode | number \| string | 40 |
+| gap | Gap between copies. A number is suffixed with `px`; a string is used as-is | number \| string | 24 |
+| height | Height for vertical mode. A number is suffixed with `px`; a string is used as-is | number \| string | 40 |
 | is-loop | Loop | boolean | true |
 | is-paused | Controlled pause | boolean | false |
 | is-pause-on-touch | Pause on touch | boolean | true |
