@@ -143,3 +143,9 @@ notify.info('New message')
 | --- | --- | --- |
 | show | Programmatically show the notification | `() => void` |
 | hide | Programmatically hide the notification | `() => void` |
+
+### Slots
+
+| Name | Description |
+| --- | --- |
+| icon | Custom icon. Rendered only when an icon exists: `icon` is set, an imperative call passes an icon, or the current type has a default icon |

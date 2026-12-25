@@ -149,3 +149,10 @@ toast({
 | --- | --- | --- |
 | show | Programmatically show the toast | `() => void` |
 | hide | Programmatically hide the toast | `() => void` |
+
+### Slots
+
+| Name | Description |
+| --- | --- |
+| default | Custom content, rendered below the message text |
+| icon | Custom icon. Rendered only when an icon exists: `icon` is set, an imperative call passes an icon, or the current type has a default icon (such as loading) |
