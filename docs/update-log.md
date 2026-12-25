@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 PayMethod 支付方式选择，支持图标、说明、标签与禁用选项（see-u-ui #206）
+
 > > - <Badge type="warning" text="修复" /> Agreement：复选框支持键盘聚焦，H5 下可用空格或回车切换勾选，禁用时移出 Tab 顺序；卸载后调用 shake 不再创建定时器（see-u-ui #205）
 
 > > - <Badge type="warning" text="修复" /> AutoComplete：失焦后 150ms 内通过 expose open 重新打开时取消待执行的关闭，避免面板被回弹关闭；卸载后忽略异步联想结果（see-u-ui #204）
