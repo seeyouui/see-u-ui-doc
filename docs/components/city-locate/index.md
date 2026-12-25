@@ -88,7 +88,7 @@ const hotCities = [
 | isShowSearch | boolean | `true` | 是否显示搜索框 |
 | isShowLocation | boolean | `true` | 是否显示定位功能 |
 | isShowHistory | boolean | `true` | 是否显示最近访问 |
-| isInternational | boolean | `false` | 是否支持国际城市 |
+| isInternational | boolean | `false` | 是否支持国际城市。当前实现不会读取该属性，开启后不会改变城市列表 |
 | maxHistory | number | `10` | 最近访问最大数量 |
 | searchPlaceholder | string | `''` | 搜索框占位文字；为空时使用语言包：中文「搜索城市」，英文「Search City」 |
 | locateText | string | `''` | 定位按钮文字；为空时使用语言包：中文「定位中...」，英文「Locating...」 |

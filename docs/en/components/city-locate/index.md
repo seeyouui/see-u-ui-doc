@@ -88,7 +88,7 @@ const hotCities = [
 | isShowSearch | boolean | `true` | Whether to show search box |
 | isShowLocation | boolean | `true` | Whether to show location |
 | isShowHistory | boolean | `true` | Whether to show recent visits |
-| isInternational | boolean | `false` | Whether international cities |
+| isInternational | boolean | `false` | Whether international cities. The current implementation does not read this prop, so turning it on does not change the city list |
 | maxHistory | number | `10` | Max recent visits |
 | searchPlaceholder | string | `''` | Search placeholder. Empty uses the locale pack: `搜索城市` in Chinese, `Search City` in English |
 | locateText | string | `''` | Locate button text. Empty uses the locale pack: `定位中...` in Chinese, `Locating...` in English |
