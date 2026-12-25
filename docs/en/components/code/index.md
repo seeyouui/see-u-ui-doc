@@ -108,7 +108,7 @@ const code = ref('');
 
 ## Custom Gap
 
-- Set the gap between input fields via `gap` in px, which defaults to `10`.
+- Set the gap between input fields via `gap` in rpx, which defaults to `10`.
 
 ```html:line-numbers {}
 <see-code v-model="code" :gap="20" />
@@ -133,7 +133,7 @@ const code = ref('');
 | size | Size | `'small' \| 'default' \| 'large'` | `'default'` | - |
 | type | Input style type | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | Whether to enable mask mode | `boolean` | `false` | - |
-| gap | Gap between input fields (px) | `number` | `10` | - |
+| gap | Gap between input fields (rpx) | `number` | `10` | - |
 | name | Form field name | `string` | `''` | - |
 | keyboard | Keyboard type | `'number' \| 'text'` | `'number'` | - |
 | isCursor | Whether to show cursor | `boolean` | `false` | - |

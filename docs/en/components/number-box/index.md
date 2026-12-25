@@ -188,7 +188,7 @@ const onChange = (val: number) => {
 | isDisabledMinus | Whether to disable minus button | `boolean` | `false` | `true`, `false` | - |
 | decimalLength | Decimal places | `number` | - | Any non-negative integer | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |
-| inputWidth | Input width (px) | `number` | `60` | Any positive number | - |
+| inputWidth | Input width (rpx) | `number` | `60` | Any positive number | - |
 | isAsync | Whether it is async change mode | `boolean` | `false` | `true`, `false` | - |
 | name | Form field name | `string` | `''` | - | - |
 

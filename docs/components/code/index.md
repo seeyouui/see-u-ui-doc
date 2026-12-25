@@ -108,7 +108,7 @@ const code = ref('');
 
 ## 自定义间距
 
-- 通过 `gap` 设置输入框之间的间距，单位为 px，默认为 `10`。
+- 通过 `gap` 设置输入框之间的间距，单位为 rpx，默认为 `10`。
 
 ```html:line-numbers {}
 <see-code v-model="code" :gap="20" />
@@ -133,7 +133,7 @@ const code = ref('');
 | size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - |
 | type | 输入框类型 | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | 是否遮罩模式 | `boolean` | `false` | - |
-| gap | 输入框间距（px） | `number` | `10` | - |
+| gap | 输入框间距（rpx） | `number` | `10` | - |
 | name | 表单字段名 | `string` | `''` | - |
 | keyboard | 键盘类型 | `'number' \| 'text'` | `'number'` | - |
 | isCursor | 是否显示光标 | `boolean` | `false` | - |
