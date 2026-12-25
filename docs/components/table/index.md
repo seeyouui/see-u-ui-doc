@@ -329,8 +329,8 @@ const columns = [
 | border           | 是否显示边框                 | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | stripe           | 是否显示斑马纹               | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | size             | 表格尺寸                     | `'small' \| 'medium' \| 'large'`           | `'medium'` | `small`、`medium`、`large`           | -        |
-| height           | 表格固定高度                 | String / Number                            | `''`      | 任意 CSS 长度值                      | -        |
-| maxHeight        | 表格最大高度                 | String / Number                            | `''`      | 任意 CSS 长度值                      | -        |
+| height           | 表格固定高度。作为样式时，数字或纯数字字符串会补上 `px`；已带单位的字符串原样使用 | String / Number                            | `''`      | 任意 CSS 长度值                      | -        |
+| maxHeight        | 表格最大高度。作为样式时，数字或纯数字字符串会补上 `px`；已带单位的字符串原样使用 | String / Number                            | `''`      | 任意 CSS 长度值                      | -        |
 | showHeader       | 是否显示表头                 | Boolean                                    | `true`    | `true`、`false`                      | -        |
 | stickyHeader     | 吸顶表头                     | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | selectable       | 是否可选择行                 | Boolean                                    | `false`   | `true`、`false`                      | -        |
