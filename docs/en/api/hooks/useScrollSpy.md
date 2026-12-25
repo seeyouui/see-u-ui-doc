@@ -33,7 +33,7 @@ const { scrollTop, isScrolling, scrollDirection } = useScrollSpy()
 | Property | Type | Description |
 |----------|------|-------------|
 | scrollTop | Ref&lt;number&gt; | Current scroll position (px) |
-| isScrolling | Ref&lt;boolean&gt; | Whether scrolling |
+| isScrolling | Ref&lt;boolean&gt; | Whether scrolling. Set to `true` whenever a scroll position is applied, and set back to `false` 150ms after the last applied update |
 | scrollDirection | Ref&lt;'up' \| 'down' \| 'idle'&gt; | Scroll direction, initial value is `'idle'` |
 
 ## Examples
