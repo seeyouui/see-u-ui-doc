@@ -49,7 +49,7 @@ const onCopy = (code) => console.log(code)
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | code | `string` | `''` | 取货码 |
-| groupSize | `number` | `4` | 每隔几位插入一个空格（0 表示不分组） |
+| groupSize | `number` | `4` | 每隔几位插入一个空格（0 表示不分组）。会向下取整；向下取整后不大于 0 时不分组 |
 | title | `string` | `''` | 标题；为空时使用语言包：中文「取货码」，英文「Pickup code」 |
 | status | `'pending' \| 'used' \| 'expired'` | `'pending'` | 状态 |
 | statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包：pending 为「待取货」/「Awaiting pickup」，used 为「已取货」/「Picked up」，expired 为「已失效」/「Expired」 |
