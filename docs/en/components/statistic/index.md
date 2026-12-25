@@ -50,7 +50,7 @@ Metric display with title, prefix/suffix, precision, optional count-up animation
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | title | Title | string | empty |
-| value | Value | number / string | 0 |
+| value | Value. A string has commas removed before it is converted to a number. An empty value, or a value that is not a finite number, is treated as 0 | number / string | 0 |
 | precision | Fraction digits | number | 0 |
 | prefix | Prefix | string | empty |
 | suffix | Suffix | string | empty |
