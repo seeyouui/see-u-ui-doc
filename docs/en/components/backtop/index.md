@@ -68,4 +68,4 @@ A floating "back to top" button for long pages. Automatically shows when scroll 
 
 ## Accessibility
 
-The button has `role=button` and `aria-label`. It is focusable while visible (`tabindex=0`, or `-1` while hidden), and on H5 pressing Enter or Space while focused works like a click. When `visibilityHeight` changes, visibility is re-evaluated from the latest scroll position (see-u-ui #236).
+The button has `role=button` and `aria-label`. It is focusable while visible (`tabindex=0`, or `-1` while hidden), and on H5 pressing Enter or Space while focused works like a click. When `visibilityHeight` changes, visibility is re-evaluated from the latest scroll position (see-u-ui #236). A non-finite scroll position is treated as 0, and a non-finite `visibilityHeight` is treated as 200. Scroll callbacks after unmount do not update visibility.
