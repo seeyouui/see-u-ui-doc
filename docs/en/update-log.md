@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> NoNetwork: ignore async network results and status callbacks after unmount so the retry timer cannot start after teardown (see-u-ui #202)
+
 > > - <Badge type="tip" text="Added" /> Add CartBar cart bottom bar with select all, total, checkout and edit-mode delete (see-u-ui #201)
 
 > > - <Badge type="warning" text="Fixed" /> Marquee: ignore measure and play after unmount and clear delay timers (see-u-ui #200)

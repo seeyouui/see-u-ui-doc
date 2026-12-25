@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> NoNetwork：卸载后忽略异步返回的网络检测结果与状态回调，避免卸载后仍启动重试定时器（see-u-ui #202）
+
 > > - <Badge type="tip" text="新增" /> 新增 CartBar 购物车底部栏，支持全选、合计、结算与编辑模式删除（see-u-ui #201）
 
 > > - <Badge type="warning" text="修复" /> Marquee：卸载后忽略测量与播放，并清除延迟定时器（see-u-ui #200）
