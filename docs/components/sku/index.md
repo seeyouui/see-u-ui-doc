@@ -89,12 +89,12 @@ const skuList = [
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | show / v-model:show | 是否显示 | `boolean` | `false` |
-| goods | 商品信息 | `SeeSkuGoods` | `{}` |
-| sku-tree | 规格树 | `SeeSkuTreeItem[]` | `[]` |
-| sku-list | SKU 列表 | `SeeSkuListItem[]` | `[]` |
-| model-value / v-model | 已选规格值 id（按 tree 顺序） | `Array<string \| number \| null>` | `[]` |
-| num / v-model:num | 购买数量 | `number` | `1` |
-| start-sale-num | 起售数量 | `number` | `1` |
+| goods | 商品信息。为 `null` 或非对象时按空对象处理 | `SeeSkuGoods` | `{}` |
+| sku-tree | 规格树。为 `null` 或非数组时按空列表处理；`null` 或非对象的规格与规格值会被忽略；`values` 不是数组时按空列表处理 | `SeeSkuTreeItem[]` | `[]` |
+| sku-list | SKU 列表。为 `null` 或非数组时按空列表处理；`null` 或非对象的项，以及 `specs` 为 `null` 或非对象的项会被忽略 | `SeeSkuListItem[]` | `[]` |
+| model-value / v-model | 已选规格值 id（按 tree 顺序）。不是数组时视为未选择 | `Array<string \| number \| null>` | `[]` |
+| num / v-model:num | 购买数量。为 `NaN`、无穷大、0、负数或 `null` 时回退为起售数量；小数向下取整；匹配到 SKU 后会限制在库存或限购上限内 | `number` | `1` |
+| start-sale-num | 起售数量。为 `NaN`、无穷大、负数或 0 时回退为 1；小数向下取整 | `number` | `1` |
 | quota | 限购（0 不限，仍受库存约束）。大于 0 时，数量上限为库存与限购中的较小值；否则数量上限为库存。数量上限不会低于起售数量，因此库存或限购低于起售数量时，上限仍为起售数量。未选中完整规格时库存按 0 计算 | `number` | `0` |
 | currency | 货币符号 | `string` | `'¥'` |
 | add-cart-text | 加入购物车文案 | `string` | `'加入购物车'` |
@@ -160,3 +160,9 @@ const skuList = [
 | 名称 | 说明 | 作用域 |
 |------|------|--------|
 | default | 规格区额外内容 | `{ selected, sku, num }` |
+
+## 键盘操作
+
+关闭按钮和可用的规格选项可以聚焦。禁用的规格选项，以及当前不可用的加入购物车和立即购买按钮，`tabindex` 为 `-1`，不进入 Tab 顺序。
+
+H5 上，聚焦后按 Enter 或 Space 可以选择规格、关闭弹层、加入购物车或立即购买，并阻止 Space 滚动页面；重复的 keydown 会被忽略。

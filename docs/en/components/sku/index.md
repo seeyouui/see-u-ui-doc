@@ -93,12 +93,12 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | show / v-model:show | Visible | `boolean` | `false` |
-| goods | Goods summary info | `SeeSkuGoods` | `{}` |
-| sku-tree | Specification tree | `SeeSkuTreeItem[]` | `[]` |
-| sku-list | SKU variant rows | `SeeSkuListItem[]` | `[]` |
-| model-value / v-model | Selected value IDs (ordered by `sku-tree`) | `Array<string \| number \| null>` | `[]` |
-| num / v-model:num | Purchase quantity | `number` | `1` |
-| start-sale-num | Minimum purchase quantity | `number` | `1` |
+| goods | Goods summary info. `null` or a non-object is treated as an empty object | `SeeSkuGoods` | `{}` |
+| sku-tree | Specification tree. `null` or a non-array is treated as an empty list. A `null` or non-object spec or spec value is ignored. A `values` list that is not an array is treated as empty | `SeeSkuTreeItem[]` | `[]` |
+| sku-list | SKU variant rows. `null` or a non-array is treated as an empty list. A `null` or non-object item, and an item whose `specs` is `null` or not an object, is ignored | `SeeSkuListItem[]` | `[]` |
+| model-value / v-model | Selected value IDs (ordered by `sku-tree`). A value that is not an array is treated as no selection | `Array<string \| number \| null>` | `[]` |
+| num / v-model:num | Purchase quantity. `NaN`, infinity, `0`, a negative value, or `null` falls back to the start sale quantity. A fractional value is floored. Once a SKU is matched, the quantity is clamped to the stock or quota limit | `number` | `1` |
+| start-sale-num | Minimum purchase quantity. `NaN`, infinity, a negative value, or `0` falls back to `1`. A fractional value is floored | `number` | `1` |
 | quota | Purchase limit (`0` = unlimited aside from stock). When greater than 0, the quantity maximum is the smaller of stock and the limit; otherwise it is the stock. The maximum is never below the minimum purchase quantity, so if stock or the limit is below the minimum purchase quantity, the maximum stays at the minimum purchase quantity. When no complete SKU is selected, stock is treated as 0 | `number` | `0` |
 | currency | Currency symbol | `string` | `'¥'` |
 | add-cart-text | Add-to-cart button label (EN gloss: Add to cart) | `string` | `(zh-CN)` |
@@ -164,3 +164,9 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | Slot | Description | Scoped Props |
 |------|-------------|--------------|
 | default | Extra content inside the specification area | `{ selected, sku, num }` |
+
+## Keyboard
+
+The close button and enabled spec options are focusable. Disabled spec options, and the add-to-cart and buy-now buttons when they cannot be used, have `tabindex` `-1` and are removed from the tab order.
+
+On H5, pressing Enter or Space while one of these controls is focused selects a spec option, closes the popup, adds to cart, or buys, and prevents Space from scrolling the page. Repeated keydown events are ignored.
