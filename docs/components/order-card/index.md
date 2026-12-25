@@ -45,7 +45,7 @@ const onAction = (action) => console.log(action)
 <template>
   <see-order-card shop-name="See 官方旗舰店" status="completed" :items="items" total-price="188.00">
     <template #actions>
-      <see-button size="small" plain>申请售后</see-button>
+      <see-button size="small" is-hollow>申请售后</see-button>
     </template>
   </see-order-card>
 </template>
