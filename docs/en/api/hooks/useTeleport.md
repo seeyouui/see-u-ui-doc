@@ -35,5 +35,5 @@ const { isTeleported, targetSelector, isSupported } = useTeleport()
 | Property | Type | Description |
 |----------|------|-------------|
 | isTeleported | `ComputedRef<boolean>` | Should use teleport |
-| targetSelector | `ComputedRef<string>` | Target selector |
+| targetSelector | `ComputedRef<string>` | Target selector. On H5, this is `to` when teleport is enabled, and an empty string when it is disabled. Outside H5 it is always an empty string |
 | isSupported | `boolean` | Whether the current platform supports native Teleport. `true` only on H5 |
