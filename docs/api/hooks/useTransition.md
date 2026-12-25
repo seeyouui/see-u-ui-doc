@@ -77,7 +77,7 @@ leave → leaving  → left        (离开动画)
 | transitionClass | `ComputedRef<string>` | 当前应应用的 CSS 类名 |
 | enter | `() => void` | 手动触发进入动画 |
 | leave | `() => void` | 手动触发离开动画 |
-| cleanup | `() => void` | 清理定时器 |
+| cleanup | `() => void` | 清理定时器。清除进入、离开和下一帧定时器，不改变 `state`、`isVisible` 或 `isAnimating`。如果在动画期间调用，状态会停在当前阶段，`onAfterEnter` 或 `onAfterLeave` 也不会触发 |
 
 ### `TransitionState`
 

@@ -60,7 +60,7 @@ leave → leaving  → left     (leave animation)
 | transitionClass | `ComputedRef<string>` | CSS class names |
 | enter | `() => void` | Trigger enter |
 | leave | `() => void` | Trigger leave |
-| cleanup | `() => void` | Cleanup timers |
+| cleanup | `() => void` | Cleanup timers. It clears the enter, leave, and next-frame timers, and does not change `state`, `isVisible`, or `isAnimating`. If it is called during an animation, the state stays at the current stage, and `onAfterEnter` or `onAfterLeave` is not called |
 
 ### `TransitionState`
 
