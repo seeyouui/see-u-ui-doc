@@ -53,7 +53,7 @@ const time = ref('09:30')
 | modelValue | string | '' | 当前时间（HH:mm），支持 v-model |
 | start | string | '09:00' | 起始时间 |
 | end | string | '18:00' | 结束时间 |
-| step | number | 30 | 步长（分钟） |
+| step | number | 30 | 步长（分钟）。生成时段时先向下取整，小于 1 按 1；为 0 或无法转成数字时按 30 |
 | minTime | string | '' | 可选下限，早于此的选项禁用 |
 | maxTime | string | '' | 可选上限，晚于此的选项禁用 |
 | placeholder | string | '' | 占位文案 |
