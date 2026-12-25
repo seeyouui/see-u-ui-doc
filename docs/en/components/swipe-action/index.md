@@ -58,7 +58,7 @@ const rightActions = [
 | style | Preset button style | `'default' \| 'primary' \| 'danger' \| 'success' \| 'warning'` | `'default'` |
 | background | Custom background color | `string` | `-` |
 | color | Custom text color | `string` | `-` |
-| width | Button width | `number` | `-` |
+| width | Button width in px. A truthy value sets the button width. When omitted or `0`, no button width is set and the button minimum width is `120rpx`. When `swipeWidth` is `0`, auto-calculated swipe distance counts an omitted or `0` button width as `120` px | `number` | `-` |
 | icon | Button icon name | `string` | `-` |
 | isDisabled | Whether this button is disabled | `boolean` | `false` |
 
