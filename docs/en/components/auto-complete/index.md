@@ -80,6 +80,17 @@ const fetchRemote = (query) =>
 | isReadonly | `boolean` | `false` | Readonly mode |
 | ariaLabel | `string` | `''` | Accessible label |
 
+## AutoCompleteOption
+
+A string suggestion is normalized to `{ value, label }`, with `label` equal to that string.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| value | `string` | Value filled in after selection |
+| label | `string` | Display text. When omitted, `value` is used. Local filtering matches both `label` and `value` |
+| description | `string` | Secondary description |
+| isDisabled | `boolean` | Whether this suggestion is disabled. When true, clicking it does not select it or fill the value |
+
 ## Events
 
 | Event | Payload | Description |
