@@ -95,7 +95,7 @@ const handleReset = () => {
 | resetFields | 把字段恢复为调用 `useForm` 时保存的初始值，并清除对应的校验状态和错误信息。调用时 model 中不存在的字段不会被改写 | `props?: string \| string[]` | `void` |
 | clearValidate | 清除表单校验信息 | `props?: string \| string[]` | `void` |
 | scrollToField | 滚动到指定表单字段。仅 H5 会查找 `[data-field]` 并平滑滚动到中间；小程序和 App 端不执行任何操作 | `prop: string` | `void` |
-| getFieldsValue | 获取表单所有字段值 | - | `Record<string, unknown>` |
+| getFieldsValue | 获取表单所有字段值的副本。通过 `JSON.parse(JSON.stringify(...))` 深拷贝，值为 `undefined` 的字段和函数会被丢掉，`Date` 会变成字符串。序列化失败时返回 model 本身的引用，并打印警告 | - | `Record<string, unknown>` |
 | setFieldsValue | 设置表单字段值。只写入 model 中已经存在的 key，传入的其他 key 会被忽略 | `values: Record<string, unknown>` | `void` |
 | fields | 已注册的表单项实例列表 | - | `Ref<FormItemInstance[]>` |
 | formContext | 提供给子字段的表单上下文，包含 model、rules、props、addField、removeField 和 getRules | - | `FormContext` |
