@@ -193,13 +193,23 @@ function filter(type: string, values: string[]) {
 />
 ```
 
+## Keyboard and date parsing
+
+- The trigger has `role="button"`, `aria-haspopup="dialog"`, and `aria-expanded`. When disabled or readonly, `aria-disabled` is `true` and the trigger is removed from the tab order. The popup has `role="dialog"` and `aria-modal="true"`. The toolbar cancel and confirm buttons can receive focus.
+- H5 only: Enter or Space on the trigger opens the panel, and Enter or Space on the cancel or confirm button cancels or confirms. Space does not scroll the page. Repeated keydown events from holding a key do not fire again. Escape inside the popup cancels and closes it. A disabled or readonly trigger cannot be opened.
+- When `minDate` or `maxDate` is empty or cannot be parsed, it falls back to January 1 of the current year minus 10, or December 31 23:59:59 of the current year plus 10. If `minDate` is later than `maxDate`, the two are swapped.
+- When `modelValue` is outside `minDate` and `maxDate`, the wheels show the value clamped into that range.
+- A day that overflows its month, such as `2026-02-31`, is clamped to the last day of that month instead of rolling into the next month.
+- An invalid `modelValue`, such as an Invalid Date, is treated as the current date on the wheels, with hour, minute, and second set to 0. The trigger shows the current time.
+- In `time` mode, `HH:mm` and `HH:mm:ss` strings are parsed. In `month-day` mode, an `MM-DD` string uses the current year and keeps the month and day.
+
 ## API
 
 ### Props
 
 | Parameter | Description | Type | Default |
 | --- | --- | --- | --- |
-| modelValue | Bound value (v-model). `-` in a string is replaced with `/` before parsing; a non-empty string that cannot be parsed as a date is treated as the current time | `Date \| string \| number` | `''` |
+| modelValue | Bound value (v-model). `-` in a string is replaced with `/` before parsing. A value that cannot be parsed is treated as the current date on the wheels, with hour, minute, and second set to 0, while the trigger shows the current time. In `time` mode, `HH:mm` and `HH:mm:ss` strings are parsed; in `month-day` mode, an `MM-DD` string uses the current year. A day past the end of its month is clamped to the last day of that month. When the value is outside `minDate` and `maxDate`, the wheels show the value clamped into that range | `Date \| string \| number` | `''` |
 | type | Picker type | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | `'datetime'` |
 | placeholder | Placeholder text. Empty uses the locale pack: `请选择` in Chinese, `Please select` in English | `string` | `''` |
 | isDisabled | Whether disabled | `boolean` | `false` |
@@ -208,8 +218,8 @@ function filter(type: string, values: string[]) {
 | toolbarTitle | Toolbar title | `string` | `''` |
 | confirmText | Confirm button text. Empty uses the locale pack: `确定` in Chinese, `Confirm` in English | `string` | `''` |
 | cancelText | Cancel button text. Empty uses the locale pack: `取消` in Chinese, `Cancel` in English | `string` | `''` |
-| minDate | Minimum date | `Date \| string \| number` | `''` |
-| maxDate | Maximum date | `Date \| string \| number` | `''` |
+| minDate | Minimum date. When empty or unparsable, it falls back to January 1 of the current year minus 10. If it is later than `maxDate`, the two are swapped | `Date \| string \| number` | `''` |
+| maxDate | Maximum date. When empty or unparsable, it falls back to December 31 23:59:59 of the current year plus 10. If it is earlier than `minDate`, the two are swapped | `Date \| string \| number` | `''` |
 | minHour | Minimum hour | `number` | `0` |
 | maxHour | Maximum hour | `number` | `23` |
 | minMinute | Minimum minute | `number` | `0` |
