@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 InviteCard 邀请卡片，支持邀请码复制、已邀请人数、累计奖励、目标进度、三种状态及立即邀请按钮（see-u-ui #235）
+
 > > - <Badge type="warning" text="修复" /> BackTop：补充 role=button、ariaLabel 无障碍标签与可聚焦状态，H5 下支持 Enter / 空格键触发回到顶部，visibilityHeight 变化后按最近一次滚动位置重新判断显示，忽略非法滚动值与卸载后的页面滚动回调（see-u-ui #236）
 
 > > - <Badge type="warning" text="修复" /> Anchor：小程序 / App 端在 scrollTop 变化或页面滚动时测量各锚点元素位置并更新激活项（此前非 H5 端滚动不会改变高亮），忽略过期或卸载后返回的测量结果，锚点项可聚焦并支持 Enter / 空格键激活（see-u-ui #234）

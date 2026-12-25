@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add InviteCard with invite code copy, invited count, total rewards, target progress, three statuses and invite button (see-u-ui #235)
+
 > > - <Badge type="warning" text="Fixed" /> BackTop: add role=button, an ariaLabel accessible label and a focusable state, support Enter / Space to go back to top on H5, re-evaluate visibility from the latest scroll position when visibilityHeight changes, and ignore invalid scroll values and page scroll callbacks after unmount (see-u-ui #236)
 
 > > - <Badge type="warning" text="Fixed" /> Anchor: on mini programs / App, measure anchor element positions and update the active item when scrollTop changes or the page scrolls (previously scrolling did not change the highlight outside H5), ignore stale measure results and results returned after unmount, and make anchor items focusable and activatable with Enter / Space (see-u-ui #234)
