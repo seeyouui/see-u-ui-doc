@@ -51,7 +51,7 @@ const onClick = (action, index, side) => {
 | rightActions | 右侧操作按钮 | `SwipeActionItem[]` | `[]` |
 | isDisabled | 是否禁用滑动 | `Boolean` | `false` |
 | threshold | 触发阈值（按钮宽度比例） | `Number` | `0.3` |
-| swipeWidth | 滑动宽度（0=自动计算） | `Number` | `0` |
+| swipeWidth | 滑动宽度（px，0=自动计算） | `Number` | `0` |
 | isCloseOnClick | 点击操作按钮后是否自动关闭 | `Boolean` | `true` |
 | isCloseOnTouchOutside | 触摸外部是否关闭 | `Boolean` | `true` |
 | name | 标识符（用于分组互斥） | `String \| Number` | `''` |

@@ -74,7 +74,7 @@ Pass offset-bottom (including 0) to enable bottom mode:
 | zIndex | number | 99 | z-index |
 | isEnabled | boolean | true | Whether affix is enabled |
 | container | string | '' | Container selector to clamp within bounds |
-| scrollTop | number | — | Controlled scroll position for scroll-view sync |
+| scrollTop | number | — | Controlled scroll position for scroll-view sync (px) |
 
 ## Events
 

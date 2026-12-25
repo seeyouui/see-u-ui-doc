@@ -53,7 +53,7 @@ const options = [
 | is-show-cancel-btn | 是否显示取消 | `boolean` | `true` |
 | column-num | 每行个数（一维时） | `number` | `4` |
 | z-index | 层级 | `number` | `1001` |
-| duration | 动画时长 | `number` | `300` |
+| duration | 动画时长（ms） | `number` | `300` |
 | is-close-on-click-overlay | 点击遮罩关闭 | `boolean` | `true` |
 | is-round | 圆角 | `boolean` | `true` |
 | is-safe-area | 安全区 | `boolean` | `true` |
