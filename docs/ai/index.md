@@ -36,7 +36,7 @@ iframeSrc: /pages/index/index
 
 ```mermaid
 flowchart TD
-    A["registry.json<br/>SSOT · 168 组件"]
+    A["registry.json<br/>SSOT · 169 组件"]
     A --> B["MCP 服务<br/>see-u-ui-mcp · 实时查询"]
     A --> C["llms.txt / llms-full.txt<br/>LLM 抓取"]
     A --> D["AGENTS.md / .cursorrules / CLAUDE.md<br/>Agent 规则"]
@@ -47,8 +47,8 @@ flowchart TD
 
 ## 覆盖范围
 
-- **168 个组件** 100% 覆盖，每个都有完整元数据（`withMeta = 168 / 168`）
-- **1882 个属性** / **152 个事件** / **220 个插槽**，全部结构化暴露
+- **169 个组件** 100% 覆盖，每个都有完整元数据（`withMeta = 169 / 169`）
+- **1895 个属性** / **152 个事件** / **220 个插槽**，全部结构化暴露
 - **联合字面量类型已内联**：像 `'primary' | 'error' | 'warning'` 这种合法取值，AI 直接可见、无需推测
 - **一致性自检**：生成时校验 `missingMeta` / `metaError` / `noProps` / `noVue`，数据可信
 

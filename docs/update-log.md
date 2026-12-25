@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 MemberCard 会员卡，支持积分、成长值进度、操作按钮与三种主题（see-u-ui #213）
+
 > > - <Badge type="warning" text="修复" /> FloatingPanel：卸载前与 `snapTo` 时取消待执行的拖拽 rAF，忽略缺少触点的空 touch 事件，并为手柄补全键盘上下/首尾锚点切换（see-u-ui #212）
 
 > > - <Badge type="tip" text="新增" /> 新增 AddressCard 收货地址卡片，支持默认与自定义标签、箭头、编辑按钮与空状态（see-u-ui #209）
