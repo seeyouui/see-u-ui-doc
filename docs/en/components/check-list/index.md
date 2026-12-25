@@ -35,6 +35,15 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 </template>
 ```
 
+## Keyboard, disabled state and invalid values
+
+- Options can receive focus and use a roving tabindex: only the first selected enabled option, or the first enabled option when none is selected, has `tabindex` `0`, and the others have `-1`. A disabled option has `tabindex` `-1`.
+- H5 only: pressing Enter or Space on an option toggles it and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Arrow keys move focus between enabled options, skipping disabled ones, and Home / End move to the first / last enabled option. Arrow keys only move focus and do not change the selection.
+- When `isDisabled` or `isReadonly` is `true`, or a parent Form is disabled or readonly, clicks and key presses do not change the selection, and all options are removed from the tab order.
+- When `options` is not an array, no options are rendered. A `null` or non-object option is ignored.
+- In single mode, if `modelValue` is an array, only the first value is shown as selected. In multiple mode, if `modelValue` is a scalar, it is treated as one selected value.
+- A fractional `max` is floored. When `max` is not finite or not greater than 0, there is no limit.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -46,6 +55,8 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 | isInset | boolean | false | Inset card group |
 | title | string | '' | Group title |
 | checkedColor | string | var(--see-primary) | Check mark color |
+| isDisabled | boolean | false | Whether the list is disabled; also applies when a parent Form is disabled |
+| isReadonly | boolean | false | Whether the list is readonly; also applies when a parent Form is readonly |
 | ariaLabel | string | '' | Accessibility label |
 
 ### CheckListOption
