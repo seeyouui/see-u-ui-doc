@@ -56,7 +56,7 @@ const items = [
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | model-value / v-model | Selected id(s) | `string \| number \| Array<string \| number>` | - |
-| main-active-index / v-model:main-active-index | Active nav index | `number` | `0` |
+| main-active-index / v-model:main-active-index | Active nav index. The right-side content uses this index clamped between 0 and the last item, or 0 when items is empty. An out-of-range value is not written back to the binding | `number` | `0` |
 | items | Data | `TreeSelectItem[]` | `[]` |
 | is-multiple | Multiple select | `boolean` | `false` |
 | max | Max selections (0 = unlimited) | `number` | `0` |
