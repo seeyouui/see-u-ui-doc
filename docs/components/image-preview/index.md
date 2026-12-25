@@ -65,7 +65,7 @@ const images = [
 |------|------|------|--------|
 | show / v-model:show | 是否显示 | `boolean` | `false` |
 | images | 图片 URL 列表 | `string[]` | `[]` |
-| start-position | 起始位置（从 0 开始） | `number` | `0` |
+| start-position | 起始位置（从 0 开始）。打开时以及显示中修改该值时，会限制在 0 到最后一张之间；没有图片时为 0 | `number` | `0` |
 | is-show-index | 是否显示页码 | `boolean` | `true` |
 | is-show-close-btn | 是否显示关闭按钮 | `boolean` | `true` |
 | is-close-on-click-image | 点击图片是否关闭 | `boolean` | `true` |
