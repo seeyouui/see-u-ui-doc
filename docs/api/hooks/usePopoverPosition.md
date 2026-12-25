@@ -72,6 +72,19 @@ bottom-left bottom bottom-right
 | updatePosition | `() => void` | 手动重新计算位置 |
 | triggerRect | `Ref<Rect>` | 触发元素矩形信息 |
 
+### `Rect`
+
+`triggerRect` 的类型。字段来自触发元素的 `getBoundingClientRect()`，相对视口。初始值为全 0，测量到触发元素后更新。
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| top | `number` | 相对视口顶部的距离 |
+| left | `number` | 相对视口左侧的距离 |
+| width | `number` | 宽度 |
+| height | `number` | 高度 |
+| bottom | `number` | 相对视口顶部到底边的距离 |
+| right | `number` | 相对视口左侧到右边的距离 |
+
 ### `PopoverPosition`
 
 ```ts
