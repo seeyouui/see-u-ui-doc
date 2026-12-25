@@ -41,6 +41,14 @@ const onSelect = (action, index) => {
 </template>
 ```
 
+## Keyboard and action rules
+
+- Action items and the cancel button are buttons. A disabled or loading item has `aria-disabled`, a loading item also has `aria-busy`, and disabled or loading items are not in the tab order.
+- H5 only: Enter or Space on an enabled item or the cancel button selects or cancels, and prevents the default Space scroll. Repeated keydown events from holding a key do not activate again.
+- When `actions` is `null` or not an array, no items are rendered, so a string is not rendered as one item per character.
+- A `null` or non-object action is hidden, but later items keep their original indexes, so the `index` passed to `onSelect` still matches the position in the given array.
+- Item clicks, cancel, and keyboard events after unmount have no effect.
+
 ## API
 
 ### Props
@@ -50,7 +58,7 @@ const onSelect = (action, index) => {
 | show | Whether visible (`v-model:show`) | `boolean` | `false` |
 | title | Title text | `string` | `''` |
 | description | Description text | `string` | `''` |
-| actions | Action item list | `ActionSheetAction[]` | `[]` |
+| actions | Action item list. `null` or a non-array renders no items. A `null` or non-object action is hidden, and later items keep their original indexes | `ActionSheetAction[]` | `[]` |
 | cancelText | Cancel button text (uses i18n default when empty) | `string` | `''` |
 | isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
 | zIndex | z-index stacking level | `number` | `1001` |
