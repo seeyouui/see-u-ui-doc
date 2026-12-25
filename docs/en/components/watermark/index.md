@@ -67,6 +67,8 @@ iframeSrc: /pages/seeWatermark/index
 </see-watermark>
 ```
 
+The number of generated watermark cells is kept between 100 and 2000: a result below 100 uses 100 cells, and a result above 2000 uses 2000 cells.
+
 ## API
 
 ### Props

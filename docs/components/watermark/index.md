@@ -67,6 +67,8 @@ iframeSrc: /pages/seeWatermark/index
 </see-watermark>
 ```
 
+生成的水印格子数量会限制在 100 到 2000 之间：计算结果少于 100 时按 100 生成，多于 2000 时按 2000 生成。
+
 ## API
 
 ### Props
