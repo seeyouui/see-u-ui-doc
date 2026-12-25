@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Code：容器可通过 Tab 聚焦，禁用时移出 Tab 顺序，并带有 aria-disabled 与 aria-readonly；隐藏输入框不再单独进入 Tab 顺序，容器获得焦点时将焦点交给隐藏输入框；H5 下容器获得焦点时按 Backspace 删除最后一位，按 Escape 或 Delete 清空，禁用或只读时忽略这些按键；length 为 NaN、Infinity、0、负数或 null 时回退为 4，小数向下取整，不再抛出 Invalid array length；数字 modelValue 可以正常显示，null 或 NaN 按空值处理，超过 length 的值会被截断；gap 为 NaN、Infinity 或负数时回退为 10；size 或 type 为未知值时分别回退为 default 与 box（see-u-ui #297）
+
 > > - <Badge type="warning" text="修复" /> Textarea：清除按钮带有 button 语义、aria-label 与 tabindex，H5 下按 Enter 或 Space 可清除，按下清除按钮时不会让文本域失焦；null、undefined 或 NaN 的 modelValue 按空值处理，数字 modelValue 会以文本显示；maxlength 为 NaN、Infinity、null 或非正数时视为不限制，小数向下取整，输入内容会截断到规范化后的 maxlength；rows 为 NaN、Infinity 或小于 1 时回退为 3，小数向下取整（see-u-ui #295）
 
 > > - <Badge type="tip" text="新增" /> 新增 CourseCard 课程卡片，支持课程标题、课程编号与复制、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条、未开始/学习中/已完成/已过期状态，未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮（see-u-ui #294）
