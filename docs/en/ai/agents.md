@@ -31,7 +31,7 @@ The rule file spells out conventions AI must follow when generating SeeYouUI cod
 - **Event bindings**: kebab-case - internal emit `onChange` maps to `@on-change`; native semantic events keep their name, e.g. `@click`
 - **Two-way binding**: form components support `v-model`
 - **Import**: easycom auto-import - no manual import needed
-- **Component catalog**: all 169 components with a one-line description + first example line; full API points to `llms-full.txt`
+- **Component catalog**: all 170 components with a one-line description + first example line; full API points to `llms-full.txt`
 
 ## How to Use
 

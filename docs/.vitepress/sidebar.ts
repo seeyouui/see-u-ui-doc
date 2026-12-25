@@ -355,6 +355,10 @@ export const commonSidebar = [
             link: "/components/member-card/index.md",
           },
           {
+            text: "StoreCard 门店卡片",
+            link: "/components/store-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
