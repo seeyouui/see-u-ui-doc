@@ -65,7 +65,7 @@ onMounted(() => bindEvents())
 | isLongPressing | `Ref<boolean>` | 是否正在长按 |
 | bindEvents | `() => void` | 绑定事件监听 |
 | unbindEvents | `() => void` | 解绑事件监听 |
-| reset | `() => void` | 重置状态 |
+| reset | `() => void` | 重置状态。清除长按定时器，并把 `isSwiping`、`swipeDistance`、`isLongPressing` 复位。如果当时正在长按，不会触发 `onLongPressEnd` |
 
 ### 类型定义
 

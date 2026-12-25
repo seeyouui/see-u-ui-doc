@@ -55,7 +55,7 @@ onMounted(() => bindEvents())
 | isLongPressing | `Ref<boolean>` | Long pressing state |
 | bindEvents | `() => void` | Bind event listeners |
 | unbindEvents | `() => void` | Unbind event listeners |
-| reset | `() => void` | Reset state |
+| reset | `() => void` | Reset state. It clears the long-press timer and resets `isSwiping`, `swipeDistance`, and `isLongPressing`. If a long press is active, it does not call `onLongPressEnd` |
 
 ### Type Definitions
 
