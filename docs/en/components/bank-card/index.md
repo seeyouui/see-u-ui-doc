@@ -54,7 +54,7 @@ Bank card display for payment method lists: bank name, card type, masked/full nu
 | cardNumber | `string` | `''` | Card number (digits; grouped for display) |
 | cardType | `'debit' \| 'credit' \| 'savings' \| ''` | `''` | Card type |
 | holderName | `string` | `''` | Cardholder name |
-| isMasked | `boolean` | `true` | Mask middle digits (keep first/last 4) |
+| isMasked | `boolean` | `true` | Mask middle digits (keep first/last 4). If 8 or fewer digits remain after non-digits are removed, the full number is shown even when this is `true` |
 | isSelected | `boolean` | `false` | Selected state |
 | isDisabled | `boolean` | `false` | Disable click |
 | background | `string` | `''` | Card background (CSS color or gradient) |
