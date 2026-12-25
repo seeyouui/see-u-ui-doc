@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Lazyload：组件在延迟创建 IntersectionObserver 之前卸载，或已被更新的重建 / 清理取代时不再创建 observer，避免卸载后创建或泄漏 observer；延迟创建前被禁用时不再创建 observer；忽略已被替换 / 断开的 observer 及卸载后的回调；IntersectionObserver 创建失败时直接渲染内容，不再一直停留在占位状态（see-u-ui #243）
+
 > > - <Badge type="tip" text="新增" /> 新增 ParkingCard 停车卡片，支持车牌号、停车场、入场时间、停车时长、费用、停车中/待缴费/已缴费/已离场状态及操作按钮（see-u-ui #242）
 
 > > - <Badge type="warning" text="修复" /> Dropdown：expose open 对已展开的面板不再切换为关闭，并忽略禁用的菜单项；菜单栏层级提升到遮罩之上，展开后可直接点击其它菜单项切换；展开中的菜单项被移除或变为禁用时关闭面板与遮罩；H5 下按 Escape 关闭面板并在卸载时移除监听；菜单项补充 button 语义、aria-expanded、aria-disabled 与可聚焦状态，H5 下支持 Enter / 空格键展开或收起（see-u-ui #241）

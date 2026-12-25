@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Lazyload: no longer create an observer when the component unmounts before the deferred IntersectionObserver setup or when a newer setup / cleanup superseded it, avoiding observers created after unmount or leaked; skip observer creation when disabled before the deferred setup; ignore callbacks from replaced / disconnected observers and after unmount; render the content when the IntersectionObserver cannot be created instead of staying on the placeholder (see-u-ui #243)
+
 > > - <Badge type="tip" text="Added" /> Add ParkingCard with plate, lot, entry time, duration, fee, parking/unpaid/paid/finished statuses and action button (see-u-ui #242)
 
 > > - <Badge type="warning" text="Fixed" /> Dropdown: expose open no longer toggles an already open panel closed and ignores disabled items; raise the menu bar above the overlay so another menu item can be clicked to switch while a panel is open; close the panel and overlay when the open item is removed or becomes disabled; close the panel on Escape on H5 and remove the listener on unmount; add button semantics, aria-expanded, aria-disabled and a focusable state to menu items, with Enter / Space to expand or collapse on H5 (see-u-ui #241)
