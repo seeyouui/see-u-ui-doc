@@ -53,7 +53,7 @@ iframeSrc: /pages/seeAvatar/index
 | size | Preset large/normal/small/mini, or a number (rpx) / CSS length | AvatarSize | normal |
 | shape | circle/square/round | AvatarShape | circle |
 | fit | Image fit | AvatarFit | aspectFill |
-| text | Text fallback | string | empty |
+| text | Text fallback. Leading and trailing whitespace is trimmed; if the text contains a Chinese character, only the last character is shown, otherwise the first two characters are shown in uppercase | string | empty |
 | icon | Icon fallback | string | user emoji |
 | color | Color | string | #fff |
 | bg-color | Background | string | primary |
