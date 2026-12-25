@@ -31,6 +31,10 @@ iframeSrc: /pages/seeFloatingPanel/index
 </see-floating-panel>
 ```
 
+## Keyboard
+
+The header drag bar has `tabindex="0"` and can be focused with Tab. On H5, ArrowUp / ArrowRight move to the next higher anchor, ArrowDown / ArrowLeft move to the next lower anchor, Home jumps to the first anchor, and End jumps to the last anchor.
+
 ## API
 
 ### Props
