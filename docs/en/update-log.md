@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add MemberCard membership card with points, growth progress, action button and three themes (see-u-ui #213)
+
 > > - <Badge type="warning" text="Fixed" /> FloatingPanel: cancel pending drag rAF in `onBeforeUnmount` and `snapTo`, ignore touch events with no touch points, and add H5 keyboard anchor stepping on the slider header (see-u-ui #212)
 
 > > - <Badge type="tip" text="Added" /> Add AddressCard shipping address card with default and custom tags, arrow, edit button and empty state (see-u-ui #209)
