@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ReceiptCard 小票卡片，支持商户名称、小票编号、交易时间、明细列表、合计金额、待开票/已开票/已作废状态及操作按钮（see-u-ui #244）
+
 > > - <Badge type="warning" text="修复" /> Lazyload：组件在延迟创建 IntersectionObserver 之前卸载，或已被更新的重建 / 清理取代时不再创建 observer，避免卸载后创建或泄漏 observer；延迟创建前被禁用时不再创建 observer；忽略已被替换 / 断开的 observer 及卸载后的回调；IntersectionObserver 创建失败时直接渲染内容，不再一直停留在占位状态（see-u-ui #243）
 
 > > - <Badge type="tip" text="新增" /> 新增 ParkingCard 停车卡片，支持车牌号、停车场、入场时间、停车时长、费用、停车中/待缴费/已缴费/已离场状态及操作按钮（see-u-ui #242）
