@@ -54,7 +54,7 @@ iframeSrc: /pages/seeBankCard/index
 | cardNumber | `string` | `''` | 卡号（数字，可含空格；展示时自动分组） |
 | cardType | `'debit' \| 'credit' \| 'savings' \| ''` | `''` | 卡类型 |
 | holderName | `string` | `''` | 持卡人姓名 |
-| isMasked | `boolean` | `true` | 是否掩码中间卡号（保留前 4 后 4） |
+| isMasked | `boolean` | `true` | 是否掩码中间卡号（保留前 4 后 4）。去掉非数字字符后长度不超过 8 时，即使为 `true` 也显示完整卡号 |
 | isSelected | `boolean` | `false` | 是否选中 |
 | isDisabled | `boolean` | `false` | 是否禁用点击 |
 | background | `string` | `''` | 卡片背景（CSS 颜色或渐变） |
