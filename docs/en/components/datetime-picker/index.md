@@ -199,7 +199,7 @@ function filter(type: string, values: string[]) {
 
 | Parameter | Description | Type | Default |
 | --- | --- | --- | --- |
-| modelValue | Bound value (v-model) | `Date \| string \| number` | `''` |
+| modelValue | Bound value (v-model). `-` in a string is replaced with `/` before parsing; a non-empty string that cannot be parsed as a date is treated as the current time | `Date \| string \| number` | `''` |
 | type | Picker type | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | `'datetime'` |
 | placeholder | Placeholder text. Empty uses the locale pack: `请选择` in Chinese, `Please select` in English | `string` | `''` |
 | isDisabled | Whether disabled | `boolean` | `false` |

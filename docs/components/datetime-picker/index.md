@@ -199,7 +199,7 @@ function filter(type: string, values: string[]) {
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 绑定值（v-model） | `Date \| string \| number` | `''` |
+| modelValue | 绑定值（v-model）。字符串中的 `-` 会先替换为 `/` 再解析；非空且无法解析为日期的字符串按当前时间处理 | `Date \| string \| number` | `''` |
 | type | 选择器类型 | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | `'datetime'` |
 | placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
