@@ -74,4 +74,4 @@ iframeSrc: /pages/seeAnchor/index
 ## 滚动与平台差异
 
 - 点击锚点后：H5 用 `window.scrollTo` 平滑滚动到对应元素，并减去 `offsetTop`。其他平台调用 `uni.pageScrollTo`，选择器为 `'#' + id`，`duration` 为 300；失败时滚到 `scrollTop: 0`。
-- 滚动时高亮当前节：H5 根据各锚点元素的位置更新激活项。小程序 / App 端在 `scrollTop` 变化、挂载时已传入 `scrollTop` 或页面滚动时，通过页面范围的节点查询测量各锚点元素位置并更新激活项；过期的查询结果和卸载后返回的结果会被忽略（see-u-ui #234）。
+- 滚动时高亮当前节：H5 根据各锚点元素的位置更新激活项。小程序 / App 端在 `scrollTop` 变化、挂载时已传入 `scrollTop` 或页面滚动时，通过页面范围的节点查询测量各锚点元素位置并更新激活项；过期的查询结果和卸载后返回的结果会被忽略（see-u-ui #234）。 只有有限数字的 `scrollTop` 会触发这次测量。卸载时会取消尚未执行的滚动测量帧。
