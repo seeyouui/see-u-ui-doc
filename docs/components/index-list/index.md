@@ -72,7 +72,7 @@ const onSelect = (item) => {
 | data | IndexListItem[] | `[]` | 数据列表 |
 | indexList | string[] | `[]` | 自定义索引列表 |
 | indexKey | string | `'index'` | 索引字段名 |
-| isPinyin | boolean | `false` | 是否启用拼音索引 |
+| isPinyin | boolean | `false` | 是否启用拼音索引。当前实现不会读取该属性，索引仍取自 `indexKey` 字段，不会根据拼音生成 |
 | isShowSearch | boolean | `false` | 是否显示搜索框 |
 | isStickyHeader | boolean | `true` | 分组标题是否吸顶 |
 | stickyOffsetTop | number | `0` | 吸顶偏移（px），用于避开自定义导航栏 |

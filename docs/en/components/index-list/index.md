@@ -72,7 +72,7 @@ Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.
 | data | IndexListItem[] | `[]` | Data list |
 | indexList | string[] | `[]` | Custom index keys |
 | indexKey | string | `'index'` | Index field name |
-| isPinyin | boolean | `false` | Enable pinyin index |
+| isPinyin | boolean | `false` | Enable pinyin index. The current implementation does not read this prop; the index still comes from the `indexKey` field and is not generated from pinyin |
 | isShowSearch | boolean | `false` | Show search box |
 | isStickyHeader | boolean | `true` | Sticky group headers |
 | stickyOffsetTop | number | `0` | Sticky top offset (px) |
