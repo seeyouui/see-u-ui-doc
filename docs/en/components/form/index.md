@@ -298,6 +298,14 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | resetField | Reset this field value and validation state | `() => void` |
 | clearValidate | Clear this field validation state | `() => void` |
 
+### FormItem Slots
+
+| Slot | Description |
+| ---- | ----------- |
+| default | Form item content |
+| label | Custom label. Rendered only when `label` is set, or when Form `labelPosition` is `top` |
+| error | Custom error message. Rendered only when error messages are shown and the validation status is error |
+
 ### FormRule Type
 
 | Parameter | Description | Type |
