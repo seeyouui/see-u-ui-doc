@@ -97,7 +97,7 @@ These values only apply to the `selectMode` prop of the SeeTree component; `useT
 | expandAll | () => void | Expand all nodes |
 | collapseAll | () => void | Collapse all nodes |
 | filterNodes | (query: string) => void | Search filter. Matches the label with a case-insensitive substring check. A node stays visible when it or any descendant matches, so the ancestor path of a match is kept. An empty query does not filter. Children still appear in `flatNodes` only when their parent is expanded |
-| loadChildren | (key: string \| number, children: TreeNode[]) => void | Lazy load children |
+| loadChildren | (key: string \| number, children: TreeNode[]) => void | Lazy load children. It deep-clones the current `data`, replaces the matched node's children with the passed `children` array (that array is stored as-is, not cloned), and then replaces `data` with the clone. The original array is not mutated in place, but `data` now refers to the clone. The key is added to `expandedKeys` whether or not it is found. If the key is missing, `data` is still replaced with the clone, but no children are written |
 | getCheckedNodes | () => TreeNode[] | Get checked nodes |
 | getExpandedKeys | () => (string \| number)[] | Get expanded keys |
 | setExpandedKeys | (keys: (string \| number)[]) => void | Set expanded keys |
