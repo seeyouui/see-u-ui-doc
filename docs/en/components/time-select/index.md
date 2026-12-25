@@ -51,11 +51,11 @@ const time = ref('09:30')
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | modelValue | string | '' | Current time (HH:mm), v-model |
-| start | string | '09:00' | Start time |
-| end | string | '18:00' | End time |
+| start | string | '09:00' | Start time in `H:mm` or `HH:mm`. Leading and trailing whitespace is trimmed. If it cannot be parsed, the hour is outside 0-23, the minute is outside 0-59, or it is later than `end`, no options are generated |
+| end | string | '18:00' | End time, in the same format as `start`. If it cannot be parsed or is earlier than `start`, no options are generated. Options start at `start` and increase by `step` while they do not exceed `end` |
 | step | number | 30 | Step in minutes. When generating slots it is floored, and values below 1 are treated as 1; 0 or a non-numeric value is treated as 30 |
-| minTime | string | '' | Disable slots earlier than this |
-| maxTime | string | '' | Disable slots later than this |
+| minTime | string | '' | Lower bound; options earlier than this are disabled. Empty or unparsable values have no effect |
+| maxTime | string | '' | Upper bound; options later than this are disabled. Empty or unparsable values have no effect |
 | placeholder | string | '' | Placeholder |
 | title | string | '' | Panel title |
 | isDisabled | boolean | false | Disabled |
