@@ -44,7 +44,7 @@ iframeSrc: /pages/seeAlbum/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | urls | 图片 URL 列表 | string[] | `[]` |
-| column | 每行列数（1-5） | number | `3` |
+| column | 每行列数（1-5）。实际列数会限制在 1 到 5 之间；为 0 或其他假值时按 3 | number | `3` |
 | max-count | 最多展示张数，0 不限制 | number | `0` |
 | single-size | 单图边长 | string | `360rpx` |
 | multiple-size | 多图边长（空则自适应） | string | empty |
