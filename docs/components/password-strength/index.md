@@ -45,7 +45,7 @@ iframeSrc: /pages/seePasswordStrength/index
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | password | `string` | `''` | 待评估的密码字符串 |
-| labels | `string[]` | `[]` | 自定义等级文案（弱→很强，长度 4） |
+| labels | `string[]` | `[]` | 自定义等级文案（弱→很强，长度 4）。不是数组时使用内置文案。某一项为空或缺失时，该项使用对应的内置文案 |
 | isShowLabel | `boolean` | `true` | 是否显示等级文字 |
 | isShowBar | `boolean` | `true` | 是否显示进度条 |
 | barHeight | `number` | `4` | 进度条高度（px） |

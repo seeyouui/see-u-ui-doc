@@ -45,7 +45,7 @@ Evaluates password strength from length and character classes (lower/upper/digit
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | password | `string` | `''` | Password string to evaluate |
-| labels | `string[]` | `[]` | Custom labels weak→very-strong (length 4) |
+| labels | `string[]` | `[]` | Custom labels weak→very-strong (length 4). A non-array uses the built-in labels. An empty or missing item uses the built-in label for that level |
 | isShowLabel | `boolean` | `true` | Show level label |
 | isShowBar | `boolean` | `true` | Show segmented bar |
 | barHeight | `number` | `4` | Bar height in px |
