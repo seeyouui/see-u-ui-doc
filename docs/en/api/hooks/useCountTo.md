@@ -123,7 +123,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | currentValue    | `Ref<number>`           | Current value                       |
 | displayValue    | `ComputedRef<string>`   | Formatted display value             |
 | isRunning       | `Ref<boolean>`          | Whether running                     |
-| start           | `() => void`            | Start animation                     |
+| start           | `() => void`            | Start animation. It animates from the current `currentValue` to `endVal`, not always from `startVal`. It does nothing while already running. It calls `onStart` |
 | pause           | `() => void`            | Pause animation                     |
 | resume          | `() => void`            | Resume animation. It continues from the current value toward the target saved before the pause, but times the animation over the full `duration` again rather than the remaining time. It does not call `onStart` again. It does nothing while already running, and does not continue if the value had already reached the target when paused |
 | reset           | `() => void`            | Reset to start value                |
