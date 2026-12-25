@@ -120,7 +120,7 @@ Set `scroll-x` to `false` and `scroll-y` to `true` to switch to vertical scrolli
 
 | Event Name | Description | Callback Parameters |
 |------------|-------------|---------------------|
-| onScroll | Emitted when scrolling | `event: any` - Scroll event object |
+| onScroll | Emitted when scrolling | `ScrollViewScrollEvent`. The component forwards the `scroll-view` scroll event as-is, including `detail.scrollLeft`, `detail.scrollTop`, `detail.scrollHeight`, `detail.scrollWidth`, `detail.deltaX`, and `detail.deltaY` |
 | onScrollToLower | Emitted when scrolled to the bottom/right | - |
 | onScrollToUpper | Emitted when scrolled to the top/left | - |
 

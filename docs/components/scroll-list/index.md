@@ -120,7 +120,7 @@ const onLoadMore = () => {
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
-| onScroll | 滚动时触发 | `event: any` - 滚动事件对象 |
+| onScroll | 滚动时触发 | `ScrollViewScrollEvent`。组件原样转发 `scroll-view` 的滚动事件，包含 `detail.scrollLeft`、`detail.scrollTop`、`detail.scrollHeight`、`detail.scrollWidth`、`detail.deltaX` 和 `detail.deltaY` |
 | onScrollToLower | 滚动到底部/右侧时触发 | - |
 | onScrollToUpper | 滚动到顶部/左侧时触发 | - |
 
