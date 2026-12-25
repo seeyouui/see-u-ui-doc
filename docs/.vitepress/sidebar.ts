@@ -443,6 +443,10 @@ export const commonSidebar = [
             link: "/components/work-order-card/index.md",
           },
           {
+            text: "AssetCard 资产卡片",
+            link: "/components/asset-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },

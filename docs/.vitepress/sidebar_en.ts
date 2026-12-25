@@ -443,6 +443,10 @@ export const commonSidebarEn = [
             link: "/en/components/work-order-card/index.md",
           },
           {
+            text: "AssetCard",
+            link: "/en/components/asset-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },
