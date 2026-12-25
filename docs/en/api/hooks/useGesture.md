@@ -60,9 +60,14 @@ onMounted(() => bindEvents())
 ### Type Definitions
 
 ```ts
-type SwipeDirection = 'left' | 'right' | 'up' | 'down' | null
+type SwipeDirection = 'left' | 'right' | 'up' | 'down'
+type GestureDirection = 'horizontal' | 'vertical' | 'both'
 ```
 
 ::: tip Note
 You must call `bindEvents()` manually to attach touch listeners; they are cleaned up automatically on unmount. Swiping past the movement threshold cancels any pending long-press callback.
+:::
+
+::: info Platform notes
+`useGesture` listens for touch events through the DOM `addEventListener`, so it only works on H5. On Mini Programs and App, `bindEvents()` / `unbindEvents()` are skipped by conditional compilation: no listeners are attached and no error is thrown.
 :::

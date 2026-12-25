@@ -77,3 +77,7 @@ type GestureDirection = 'horizontal' | 'vertical' | 'both'
 ::: tip 注意
 需要手动调用 `bindEvents()` 绑定事件，组件卸载时自动解绑。滑动超过阈值会取消待触发的长按。
 :::
+
+::: info 跨端说明
+`useGesture` 基于 DOM `addEventListener` 监听触摸事件，仅 H5 端有效。小程序 / App 端 `bindEvents()` / `unbindEvents()` 会被条件编译跳过，不会绑定监听，也不会报错。
+:::
