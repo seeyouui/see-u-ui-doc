@@ -35,11 +35,11 @@ const {
 |-----------------|------|-------------|
 | navigateTo | (options: RouteOptions) => Promise&lt;void&gt; | Navigate to new page (push) |
 | redirectTo | (options: RouteOptions) => Promise&lt;void&gt; | Redirect to new page (replace) |
-| switchTab | (options: RouteOptions) => Promise&lt;void&gt; | Switch tab page |
+| switchTab | (options: RouteOptions) => Promise&lt;void&gt; | Switch tab page. Uses only `url` and does not append `params` |
 | reLaunch | (options: RouteOptions) => Promise&lt;void&gt; | Close all pages and open new page |
 | navigateBack | (delta?: number) => Promise&lt;void&gt; | Go back, default delta=1 |
 | currentRoute | Ref&lt;{ path: string; params: Record&lt;string, any&gt; }&gt; | Current route info |
-| getQuery | &lt;T = Record&lt;string, string&gt;&gt;() =&gt; T | Get current page params |
+| getQuery | &lt;T = Record&lt;string, string&gt;&gt;() =&gt; T | Returns the current page `options` (or `$page.options`). It does not parse the `params` query written by `navigateTo`; that value is a JSON string and must be parsed with `JSON.parse`. Returns an empty object if reading fails |
 
 ### RouteOptions
 
@@ -47,8 +47,8 @@ const {
 |----------|------|----------|-------------|
 | url | string | Yes | Target page path |
 | params | Record&lt;string, any&gt; | No | Route params, auto encoded |
-| events | Record&lt;string, Function&gt; | No | Page communication events |
-| animationType | string | No | Page animation type (APP only) |
+| events | Record&lt;string, Function&gt; | No | Declared in the options type only. `useRoute` does not pass `events` to the `uni` navigation methods |
+| animationType | string | No | Page animation type (APP only). Only `navigateTo` passes it to `uni.navigateTo` |
 
 ### animationType Values
 
@@ -88,7 +88,8 @@ await navigateTo({
 
 // Get params in target page
 const { getQuery } = useRoute()
-const params = getQuery<{ id: string; name: string }>()
+const query = getQuery<{ params?: string }>()
+const params = JSON.parse(query.params || '{}') as { id: string; name: string }
 console.log(params.id) // '123'
 ```
 

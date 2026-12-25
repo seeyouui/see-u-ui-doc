@@ -35,11 +35,11 @@ const {
 |-----------|------|------|
 | navigateTo | `(options: RouteOptions) => Promise<void>` | 跳转到新页面（压栈） |
 | redirectTo | `(options: RouteOptions) => Promise<void>` | 重定向到新页面（替换当前页） |
-| switchTab | `(options: RouteOptions) => Promise<void>` | 切换 Tab 页 |
+| switchTab | `(options: RouteOptions) => Promise<void>` | 切换 Tab 页。只使用 `url`，不会拼接 `params` |
 | reLaunch | `(options: RouteOptions) => Promise<void>` | 关闭所有页面并打开新页面 |
 | navigateBack | `(delta?: number) => Promise<void>` | 返回上一页，默认 delta=1 |
 | currentRoute | `Ref<{ path: string; params: Record<string, any> }>` | 当前路由信息 |
-| getQuery | `<T = Record<string, string>>() => T` | 获取当前页面参数 |
+| getQuery | `<T = Record<string, string>>() => T` | 返回当前页面的 `options`（或 `$page.options`）。不会解析 `navigateTo` 写入的 `params` 查询串；该值是 JSON 字符串，需要自行 `JSON.parse`。读取失败时返回空对象 |
 
 ### RouteOptions
 
@@ -47,8 +47,8 @@ const {
 |------|------|------|------|
 | url | `string` | 是 | 目标页面路径 |
 | params | `Record<string, any>` | 否 | 路由参数，自动序列化编码 |
-| events | `Record<string, Function>` | 否 | 页面间通信事件 |
-| animationType | `string` | 否 | 页面动画类型（仅 APP） |
+| events | `Record<string, Function>` | 否 | 仅为类型声明。`useRoute` 不会把 `events` 传给 `uni` 的跳转方法 |
+| animationType | `string` | 否 | 页面动画类型（仅 APP）。只有 `navigateTo` 会把它传给 `uni.navigateTo` |
 
 ### animationType 可选值
 
@@ -89,7 +89,8 @@ await navigateTo({
 
 // 目标页面获取参数
 const { getQuery } = useRoute()
-const params = getQuery<{ id: string; name: string }>()
+const query = getQuery<{ params?: string }>()
+const params = JSON.parse(query.params || '{}') as { id: string; name: string }
 console.log(params.id) // '123'
 ```
 
