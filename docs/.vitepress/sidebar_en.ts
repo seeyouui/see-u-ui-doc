@@ -479,6 +479,10 @@ export const commonSidebarEn = [
             link: "/en/components/clinic-card/index.md",
           },
           {
+            text: "PrescriptionCard",
+            link: "/en/components/prescription-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },
