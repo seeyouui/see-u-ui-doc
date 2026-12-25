@@ -56,7 +56,7 @@ The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled,
 | offset | bubble offset (v-model:offset) | FloatingBubbleOffset | - |
 | axis | drag axis; lock disables drag | both / x / y / lock | both |
 | magnetic | magnet axis; empty disables; true => x | empty / x / y / boolean | x |
-| gap | edge gap (px) | number / FloatingBubbleGap | 24 |
+| gap | Edge gap (px). A number is used for both axes. An object uses `x` and `y` separately, and a missing axis is treated as 24 | number / FloatingBubbleGap | 24 |
 | icon | icon | string | speech emoji |
 | size | diameter (rpx) | number | 96 |
 | z-index | z-index | number | 999 |

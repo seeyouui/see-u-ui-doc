@@ -56,7 +56,7 @@ iframeSrc: /pages/seeFloatingBubble/index
 | offset | 气泡偏移，支持 v-model:offset | FloatingBubbleOffset | - |
 | axis | 拖拽轴向；lock 不可拖 | both / x / y / lock | both |
 | magnetic | 松手吸边；空字符串不吸边；true 等价 x | empty / x / y / boolean | x |
-| gap | 边缘间距（px） | number / FloatingBubbleGap | 24 |
+| gap | 边缘间距（px）。传数字时水平和垂直方向都使用该值；传对象时分别使用 `x` 和 `y`，缺少的一边按 24 处理 | number / FloatingBubbleGap | 24 |
 | icon | 图标 | string | speech emoji |
 | size | 直径（rpx） | number | 96 |
 | z-index | 层级 | number | 999 |
