@@ -101,9 +101,9 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | getCheckedNodes | () => TreeNode[] | 获取选中的节点 |
 | getExpandedKeys | () => (string \| number)[] | 获取展开的 key 列表 |
 | setExpandedKeys | (keys: (string \| number)[]) => void | 设置展开的 key 列表 |
-| appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | 添加节点 |
-| removeNode | (key: string \| number) => void | 移除节点 |
-| updateNode | (key: string \| number, data: Partial&lt;TreeNode&gt;) => void | 更新节点 |
+| appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | 添加节点。先深拷贝当前 `data`，再写入副本并用副本替换 `data`，因此原数组不会被原地修改，但 `data` 的引用会变成这份副本。`parentKey` 为 `null` 时追加到根级；否则追加到匹配父节点的子节点。传入的 `node` 直接放入，不再拷贝。找不到父节点时仍会替换 `data` 为副本，但不会添加节点 |
+| removeNode | (key: string \| number) => void | 移除节点。先深拷贝当前 `data`，再从副本中移除匹配节点，并用副本替换 `data`。找不到该 key 时仍会替换 `data` 为副本 |
+| updateNode | (key: string \| number, data: Partial&lt;TreeNode&gt;) => void | 更新节点。先深拷贝当前 `data`，再把 `data` 参数合并到副本中的匹配节点，并用副本替换树数据。找不到该 key 时仍会替换树数据为副本 |
 
 ## 示例
 
