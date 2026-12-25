@@ -115,7 +115,7 @@ const handleReset = () => {
 | type | 值类型 | `'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email'` |
 | validator | 自定义同步校验 | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | 自定义异步校验 | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
-| whitespace | 为 `false` 时，纯空白字符串视为空 | `boolean` |
+| whitespace | 当前实现不会产生额外效果。纯空白字符串在前面的空值判断中已被视为空：必填时按必填失败处理，非必填时会跳过后续规则，因此不会执行到这条空白检查 | `boolean` |
 
 ## ValidateResult 类型
 
