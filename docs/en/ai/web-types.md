@@ -21,7 +21,7 @@ SeeYouUI ships this capability built-in - the npm package registers it via `"web
 
 `web-types.json` is auto-generated from the SSOT `registry.json`, covering:
 
-- **202 component tags** (`<see-button>` etc.)
+- **203 component tags** (`<see-button>` etc.)
 - The count above is the current source registry. The `web-types.json` inside published npm `see-u-ui@1.3.3` lists **84** tags.
 - **2068 props** (with type, default, required)
 - **152 events**
