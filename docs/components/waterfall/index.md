@@ -66,7 +66,7 @@ iframeSrc: /pages/seeWaterfall/index
 | 参数 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
 | list | 瀑布流数据 | `WaterfallItem[]` | `[]` | - |
-| columns | 列数 | `number` | `2` | - |
+| columns | 列数。`0` 或小于 1 时按 1 列处理 | `number` | `2` | - |
 | gap | 列间距 | `string` | `'16rpx'` | CSS 间距值 |
 | hasMore | 是否显示加载更多 | `boolean` | `false` | true / false |
 | distribute | 分列策略 | `index / shortest` | `index` | index / shortest |
