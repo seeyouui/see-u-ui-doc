@@ -70,7 +70,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |------|-------------|------|---------|
 | show / v-model:show | Visible | `boolean` | `false` |
 | images | Image URLs | `string[]` | `[]` |
-| start-position | Start index | `number` | `0` |
+| start-position | Start index. When opened, and when this value changes while shown, it is clamped between 0 and the last image; it is 0 when there are no images | `number` | `0` |
 | is-show-index | Show index | `boolean` | `true` |
 | is-show-close-btn | Show close button | `boolean` | `true` |
 | is-close-on-click-image | Close on image tap | `boolean` | `true` |
