@@ -59,13 +59,15 @@ iframeSrc: /pages/seeWaterfall/index
 <see-waterfall :list="list" has-more @on-load-more="onLoadMore" />
 ```
 
+无法创建交叉观察器（平台不支持或创建失败）时不会抛出异常，也不会自动触发 `onLoadMore`；仍可通过暴露方法 `resetLoading` 由外部继续驱动加载。
+
 ## API
 
 ### Props
 
 | 参数 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
-| list | 瀑布流数据 | `WaterfallItem[]` | `[]` | - |
+| list | 瀑布流数据。不是数组时按空数组处理 | `WaterfallItem[]` | `[]` | - |
 | columns | 列数。`0` 或小于 1 时按 1 列处理；小数向下取整；`NaN`、`Infinity` 等非法值回退为 2 列 | `number` | `2` | - |
 | gap | 列间距 | `string` | `'16rpx'` | CSS 间距值 |
 | hasMore | 是否显示加载更多 | `boolean` | `false` | true / false |
