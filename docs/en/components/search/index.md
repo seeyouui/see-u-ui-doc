@@ -201,12 +201,19 @@ const value = ref('');
 | --- | --- | --- |
 | onInput | Triggered when content is input | value: Current input value |
 | onChange | Triggered when input content changes and is confirmed | value: Current value |
-| onFocus | Triggered when input gains focus | event: Focus event object |
-| onBlur | Triggered when input loses focus | event: Focus event object |
+| onFocus | Triggered when input gains focus | `InputFocusBlurEvent`, the input focus event forwarded as-is |
+| onBlur | Triggered when input loses focus | `InputFocusBlurEvent`, the input blur event forwarded as-is |
 | onClear | Triggered when clear button is clicked | - |
 | onSearch | Triggered when keyboard confirms search | value: Current input value |
 | onCancel | Triggered when action button is clicked | - |
 | update:modelValue | `v-model` update event | `value: string` |
+
+### InputFocusBlurEvent
+
+| Field | Description |
+|-------|-------------|
+| detail | Optional. `detail.value` is the optional current input value |
+| target | Optional. Event target |
 
 ### Slots
 

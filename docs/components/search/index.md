@@ -201,12 +201,19 @@ const value = ref('');
 | --------- | ---------------------------- | ----------------------- |
 | onInput   | 输入内容时触发               | value: 当前输入值       |
 | onChange   | 输入内容变化且确认后触发     | value: 当前值           |
-| onFocus   | 输入框获得焦点时触发         | event: 焦点事件对象     |
-| onBlur    | 输入框失去焦点时触发         | event: 焦点事件对象     |
+| onFocus   | 输入框获得焦点时触发         | `InputFocusBlurEvent`，原样转发输入框的聚焦事件 |
+| onBlur    | 输入框失去焦点时触发         | `InputFocusBlurEvent`，原样转发输入框的失焦事件 |
 | onClear   | 点击清除按钮时触发           | -                       |
 | onSearch  | 键盘确认搜索时触发           | value: 当前输入值       |
 | onCancel  | 点击操作按钮时触发           | -                       |
 | update:modelValue | `v-model` 输入值更新 | `value: string` |
+
+### InputFocusBlurEvent
+
+| 字段 | 说明 |
+|------|------|
+| detail | 可选。`detail.value` 为可选的当前输入值 |
+| target | 可选。事件目标 |
 
 ### Slots
 
