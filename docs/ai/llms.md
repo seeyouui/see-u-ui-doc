@@ -19,7 +19,7 @@ SeeYouUI 提供两个文件：
 
 | 文件 | 地址 | 内容 |
 | --- | --- | --- |
-| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | 精简索引：185 个组件的 tag + 一句话描述 + 文档链接，按分组组织 |
+| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | 精简索引：186 个组件的 tag + 一句话描述 + 文档链接，按分组组织 |
 | `llms-full.txt` | [/llms-full.txt](https://www.seeuui.cn/llms-full.txt) | 全量 API：每个组件完整的 Props / Events / Slots / 示例表格 |
 
 文件头注明了版本、组件数、标签前缀 `see-`、事件 kebab-case 约定等关键信息，AI 一读就懂。

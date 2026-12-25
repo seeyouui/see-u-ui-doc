@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add FlightCard with airline, flight number, departure/arrival airports and times, duration, stops, next-day marker, cabin, gate, seat, scheduled/boarding/departed/arrived/delayed/cancelled statuses and action button (see-u-ui #248)
+
 > > - <Badge type="tip" text="Added" /> Add PointsCard with available points, member level, expiring points, expiry tip, upgrade progress, active/frozen/expired statuses and detail and redeem buttons (see-u-ui #246)
 
 > > - <Badge type="warning" text="Fixed" /> Waterfall: no longer create the footer IntersectionObserver when the component unmounts before the deferred setup, when hasMore turns false, or when a newer setup / cleanup superseded it, avoiding observers created after unmount or leaked; keep only one observer when rebuilt twice within the same render cycle; ignore callbacks from replaced / disconnected observers and after unmount; no longer throw when the IntersectionObserver cannot be created; floor fractional column counts, fall back to 2 columns for invalid values such as NaN / Infinity, and render an empty list when list is not an array (see-u-ui #245)
