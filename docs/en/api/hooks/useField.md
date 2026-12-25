@@ -60,7 +60,7 @@ const {
 | --------- | ----------- | ---- | ------- |
 | field | Field name (required) | `string` | - |
 | getValue | Function to get the current field value (required) | `() => unknown` | - |
-| trigger | Validation trigger mode | `'blur' \| 'change'` | `'blur'` |
+| trigger | Validation trigger mode | `'blur' \| 'change'` | `'change'` |
 | rules | Field validation rules | `FormRule \| FormRule[]` | `[]` |
 | onValueChange | Field value change callback | `(value: unknown) => void` | - |
 

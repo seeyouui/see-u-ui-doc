@@ -60,7 +60,7 @@ const {
 | ------ | ---- | ---- | ------ |
 | field | 字段名称（必填） | `string` | - |
 | getValue | 获取字段当前值的函数（必填） | `() => unknown` | - |
-| trigger | 校验触发方式 | `'blur' \| 'change'` | `'blur'` |
+| trigger | 校验触发方式 | `'blur' \| 'change'` | `'change'` |
 | rules | 字段校验规则 | `FormRule \| FormRule[]` | `[]` |
 | onValueChange | 字段值变更回调 | `(value: unknown) => void` | - |
 
@@ -76,7 +76,7 @@ const {
 | isDisabled | 是否禁用 | `Ref<boolean>` |
 | isReadonly | 是否只读 | `Ref<boolean>` |
 | isShowMessage | 是否显示校验错误信息 | `Ref<boolean>` |
-| validate | 对字段进行校验 | `(trigger?: string) => Promise<void>` |
+| validate | 对字段进行校验 | `(trigger?: string) => Promise<ValidateResult>` |
 | resetField | 重置字段值和校验状态 | `() => void` |
 | clearValidate | 清除字段校验信息 | `() => void` |
 | handleChange | 处理字段值变更（触发 change 校验） | `(value: unknown) => void` |

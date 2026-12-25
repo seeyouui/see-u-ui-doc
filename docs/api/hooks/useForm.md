@@ -90,8 +90,8 @@ const handleReset = () => {
 
 | 方法名 | 说明 | 参数 | 返回值 |
 | ------ | ---- | ---- | ------ |
-| validate | 对整个表单进行校验 | `callback?: (valid: boolean) => void` | `Promise<boolean>` |
-| validateField | 对部分字段进行校验 | `props: string \| string[], callback?: (valid: boolean) => void` | `Promise<void>` |
+| validate | 对整个表单进行校验 | - | `Promise<ValidateResult>` |
+| validateField | 对部分字段进行校验 | `props: string \| string[]` | `Promise<ValidateResult>` |
 | resetFields | 重置表单字段值 | `props?: string \| string[]` | `void` |
 | clearValidate | 清除表单校验信息 | `props?: string \| string[]` | `void` |
 | scrollToField | 滚动到指定表单字段 | `prop: string` | `void` |
