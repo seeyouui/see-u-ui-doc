@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Signature：补齐画布的触摸与鼠标绘制事件（此前触摸无法绘制，小程序端完全无法书写），忽略没有触点的触摸事件避免笔迹跳到左上角，touchcancel、绘制中禁用或鼠标在画布外松开时结束当前笔画，画布绘制前解析 CSS 变量颜色，并在 uni-app H5 包装元素内查找真实 canvas（see-u-ui #232）
+
 > > - <Badge type="tip" text="新增" /> 新增 BookingCard 预约卡片，支持日期、时段、地点、联系人、人数、预约编号、四种状态及取消预约与查看详情按钮（see-u-ui #231）
 
 > > - <Badge type="warning" text="修复" /> Affix：卸载时取消待执行的滚动测量帧，H5 与小程序统一忽略卸载后的测量回调，测量期间到达的最新滚动位置会在结束后补测，offsetTop、offsetBottom 或 container 变化后重新测量，吸顶或吸底状态下关闭固钉时触发 onChange(false)（see-u-ui #230）
