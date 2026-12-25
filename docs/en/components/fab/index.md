@@ -76,7 +76,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | left | Offset from left (px) | `number` | - | - |
 | top | Offset from top (px) | `number` | - | - |
 | icon | Icon | `string` | `'+'` | - |
-| text | Label text | `string` | `''` | - |
+| text | Label text. Empty shows only the icon | `string` | `''` | - |
 | type | Theme type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'` | - |
 | size | Size | `'small' \| 'middle' \| 'large'` | `'middle'` | - |
 | shape | Shape | `'circle' \| 'square'` | `'circle'` | - |
