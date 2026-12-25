@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTabs/index
 
 # Tabs 标签页
 
-页面内多视图切换系统。支持滑动切换、懒加载、KeepAlive 缓存、Sticky 吸顶、动态增删标签。
+页面内多视图切换系统。支持懒加载、KeepAlive 缓存、动态增删标签。`isSwipeable`、`isSticky` 与 `stickyOffsetTop` 当前不会生效。
 
 ## 基础用法
 
@@ -66,9 +66,9 @@ const activeTab = ref('tab1')
 |------|------|--------|------|
 | modelValue | string \| number | `''` | 当前选中的 tab name |
 | type | `'line' \| 'card' \| 'button'` | `'line'` | 标签样式类型 |
-| isSwipeable | boolean | `false` | 是否可滑动切换 |
-| isSticky | boolean | `false` | 是否使用粘性布局 |
-| stickyOffsetTop | number | `0` | 粘性布局偏移量 |
+| isSwipeable | boolean | `false` | 是否可滑动切换。当前实现不会读取该属性，滑动内容区不会切换标签 |
+| isSticky | boolean | `false` | 是否使用粘性布局。当前实现不会读取该属性，不会启用吸顶 |
+| stickyOffsetTop | number | `0` | 粘性布局偏移量。当前实现不会读取该属性 |
 | duration | number | `300` | 切换动画时长（ms） |
 | isScrollable | boolean | `false` | 标签栏是否可滚动 |
 | lineWidth | number | `40` | 指示器宽度（px） |
@@ -78,7 +78,7 @@ const activeTab = ref('tab1')
 | bgColor | string | `''` | 自定义背景色 |
 | isLazy | boolean | `false` | 是否启用懒加载。开启后，标签内容仅在首次激活时挂载 |
 | isCache | boolean | `false` | 是否启用缓存（类 KeepAlive）。开启后，标签首次激活后保持挂载，切换时用 `v-show` 控制显示，再次切回不会丢失状态 |
-| isShowBadge | boolean | `true` | 是否显示标签徽标与红点 |
+| isShowBadge | boolean | `true` | 是否显示标签徽标与红点。当前实现不会读取该属性；标签设置了 `badge` 或 `dot` 时仍会显示 |
 
 ## Props (TabPane)
 

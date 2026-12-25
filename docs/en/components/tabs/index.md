@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTabs/index
 
 # Tabs Tab Panel
 
-An in-page multi-view switching system. Supports swipe switching, lazy loading, KeepAlive cache, Sticky positioning, and dynamic tab add/remove.
+An in-page multi-view switching system. Supports lazy loading, KeepAlive cache, and dynamic tab add/remove. `isSwipeable`, `isSticky`, and `stickyOffsetTop` currently have no effect.
 
 ## Basic Usage
 
@@ -66,9 +66,9 @@ const activeTab = ref('tab1')
 |----------|------|---------|-------------|
 | modelValue | string \| number | `''` | Currently active tab name |
 | type | `'line' \| 'card' \| 'button'` | `'line'` | Tab style type |
-| isSwipeable | boolean | `false` | Whether swipe switching is enabled |
-| isSticky | boolean | `false` | Whether to use sticky positioning |
-| stickyOffsetTop | number | `0` | Sticky offset top |
+| isSwipeable | boolean | `false` | Whether swipe switching is enabled. The current implementation does not read this prop, so swiping the content does not switch tabs |
+| isSticky | boolean | `false` | Whether to use sticky positioning. The current implementation does not read this prop, so sticky positioning is not enabled |
+| stickyOffsetTop | number | `0` | Sticky offset top. The current implementation does not read this prop |
 | duration | number | `300` | Switch animation duration (ms) |
 | isScrollable | boolean | `false` | Whether tab bar is scrollable |
 | lineWidth | number | `40` | Indicator width (px) |
@@ -78,7 +78,7 @@ const activeTab = ref('tab1')
 | bgColor | string | `''` | Custom background color |
 | isLazy | boolean | `false` | Whether to enable lazy loading. When on, a pane's content is mounted only the first time it becomes active |
 | isCache | boolean | `false` | Whether to enable cache (KeepAlive-like). When on, a pane stays mounted after first activation and uses `v-show` to toggle visibility, preserving its state across switches |
-| isShowBadge | boolean | `true` | Whether to show tab badges and dots |
+| isShowBadge | boolean | `true` | Whether to show tab badges and dots. The current implementation does not read this prop; a tab still shows its badge or dot when `badge` or `dot` is set |
 
 ## Props (TabPane)
 
