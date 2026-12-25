@@ -483,6 +483,10 @@ export const commonSidebar = [
             link: "/components/prescription-card/index.md",
           },
           {
+            text: "ExamCard 考试卡片",
+            link: "/components/exam-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
