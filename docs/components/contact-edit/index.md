@@ -17,6 +17,18 @@ iframeSrc: /pages/seeContactEdit/index
 <see-contact-edit v-model="contact" @on-save="onSave" />
 ```
 
+## 键盘与无障碍
+
+保存按钮和删除按钮都可以聚焦。删除按钮的 `tabindex` 为 `0`。保存按钮未禁用时 `tabindex` 为 `0`；`isDisableSave` 为 `true` 时 `tabindex` 为 `-1`，并带有 `aria-disabled="true"`。
+
+H5 下，在保存按钮或删除按钮上按 Enter 或 Space 会按点击处理：保存按钮先校验，删除按钮触发 `onDelete`。Space 不会滚动页面，按键重复（`repeat`）会被忽略。禁用的保存按钮不会触发保存。
+
+## 数据与校验
+
+`modelValue` 为 `null` 或非对象（包括数组）时按空联系人处理。姓名和电话如果是有限数字，会转成字符串；`null`、对象或非有限数字会转成空字符串。`id` 只保留字符串或数字，其他类型会被丢弃。
+
+保存校验时，电话中的空格会被忽略，例如 `138 0013 8000` 可以按 `13800138000` 通过。
+
 ## API
 
 ### Props
