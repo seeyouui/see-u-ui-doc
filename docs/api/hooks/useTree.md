@@ -45,6 +45,8 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | childrenField | string | 否 | `'children'` | 子节点字段名 |
 | selectMode | string | 否 | - | 仅为类型声明，`useTree` 内部不会读取该选项，传入不会改变行为；选择模式由 SeeTree 组件自身处理 |
 | isLazy | boolean | 否 | `false` | 是否启用懒加载 |
+| checkedKeys | Ref&lt;(string \| number)[]&gt; | 否 | - | 仅为类型声明，`useTree` 不会读取；初始勾选请在调用后直接修改返回的 `checkedKeys` |
+| expandedKeys | Ref&lt;(string \| number)[]&gt; | 否 | - | 仅为类型声明，`useTree` 不会读取；初始展开请使用返回的 `setExpandedKeys` |
 
 ### selectMode 可选值
 
@@ -78,7 +80,8 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | hasChildren | boolean | 是否有子节点 |
 | visible | boolean | 是否可见（搜索过滤） |
 | checked | boolean | 是否选中 |
-| indeterminate | boolean | 是否半选 |
+| indeterminate | boolean | 是否半选；`useTree` 始终返回 `false`，不会计算半选状态 |
+| loading | boolean | 是否加载中；`loadingKeys` 只会在 `loadChildren` 中被移除，从未被添加，因此始终为 `false` |
 
 ### 返回值
 
