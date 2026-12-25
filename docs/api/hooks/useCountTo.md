@@ -128,7 +128,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | resume         | `() => void`            | 继续动画。从当前值继续走向暂停前的目标值，但重新按完整 `duration` 计时，而不是只使用剩余时间。不会再次触发 `onStart`。已经在运行时不执行；若暂停时已经到达目标值则不继续 |
 | reset          | `() => void`            | 重置到起始值             |
 | update         | `(value: number) => void` | 更新目标值并重新动画   |
-| cleanup        | `() => void`            | 清理动画                 |
+| cleanup        | `() => void`            | 清理动画。取消尚未执行的动画帧，并把 `isRunning` 设为 `false`。不会把 `currentValue` 重置回起始值，也不会触发 `onFinish` 或 `onReset` |
 | syncOptions    | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | 同步 duration、endVal、startVal；duration 在下一次 start 或 update 时生效 |
 
 ---
