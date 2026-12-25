@@ -431,6 +431,10 @@ export const commonSidebarEn = [
             link: "/en/components/attendance-card/index.md",
           },
           {
+            text: "TripCard",
+            link: "/en/components/trip-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },
