@@ -84,7 +84,7 @@ iframeSrc: /pages/seeDropdown/index
 |------|------|--------|------|
 | modelValue | Record<string, any> | `{}` | 当前选中值 |
 | zIndex | number | `100` | 层级 |
-| duration | number | `200` | 动画时长（ms） |
+| duration | number | `200` | 动画时长（ms）。当前实现不会读取该属性，修改它不会改变展开或收起动画 |
 | isOverlay | boolean | `true` | 是否显示遮罩 |
 | closeOnClickOverlay | boolean | `true` | 点击遮罩是否关闭 |
 
