@@ -43,11 +43,11 @@ E-commerce price display: currency, thousands separators, decimals, origin price
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| price | Price | number / string | 0 |
-| origin-price | Origin / compare-at | number / string | empty |
+| price | Price. A string drops thousands commas; an empty value or a value that is not a finite number is shown as 0 | number / string | 0 |
+| origin-price | Origin / compare-at. A string drops thousands commas; an empty value or a value that is not a finite number is hidden | number / string | empty |
 | currency | Currency symbol | string | ¥ |
 | currency-position | Symbol position | before / after | before |
-| decimals | Fraction digits | number | 2 |
+| decimals | Fraction digits. A value below 0 does not fix the fraction digits and shows the number as its own string | number | 2 |
 | is-thousands | Thousands sep | boolean | true |
 | thousands-separator | Thousands char | string | , |
 | decimal-separator | Decimal char | string | . |

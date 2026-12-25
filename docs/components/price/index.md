@@ -43,11 +43,11 @@ iframeSrc: /pages/seePrice/index
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| price | 价格 | number / string | 0 |
-| origin-price | 划线原价 | number / string | empty |
+| price | 价格。字符串会去掉千分位逗号；空值或无法转成有限数字时按 0 显示 | number / string | 0 |
+| origin-price | 划线原价。字符串会去掉千分位逗号；空值或无法转成有限数字时不显示 | number / string | empty |
 | currency | 货币符号 | string | ¥ |
 | currency-position | 货币位置 | before / after | before |
-| decimals | 小数位数 | number | 2 |
+| decimals | 小数位数。小于 0 时不固定小数位，按数值本身的字符串显示 | number | 2 |
 | is-thousands | 千分位 | boolean | true |
 | thousands-separator | 千分位分隔符 | string | , |
 | decimal-separator | 小数点 | string | . |
