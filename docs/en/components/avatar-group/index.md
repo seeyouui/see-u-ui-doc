@@ -38,7 +38,7 @@ iframeSrc: /pages/seeAvatarGroup/index
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | avatars | Items | AvatarGroupItem[] | [] |
-| max | Max visible incl. overflow | number | 5 |
+| max | Max visible incl. overflow. `0` or a value below 1 is treated as 1 | number | 5 |
 | size | Avatar size | AvatarSize | normal |
 | shape | Shape | AvatarShape | circle |
 | spacing | Overlap gap | `number \| string` | `-16` |
