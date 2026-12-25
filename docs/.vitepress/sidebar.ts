@@ -70,6 +70,7 @@ export const commonSidebar = [
           { text: "Review 商品评价", link: "/components/review/index.md" },
           { text: "Refund 退款进度", link: "/components/refund/index.md" },
           { text: "CartBar 购物车栏", link: "/components/cart-bar/index.md" },
+          { text: "Delivery 配送方式", link: "/components/delivery/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
