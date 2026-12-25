@@ -33,7 +33,7 @@ const { scrollTop, isScrolling, scrollDirection } = useScrollSpy()
 | 属性 | 类型 | 说明 |
 |------|------|------|
 | scrollTop | Ref&lt;number&gt; | 当前滚动距离（px） |
-| isScrolling | Ref&lt;boolean&gt; | 是否正在滚动 |
+| isScrolling | Ref&lt;boolean&gt; | 是否正在滚动。每次应用滚动位置时设为 `true`，并在最后一次应用后 150ms 设回 `false` |
 | scrollDirection | Ref&lt;'up' \| 'down' \| 'idle'&gt; | 滚动方向，初始为 `'idle'` |
 
 ## 示例
