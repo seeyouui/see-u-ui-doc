@@ -36,6 +36,15 @@ iframeSrc: /pages/seeArea/index
 SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
 :::
 
+## Keyboard and invalid data
+
+- Cancel, confirm, and the focusable option in each column can receive focus. In each column, the focusable option is the currently selected option that is not disabled. If there is none, it is the first option in that column that is not disabled. A disabled option has `tabindex` `-1`.
+- H5 only: Enter or Space on cancel, confirm, or an enabled option cancels, confirms, or selects that option, and prevents Space from scrolling the page. Repeated keydown from a held key does not trigger again. Up and Down on an enabled option move focus among the enabled options in that column, and Home and End move to the first and last enabled option in that column. Arrow keys only move focus, do not change the selection, and wrap around. Escape inside the panel cancels and closes it.
+- If `columnsNum` is `null`, `undefined`, an empty string, or not finite, it falls back to 3. Decimals are floored. A value less than or equal to 2 is treated as 2 columns, and a value greater than 2 is treated as 3 columns.
+- If `areaList` is truthy but not an object, it is ignored and `options` is used instead. If `province_list`, `city_list`, or `county_list` is not an object, it is treated as an empty object.
+- If `options` is not an array, it is treated as an empty list. Options that are `null` or not objects are ignored. If an option's `children` is not an array, it is treated as having no children.
+- If `modelValue` is not an array, it is treated as no selection.
+
 ## API
 
 ### Props
@@ -46,7 +55,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | v-model / model-value | Selected region code path | `(string \| number)[]` | `[]` |
 | area-list | Vant-style flat area dataset | `AreaList` | `-` |
 | options | Tree-structured region options | `AreaOption[]` | `[]` |
-| columns-num | Number of columns (2 or 3) | `2 \| 3` | `3` |
+| columns-num | Number of columns (2 or 3). `null`, `undefined`, an empty string, or a non-finite value falls back to 3. Decimals are floored. A value less than or equal to 2 is treated as 2 columns, and a value greater than 2 is treated as 3 columns | `2 \| 3` | `3` |
 | title | Toolbar title (EN gloss: Select area) | `string` | `(zh-CN)` |
 | confirm-text | Confirm button text (EN gloss: Confirm) | `string` | `(zh-CN)` |
 | cancel-text | Cancel button text (EN gloss: Cancel) | `string` | `(zh-CN)` |

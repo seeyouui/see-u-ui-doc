@@ -31,6 +31,15 @@ iframeSrc: /pages/seeArea/index
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
 ```
 
+## 键盘与无效数据
+
+- 取消、确认和每列中可聚焦的选项可以获得焦点。每列中，可聚焦的是当前选中且未禁用的选项；没有这样的选项时，是该列第一个未禁用的选项。禁用选项的 `tabindex` 为 `-1`。
+- 仅 H5：在取消、确认或可用选项上按 Enter 或空格会执行取消、确认或选择该项，并阻止空格滚动页面。长按产生的重复 keydown 不会再次触发。在某一列的可用选项上按上、下方向键会在该列未禁用选项之间移动焦点，Home 和 End 移到该列第一个和最后一个未禁用选项。方向键只移动焦点，不改变选中项，并会循环。面板内按 Escape 会取消并关闭。
+- `columnsNum` 为 `null`、`undefined`、空字符串或非有限数时回退为 3。小数向下取整。小于等于 2 按 2 列处理，大于 2 按 3 列处理。
+- `areaList` 为真值但不是对象时会被忽略，改为使用 `options`。`province_list`、`city_list` 或 `county_list` 不是对象时按空对象处理。
+- `options` 不是数组时按空列表处理。为 `null` 或非对象的选项会被忽略。选项的 `children` 不是数组时按没有下级处理。
+- `modelValue` 不是数组时按未选择处理。
+
 ## API
 
 ### Props
@@ -41,7 +50,7 @@ iframeSrc: /pages/seeArea/index
 | v-model / model-value | 选中码路径 | `(string \| number)[]` | `[]` |
 | area-list | Vant 风格地区数据 | `AreaList` | — |
 | options | 树形选项 | `AreaOption[]` | `[]` |
-| columns-num | 列数 2/3 | `2 \| 3` | `3` |
+| columns-num | 列数 2/3。`null`、`undefined`、空字符串或非有限数时回退为 3；小数向下取整；小于等于 2 按 2 列，大于 2 按 3 列 | `2 \| 3` | `3` |
 | title | 标题 | `string` | `请选择地区` |
 | confirm-text | 确认文案 | `string` | `确认` |
 | cancel-text | 取消文案 | `string` | `取消` |
