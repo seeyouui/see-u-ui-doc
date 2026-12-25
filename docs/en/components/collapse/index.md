@@ -60,6 +60,14 @@ const activeName = ref(['1'])
 </template>
 ```
 
+## Header and Accordion Behavior
+
+- Each item header uses `role="button"`, with `aria-expanded` and `aria-disabled`. An enabled header has `tabindex` `0`; a disabled header has `tabindex` `-1` and is removed from the tab order.
+- H5 only: after a header is focused, Enter or Space expands or collapses that item. Space prevents the default page scroll. Repeated keydown events from a held key do not toggle again. Keyboard input does not toggle a disabled item.
+- In accordion mode, if `modelValue` contains more than one expanded item, only the first is kept.
+- `expandAll` and `toggleAll` skip disabled items. In accordion mode, `expandAll` expands only the first enabled item. `toggleAll` collapses everything when any item is expanded; otherwise it expands only the first enabled item.
+- When an expanded item is removed dynamically, its name is dropped from the expanded list, and `onChange` and `update:modelValue` are emitted. If that name is registered again in the same update, it is not removed.
+
 ## API
 
 ### SeeCollapse Props

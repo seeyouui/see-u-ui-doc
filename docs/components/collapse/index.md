@@ -60,6 +60,14 @@ const activeName = ref('1')
 </template>
 ```
 
+## 标题栏与手风琴行为
+
+- 每个 item 的标题栏使用 `role="button"`，并带有 `aria-expanded` 和 `aria-disabled`。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`，不进入 Tab 顺序。
+- 仅 H5：标题栏聚焦后，Enter 或空格会展开或折叠该项。空格会阻止默认的页面滚动。长按产生的重复 keydown 不会反复切换。禁用时键盘不切换。
+- 手风琴模式下，如果 `modelValue` 含有多个展开项，只保留第一个。
+- `expandAll` 和 `toggleAll` 会跳过禁用项。手风琴模式下，`expandAll` 只展开第一个未禁用项；`toggleAll` 在已有展开项时全部折叠，否则只展开第一个未禁用项。
+- 动态移除一个已展开的 item 时，会从展开列表中去掉它的 name，并触发 `onChange` 和 `update:modelValue`。如果同一轮更新里该 name 又重新注册，则不会移除。
+
 ## API
 
 ### SeeCollapse Props
