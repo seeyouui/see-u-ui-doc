@@ -62,7 +62,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |-------|-------------|---------------------|
 | onSelect | Triggered when an option is selected | `(option, index)` |
 | onShareSuccess | Triggered when native share succeeds | `(option, index)` |
-| onShareFail | Triggered when native share fails or is unavailable | `(error, option, index)` |
+| onShareFail | Triggered when native share fails or is unavailable | `(option, index, error?)` |
 | onCancel | Triggered when cancel is clicked | `-` |
 | onOpen / onClose | Triggered on open / close | `-` |
 | update:show | `v-model:show` update event | `(value: boolean)` |
