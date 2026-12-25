@@ -242,6 +242,7 @@ const treeData = [
 - 设置 `virtual` 为 `true` 开启虚拟行滚动（纵向）；设为 `false` 强制关闭。
 - **未传 `virtual` 时**：仅当设置了 `height`/`maxHeight`、`data.length >= virtualThreshold`（默认 `100`）且非 tree 时自动开启虚拟行。
 - 未设置高度时保持全量渲染（自然高度），不会强制 `400px` 视口；显式 `virtual` 且未设高度时仍使用组件内默认 `400px`。
+- 虚拟滚动计算可见行数时，`height` 或 `maxHeight` 为字符串会按 `parseInt` 取数值；结果小于等于 0，或没有可用高度时，按 `400` 计算。
 - `virtualThreshold`：自动开启虚拟行的数据量阈值，默认 `100`。
 - 设置 `virtualX` 为 `true` 开启虚拟列滚动（横向）。
 - `rowHeight`：行高，虚拟滚动时建议设置。
