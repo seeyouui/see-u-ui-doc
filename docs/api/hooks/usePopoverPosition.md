@@ -67,9 +67,9 @@ bottom-left bottom bottom-right
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
 | computedPosition | `Ref<PopoverPosition>` | 计算后的位置（可能因边界翻转） |
-| popoverStyle | `ComputedRef<CSSProperties>` | 气泡定位样式 |
+| popoverStyle | `ComputedRef<CSSProperties>` | 只包含 `position: fixed` 和 `zIndex: 2000`，不含 `top` / `left`。坐标由 `updatePosition` 直接写到气泡元素的 `style.top` 和 `style.left` |
 | arrowStyle | `ComputedRef<CSSProperties>` | 箭头样式 |
-| updatePosition | `() => void` | 手动重新计算位置 |
+| updatePosition | `() => void` | 手动重新计算位置，并把 `top` / `left` 写到气泡元素上。`popoverRef` 为空时不更新 |
 | triggerRect | `Ref<Rect>` | 触发元素矩形信息 |
 
 ### `Rect`
