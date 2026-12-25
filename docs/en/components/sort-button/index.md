@@ -53,6 +53,12 @@ Toolbar / list sort button cycling through ascending, descending, and unsorted.
 | on-change | Order change | (value) |
 | on-click | Click | - |
 
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom button label; falls back to title when omitted |
+
 ## Accessibility
 
 role=button; aria-sort is none / ascending / descending.
