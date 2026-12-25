@@ -31,7 +31,7 @@ iframeSrc: /pages/index/index
 
 ## Features
 
-- 🧩 180 cross-platform components covering basic, form, feedback, navigation, and e-commerce scenarios.
+- 🧩 181 cross-platform components covering basic, form, feedback, navigation, and e-commerce scenarios.
 - 🔍 Supports [TypeScript](https://www.typescriptlang.org/), providing complete type definition files.
 - 🔧 Full-link development and design tool system.
 - 🔨 Deep [theme customization](./theme) capabilities in every detail.

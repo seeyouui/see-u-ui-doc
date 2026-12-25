@@ -399,6 +399,10 @@ export const commonSidebar = [
             link: "/components/invite-card/index.md",
           },
           {
+            text: "Installment 分期付款",
+            link: "/components/installment/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
