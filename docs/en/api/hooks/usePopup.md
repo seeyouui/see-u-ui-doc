@@ -39,7 +39,7 @@ await close()
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
 | options.show | `Ref<boolean>` | — | External show control |
-| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | - | Close guard |
+| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | - | Close guard. Returning `false` prevents closing |
 | options.duration | `number` | `300` | Duration (ms) |
 | options.onOpen | `() => void` | - | Open callback |
 | options.onOpened | `() => void` | - | After open animation |
@@ -54,6 +54,6 @@ await close()
 | isVisible | `Ref<boolean>` | Internal visibility |
 | isAnimating | `Ref<boolean>` | Animating state |
 | open | `() => Promise<void>` | Open popup |
-| close | `() => Promise<void>` | Close popup |
+| close | `() => Promise<void>` | Close the popup, subject to the beforeClose guard |
 | toggle | `() => Promise<void>` | Toggle state |
 | cleanup | `() => void` | Cleanup timers |
