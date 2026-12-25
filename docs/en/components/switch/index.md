@@ -124,6 +124,13 @@ const value = ref(true);
 </script>
 ```
 
+## Keyboard and Focus
+
+- The switch is focusable with `tabindex` `0`. When it is disabled or readonly, including disabled or readonly inherited from a parent Form, `tabindex` is `-1` and it is removed from the tab order.
+- When it is readonly, including readonly inherited from a parent Form, it is marked `aria-readonly`. When it is disabled or readonly, it is marked `aria-disabled`.
+- H5 only: after focus, Enter or Space toggles the switch and emits `onClick`, `update:modelValue`, and `onChange` in that order. Space prevents the default page scroll. Repeated keydown events from a held key do not toggle again. Keyboard input does not toggle the switch when it is disabled or readonly.
+- A click after the component is unmounted no longer toggles it or emits events.
+
 ## API
 
 ### Props
