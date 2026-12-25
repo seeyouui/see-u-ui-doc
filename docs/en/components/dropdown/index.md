@@ -69,6 +69,15 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 </template>
 ```
 
+## Open State and Keyboard
+
+- Tapping a menu item toggles its panel: tapping the item that is already open closes it. Tapping another item closes the current panel and emits `onClose`, then opens the new panel and emits `onOpen`.
+- The menu bar sits above the overlay, so another menu item can still be tapped directly while a panel is open.
+- Calling the exposed `open` method does nothing if that panel is already open; it does not close it. It also does not open a disabled menu item.
+- If the open menu item is removed, or becomes disabled while open, the panel and overlay close and `onClose` is emitted.
+- A menu item has `role="button"`, plus `aria-expanded` and `aria-disabled`. `tabindex` is `0` when enabled and `-1` when disabled.
+- On H5, a focused menu item toggles its panel with Enter or Space, and Escape closes the currently open panel.
+
 ## Props (Dropdown)
 
 | Property | Type | Default | Description |
@@ -108,7 +117,7 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 
 | Method | Parameters | Description |
 |--------|-----------|-------------|
-| open | name | Open specified panel |
+| open | name | Open the specified panel. No change if that panel is already open; does not open a disabled menu item |
 | close | name | Close specified panel |
 | closeAll | - | Close all panels |
 | reset | - | Reset all options |
