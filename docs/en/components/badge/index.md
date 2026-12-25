@@ -197,7 +197,7 @@ Custom colors are hardcoded values and will not adapt to dark/light theme change
 | show | Whether to show badge | Boolean | `true` | - |
 | showZero | Whether to show when value is 0 | Boolean | `false` | - |
 | shape | Badge shape | String | `'circle'` | `'circle'` `'horn'` |
-| numberType | Number display mode | String | `'overflow'` | `'overflow'` `'ellipsis'` `'limit'` |
+| numberType | Number display mode | String | `'overflow'` | `'overflow'` `'ellipsis'` `'limit'`. In `limit` mode, a value of 10000 or more is shown as the value divided by 10000 followed by `w`, and a value of 1000 or more but less than 10000 is shown as the value divided by 1000 followed by `k`. At most 2 decimal places are kept, and trailing zeros are removed. A value below 1000, or a value that cannot be converted to a number, is shown as-is. `limit` does not use `max` |
 | offset | Badge position offset [top, right] in rpx | Array | `[0, 0]` | - |
 | absolute | Whether to use absolute positioning | Boolean | `false` | - |
 | inverted | Whether to swap background and text colors | Boolean | `false` | - |
