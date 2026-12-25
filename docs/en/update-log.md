@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add GymCard with venue name, card/booking code and copy, class/plan title, coach, time/validity period, remaining sessions/days, location, active/booked/checkedIn/completed/expired/frozen statuses, cancel booking and check-in buttons while booked, view details and book buttons while active, view details and renew buttons while expired, view details and unfreeze buttons while frozen, and view details and review buttons while checked in or completed (see-u-ui #309)
+
 > > - <Badge type="warning" text="Fixed" /> CheckIn: the check-in button and day items are focusable, and day items have button semantics and an accessible label; the check-in button is removed from the tab order when checked today or disabled, and day items are removed from the tab order when disabled; on H5, Enter or Space checks in or clicks a day item, Space no longer scrolls the page and repeated key presses are ignored; null or non-object entries in days are skipped (see-u-ui #311)
 
 > > - <Badge type="warning" text="Fixed" /> ContactEdit: the save and delete buttons are focusable, and a disabled save button is removed from the tab order; on H5, Enter or Space saves or deletes, Space no longer scrolls the page and repeated key presses are ignored; a null or non-object modelValue is treated as an empty contact; validation no longer throws when name or tel is a number; spaces in the tel are ignored during validation (see-u-ui #310)
