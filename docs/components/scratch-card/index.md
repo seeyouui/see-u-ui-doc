@@ -103,7 +103,7 @@ const onComplete = (percent: number) => console.log('揭晓', percent, '%')
 | coverTextColor | 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） | `string` | `'#ffffff'` |
 | coverTextSize | 覆盖层文字字号（rpx） | `number` | `40` |
 | brushSize | 笔刷半径（rpx） | `number` | `40` |
-| threshold | 揭晓阈值百分比（0-100） | `number` | `60` |
+| threshold | 揭晓阈值百分比（0-100）。实际使用的值会限制在 0 到 100 之间；无法转成有限数字时按 60 | `number` | `60` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | autoReveal | 达到阈值是否自动揭晓 | `boolean` | `true` |
 | canvasId | Canvas ID（多实例时需唯一）；为空时自动生成 | `string` | `''` |
