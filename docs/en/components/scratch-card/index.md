@@ -102,7 +102,7 @@ const onComplete = (percent: number) => console.log('Revealed', percent, '%')
 | coverTextColor | Cover text color (H5 resolves CSS vars at draw time; use hex/rgb on MP) | `string` | `'#ffffff'` |
 | coverTextSize | Coating text font size (rpx) | `number` | `40` |
 | brushSize | Scratch brush radius (rpx) | `number` | `40` |
-| threshold | Reveal threshold percentage (0-100) | `number` | `60` |
+| threshold | Reveal threshold percentage (0-100). The value actually used is clamped between 0 and 100; a value that cannot be converted to a finite number is treated as 60 | `number` | `60` |
 | isDisabled | Disabled | `boolean` | `false` |
 | autoReveal | Auto-reveal on threshold | `boolean` | `true` |
 | canvasId | Canvas ID (unique when multiple instances). Auto-generated when empty | `string` | `''` |
