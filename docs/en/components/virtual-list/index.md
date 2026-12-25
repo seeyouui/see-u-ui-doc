@@ -220,7 +220,7 @@ export default {
 | ------------------- | ------------------------------------------------- | --------------- | ----------- | --------------------- | -------------- |
 | list                | Data list                                         | Array           | `[]`        | Any array             | -              |
 | itemHeight          | Item height (px), required for fixed height mode  | Number          | `44`        | Any positive number   | -              |
-| height              | Viewport height                                   | Number / String | `'100%'`    | px value or CSS value | -              |
+| height              | Viewport height. A number is given a `px` unit; a string is used as the CSS height as-is. When calculating the visible range, a number is used as the viewport height in px; a string, including `400px`, is not parsed and is treated as 600 | Number / String | `'100%'`    | px value or CSS value | -              |
 | keyField            | Unique identifier field name                      | String          | `''`        | Any string            | -              |
 | buffer              | Number of buffer items above and below            | Number          | `5`         | Any positive number   | -              |
 | scrollTop           | Initial scroll offset (px), not yet effective, use `scrollIntoIndex` instead | Number | `0` | Any non-negative number | - |
