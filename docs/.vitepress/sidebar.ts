@@ -407,6 +407,10 @@ export const commonSidebar = [
             link: "/components/task-card/index.md",
           },
           {
+            text: "ParkingCard 停车卡片",
+            link: "/components/parking-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },

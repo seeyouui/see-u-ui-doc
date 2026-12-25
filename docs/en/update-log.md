@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ParkingCard with plate, lot, entry time, duration, fee, parking/unpaid/paid/finished statuses and action button (see-u-ui #242)
+
 > > - <Badge type="warning" text="Fixed" /> Dropdown: expose open no longer toggles an already open panel closed and ignores disabled items; raise the menu bar above the overlay so another menu item can be clicked to switch while a panel is open; close the panel and overlay when the open item is removed or becomes disabled; close the panel on Escape on H5 and remove the listener on unmount; add button semantics, aria-expanded, aria-disabled and a focusable state to menu items, with Enter / Space to expand or collapse on H5 (see-u-ui #241)
 
 > > - <Badge type="tip" text="Added" /> Add TaskCard with reward text, progress, todo/doing/claimable/claimed statuses and action button (see-u-ui #240)

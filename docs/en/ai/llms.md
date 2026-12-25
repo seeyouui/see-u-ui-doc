@@ -19,7 +19,7 @@ SeeYouUI provides two files:
 
 | File | URL | Content |
 | --- | --- | --- |
-| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | Compact index: tag + one-line description + doc link for all 182 components, grouped by category |
+| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | Compact index: tag + one-line description + doc link for all 183 components, grouped by category |
 | `llms-full.txt` | [/llms-full.txt](https://www.seeuui.cn/llms-full.txt) | Full API: complete Props / Events / Slots / examples tables for every component |
 
 The file header records the version, component count, tag prefix `see-`, event kebab-case convention, etc. - AI understands at a glance.
