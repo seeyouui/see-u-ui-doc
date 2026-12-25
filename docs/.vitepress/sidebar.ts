@@ -423,6 +423,10 @@ export const commonSidebar = [
             link: "/components/leave-card/index.md",
           },
           {
+            text: "MeetingCard 会议卡片",
+            link: "/components/meeting-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
