@@ -49,7 +49,7 @@ iframeSrc: /pages/seeMarquee/index
 |------|------|------|--------|
 | text | 纯文本（也可用默认插槽） | string | '' |
 | direction | 方向 | left \| right \| up \| down | left |
-| speed | 速度 px/s | number | 50 |
+| speed | 速度 px/s。小于 1 时按 1 计算；单次滚动时长最短为 0.5 秒 | number | 50 |
 | delay | 开始前延迟 ms | number | 0 |
 | gap | 两段内容间距 | number \| string | 24 |
 | height | 垂直方向高度 | number \| string | 40 |
