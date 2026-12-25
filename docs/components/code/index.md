@@ -150,8 +150,8 @@ const code = ref('');
 | ------ | ---- | -------- |
 | onChange | 输入值变化时触发 | `value: string` |
 | onComplete | 验证码输入完成时触发 | `value: string` |
-| onFocus | 输入框聚焦时触发 | `event: Event` |
-| onBlur | 输入框失焦时触发 | `event: Event` |
+| onFocus | 输入框聚焦时触发 | - |
+| onBlur | 输入框失焦时触发 | - |
 | update:modelValue | `v-model` 绑定值更新 | `value: string` |
 
 ### Expose
