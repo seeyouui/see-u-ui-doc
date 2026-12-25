@@ -51,7 +51,7 @@ const handleCopy = async () => {
 
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
-| copy | `(text: string) => Promise<boolean>` | 复制文字到剪贴板 |
+| copy | `(text: string) => Promise<boolean>` | 复制文字到剪贴板。文本为空，或上一次复制尚未结束时，直接返回 `false`，不会改写 `lastResult`，也不会显示提示 |
 | isCopying | `Ref<boolean>` | 是否正在复制（防抖） |
 | lastResult | `Ref<boolean \| null>` | 最近一次复制结果 |
 

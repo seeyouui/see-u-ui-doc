@@ -45,7 +45,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Property | Type | Description |
 |----------|------|-------------|
-| copy | `(text: string) => Promise<boolean>` | Copy text to clipboard |
+| copy | `(text: string) => Promise<boolean>` | Copy text to the clipboard. If the text is empty, or a previous copy has not finished, it returns `false` immediately, leaves `lastResult` unchanged, and does not show a toast |
 | isCopying | `Ref<boolean>` | Copying state (debounce) |
 | lastResult | `Ref<boolean \| null>` | Last copy result |
 
