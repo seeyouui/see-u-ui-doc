@@ -66,6 +66,19 @@ bottom-left bottom bottom-right
 Auto-flips to opposite side when overflowing viewport (16px padding). rpx values auto-convert to px.
 :::
 
+### `Rect`
+
+Type of `triggerRect`. The fields come from the trigger element's `getBoundingClientRect()`, relative to the viewport. The initial value is all zeros, and it updates after the trigger element is measured.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| top | `number` | Distance from the top of the viewport |
+| left | `number` | Distance from the left of the viewport |
+| width | `number` | Width |
+| height | `number` | Height |
+| bottom | `number` | Distance from the top of the viewport to the bottom edge |
+| right | `number` | Distance from the left of the viewport to the right edge |
+
 ### `PopoverPosition`
 
 ```ts
