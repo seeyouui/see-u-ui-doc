@@ -60,11 +60,11 @@ The buy button is clickable only when the status is ongoing and the card is not 
 | `title` | `string` | `''` | Product title |
 | `image` | `string` | `''` | Product image URL; a placeholder is shown when empty |
 | `price` | `number` | `0` | Sale price |
-| `originPrice` | `number` | `0` | Original price; hidden when 0 |
+| `originPrice` | `number` | `0` | Original price; hidden when 0 or less |
 | `currency` | `string` | `'¥'` | Currency symbol |
-| `decimals` | `number` | `2` | Decimal places (clamped between 0 and 4) |
-| `sold` | `number` | `0` | Sold quantity |
-| `total` | `number` | `0` | Total stock |
+| `decimals` | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
+| `sold` | `number` | `0` | Sold quantity. A negative value is treated as 0 for progress; a value that is not a finite number is treated as 0 |
+| `total` | `number` | `0` | Total stock. When 0 or less, progress is 100 in the soldout status and 0 otherwise |
 | `timeText` | `string` | `''` | Countdown or time hint text; hidden when empty |
 | `status` | `'upcoming' \\| 'ongoing' \\| 'soldout' \\| 'ended'` | `'ongoing'` | Status; invalid values fall back to ongoing |
 | `buttonText` | `string` | `''` | Button text; uses the built-in text for the status when empty |

@@ -60,11 +60,11 @@ const onClick = () => console.log('click')
 | `title` | `string` | `''` | 商品标题 |
 | `image` | `string` | `''` | 商品图片地址；为空时显示占位图 |
 | `price` | `number` | `0` | 秒杀价 |
-| `originPrice` | `number` | `0` | 原价；为 0 时不显示 |
+| `originPrice` | `number` | `0` | 原价；小于等于 0 时不显示 |
 | `currency` | `string` | `'¥'` | 货币符号 |
-| `decimals` | `number` | `2` | 小数位数（限制在 0 到 4 之间） |
-| `sold` | `number` | `0` | 已抢数量 |
-| `total` | `number` | `0` | 总库存 |
+| `decimals` | `number` | `2` | 小数位数。先向下取整，再限制在 0 到 4；无法转成有限数字时按 0 处理 |
+| `sold` | `number` | `0` | 已抢数量。负数按 0 计算进度；无法转成有限数字时按 0 处理 |
+| `total` | `number` | `0` | 总库存。小于等于 0 时，已抢光状态进度为 100，其他状态为 0 |
 | `timeText` | `string` | `''` | 倒计时或时间提示文案；为空时不显示 |
 | `status` | `'upcoming' \\| 'ongoing' \\| 'soldout' \\| 'ended'` | `'ongoing'` | 状态；非法值回退为 ongoing |
 | `buttonText` | `string` | `''` | 按钮文案；为空时按状态使用内置文案 |
