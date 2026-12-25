@@ -94,6 +94,19 @@ isDisabled 为 true 时不能切换方案，也不能点击确认按钮。
 | `isDisabled` | `boolean` | `false` | 是否禁用选择与确认 |
 | `ariaLabel` | `string` | `''` | 无障碍标签；为空时由标题与分期金额以空格拼接 |
 
+## InstallmentOption
+
+`onChange`、`onConfirm` 和 expose 的 `options` 使用计算后的方案。
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| periods | `number` | 分期期数。由方案的 periods 向下取整得到 |
+| monthly | `number` | 每期应还金额，等于（分期金额 + 手续费）÷ 期数，并按 decimals 指定的小数位四舍五入 |
+| fee | `number` | 手续费总额，等于分期金额 × 手续费率，并按 decimals 指定的小数位四舍五入 |
+| feeRate | `number` | 实际使用的手续费率。方案未设置 feeRate 时使用组件的 feeRate；限制为不小于 0，无法转成有限数字时按 0 处理 |
+| free | `boolean` | 手续费小于等于 0 时为 true，此时显示免息角标 |
+| label | `string` | 方案说明。方案未设置 label 时为空字符串 |
+
 ## Events
 
 | 事件名 | 参数 | 说明 |

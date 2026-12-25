@@ -94,6 +94,19 @@ When isDisabled is true, plans cannot be switched and the confirm button cannot 
 | `isDisabled` | `boolean` | `false` | Whether to disable selection and confirm |
 | `ariaLabel` | `string` | `''` | Accessibility label; joined from the title and installment amount with a space when empty |
 
+## InstallmentOption
+
+`onChange`, `onConfirm`, and the exposed `options` use the calculated plan.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| periods | `number` | Installment periods, floored from the plan periods |
+| monthly | `number` | Amount due per period: (installment amount + fee) / periods, rounded to the decimals given by decimals |
+| fee | `number` | Total fee: installment amount × fee rate, rounded to the decimals given by decimals |
+| feeRate | `number` | Fee rate actually used. A plan without feeRate uses the component feeRate. The rate is clamped to be at least 0, and a value that cannot be converted to a finite number is treated as 0 |
+| free | `boolean` | True when the fee is less than or equal to 0. The plan then shows an interest-free badge |
+| label | `string` | Plan description. An empty string when the plan has no label |
+
 ## Events
 
 | Event | Parameters | Description |
