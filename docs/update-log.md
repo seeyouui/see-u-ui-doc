@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Checkbox：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序，包括由父级 Group / Form 设置的禁用 / 只读），H5 下支持 Enter / 空格键切换并阻止空格键滚动页面，忽略长按产生的重复按键；只读时标记 aria-readonly；CheckboxGroup 的 modelValue 为 null / undefined 或单个非数组值时不再报错；checkAll 受 max 限制时保留已选项并补足到 max 个，uncheckAll 受 min 限制时保留 min 个已选项；全选 / 半选状态只统计已注册的子项；子项 label 变化时重新注册，重复 label 的某个实例卸载后仍保留该 label（see-u-ui #251）
+
 > > - <Badge type="tip" text="新增" /> 新增 HotelCard 酒店卡片，支持酒店图片、名称、评分、房型、地址、入住/离店日期、晚数、房间数、入住人数、总价、待支付/已确认/已入住/已完成/已取消状态及操作按钮（see-u-ui #249）
 
 > > - <Badge type="warning" text="修复" /> Collapse：标题栏补充 button 语义、aria-expanded、aria-disabled 与可聚焦状态（禁用项移出 Tab 顺序），H5 下支持 Enter / 空格键展开或折叠；手风琴模式收到多个展开项时只保留第一个，expandAll / toggleAll 在手风琴模式下只展开第一个可用项，并跳过禁用项；动态移除已展开的 item 时同步移除其 name 并更新 v-model，item 的 name 变化时重新注册；modelValue 为 null / undefined 时按空数组处理，传入单个 name 时按单元素数组处理，不再报错或拆分字符串（see-u-ui #250）
