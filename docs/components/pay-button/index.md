@@ -42,9 +42,9 @@ iframeSrc: /pages/seePayButton/index
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| amount | `string \| number` | `''` | 应付金额 |
+| amount | `string \| number` | `''` | 应付金额。字符串会去掉数字、小数点和负号以外的字符；无法转成有限数字时按 0 显示 |
 | currency | `string` | `'¥'` | 货币符号 |
-| decimals | `number` | `2` | 小数位数 |
+| decimals | `number` | `2` | 小数位数。小于 0 时按 0 处理 |
 | buttonText | `string` | `''` | 按钮文案（空则用默认「立即支付」） |
 | tipText | `string` | `''` | 左侧提示文案 |
 | isLoading | `boolean` | `false` | 加载中 |

@@ -42,9 +42,9 @@ Bottom pay bar with payable amount and submit button. Supports loading/disabled,
 
 | Prop | Type | Default | Description |
 |------|------|--------|------|
-| amount | `string \| number` | `''` | Payable amount |
+| amount | `string \| number` | `''` | Payable amount. A string drops every character except digits, the decimal point and the minus sign; a value that is not a finite number is shown as 0 |
 | currency | `string` | `'¥'` | Currency symbol |
-| decimals | `number` | `2` | Decimal places |
+| decimals | `number` | `2` | Decimal places. Values below 0 are treated as 0 |
 | buttonText | `string` | `''` | Button label (empty = default Pay now) |
 | tipText | `string` | `''` | Tip text on the left |
 | isLoading | `boolean` | `false` | Loading |
