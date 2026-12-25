@@ -59,6 +59,14 @@ Page footer with links, copyright, and extra text. Supports fixed bottom and saf
 | textColor | string | 'var(--see-tips-color)' | Text color |
 | ariaLabel | string | '' | Aria label. Empty falls back to the fixed Chinese string `页脚` |
 
+### FooterLink
+
+| Field | Type | Description |
+|-------|------|-------------|
+| text | string | Link text |
+| url | string | Target URL (http/https or an in-app path) |
+| isDisabled | boolean | Whether the link is disabled. When true, clicking it does not emit onClickLink and does not navigate |
+
 ## Events
 
 | Event | Description |

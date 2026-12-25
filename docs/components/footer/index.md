@@ -59,6 +59,14 @@ iframeSrc: /pages/seeFooter/index
 | textColor | string | 'var(--see-tips-color)' | 文字颜色 |
 | ariaLabel | string | '' | 无障碍标签；为空时使用「页脚」 |
 
+### FooterLink
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| text | string | 链接文案 |
+| url | string | 跳转地址（http/https 或站内路径） |
+| isDisabled | boolean | 是否禁用。为 true 时点击不会触发 onClickLink，也不会跳转 |
+
 ## Events
 
 | 事件 | 说明 |
