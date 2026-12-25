@@ -126,7 +126,7 @@ Set direction to column for vertical layout.
 | wrap | Flex wrap | `string` | `'wrap'` | nowrap / wrap / wrap-reverse |
 | justify | Main axis alignment | `string` | `'flex-start'` | flex-start / flex-end / center / space-between / space-around / space-evenly |
 | align | Cross axis alignment | `string` | `'flex-start'` | flex-start / flex-end / center / stretch / baseline |
-| gap | Grid spacing | `number \| string` | `0` | - |
+| gap | Grid spacing. A number is suffixed with `rpx`; a string is used as-is | `number \| string` | `0` | - |
 
 ### Layout Slots
 
