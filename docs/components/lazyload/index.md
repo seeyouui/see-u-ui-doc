@@ -62,7 +62,7 @@ iframeSrc: /pages/seeLazyload/index
 |------|------|------|--------|
 | disabled | 禁用懒加载，立即渲染 | boolean | false |
 | offset | 预加载边距（px） | number / string | 0 |
-| height | 占位高度 | number / string | empty |
+| height | 占位高度。数字会拼上 `px`；字符串原样使用。内容显示后不再应用该高度 | number / string | empty |
 | unload | 离开视口后卸载内容 | boolean | false |
 | custom-class | 自定义根 class | string | empty |
 | aria-label | 无障碍标签 | string | empty |

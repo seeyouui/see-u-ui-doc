@@ -62,7 +62,7 @@ Viewport lazy-render wrapper: mount the default slot only after the host enters 
 |------|-------------|------|---------|
 | disabled | Disable lazyload and render immediately | boolean | false |
 | offset | Preload margin in px | number / string | 0 |
-| height | Placeholder height | number / string | empty |
+| height | Placeholder height. A number is suffixed with `px`; a string is used as-is. The height is not applied after the content is shown | number / string | empty |
 | unload | Unmount content after leaving viewport | boolean | false |
 | custom-class | Root class | string | empty |
 | aria-label | Accessibility label | string | empty |
