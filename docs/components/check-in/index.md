@@ -54,6 +54,16 @@ const onDayClick = (index) => console.log(index)
 
 设置 is-checked-today 后按钮显示“已签到”并置灰，再次点击不会触发 onCheckIn。
 
+## 键盘与无障碍
+
+签到按钮和日期项都可以聚焦。签到按钮在未禁用且今天尚未签到时 `tabindex` 为 `0`；`isDisabled` 或 `isCheckedToday` 为 `true` 时 `tabindex` 为 `-1`，并带有 `aria-disabled="true"`。日期项在未禁用时 `tabindex` 为 `0`；`isDisabled` 为 `true` 时 `tabindex` 为 `-1`，并带有 `aria-disabled="true"`。日期项的无障碍标签是该日期的展示文案。
+
+H5 下，在签到按钮或日期项上按 Enter 或 Space 会按点击处理：签到按钮触发 `onCheckIn`，日期项触发 `onDayClick`。Space 不会滚动页面，按键重复（`repeat`）会被忽略。禁用或今日已签到时，签到按钮不会触发 `onCheckIn`；禁用时，日期项不会触发 `onDayClick`。
+
+## 日期列表
+
+`days` 不是数组时按空列表处理，不显示日期行。`days` 中为 `null` 或不是对象的条目会被忽略，不会渲染。过滤之后，默认日期文案“第 n 天”和 `onDayClick` 的下标都按剩余条目重新从 0 开始计算。
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |

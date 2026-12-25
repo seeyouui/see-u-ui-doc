@@ -54,6 +54,16 @@ Checked days show ✓, unchecked days show the reward text. A day without label 
 
 With is-checked-today set, the button shows "Checked in" and is greyed out; tapping it again does not emit onCheckIn.
 
+## Keyboard and Accessibility
+
+The check-in button and the day items are focusable. The check-in button has `tabindex` `0` when it is not disabled and today is not checked in; when `isDisabled` or `isCheckedToday` is `true`, it has `tabindex` `-1` and `aria-disabled="true"`. A day item has `tabindex` `0` when it is not disabled; when `isDisabled` is `true`, it has `tabindex` `-1` and `aria-disabled="true"`. A day item's accessibility label is that day's displayed text.
+
+On H5, Enter or Space on the check-in button or a day item is handled like a click: the check-in button emits `onCheckIn`, and a day item emits `onDayClick`. Space does not scroll the page, and repeated keydown events are ignored. The check-in button does not emit `onCheckIn` when it is disabled or today is already checked in. A day item does not emit `onDayClick` when disabled.
+
+## Day List
+
+When `days` is not an array, it is treated as an empty list and the day row is hidden. Entries in `days` that are `null` or not objects are ignored and are not rendered. After filtering, the default day text "Day n" and the `onDayClick` index are both counted again from 0 over the remaining entries.
+
 ## Props
 
 | Prop | Type | Default | Description |
