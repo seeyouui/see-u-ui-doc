@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ApprovalCard 审批卡片，支持审批标题、审批单号及复制、申请人、申请时间、金额、申请事由、待审批/已通过/已驳回/已撤回状态，待审批时显示驳回与同意按钮，其他状态显示查看详情按钮（see-u-ui #263）
 > > - <Badge type="tip" text="新增" /> 新增 InsuranceCard 保单卡片，支持保单名称、保单号及复制、被保险人、保障期限、保额、保费、剩余保障天数、待生效/保障中/已过期/已退保状态及操作按钮（see-u-ui #261）
 > > - <Badge type="warning" text="修复" /> Steps：可点击时步骤可聚焦，H5 下支持 Enter / 空格键激活可达步骤，并阻止空格键滚动页面；非自由跳转时未来步骤移出 Tab 顺序并标记 aria-disabled；steps 为 null 或非数组时渲染为空列表，steps 中的 null 项不再导致渲染报错并保持后续步骤的索引；modelValue 为 NaN 时按第 0 步处理，为小数时向下取整，保证有一个步骤处于进行中（see-u-ui #260）
 
