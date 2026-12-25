@@ -168,11 +168,11 @@ export default {
 
 | 事件名    | 说明                         | 回调参数                                  | 平台差异 |
 | --------- | ---------------------------- | ----------------------------------------- | -------- |
-| onChange   | 倒计时每次变化时触发         | `timeData: { days, hours, minutes, seconds, milliseconds, total }` | -        |
-| onFinish  | 倒计时结束时触发             | 无                                        | -        |
-| onStart   | 倒计时开始时触发             | 无                                        | -        |
-| onPause   | 倒计时暂停时触发             | 无                                        | -        |
-| onReset   | 倒计时重置时触发             | 无                                        | -        |
+| onChange   | 天、时、分、秒变化时触发；`millisecond` 为 true 时毫秒变化也会触发。显示值未变化时不重复触发 | `timeData: { days, hours, minutes, seconds, milliseconds, total }` | -        |
+| onFinish  | 倒计时结束时触发。同一次倒计时只触发一次，`reset` 之后可以再次触发 | 无                                        | -        |
+| onStart   | 调用 `start` 时触发，包括挂载时的自动开始。已经在运行，或剩余时间小于等于 0 时，计时不会开始，但仍会触发 | 无                                        | -        |
+| onPause   | 调用 `pause` 时触发，即使当前没有在运行 | 无                                        | -        |
+| onReset   | 调用 `reset` 时触发。`time`、`endTime` 或 `serverTime` 变化引起的内部重置不会触发 | 无                                        | -        |
 
 ### Slots
 
@@ -186,7 +186,7 @@ export default {
 
 | 方法名 | 说明                   | 参数               |
 | ------ | ---------------------- | ------------------ |
-| start  | 开始倒计时             | 无                 |
-| pause  | 暂停倒计时             | 无                 |
-| reset  | 重置倒计时             | `time?: number` 可选，重置到指定时长 |
-| finish | 立即结束倒计时         | 无                 |
+| start  | 开始倒计时，并触发 `onStart`。已经在运行，或剩余时间小于等于 0 时不会开始计时，但仍会触发 `onStart` | 无                 |
+| pause  | 暂停倒计时，并触发 `onPause`，即使当前没有在运行 | 无                 |
+| reset  | 重置倒计时并停止计时，不会自动重新开始，并触发 `onReset`。传入数字时重置到该时长；不传时回到组件创建时的初始时长，而不是之后更新的 `time`、`endTime` 或 `serverTime`。创建时 `endTime` 是数字且 `serverTime` 不是数字时，不传时长会按调用时的当前时间重新计算。结果向下取整，小于 0 时按 0 处理 | `time?: number` 可选，重置到指定时长 |
+| finish | 立即结束倒计时，剩余时间设为 0 并停止。`onFinish` 仅在尚未结束时触发一次 | 无                 |

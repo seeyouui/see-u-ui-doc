@@ -168,11 +168,11 @@ export default {
 
 | Event     | Description                              | Callback Parameters                             | Platform Notes |
 | --------- | ---------------------------------------- | ----------------------------------------------- | -------------- |
-| onChange   | Triggered on each countdown tick         | `timeData: { days, hours, minutes, seconds, milliseconds, total }` | -              |
-| onFinish  | Triggered when countdown finishes        | None                                            | -              |
-| onStart   | Triggered when countdown starts          | None                                            | -              |
-| onPause   | Triggered when countdown pauses          | None                                            | -              |
-| onReset   | Triggered when countdown resets          | None                                            | -              |
+| onChange   | Triggered when days, hours, minutes, or seconds change, and also when milliseconds change if `millisecond` is true. It does not fire again while the displayed value is unchanged | `timeData: { days, hours, minutes, seconds, milliseconds, total }` | -              |
+| onFinish  | Triggered when the countdown finishes. Fires only once for the same countdown, and can fire again after `reset` | None                                            | -              |
+| onStart   | Triggered when `start` is called, including the automatic start on mount. If the countdown is already running, or the remaining time is 0 or less, timing does not start, but the event is still emitted | None                                            | -              |
+| onPause   | Triggered when `pause` is called, even if the countdown is not running | None                                            | -              |
+| onReset   | Triggered when `reset` is called. The internal reset caused by a change to `time`, `endTime`, or `serverTime` does not emit it | None                                            | -              |
 
 ### Slots
 
@@ -186,7 +186,7 @@ Call via component instance obtained through `ref`.
 
 | Method | Description              | Parameters                          |
 | ------ | ------------------------ | ----------------------------------- |
-| start  | Start the countdown      | None                                |
-| pause  | Pause the countdown      | None                                |
-| reset  | Reset the countdown      | `time?: number` Optional, reset to specified duration |
-| finish | Immediately finish       | None                                |
+| start  | Start the countdown and emit `onStart`. If it is already running, or the remaining time is 0 or less, timing does not start, but `onStart` is still emitted | None                                |
+| pause  | Pause the countdown and emit `onPause`, even if it is not running | None                                |
+| reset  | Reset the countdown and stop the timer; it does not start again automatically, and `onReset` is emitted. A numeric argument resets to that duration. With no argument, it returns to the initial duration from when the component was created, not to a later `time`, `endTime`, or `serverTime`. If `endTime` was a number at creation and `serverTime` was not, omitting the duration recalculates from the current time at the call. The result is floored, and a negative value is treated as 0 | `time?: number` Optional, reset to specified duration |
+| finish | Immediately finish the countdown, set the remaining time to 0, and stop. `onFinish` fires only once if it has not already finished | None                                |
