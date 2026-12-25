@@ -17,7 +17,7 @@ iframeSrc: /pages/index/index
 
 | 方式 | 问题 |
 | --- | --- |
-| 把文档全塞进上下文 | 211KB 的全量 API 占满上下文窗口，昂贵又低效 |
+| 把文档全塞进上下文 | 237KB 的全量 API 占满上下文窗口，昂贵又低效 |
 | 让 AI 自己猜 | 容易写错属性名、类型、事件名 |
 
 [MCP](https://modelcontextprotocol.io/)（Model Context Protocol，模型上下文协议）解决了这个矛盾：AI 按需查询单个组件，只返回该组件的 API，精准供给、不浪费上下文。
