@@ -102,4 +102,4 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Name | Description |
 |------|-------------|
-| default | Custom content |
+| default | Custom content (used when `is-custom` is set or the default slot is present) |
