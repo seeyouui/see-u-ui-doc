@@ -60,6 +60,17 @@ iframeSrc: /pages/seeArea/index
 | on-cancel | 取消 | - |
 | on-change | 列变化 | `(result: AreaResult)` |
 
+### AreaOption
+
+| 字段 | 说明 | 类型 |
+|------|------|------|
+| text | 展示文案 | `string` |
+| value | 选项值 | `string \| number` |
+| children | 下一级选项 | `AreaOption[]` |
+| disabled | 是否禁用。为 true 时点击不会改变选中项，也不会触发 `onChange`。同步选中值时（弹层打开，或点击某一列之后），如果当前码对应的选项被禁用，会改选该列第一个未禁用的选项；如果该列全部禁用，则保留第一个选项 | `boolean` |
+
+某一列没有选项时，会显示一个禁用的占位项 `-`。
+
 ### AreaResult
 
 | 字段 | 说明 |
