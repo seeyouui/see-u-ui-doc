@@ -54,7 +54,7 @@ const { visible, overlayStyle, handleClick } = useOverlay({
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
 | visible | `Ref<boolean>` | 遮罩是否可见。`show` 变为 `false` 后，要等离开动画结束（`duration` 到期，或调用 `onAfterLeave`）才变为 `false` |
-| overlayZIndex | `ComputedRef<number>` | 计算后的 z-index |
+| overlayZIndex | `ComputedRef<number>` | 计算后的 z-index。未传入 `zIndex`，或其值为 `null` / `undefined` 时为 `1000` |
 | overlayStyle | `ComputedRef<CSSProperties>` | 遮罩层样式对象 |
 | onAfterEnter | `() => void` | 进入动画完成回调 |
 | onAfterLeave | `() => void` | 离开动画完成回调。清除兜底定时器，并将 `visible` 设为 `false` |
