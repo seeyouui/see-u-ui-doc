@@ -76,10 +76,10 @@ iframeSrc: /pages/seeWatermark/index
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | content | 水印文字，数组为多行 | `string \| string[]` | `''` |
-| gap | 水印间距 [x, y]（rpx） | `[number, number]` | `[80, 80]` |
+| gap | 水印间距 [x, y]（rpx）。字符串项原样作为间距样式。估算格子尺寸时，字符串项按 parseFloat 解析，解析结果为 NaN 时按 0 | `[number, number]` | `[80, 80]` |
 | offset | 起始偏移 [x, y]（rpx） | `[number, number]` | `[0, 0]` |
-| rotate | 旋转角度（deg） | `number \| string` | `-22` |
-| fontSize | 字号（数值默认 rpx，字符串原样） | `number \| string` | `28` |
+| rotate | 旋转角度（deg）。估算格子尺寸时，字符串按 parseFloat 解析，解析结果为 NaN 时按 0，并取绝对值 | `number \| string` | `-22` |
+| fontSize | 字号（数值默认 rpx，字符串原样）。估算格子尺寸时，字符串按 parseFloat 解析，解析结果为 NaN 时按 0 | `number \| string` | `28` |
 | fontColor | 字色 | `string` | `'rgba(0,0,0,0.15)'` |
 | fontWeight | 字重 | `string \| number` | `'normal'` |
 | fontFamily | 字体 | `string` | `'inherit'` |

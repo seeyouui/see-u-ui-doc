@@ -76,10 +76,10 @@ The number of generated watermark cells is kept between 100 and 2000: a result b
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | content | Watermark text, array for multi-line | `string \| string[]` | `''` |
-| gap | Spacing between cells [x, y] (rpx) | `[number, number]` | `[80, 80]` |
+| gap | Spacing between cells [x, y] (rpx). A string item is used as the spacing style as-is. When estimating cell size, a string item is parsed with parseFloat, and a NaN result is treated as 0 | `[number, number]` | `[80, 80]` |
 | offset | Starting offset [x, y] (rpx) | `[number, number]` | `[0, 0]` |
-| rotate | Rotation angle (deg) | `number \| string` | `-22` |
-| fontSize | Font size (number = rpx, string = as-is) | `number \| string` | `28` |
+| rotate | Rotation angle (deg). When estimating cell size, a string is parsed with parseFloat, a NaN result is treated as 0, and the absolute value is used | `number \| string` | `-22` |
+| fontSize | Font size (number = rpx, string = as-is). When estimating cell size, a string is parsed with parseFloat, and a NaN result is treated as 0 | `number \| string` | `28` |
 | fontColor | Font color | `string` | `'rgba(0,0,0,0.15)'` |
 | fontWeight | Font weight | `string \| number` | `'normal'` |
 | fontFamily | Font family | `string` | `'inherit'` |
