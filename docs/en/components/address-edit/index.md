@@ -38,6 +38,20 @@ iframeSrc: /pages/seeAddressEdit/index
 />
 ```
 
+## Keyboard and Accessibility
+
+The area row, the save button, and the delete button are focusable. The area row and the delete button have `tabindex` `0`. The save button has `tabindex` `0` when it is not disabled; when `isDisableSave` is `true`, it has `tabindex` `-1` and `aria-disabled="true"`.
+
+The area row's accessibility label is the selected area. When no area is selected, it uses the area placeholder.
+
+On H5, Enter or Space on the area row, the save button, or the delete button is handled like a click: the area row emits `onClickArea`, the save button validates first, and the delete button emits `onDelete`. Space does not scroll the page, and repeated keydown events are ignored. A disabled save button does not save.
+
+## Data and Validation
+
+A `modelValue` that is `null` or not an object, including an array, is treated as an empty address. Name, phone, province, city, county, area text, detail address, and postal code are converted to strings when they are finite numbers. `null`, objects, and non-finite numbers become empty strings. `id` is kept only when it is a string or a number; other types are dropped.
+
+During save validation, spaces in the phone number are ignored, so `138 0013 8000` can pass as `13800138000`. An area display that is empty after trimming is treated as no area selected. The postal code is optional: when `isShowPostal` is `true` and a postal code is filled in, it must be 6 digits, otherwise validation fails and returns `addressEdit.errorPostal` (`邮政编码格式不正确` in Chinese, `Invalid postal code` in English). The postal code is not validated when the postal field is hidden or empty.
+
 ## API
 
 ### Props
