@@ -177,7 +177,7 @@ const onChange = (val: number) => {
 
 | Parameter | Description | Type | Default | Optional Values | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
-| modelValue | Binding value | `number` | `0` | - | - |
+| modelValue | Binding value. A non-finite value is replaced with `min` (or `0` when `min` is not finite) and emits an update, unless async mode is on. In async mode it is not corrected and the display is empty | `number` | `0` | - | - |
 | min | Minimum value | `number` | `0` | - | - |
 | max | Maximum value | `number` | `Infinity` | - | - |
 | step | Step size | `number` | `1` | Any positive number | - |
