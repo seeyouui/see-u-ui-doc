@@ -52,7 +52,7 @@ iframeSrc: /pages/seeHighlight/index
 | source-string | 源文本 | string | empty |
 | keywords | 关键词 | string / string[] | empty |
 | is-case-sensitive | 区分大小写 | boolean | false |
-| is-auto-escape | 自动转义正则特殊字符 | boolean | true |
+| is-auto-escape | 自动转义正则特殊字符 | boolean | true | 为 false 时关键词按正则表达式匹配。正则无效时不高亮，原文原样显示 |
 | color | 高亮颜色 | string | primary |
 | bg-color | 高亮背景 | string | transparent |
 | text-color | 未高亮文本色 | string | empty |
