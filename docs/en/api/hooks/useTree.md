@@ -101,9 +101,9 @@ These values only apply to the `selectMode` prop of the SeeTree component; `useT
 | getCheckedNodes | () => TreeNode[] | Get checked nodes |
 | getExpandedKeys | () => (string \| number)[] | Get expanded keys |
 | setExpandedKeys | (keys: (string \| number)[]) => void | Set expanded keys |
-| appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | Add node |
-| removeNode | (key: string \| number) => void | Remove node |
-| updateNode | (key: string \| number, data: Partial&lt;TreeNode&gt;) => void | Update node |
+| appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | Add node. It deep-clones the current `data`, writes to the clone, and replaces `data` with that clone, so the original array is not mutated in place, but `data` now refers to the clone. A `parentKey` of `null` appends at the root; otherwise the node is appended to the matched parent's children. The passed `node` is stored as-is, not cloned. If the parent is missing, `data` is still replaced with the clone, but no node is added |
+| removeNode | (key: string \| number) => void | Remove node. It deep-clones the current `data`, removes the matched node from the clone, and replaces `data` with the clone. If the key is missing, `data` is still replaced with the clone |
+| updateNode | (key: string \| number, data: Partial&lt;TreeNode&gt;) => void | Update node. It deep-clones the current `data`, merges the `data` argument into the matched node on the clone, and replaces the tree data with the clone. If the key is missing, the tree data is still replaced with the clone |
 
 ## Examples
 
