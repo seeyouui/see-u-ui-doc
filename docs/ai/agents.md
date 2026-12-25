@@ -31,7 +31,7 @@ iframeSrc: /pages/index/index
 - **事件绑定**：kebab-case，内部 emit `onChange` 对应模板 `@on-change`；原生语义事件保留原名如 `@click`
 - **双向绑定**：表单类组件支持 `v-model`
 - **引入方式**：easycom 自动引入，无需手动 import
-- **组件清单**：200 个组件每个附带一句话描述 + 示例首行，完整 API 指向 `llms-full.txt`
+- **组件清单**：201 个组件每个附带一句话描述 + 示例首行，完整 API 指向 `llms-full.txt`
 
 ## 怎么用
 
