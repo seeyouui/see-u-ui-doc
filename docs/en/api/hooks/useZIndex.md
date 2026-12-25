@@ -38,7 +38,7 @@ next() // 2000
 
 | Property | Type | Description |
 |----------|------|-------------|
-| currentZIndex | `Ref<number>` | Current z-index value |
+| currentZIndex | `Ref<number>` | Current z-index value. When `baseZIndex` is passed, it starts at `baseZIndex - 1`, so the first `nextZIndex()` returns `baseZIndex`. When it is omitted, it starts at the global counter, which defaults to 1000 |
 | nextZIndex | `() => number` | Get next incrementing z-index |
 | releaseZIndex | `() => void` | Release instance (counter stays monotonic) |
 | getCurrentZIndex | `() => number` | Read current z-index |

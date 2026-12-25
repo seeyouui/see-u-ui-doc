@@ -42,7 +42,7 @@ const z = next() // 2000
 
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
-| currentZIndex | `Ref<number>` | 当前 z-index 值 |
+| currentZIndex | `Ref<number>` | 当前 z-index 值。传入 `baseZIndex` 时初始为 `baseZIndex - 1`，因此第一次调用 `nextZIndex()` 返回 `baseZIndex`；未传入时初始为全局计数器，默认从 1000 开始 |
 | nextZIndex | `() => number` | 获取下一个递增的 z-index |
 | releaseZIndex | `() => void` | 释放当前实例（不减少全局计数器） |
 | getCurrentZIndex | `() => number` | 获取当前 z-index 值 |
