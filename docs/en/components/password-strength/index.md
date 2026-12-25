@@ -34,6 +34,12 @@ Evaluates password strength from length and character classes (lower/upper/digit
 </template>
 ```
 
+## Scoring Rules
+
+- An empty password has level 0 and score 0.
+- A non-empty password starts at level 1. Length of at least 6, 8, and 12 each adds 15 points. Containing a lowercase letter, an uppercase letter, and a digit each adds 15 points. Containing a non-alphanumeric character adds 20 points. The score is capped at 100.
+- A score of at least 85 is level 4, at least 65 is level 3, at least 40 is level 2, otherwise level 1.
+
 ## Props
 
 | Prop | Type | Default | Description |
