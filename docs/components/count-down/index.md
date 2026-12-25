@@ -154,7 +154,7 @@ export default {
 | millisecond | 是否开启毫秒级精度           | Boolean   | `false`                                     | `true`、`false`        | -        |
 | interval    | 倒计时间隔（毫秒）。`0` 时自动选择：毫秒模式 16ms，普通模式 1000ms。实际间隔不会低于 16ms，小于 16 的正数按 16ms 执行 | Number    | `0`（自动：毫秒模式 16ms，普通模式 1000ms） | 任意正整数             | -        |
 | serverTime  | 服务端当前时间戳（毫秒）     | Number    | `undefined`                                 | 任意时间戳             | -        |
-| endTime     | 结束时间戳（毫秒）           | Number    | `undefined`                                 | 任意时间戳             | -        |
+| endTime     | 结束时间戳（毫秒）。传入数字时，剩余时间按 `endTime - (serverTime ?? 当前时间)` 计算，小于 0 时按 0 处理，此时不再使用 `time` | Number    | `undefined`                                 | 任意时间戳             | -        |
 | separator   | 分隔符                       | String    | `':'`                                       | 任意字符串             | -        |
 | showDays    | 是否显示天数                 | Boolean   | `false`                                     | `true`、`false`        | -        |
 | zeroPad     | 是否补零                     | Boolean   | `true`                                      | `true`、`false`        | -        |
