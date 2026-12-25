@@ -395,6 +395,10 @@ export const commonSidebar = [
             link: "/components/queue-card/index.md",
           },
           {
+            text: "InviteCard 邀请卡片",
+            link: "/components/invite-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },

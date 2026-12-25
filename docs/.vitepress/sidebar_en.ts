@@ -395,6 +395,10 @@ export const commonSidebarEn = [
             link: "/en/components/queue-card/index.md",
           },
           {
+            text: "InviteCard",
+            link: "/en/components/invite-card/index.md",
+          },
+          {
             text: "ContactCard",
             link: "/en/components/contact-card/index.md",
           },
