@@ -68,4 +68,4 @@ iframeSrc: /pages/seeBackTop/index
 
 ## 无障碍
 
-按钮带有 `role=button` 与 `aria-label`；显示时可聚焦（`tabindex=0`，隐藏时为 `-1`），H5 下聚焦后按 Enter 或空格键等同于点击。`visibilityHeight` 变化后会按最近一次滚动位置重新判断是否显示（see-u-ui #236）。
+按钮带有 `role=button` 与 `aria-label`；显示时可聚焦（`tabindex=0`，隐藏时为 `-1`），H5 下聚焦后按 Enter 或空格键等同于点击。`visibilityHeight` 变化后会按最近一次滚动位置重新判断是否显示（see-u-ui #236）。 非有限的滚动位置按 0 处理；`visibilityHeight` 不是有限数字时按 200 处理。卸载后的滚动回调不会再更新显示状态。
