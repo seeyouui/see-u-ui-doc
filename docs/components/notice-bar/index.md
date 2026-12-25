@@ -139,7 +139,7 @@ iframeSrc: /pages/seeNoticeBar/index
 | isShow | 是否显示（v-model） | Boolean | `true` |
 | isPauseOnTouch | 触摸时是否暂停滚动 | Boolean | `true` |
 | vertical | 是否垂直滚动（多消息轮播） | Boolean | `false` |
-| messages | 多条消息（vertical=true 时使用） | String[] | `[]` |
+| messages | 多条消息（vertical=true 时使用）。`messages` 为空时显示 `text`。只有一条消息时不会轮播。多于一条时按 `verticalInterval` 循环切换 | String[] | `[]` |
 | verticalInterval | 垂直轮播间隔（ms） | Number | `3000` |
 
 ### Events

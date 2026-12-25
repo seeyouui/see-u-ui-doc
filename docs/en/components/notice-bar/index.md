@@ -138,7 +138,7 @@ iframeSrc: /pages/seeNoticeBar/index
 | rightIcon | Right icon | `string` | `''` |
 | isShow | Visible (v-model) | `boolean` | `true` |
 | vertical | Vertical carousel mode | `boolean` | `false` |
-| messages | Messages for vertical mode | `string[]` | `[]` |
+| messages | Messages for vertical mode. When `messages` is empty, `text` is shown. A single message does not rotate. More than one message cycles on `verticalInterval` | `string[]` | `[]` |
 | verticalInterval | Vertical interval (ms) | `number` | `3000` |
 
 ### Events
