@@ -138,6 +138,16 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | specs | Ordered ID array matching `skuTree`, or `key -> id` record |
 | originPrice / picture | Optional variant-specific original price and image |
 
+### SeeSkuSelectedDetail
+
+| Field | Description |
+|-------|-------------|
+| selected | Currently selected spec value ids, in `skuTree` order. An unselected spec is `null` |
+| sku | The matched `SeeSkuListItem`, or `null` when there is no complete match |
+| goods | The `goods` summary passed to the component |
+| num | Current purchase quantity |
+| isComplete | Whether a complete SKU is matched. `true` only when `skuTree` is not empty, every spec is selected, and `skuList` contains a matching item |
+
 ### Events
 
 | Event | Description | Callback Parameters |
