@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Sticky：卸载时取消待执行的滚动测量帧，H5 与小程序统一忽略卸载后的测量回调，测量期间到达的最新滚动位置会在结束后补测，offsetTop 或 container 变化后重新测量以更新吸顶位置（see-u-ui #225）
+
 > > - <Badge type="tip" text="新增" /> 新增 TicketCard 票券卡片，支持时间、地点、座位、分组票券码、四种状态、复制票券码、使用按钮及三种主题（see-u-ui #224）
 
 > > - <Badge type="warning" text="修复" /> ColorPicker：卸载或拖拽中禁用时移除 window 鼠标监听并取消待执行的移动帧，忽略空触点避免颜色跳到左上角，兼容 pageX/pageY 触点，touchcancel 时结束拖拽，外部回写黑色/灰色时保留色相，面板、色相条、透明度条与预设色块支持聚焦及 H5 键盘调整（see-u-ui #223）
