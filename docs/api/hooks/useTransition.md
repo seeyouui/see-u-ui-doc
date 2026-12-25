@@ -73,7 +73,7 @@ leave → leaving  → left        (离开动画)
 |-----------|------|------|
 | isVisible | `Ref<boolean>` | 是否可见（动画结束后才变为 false） |
 | isAnimating | `Ref<boolean>` | 是否正在动画中 |
-| state | `Ref<TransitionState>` | 当前动画状态 |
+| state | `Ref<TransitionState>` | 当前动画状态。初始值为 `entered`，即使 `show` 初始为 `false` 也是如此。`show` 初始为 `false` 时，挂载后不会执行离开动画，`state` 会保持 `entered`，此时 `transitionClass` 为 `{name}-enter-to`。`show` 初始为 `true` 时，挂载后才执行进入动画 |
 | transitionClass | `ComputedRef<string>` | 当前应应用的 CSS 类名 |
 | enter | `() => void` | 手动触发进入动画 |
 | leave | `() => void` | 手动触发离开动画 |

@@ -56,7 +56,7 @@ leave → leaving  → left     (leave animation)
 |----------|------|-------------|
 | isVisible | `Ref<boolean>` | Whether visible. It becomes `false` only after the leave animation ends |
 | isAnimating | `Ref<boolean>` | Animation in progress |
-| state | `Ref<TransitionState>` | Current state |
+| state | `Ref<TransitionState>` | Current state. The initial value is `entered`, even when `show` starts as `false`. If `show` starts as `false`, mount does not run the leave animation, so `state` stays `entered` and `transitionClass` is `{name}-enter-to`. If `show` starts as `true`, the enter animation runs after mount |
 | transitionClass | `ComputedRef<string>` | CSS class names |
 | enter | `() => void` | Trigger enter |
 | leave | `() => void` | Trigger leave |
