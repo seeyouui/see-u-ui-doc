@@ -227,7 +227,7 @@ isValidHex(hex: string): boolean
 derivePalette(baseHex: string, mode: 'light' | 'dark'): ColorPalette
 ```
 
-> `isValidHex` is re-exported via `useThemeColor`, available as `import { isValidHex } from 'see-u-ui'`.
+> Of the functions above, only `isValidHex` is exported from the `see-u-ui` package (exported directly by `index.ts`, and re-exported by `useThemeColor`), so it can be imported with `import { isValidHex } from 'see-u-ui'`. The other functions are internal utilities of `colorDerive.ts` and are not exported from `see-u-ui`.
 
 ## Mini Program Notes
 
