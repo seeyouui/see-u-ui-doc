@@ -95,7 +95,7 @@ const skuList = [
 | model-value / v-model | 已选规格值 id（按 tree 顺序） | `Array<string \| number \| null>` | `[]` |
 | num / v-model:num | 购买数量 | `number` | `1` |
 | start-sale-num | 起售数量 | `number` | `1` |
-| quota | 限购（0 不限，仍受库存约束） | `number` | `0` |
+| quota | 限购（0 不限，仍受库存约束）。大于 0 时，数量上限为库存与限购中的较小值；否则数量上限为库存。数量上限不会低于起售数量，因此库存或限购低于起售数量时，上限仍为起售数量。未选中完整规格时库存按 0 计算 | `number` | `0` |
 | currency | 货币符号 | `string` | `'¥'` |
 | add-cart-text | 加入购物车文案 | `string` | `'加入购物车'` |
 | buy-text | 立即购买文案 | `string` | `'立即购买'` |
