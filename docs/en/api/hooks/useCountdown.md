@@ -95,13 +95,13 @@ const countdown = useCountdown({
 
 | Parameter           | Type                        | Default     | Description                                            |
 | ------------------- | --------------------------- | ----------- | ------------------------------------------------------ |
-| options.time        | `number`                    | `0`         | Countdown duration (ms)                                |
+| options.time        | `number`                    | `0`         | Countdown duration (ms). Used when `endTime` is not a number; a negative value is treated as 0 |
 | options.interval    | `number`                    | `auto`      | Countdown interval (ms), 16ms for millisecond, 1000ms otherwise. The actual interval is at least 16ms; a smaller value is treated as 16ms |
 | options.millisecond | `boolean`                   | `false`     | Enable millisecond precision                           |
 | options.serverTime  | `number`                    | `undefined` | Server current timestamp (ms)                          |
-| options.endTime     | `number`                    | `undefined` | End timestamp (ms), used with serverTime               |
-| options.onChange     | `(timeData) => void`        | `undefined` | Countdown change callback                              |
-| options.onFinish    | `() => void`                | `undefined` | Countdown finish callback                              |
+| options.endTime     | `number`                    | `undefined` | End timestamp (ms). When it is a number, the remaining time is `endTime - (serverTime if serverTime is a number, otherwise the current time)`, clamped to at least 0, and `time` is ignored |
+| options.onChange     | `(timeData) => void`        | `undefined` | Countdown change callback. Fires when days, hours, minutes, or seconds change, and also when milliseconds change if `millisecond` is true. It does not fire again while the displayed value is unchanged |
+| options.onFinish    | `() => void`                | `undefined` | Countdown finish callback. Fires only once for the same countdown, and can fire again after `reset` |
 
 **Returns:**
 
@@ -109,10 +109,10 @@ const countdown = useCountdown({
 | --------------- | ----------------------- | ---------------------------------------- |
 | current         | `Ref<CountdownTimeData>` | Current countdown data                   |
 | isRunning       | `Ref<boolean>`          | Whether running                          |
-| start           | `() => void`            | Start countdown                          |
+| start           | `() => void`            | Start countdown. Does nothing when it is already running, or when the remaining time is 0 or less |
 | pause           | `() => void`            | Pause countdown                          |
-| reset           | `(time?: number) => void` | Reset countdown, optionally with new duration |
-| finish          | `() => void`            | Immediately finish countdown             |
+| reset           | `(time?: number) => void` | Reset countdown and stop the timer; it does not start again automatically. A numeric argument resets to that duration; otherwise the initial rule is applied again. If no duration is passed, `endTime` is a number, and `serverTime` is not a number, the remaining time is recalculated from the current time at the call. The result is floored, and a negative value is treated as 0 |
+| finish          | `() => void`            | Immediately finish countdown, set the remaining time to 0, and stop. `onFinish` fires only once if it has not already finished |
 | cleanup         | `() => void`            | Cleanup timer                            |
 
 ---

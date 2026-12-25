@@ -95,13 +95,13 @@ const countdown = useCountdown({
 
 | 参数                | 类型                        | 默认值      | 说明                                        |
 | ------------------- | --------------------------- | ----------- | ------------------------------------------- |
-| options.time        | `number`                    | `0`         | 倒计时时长（毫秒）                          |
+| options.time        | `number`                    | `0`         | 倒计时时长（毫秒）。未传入数字类型的 `endTime` 时使用；小于 0 时按 0 处理 |
 | options.interval    | `number`                    | `自动`      | 倒计时间隔（毫秒），毫秒模式 16ms，普通模式 1000ms。实际间隔不小于 16ms，传入更小的值时按 16ms 处理 |
 | options.millisecond | `boolean`                   | `false`     | 是否开启毫秒级精度                          |
 | options.serverTime  | `number`                    | `undefined` | 服务端当前时间戳（毫秒）                    |
-| options.endTime     | `number`                    | `undefined` | 结束时间戳（毫秒），配合 serverTime 使用    |
-| options.onChange     | `(timeData) => void`        | `undefined` | 倒计时变化回调                              |
-| options.onFinish    | `() => void`                | `undefined` | 倒计时结束回调                              |
+| options.endTime     | `number`                    | `undefined` | 结束时间戳（毫秒）。传入数字时，剩余时间按 `endTime - (serverTime 为数字时的 serverTime，否则当前时间)` 计算，小于 0 时按 0 处理，此时不再使用 `time` |
+| options.onChange     | `(timeData) => void`        | `undefined` | 倒计时变化回调。天、时、分、秒变化时触发；`millisecond` 为 true 时毫秒变化也会触发。显示值未变化时不重复触发 |
+| options.onFinish    | `() => void`                | `undefined` | 倒计时结束回调。同一次倒计时只触发一次，`reset` 之后可以再次触发 |
 
 **返回值：**
 
@@ -109,10 +109,10 @@ const countdown = useCountdown({
 | ------------- | ----------------------- | ------------------------ |
 | current       | `Ref<CountdownTimeData>` | 当前倒计时数据           |
 | isRunning     | `Ref<boolean>`          | 是否正在运行             |
-| start         | `() => void`            | 开始倒计时               |
+| start         | `() => void`            | 开始倒计时。已经在运行，或剩余时间小于等于 0 时不执行任何操作 |
 | pause         | `() => void`            | 暂停倒计时               |
-| reset         | `(time?: number) => void` | 重置倒计时，可指定新时长 |
-| finish        | `() => void`            | 立即结束倒计时           |
+| reset         | `(time?: number) => void` | 重置倒计时并停止计时，不会自动重新开始。传入数字时重置到该时长；否则按初始规则重新计算。未传时长且使用了数字类型的 `endTime`、同时 `serverTime` 不是数字时，按调用时的当前时间重新计算剩余时间。结果向下取整，小于 0 时按 0 处理 |
+| finish        | `() => void`            | 立即结束倒计时，剩余时间设为 0 并停止。`onFinish` 仅在尚未结束时触发一次 |
 | cleanup       | `() => void`            | 清理定时器               |
 
 ---
