@@ -60,14 +60,15 @@ const time = ref('09:30')
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | modelValue | string | '' | 当前时间（HH:mm），支持 v-model |
-| start | string | '09:00' | 起始时间，格式为 `H:mm` 或 `HH:mm`，会先去掉首尾空白。无法解析、小时不在 0-23、分钟不在 0-59，或晚于 `end` 时，不生成任何选项 |
-| end | string | '18:00' | 结束时间，格式与 `start` 相同。无法解析或早于 `start` 时，不生成任何选项。选项从 `start` 起按 `step` 递增，直到不超过 `end` |
-| step | number | 30 | 步长（分钟）。生成时段时先向下取整，小于 1 按 1；为 0 或无法转成数字时按 30 |
+| start | string | '09:00' | 起始时间，格式为 `H:mm` 或 `HH:mm`，会先去掉首尾空白。无法解析、小时不在 0-23 或分钟不在 0-59 时回退为 `09:00`；晚于 `end` 时与 `end` 交换 |
+| end | string | '18:00' | 结束时间，格式与 `start` 相同。无法解析时回退为 `18:00`；早于 `start` 时与 `start` 交换。选项从 `start` 起按 `step` 递增，直到不超过 `end` |
+| step | number | 30 | 步长（分钟）。生成时段时先向下取整；为 NaN、无穷大、小于 1 或无法转成数字时回退为 30 |
 | minTime | string | '' | 可选下限，早于此的选项禁用。为空或无法按 `start` 的格式解析时不生效 |
 | maxTime | string | '' | 可选上限，晚于此的选项禁用。为空或无法按 `start` 的格式解析时不生效 |
 | placeholder | string | '' | 占位文案 |
 | title | string | '' | 弹层标题 |
 | isDisabled | boolean | false | 是否禁用 |
+| isReadonly | boolean | false | 是否只读，只读时不打开面板、不显示清空按钮；父级 Form 的 isReadonly 也会生效 |
 | isClearable | boolean | false | 是否可清空 |
 | maxHeight | string | '50vh' | 列表最大高度 |
 | ariaLabel | string | '' | 无障碍标签 |
