@@ -93,7 +93,7 @@ const onBeforeClose = () => {
 | title | Header title | String | `''` |
 | transitionName | Transition name | String | `'see-popup'` |
 | isCloseOnPressBack | Close on back key | Boolean | `true` |
-| beforeClose | Close guard | `(() => boolean \| Promise<boolean>) \| null` | `null` |
+| beforeClose | Close guard. Returning `false` prevents closing. Called only when `isCloseOnClickOverlay` is `true` and the overlay is clicked. If the promise rejects, the popup stays open | `(() => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### Events
 

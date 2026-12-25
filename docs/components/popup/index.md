@@ -94,7 +94,7 @@ const onBeforeClose = () => {
 | title | 标题文字 | String | `''` |
 | transitionName | 过渡动画名称 | String | `'see-popup'` |
 | isCloseOnPressBack | 是否响应返回键 | Boolean | `true` |
-| beforeClose | 关闭前钩子，返回 `false` 阻止关闭 | `(() => boolean \| Promise<boolean>) \| null` | `null` |
+| beforeClose | 关闭前钩子，返回 `false` 阻止关闭。只在 `isCloseOnClickOverlay` 为 `true` 且点击遮罩时调用；Promise 被拒绝时保持弹层打开 | `(() => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### Events
 
