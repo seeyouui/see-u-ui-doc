@@ -84,7 +84,7 @@ const {
 
 ## Notes
 
-- `useField` registers with the parent `SeeForm` on mount through `inject`, and unregisters before unmount. An empty `field` skips registration.
+- `useField` registers with the parent `SeeForm` on mount through `inject`, and unregisters before unmount. An empty `field` skips registration and returns a stub: `validate` resolves to `{ valid: true, errors: [] }`, and `resetField`, `clearValidate`, `handleChange`, and `handleBlur` do nothing.
 - Validation rules can be defined at the field level via the `rules` option, or at the form level via the `SeeForm` `rules` prop.
 - Field-level rules take priority over form-level rules.
 - `resetField` only clears the validation status and error message. It does not restore the field value.
