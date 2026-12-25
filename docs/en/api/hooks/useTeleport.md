@@ -36,4 +36,4 @@ const { isTeleported, targetSelector, isSupported } = useTeleport()
 |----------|------|-------------|
 | isTeleported | `ComputedRef<boolean>` | Should use teleport |
 | targetSelector | `ComputedRef<string>` | Target selector |
-| isSupported | `boolean` | Platform supports native Teleport |
+| isSupported | `boolean` | Whether the current platform supports native Teleport. `true` only on H5 |
