@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Fab: the trailing tap after a drag no longer blocks later clicks, cancel the pending drag frame on unmount or disable, and support activating with Enter or Space after focus (see-u-ui #227)
+
 > > - <Badge type="tip" text="Added" /> Add FlashSale with image, sale price, original price, sold progress, time hint, buy button and four statuses (see-u-ui #228)
 
 > > - <Badge type="tip" text="Added" /> Add RedPacket with sender, blessing, claimed amount, open button, four statuses and two themes (see-u-ui #226)

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Fab：拖拽结束后的尾随 tap 不再永久屏蔽后续点击，卸载或禁用时取消待执行的拖拽帧，并支持聚焦后用 Enter / 空格键触发点击（see-u-ui #227）
+
 > > - <Badge type="tip" text="新增" /> 新增 FlashSale 秒杀，支持商品图片、秒杀价、原价、已抢进度、时间提示、抢购按钮及四种状态（see-u-ui #228）
 
 > > - <Badge type="tip" text="新增" /> 新增 RedPacket 红包，支持发送者、祝福语、领取金额、开红包按钮、四种状态及两种主题（see-u-ui #226）
