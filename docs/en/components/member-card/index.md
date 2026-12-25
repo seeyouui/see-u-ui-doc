@@ -83,5 +83,5 @@ const onBenefits = () => console.log('benefits')
 
 | Name | Type | Description |
 |------|------|-------------|
-| progress | `number` | Upgrade progress percentage (integer from 0 to 100) |
+| progress | `number` | Upgrade progress percentage. When nextGrowth is greater than 0, it is growth / nextGrowth × 100, rounded and clamped to an integer from 0 to 100; when nextGrowth is not greater than 0, it is 0. A growth or nextGrowth that is not a finite number is treated as 0 |
 | formattedPoints | `string` | Points formatted with thousands separators |
