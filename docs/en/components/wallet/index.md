@@ -50,8 +50,8 @@ const onToggleHidden = (hidden) => console.log(hidden)
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `title` | `string` | `''` | Title; uses the built-in text when empty |
-| `balance` | `number` | `0` | Balance |
-| `frozen` | `number` | - | Frozen amount; hidden when not passed |
+| `balance` | `number` | `0` | Balance. A value that is not a finite number is treated as 0 |
+| `frozen` | `number` | - | Frozen amount; hidden when not passed. When shown, a value that is not a finite number is treated as 0 |
 | `points` | `number` | - | Points; hidden when not passed. Displayed value is floored, and a negative value is shown as 0 |
 | `currency` | `string` | `'¥'` | Currency symbol |
 | `decimals` | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
