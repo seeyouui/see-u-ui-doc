@@ -52,7 +52,7 @@ iframeSrc: /pages/seeFooter/index
 | links | FooterLink[] | [] | 链接列表 |
 | copyright | string | '' | 版权文案 |
 | extra | string | '' | 补充说明 |
-| separator | string | '|' | 链接分隔符 |
+| separator | string | '\|' | 链接分隔符 |
 | isFixed | boolean | false | 是否固定底部 |
 | isSafeArea | boolean | true | 是否适配安全区 |
 | background | string | 'transparent' | 背景色 |

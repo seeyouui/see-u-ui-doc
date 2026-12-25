@@ -64,7 +64,7 @@ iframeSrc: /pages/seeCouponCell/index
 | border | 是否显示下边框 | `boolean` | `true` |
 | currency | 金额货币符号 | `string` | `¥` |
 | coupons | 可用优惠券列表 | `CouponListItem[]` | `[]` |
-| chosen-id | 当前选中优惠券 id | `string | number` | `''` |
+| chosen-id | 当前选中优惠券 id | `string \| number` | `''` |
 | empty-text | 无可用时右侧文案 | `string` | `暂无可用` |
 | count-text | 有可用未选中文案，`{count}` 为占位 | `string` | `有 {count} 张可用` |
 | aria-label | 无障碍标签 | `string` | `''` |

@@ -74,7 +74,7 @@ formatDate("2025-01-01 12:00:00", "YYYY-MM-DD");
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| date | `MaybeRef<string | number | Date>` | — | Input date (supports reactivity) |
+| date | `MaybeRef<string \| number \| Date>` | — | Input date (supports reactivity) |
 | formatStr | `MaybeRef<string>` | `"YYYY-MM-DD HH:mm:ss"` | Formatting template |
 | options | `DateFormatOptions` | `{ placeholder: '' }` | Other configuration options |
 | options.placeholder | string | `''` | Content to display when date is invalid |
@@ -89,7 +89,7 @@ formatDate("2025-01-01 12:00:00", "YYYY-MM-DD");
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| date | `string | number | Date` | — | Input date |
+| date | `string \| number \| Date` | — | Input date |
 | formatStr | `string` | `"YYYY-MM-DD HH:mm:ss"` | Formatting template |
 | options | `DateFormatOptions` | `{ placeholder: '' }` | Invalid date handling |
 

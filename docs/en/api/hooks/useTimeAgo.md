@@ -69,7 +69,7 @@ formatTimeAgo("2025-01-01 12:00:00");
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| date | `MaybeRef<string | number | Date>` | — | Target time (supports reactivity) |
+| date | `MaybeRef<string \| number \| Date>` | — | Target time (supports reactivity) |
 | updateInterval | `number` | `30000` | Auto-refresh interval (milliseconds) |
 
 **Returns:** `ComputedRef<string>`
@@ -84,6 +84,6 @@ formatTimeAgo("2025-01-01 12:00:00");
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| date | `string | number | Date` | — | Input date |
+| date | `string \| number \| Date` | — | Input date |
 
 **Returns:** `string`

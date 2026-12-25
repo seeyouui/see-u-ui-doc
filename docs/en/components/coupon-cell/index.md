@@ -69,7 +69,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | border | Bottom border | `boolean` | `true` |
 | currency | Currency symbol | `string` | `¥` |
 | coupons | Available coupons | `CouponListItem[]` | `[]` |
-| chosen-id | Selected coupon id | `string | number` | `''` |
+| chosen-id | Selected coupon id | `string \| number` | `''` |
 | empty-text | Right text when empty (EN gloss: None available) | `string` | `(zh-CN)` |
 | count-text | Right text when available; `{count}` placeholder (EN gloss: {count} available) | `string` | `(zh-CN)` |
 | aria-label | Accessibility label | `string` | `''` |

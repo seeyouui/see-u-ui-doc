@@ -51,9 +51,9 @@ iframeSrc: /pages/seeSignature/index
 
 ### Methods
 
-| Method | Description |
-|------|-------------|
-| clear | Clear pad |
-| isEmpty | Whether empty |
-| toDataURL | Export image (H5 dataURL; MP/App temp path) |
+| Method | Description | Return |
+|------|-------------|--------|
+| clear | Clear pad | - |
+| isEmpty | Whether empty | `boolean` |
+| toDataURL | Export image (H5 dataURL; MP/App temp path) | `Promise<string>` |
 | toTempFilePath | Mini Program / App temp path (empty on H5) | `Promise<string>` |

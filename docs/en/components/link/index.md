@@ -71,13 +71,13 @@ When `href` is set:
 
 | Parameter | Description | Type | Default | Optional Values / Description | Platform Differences |
 | --- | --- | --- | --- | --- | --- |
-| text | Link display text | `String | Number` | `''` | Any string / number | - |
-| type | Text theme style | `"info" | "primary" | "error" | "warning" | "success"` | `'info'` | Theme colors | - |
+| text | Link display text | `String \| Number` | `''` | Any string / number | - |
+| type | Text theme style | `"info" \| "primary" \| "error" \| "warning" \| "success"` | `'info'` | Theme colors | - |
 | color | Custom text color (overrides `type`) | `String` | `''` | Any CSS color value | - |
 | href | Target link address | `String` | `''` | Legal URL | - |
 | isLine | Whether to show underline | `Boolean` | `false` | `true` / `false` | - |
 | lineColor | Underline color (overrides theme color) | `String` | `''` | Any CSS color value | - |
-| size | Font size | `String | Number` | `16` | Number (default `px`) or legal CSS units | - |
+| size | Font size | `String \| Number` | `16` | Number (default `px`) or legal CSS units | - |
 
 ---
 

@@ -71,7 +71,7 @@ formatCurrency(1234.567, {
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| amount | `MaybeRefOrGetter<number | string>` | — | Input amount (supports reactivity) |
+| amount | `MaybeRefOrGetter<number \| string>` | — | Input amount (supports reactivity) |
 | options | `CurrencyOptions` | `{}` | Configuration options |
 | options.decimals | `number` | `2` | Decimal places to keep (truncation) |
 | options.symbol | `string` | `''` | Currency symbol |
@@ -88,7 +88,7 @@ formatCurrency(1234.567, {
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | `number | string` | — | Input amount |
+| value | `number \| string` | — | Input amount |
 | options | `CurrencyOptions` | `{}` | Formatting configuration |
 
 **Returns:** `string`
