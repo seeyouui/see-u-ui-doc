@@ -94,7 +94,7 @@ const handleReset = () => {
 | validateField | Validate specified fields | `fields: string \| string[]` | `Promise<ValidateResult>` |
 | resetFields | Reset form field values | `fields?: string \| string[]` | `void` |
 | clearValidate | Clear validation messages | `fields?: string \| string[]` | `void` |
-| scrollToField | Scroll to specified field | `field: string` | `void` |
+| scrollToField | Scroll to the specified field. Only H5 finds the `[data-field]` element and smooth-scrolls it to the center. On mini programs and App it does nothing | `field: string` | `void` |
 | getFieldsValue | Get all field values | - | `Record<string, unknown>` |
 | setFieldsValue | Set field values | `values: Record<string, unknown>` | `void` |
 | fields | Registered form item instances | - | `Ref<FormItemInstance[]>` |
