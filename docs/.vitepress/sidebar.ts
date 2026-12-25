@@ -72,6 +72,7 @@ export const commonSidebar = [
           { text: "CartBar 购物车栏", link: "/components/cart-bar/index.md" },
           { text: "Delivery 配送方式", link: "/components/delivery/index.md" },
           { text: "PayMethod 支付方式", link: "/components/pay-method/index.md" },
+          { text: "PickupCode 取货码", link: "/components/pickup-code/index.md" },
           { text: "Textarea 文本域", link: "/components/textarea/index.md" },
           { text: "Checkbox 复选框", link: "/components/checkbox/index.md" },
           { text: "Radio 单选框", link: "/components/radio/index.md" },
