@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Switch: make the switch focusable (removed from the tab order when disabled or readonly, including when set by a parent Form), support Enter / Space to toggle on H5 while preventing Space from scrolling the page, ignore repeated keydown events from a held key; mark aria-disabled and aria-readonly when readonly comes from a parent Form; ignore clicks after unmount (see-u-ui #247)
 > > - <Badge type="tip" text="Added" /> Add FlightCard with airline, flight number, departure/arrival airports and times, duration, stops, next-day marker, cabin, gate, seat, scheduled/boarding/departed/arrived/delayed/cancelled statuses and action button (see-u-ui #248)
 
 > > - <Badge type="tip" text="Added" /> Add PointsCard with available points, member level, expiring points, expiry tip, upgrade progress, active/frozen/expired statuses and detail and redeem buttons (see-u-ui #246)

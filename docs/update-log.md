@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Switch：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序，包括由父级 Form 设置的禁用 / 只读），H5 下支持 Enter / 空格键切换并阻止空格键滚动页面，忽略长按产生的重复按键；父级 Form 只读时同步标记 aria-disabled 与 aria-readonly；卸载后忽略点击（see-u-ui #247）
 > > - <Badge type="tip" text="新增" /> 新增 FlightCard 航班卡片，支持航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口、座位、计划/登机中/已起飞/已到达/延误/已取消状态及操作按钮（see-u-ui #248）
 
 > > - <Badge type="tip" text="新增" /> 新增 PointsCard 积分卡片，支持可用积分、会员等级、即将过期积分、到期提示、升级进度、正常/已冻结/已过期状态及明细与兑换按钮（see-u-ui #246）
