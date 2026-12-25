@@ -42,7 +42,7 @@ const onChange = (value, option) => console.log(value, option)
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | modelValue | `string \| number` | `''` | Selected delivery method (v-model) |
-| options | `DeliveryOption[]` | `[]` | Delivery options (`{ value, label, desc?, fee?, disabled? }`) |
+| options | `DeliveryOption[]` | `[]` | Delivery options (`{ value, label, desc?, fee?, disabled? }`). A string fee is parsed with parseFloat. A fee of 0, a negative fee, or a value that is not a finite number shows the free-delivery text. A fee greater than 0 shows the currency symbol and two decimal places |
 | title | `string` | `''` | Title. Empty uses the locale pack text: `配送方式` in Chinese, `Delivery method` in English |
 | isTitle | `boolean` | `true` | Show the title |
 | currency | `string` | `'¥'` | Currency symbol |

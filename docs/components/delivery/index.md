@@ -42,7 +42,7 @@ const onChange = (value, option) => console.log(value, option)
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | modelValue | `string \| number` | `''` | 当前选中的配送方式（v-model） |
-| options | `DeliveryOption[]` | `[]` | 配送方式列表（`{ value, label, desc?, fee?, disabled? }`） |
+| options | `DeliveryOption[]` | `[]` | 配送方式列表（`{ value, label, desc?, fee?, disabled? }`）。fee 为字符串时按 parseFloat 解析；为 0、负数或无法转成有限数字时显示免运费；大于 0 时显示货币符号并保留两位小数 |
 | title | `string` | `''` | 标题；为空时使用语言包文案：中文「配送方式」，英文「Delivery method」 |
 | isTitle | `boolean` | `true` | 是否显示标题 |
 | currency | `string` | `'¥'` | 货币符号 |
