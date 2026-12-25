@@ -407,6 +407,10 @@ export const commonSidebarEn = [
             link: "/en/components/task-card/index.md",
           },
           {
+            text: "ParkingCard",
+            link: "/en/components/parking-card/index.md",
+          },
+          {
             text: "ContactCard",
             link: "/en/components/contact-card/index.md",
           },
