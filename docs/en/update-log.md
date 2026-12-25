@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add VisitorCard with visitor name, company, phone, visit number/pass code and copy, host, visit time, location/gate, purpose, pending/approved/checkedIn/completed/rejected/expired statuses, a cancel button for the visitor or reject and approve buttons for the approver while pending, show pass and check-in buttons when approved, and a view details button otherwise (see-u-ui #277)
+
 > > - <Badge type="tip" text="Added" /> Add TripCard with trip title, trip number and copy, applicant, departure and destination cities, start and end dates, duration, transport, budget, purpose, pending/approved/rejected/ongoing/completed/canceled statuses, a withdraw button for the applicant or reject and approve buttons for the approver while pending, and a view details button otherwise (see-u-ui #276)
 
 > > - <Badge type="warning" text="Fixed" /> Grid: clickable grid items get button semantics and a tabindex so they can be focused with Tab; on H5, Enter or Space activates a clickable grid item, Space no longer scrolls the page, repeated keydown from a held key does not trigger again, and non-clickable items are unchanged; columns falls back to 4 when it is NaN, infinite, 0, negative or not a number, instead of dropping the item width or collapsing items to 0% width; a fractional columns value is floored (see-u-ui #275)
