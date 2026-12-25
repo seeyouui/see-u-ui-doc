@@ -95,6 +95,8 @@ When a key is not found in the current language, the following priority is used:
 4. Built-in language pack for fallback locale
 5. Return the key itself (e.g., `'some.unknown.key'`)
 
+An empty-string translation is also treated as missing. When the current locale differs from the fallback locale, the fallback locale's text is used; when they are the same, the key itself is returned. A user-defined empty string overrides the built-in text, so the overridden built-in text is not used.
+
 ```ts
 // Assuming locale='ja', fallbackLocale='zh-CN', no 'cancel' in Japanese pack
 t('cancel')

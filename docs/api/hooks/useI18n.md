@@ -96,6 +96,8 @@ t('greeting', { name: 'Claude' })
 4. 回退语言的内置语言包
 5. 返回 key 本身（如 `'some.unknown.key'`）
 
+翻译结果是空字符串时，也会按找不到处理：当前语言与回退语言不同时，改用回退语言中的文案；两者相同时返回 key 本身。用户自定义的空字符串会覆盖内置文案，因此不会再使用被覆盖的内置文案。
+
 ```ts
 // 假设 locale='ja', fallbackLocale='zh-CN', 日语包中没有 'cancel'
 t('cancel')
