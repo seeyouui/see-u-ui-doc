@@ -97,6 +97,8 @@ const handleReset = () => {
 | scrollToField | Scroll to specified field | `field: string` | `void` |
 | getFieldsValue | Get all field values | - | `Record<string, unknown>` |
 | setFieldsValue | Set field values | `values: Record<string, unknown>` | `void` |
+| fields | Registered form item instances | - | `Ref<FormItemInstance[]>` |
+| formContext | Form context provided to child fields, including model, rules, props, addField, removeField, and getRules | - | `FormContext` |
 
 ## FormRule Type
 

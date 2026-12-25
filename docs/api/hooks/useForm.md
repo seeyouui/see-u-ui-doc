@@ -97,6 +97,8 @@ const handleReset = () => {
 | scrollToField | 滚动到指定表单字段 | `prop: string` | `void` |
 | getFieldsValue | 获取表单所有字段值 | - | `Record<string, unknown>` |
 | setFieldsValue | 设置表单字段值 | `values: Record<string, unknown>` | `void` |
+| fields | 已注册的表单项实例列表 | - | `Ref<FormItemInstance[]>` |
+| formContext | 提供给子字段的表单上下文，包含 model、rules、props、addField、removeField 和 getRules | - | `FormContext` |
 
 ## FormRule 类型
 
