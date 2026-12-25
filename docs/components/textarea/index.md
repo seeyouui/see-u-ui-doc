@@ -169,7 +169,7 @@ const value = ref('')
 | isReadonly | 是否只读 | boolean | false | - | - |
 | maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
-| rows | 默认显示行数 | number | 3 | - | - |
+| rows | 默认显示行数。未开启 `isAutoHeight` 且 `rows` 大于 0 时，高度按 `rows * 24` px 设置；`rows` 小于等于 0 时不按行数设置高度 | number | 3 | - | - |
 | isAutoHeight | 是否自动增高 | boolean | false | - | - |
 | isBorder | 是否显示边框 | boolean | true | - | - |
 | isFocus | 是否自动聚焦 | boolean | false | - | - |
