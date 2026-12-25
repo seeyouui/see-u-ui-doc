@@ -54,7 +54,7 @@ leave → leaving  → left     (leave animation)
 
 | Property | Type | Description |
 |----------|------|-------------|
-| isVisible | `Ref<boolean>` | Visibility state |
+| isVisible | `Ref<boolean>` | Whether visible. It becomes `false` only after the leave animation ends |
 | isAnimating | `Ref<boolean>` | Animation in progress |
 | state | `Ref<TransitionState>` | Current state |
 | transitionClass | `ComputedRef<string>` | CSS class names |
