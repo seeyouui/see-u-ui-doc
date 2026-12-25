@@ -56,13 +56,13 @@ iframeSrc: /pages/seeTimeline/index
 
 | 事件名 | 说明 | 回调 |
 |--------|------|------|
-| on-click | 点击项 | (item, index) |
+| on-click | 点击项。index 是 items 中的原始下标；倒序时仍按原始顺序计算 | (item, index) |
 
 ### Slots
 
 | 名称 | 说明 |
 |------|------|
-| item | 自定义项 `{ item, index }` |
+| item | 自定义项 `{ item, index }`。index 是当前展示顺序的下标 |
 
 ## 无障碍
 
