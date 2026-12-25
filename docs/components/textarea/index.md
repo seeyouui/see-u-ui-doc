@@ -90,7 +90,7 @@ const value = ref('')
 
 ## 清除按钮
 
-设置 `isClearable` 属性可显示清除按钮，一键清空输入内容。
+设置 `isClearable` 属性可显示清除按钮，一键清空输入内容。清除按钮具有 button 语义、`aria-label` 和 `tabindex` 0。按下清除按钮时会阻止文本域失焦。H5 上，聚焦清除按钮后按 Enter 或 Space 会清除内容，并阻止 Space 滚动页面；重复的 keydown 会被忽略。
 
 ```html:line-numbers {}
 <template>
@@ -163,13 +163,13 @@ const value = ref('')
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值（`v-model`） | string | '' | - | - |
+| modelValue | 绑定值（`v-model`）。`null`、`undefined` 或 `NaN` 视为空；数字及其他非字符串会转为字符串显示 | string | '' | - | - |
 | placeholder | 占位符；为空时使用语言包：中文「请输入内容」，英文「Please enter content」 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
-| maxlength | 最大输入长度（`-1` 表示不限制） | number | -1 | - | - |
+| maxlength | 最大输入长度（`-1` 表示不限制）。为 `NaN`、无穷大、`null` 或非正数时视为不限制；小数向下取整。输入会截断到规范化后的长度 | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
-| rows | 默认显示行数。未开启 `isAutoHeight` 且 `rows` 大于 0 时，高度按 `rows * 24` px 设置；`rows` 小于等于 0 时不按行数设置高度 | number | 3 | - | - |
+| rows | 默认显示行数。未开启 `isAutoHeight` 时，高度按规范化后的行数乘以 24 px 设置。为 `NaN`、无穷大或小于 1 时回退为 3；小数向下取整 | number | 3 | - | - |
 | isAutoHeight | 是否自动增高 | boolean | false | - | - |
 | isBorder | 是否显示边框 | boolean | true | - | - |
 | isFocus | 是否自动聚焦 | boolean | false | - | - |

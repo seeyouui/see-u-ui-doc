@@ -90,7 +90,7 @@ const value = ref('')
 
 ## Clearable
 
-Set the `isClearable` property to show a clear button for clearing input content with one click.
+Set the `isClearable` property to show a clear button for clearing input content with one click. The clear button has button semantics, an `aria-label`, and `tabindex` 0. Pressing the clear button prevents the textarea from blurring. On H5, pressing Enter or Space while the clear button is focused clears the value and prevents Space from scrolling the page. Repeated keydown events are ignored.
 
 ```html:line-numbers {}
 <template>
@@ -163,13 +163,13 @@ Set the keyboard confirm button text via the `confirmType` property.
 
 | Parameter | Description | Type | Default | Optional Values | Platform |
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
-| modelValue | Bound value (`v-model`) | string | '' | - | - |
+| modelValue | Bound value (`v-model`). `null`, `undefined`, or `NaN` is treated as empty. A number or other non-string is shown as text | string | '' | - | - |
 | placeholder | Placeholder text. Empty uses the locale pack: `请输入内容` in Chinese, `Please enter content` in English | string | '' | - | - |
 | isDisabled | Whether disabled | boolean | false | - | - |
 | isReadonly | Whether readonly | boolean | false | - | - |
-| maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |
+| maxlength | Maximum input length (`-1` for unlimited). `NaN`, infinity, `null`, or a non-positive value is treated as unlimited. A fractional value is floored. Input is truncated to the normalized length | number | -1 | - | - |
 | isShowWordLimit | Whether to show word count | boolean | false | - | - |
-| rows | Default visible rows. When `isAutoHeight` is off and `rows` is greater than 0, height is set to `rows * 24` px; when `rows` is 0 or less, height is not set from the row count | number | 3 | - | - |
+| rows | Default visible rows. When `isAutoHeight` is off, height is set from the normalized row count times 24 px. `NaN`, infinity, or a value smaller than 1 falls back to 3. A fractional value is floored | number | 3 | - | - |
 | isAutoHeight | Whether to auto-grow height | boolean | false | - | - |
 | isBorder | Whether to show border | boolean | true | - | - |
 | isFocus | Whether to auto-focus | boolean | false | - | - |
