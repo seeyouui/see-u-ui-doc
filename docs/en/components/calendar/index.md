@@ -200,7 +200,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | is-show-range-prompt | Toast when over maxRange | `boolean` | `true` |
 | range-prompt | Over-range toast; `{maxRange}` placeholder | `string` | i18n |
 | allowSameDay | Allow same start and end day in range mode | `boolean` | `false` |
-| rowHeight | Row height of day cells (rpx) | `number \| string` | `128` |
+| rowHeight | Row height of day cells. A number is suffixed with `rpx`; a string is used as-is | `number \| string` | `128` |
 | isShowMark | Whether to show the month watermark | `boolean` | `true` |
 | isShowTitle | Whether to show the header title | `boolean` | `true` |
 | isShowSubtitle | Whether to show the weekday header | `boolean` | `true` |

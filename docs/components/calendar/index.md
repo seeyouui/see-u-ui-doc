@@ -200,7 +200,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | is-show-range-prompt | 超出 maxRange 时 toast 提示 | `boolean` | `true` |
 | range-prompt | 超限提示文案，`{maxRange}` 占位 | `string` | i18n |
 | allowSameDay | 范围模式允许起止为同一天 | `boolean` | `false` |
-| rowHeight | 日期行高（rpx） | `number \| string` | `128` |
+| rowHeight | 日期行高。数字会拼上 `rpx`；字符串原样使用 | `number \| string` | `128` |
 | isShowMark | 是否显示月份水印 | `boolean` | `true` |
 | isShowTitle | 是否显示顶部标题 | `boolean` | `true` |
 | isShowSubtitle | 是否显示星期标题 | `boolean` | `true` |
