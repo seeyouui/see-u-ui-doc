@@ -66,7 +66,7 @@ const activeName = ref('1')
 
 | 参数名 | 说明 | 类型 | 默认值 |
 |--------|------|------|--------|
-| modelValue | 当前展开的 item name 数组（v-model） | `(string \| number)[]` | `[]` |
+| modelValue | 当前展开的 item name 数组（v-model）；手风琴模式下也可传入单个 name，`null` / `undefined` 按空数组处理 | `(string \| number)[] \| string \| number` | `[]` |
 | isAccordion | 手风琴模式（同时只能展开一个） | `Boolean` | `false` |
 | isShowBorder | 是否显示边框 | `Boolean` | `true` |
 

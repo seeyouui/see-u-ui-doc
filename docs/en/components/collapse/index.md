@@ -66,7 +66,7 @@ const activeName = ref(['1'])
 
 | Prop | Description | Type | Default |
 |--------|------|------|--------|
-| modelValue | Active item names (v-model) | `(string \| number)[]` | `[]` |
+| modelValue | Active item names (v-model); accordion mode also accepts a single name, and `null` / `undefined` are treated as an empty array | `(string \| number)[] \| string \| number` | `[]` |
 | isAccordion | Accordion mode | `Boolean` | `false` |
 | isShowBorder | Show border | `Boolean` | `true` |
 

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Collapse：标题栏补充 button 语义、aria-expanded、aria-disabled 与可聚焦状态（禁用项移出 Tab 顺序），H5 下支持 Enter / 空格键展开或折叠；手风琴模式收到多个展开项时只保留第一个，expandAll / toggleAll 在手风琴模式下只展开第一个可用项，并跳过禁用项；动态移除已展开的 item 时同步移除其 name 并更新 v-model，item 的 name 变化时重新注册；modelValue 为 null / undefined 时按空数组处理，传入单个 name 时按单元素数组处理，不再报错或拆分字符串（see-u-ui #250）
+
 > > - <Badge type="warning" text="修复" /> Switch：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序，包括由父级 Form 设置的禁用 / 只读），H5 下支持 Enter / 空格键切换并阻止空格键滚动页面，忽略长按产生的重复按键；父级 Form 只读时同步标记 aria-disabled 与 aria-readonly；卸载后忽略点击（see-u-ui #247）
 > > - <Badge type="tip" text="新增" /> 新增 FlightCard 航班卡片，支持航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口、座位、计划/登机中/已起飞/已到达/延误/已取消状态及操作按钮（see-u-ui #248）
 
