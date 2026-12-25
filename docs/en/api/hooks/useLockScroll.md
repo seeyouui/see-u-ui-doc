@@ -41,7 +41,7 @@ const { locked, lock, unlock } = useLockScroll(isShow)
 
 ### `resetLockScroll()`
 
-Force-reset global lock state. Use on page navigation or keep-alive scenarios.
+Force-reset the global lock state: set the lock count to 0 and restore the body styles. Use on page navigation or keep-alive scenarios.
 
 ::: info Cross-platform
 Only H5 modifies `body` styles to lock scrolling. Mini-program / App have no DOM, so `useLockScroll` / `resetLockScroll` only track lock state and counts and are safe to call (use `@touchmove.stop.prevent` on the overlay or `page-meta` to prevent scroll-through).
@@ -49,8 +49,4 @@ Only H5 modifies `body` styles to lock scrolling. Mini-program / App have no DOM
 
 ::: tip Note
 When multiple components lock scrolling simultaneously, reference counting ensures `body` scroll is restored only after every lock is released. Locks are automatically released on unmount.
-:::
-
-::: info Cross-Platform Note
-Only H5 mutates `body` styles to lock scroll. Mini Programs and App have no DOM, so `useLockScroll` / `resetLockScroll` safely maintain lock state and reference counts only (to block scroll-through on Mini Programs, use `@touchmove.stop.prevent` on the overlay or `page-meta`).
 :::
