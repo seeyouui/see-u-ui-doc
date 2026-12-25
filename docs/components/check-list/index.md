@@ -35,6 +35,15 @@ iframeSrc: /pages/seeCheckList/index
 </template>
 ```
 
+## 键盘、禁用与无效值
+
+- 选项可以获得焦点，采用 roving tabindex：只有第一个选中且可用的选项（没有时为第一个可用选项）的 `tabindex` 为 `0`，其余为 `-1`。禁用选项的 `tabindex` 为 `-1`。
+- 仅 H5：在选项上按 Enter 或空格会切换该选项，并阻止空格滚动页面。长按产生的重复 keydown 不会再次触发。方向键在可用选项之间移动焦点（跳过禁用选项），Home / End 移到第一个 / 最后一个可用选项。方向键只移动焦点，不改变选中值。
+- `isDisabled` 或 `isReadonly` 为 `true`，或父级 Form 处于禁用 / 只读状态时，点击或按键不会改变选中值，所有选项移出 Tab 顺序。
+- `options` 不是数组时不渲染选项。为 `null` 或非对象的选项会被忽略。
+- 单选时 `modelValue` 如果是数组，只把第一个值显示为选中。多选时 `modelValue` 如果是标量，视为选中这一项。
+- `max` 为小数时向下取整；不是有限数或不大于 0 时不限制。
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -46,6 +55,8 @@ iframeSrc: /pages/seeCheckList/index
 | isInset | boolean | false | 圆角卡片分组 |
 | title | string | '' | 分组标题 |
 | checkedColor | string | var(--see-primary) | 选中勾颜色 |
+| isDisabled | boolean | false | 是否禁用，父级 Form 禁用时同样生效 |
+| isReadonly | boolean | false | 是否只读，父级 Form 只读时同样生效 |
 | ariaLabel | string | '' | 无障碍标签 |
 
 ### CheckListOption
