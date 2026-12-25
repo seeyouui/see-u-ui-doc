@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> CountDown：time 为 NaN、Infinity、非数字或负数时显示 00:00:00，不再显示 NaN:NaN:NaN；endTime 为非有限数时视为未传入；reset 传入 NaN 或 Infinity 时按 0 处理；倒计时运行中 time、endTime 或 serverTime 变化后会继续计时，不再停在新的时长上，暂停中变化时保持暂停，从未开始时不会自动开始；format 按连续相同字母整体匹配占位符，sss 这类未知写法原样显示，不再被拆成 ss 加 s，SS 显示百分之一秒（see-u-ui #287）
+
 > > - <Badge type="tip" text="新增" /> 新增 ParcelCard 包裹卡片，支持快递公司、运单号与复制、取件码、快递柜/驿站位置、收件人、到达时间、逾期时间、运输中/待取件/已取件/已逾期/已退回状态，运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮（see-u-ui #286）
 
 > > - <Badge type="warning" text="修复" /> Area：取消、确认按钮和选项可通过 Tab 聚焦，每列采用 roving tabindex，只有该列选中且可用的选项（没有时为该列第一个可用选项）进入 Tab 顺序，禁用选项移出 Tab 顺序，每列具有 listbox 语义；H5 下支持 Enter / 空格键选择选项、取消与确认，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，ArrowUp / ArrowDown、Home 与 End 在同一列的可用选项之间移动焦点，按 Escape 取消并关闭；options 为 null 或非数组时显示占位列，options 中为 null 或非对象的选项会被忽略，选项的 children 非数组时按没有下级处理，不再报错；areaList 不是对象时忽略并改用 options，province_list、city_list 或 county_list 不是对象时按空对象处理；modelValue 不是数组时按未选择处理，不再报错；columnsNum 为 null、空字符串或非有限数时回退为 3，小数向下取整，小于 2 时按 2 列、大于 3 时按 3 列处理（see-u-ui #285）
