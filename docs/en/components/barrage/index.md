@@ -34,7 +34,7 @@ barrageRef.value?.add({ text: 'New barrage', speed: 1.2 })
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | list | Items | `BarrageItem[]` | `[]` |
-| rows | Lanes | `number` | `4` |
+| rows | Lanes. A value below 1 is treated as 1 | `number` | `4` |
 | height | Height rpx | `number` | `240` |
 | duration | Base duration ms | `number` | `8000` |
 | auto-play | Auto play list | `boolean` | `true` |
