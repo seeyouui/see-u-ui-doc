@@ -244,7 +244,7 @@ isValidHex(hex: string): boolean
 derivePalette(baseHex: string, mode: 'light' | 'dark'): ColorPalette
 ```
 
-> `isValidHex` 已被 `useThemeColor` 导出，可在任意页面直接使用 `import { isValidHex } from 'see-u-ui'`。
+> 上述函数中，只有 `isValidHex` 从 `see-u-ui` 包导出（`index.ts` 直接导出，`useThemeColor` 也再次导出），可使用 `import { isValidHex } from 'see-u-ui'`。其余函数是 `colorDerive.ts` 的内部工具，未从 `see-u-ui` 导出。
 
 ## 小程序使用注意
 
