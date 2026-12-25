@@ -35,6 +35,8 @@ const value = ref('')
 
 Set input type via `type` property. Supports `text`, `number`, `password`, `digit`, `tel`, `idcard`.
 
+When `type` is `number` or `digit`, the value is emitted as a number only when the input is a complete parseable number. An empty string, `-`, an intermediate value ending in a decimal point, and inputs such as `01` or `1.0` whose string form changes after conversion stay strings. The field keeps displaying those intermediate values.
+
 ```html:line-numbers {}
 <template>
   <seeInput v-model="textValue" type="text" placeholder="Text input" />
