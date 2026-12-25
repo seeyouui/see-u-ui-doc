@@ -31,6 +31,16 @@ HSV 面板 + 色相条，可选 Alpha 与预设色板，输出 hex。
 <see-color-picker v-model="color" is-show-alpha />
 ```
 
+## 键盘操作
+
+键盘操作仅在 H5 生效。根节点的 `role` 为 `group`，并带有 `aria-label` 和 `aria-disabled`。禁用时不能用键盘调整。
+
+- 饱和度与明度面板的 `role` 为 `slider`，`aria-label` 为「饱和度与明度」，`aria-valuetext` 显示当前饱和度和明度。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。`ArrowLeft` / `ArrowRight` 将饱和度减 / 加 1，`ArrowUp` / `ArrowDown` 将明度加 / 减 1；按住 Shift 时步长为 10。`Home` 将饱和度设为 0，`End` 将饱和度设为 100。饱和度和明度都限制在 0 到 100。
+- 色相条的 `role` 为 `slider`，`aria-label` 为「色相」，`aria-orientation` 为 `horizontal`，取值范围 0 到 360。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。`ArrowLeft` / `ArrowDown` 将色相减 1，`ArrowRight` / `ArrowUp` 将色相加 1；按住 Shift 时步长为 10。`Home` 设为 0，`End` 设为 360。
+- 透明度条的 `role` 为 `slider`，`aria-label` 为「透明度」，`aria-orientation` 为 `horizontal`，取值范围 0 到 100。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。方向键每次调整 1 个百分点，按住 Shift 时为 10 个百分点：`ArrowLeft` / `ArrowDown` 减小，`ArrowRight` / `ArrowUp` 增大。`Home` 设为 0，`End` 设为 100。
+- 预设色块的 `role` 为 `button`，`aria-label` 为该色值。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。聚焦后按 `Enter`、空格或 `Spacebar` 选中该颜色。
+- 面板、色相条和透明度条用键盘调整后，会触发 `update:modelValue`、`onChange` 和 `onFinish`。选中预设色块同样会触发这三个事件。
+
 ## API
 
 ### Props
