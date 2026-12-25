@@ -39,6 +39,16 @@ const options = [
 <see-share-sheet v-model:show="show" :options="[row1, row2]" />
 ```
 
+## 键盘与选项规则
+
+- 面板根节点为 `role="dialog"`。可用选项和取消按钮可以获得焦点；禁用选项不进入 Tab 顺序。
+- 仅 H5：在可用选项或取消按钮上按 Enter 或空格会触发选择或取消，并阻止空格的默认滚动。长按产生的重复 keydown 不会再次触发。禁用选项不会被键盘选中。
+- `options` 不是数组时不渲染选项。
+- 为 `null` 或非对象的选项会被隐藏，但后续选项的原始索引保持不变，`onSelect` 的 `index` 仍对应传入数据中的位置。
+- 只要有一项是数组，就按多行处理。多行模式下，为 `null` 或不是数组的行会被忽略。
+- 一维选项按 `columnNum` 分行。`columnNum` 为 `NaN`、无穷大、小于 1 或无法转成数字时回退为 4；小数向下取整。
+- 组件卸载后，选项点击、取消、键盘操作，以及尚未结束的原生分享结果都不会再触发事件。
+
 ## API
 
 ### Props
@@ -48,10 +58,10 @@ const options = [
 | show / v-model:show | 是否显示 | `boolean` | `false` |
 | title | 标题 | `string` | `''` |
 | description | 描述 | `string` | `''` |
-| options | 选项（一维或二维） | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
+| options | 选项（一维或二维）。不是数组时不渲染选项；`null` 或非对象的选项会被隐藏，后续选项的原始索引保持不变。只要有一项是数组就按多行处理，多行模式下 `null` 或不是数组的行会被忽略 | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
 | cancel-text | 取消文字 | `string` | `'取消'` |
 | is-show-cancel-btn | 是否显示取消 | `boolean` | `true` |
-| column-num | 每行个数（一维时）。小于 1 时按 1 处理 | `number` | `4` |
+| column-num | 每行个数（一维时）。为 `NaN`、无穷大、小于 1 或无法转成数字时回退为 4；小数向下取整 | `number` | `4` |
 | z-index | 层级 | `number` | `1001` |
 | duration | 动画时长（ms） | `number` | `300` |
 | is-close-on-click-overlay | 点击遮罩关闭 | `boolean` | `true` |
