@@ -43,10 +43,10 @@ const onChange = (value, option) => console.log(value, option)
 |------|------|---------|-------------|
 | modelValue | `string \| number` | `''` | Selected payment method (v-model) |
 | options | `PayMethodOption[]` | `[]` | Payment options (`{ value, label, desc?, icon?, iconUrl?, tag?, disabled? }`) |
-| title | `string` | `''` | Title. Empty uses the built-in "Payment method" |
+| title | `string` | `''` | Title. Empty uses the locale pack: `支付方式` in Chinese, `Payment method` in English |
 | isTitle | `boolean` | `true` | Show the title |
 | isDisabled | `boolean` | `false` | Disable the whole component |
-| ariaLabel | `string` | `''` | Accessible label. Empty uses the title |
+| ariaLabel | `string` | `''` | Accessible label. Empty uses the resolved title (`title` or the locale title) |
 
 ## Events
 
