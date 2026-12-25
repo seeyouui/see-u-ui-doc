@@ -11,7 +11,7 @@ iframeSrc: /pages/index/index
 
 ## Sass Warnings
 
-In versions `sass 1.8.0` and above, a warning occurs: _Deprecation Warning: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0._ Because the `@use` syntax in newer Sass versions is quite aggressive, upgrading to `@use` would be a breaking change. Therefore, it is recommended to pin `sass` to the following versions to resolve the warnings.
+In versions `sass 1.80.0` and above, a warning occurs: _Deprecation Warning: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0._ Because the `@use` syntax in newer Sass versions is quite aggressive, upgrading to `@use` would be a breaking change. Therefore, it is recommended to pin `sass` to the following versions to resolve the warnings.
 
 ```json
 "sass": "1.63.2",
