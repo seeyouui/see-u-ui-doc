@@ -60,11 +60,11 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-change | Selection changed (tap again to clear) |
-| on-click-coupon | Available coupon clicked |
-| on-click-disabled | Unavailable coupon clicked |
+| Event | Description | Callback args |
+|------|------|------|
+| on-change | Selection changed (tap again to clear) | `(item: CouponListItem \| null, index: number)` |
+| on-click-coupon | Available coupon clicked | `(item: CouponListItem, index: number)` |
+| on-click-disabled | Unavailable coupon clicked | `(item: CouponListItem, index: number)` |
 
 ### Slots
 

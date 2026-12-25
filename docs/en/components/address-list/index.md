@@ -71,12 +71,12 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ### Events
 
-| Event | Description |
-|-------|-------------|
-| on-select | Triggered when selected address changes |
-| on-add | Triggered when add button is clicked |
-| on-edit | Triggered when edit icon is clicked |
-| on-click-item | Triggered when an address row is clicked |
+| Event | Description | Callback args |
+|------|------|------|
+| on-select | Triggered when selected address changes | `(item: AddressListItem, index: number)` |
+| on-add | Triggered when add button is clicked | - |
+| on-edit | Triggered when edit icon is clicked | `(item: AddressListItem, index: number)` |
+| on-click-item | Triggered when an address row is clicked | `(item: AddressListItem, index: number)` |
 
 ### Slots
 

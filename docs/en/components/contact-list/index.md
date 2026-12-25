@@ -55,12 +55,12 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-select | Selection changed |
-| on-add | Add clicked |
-| on-edit | Edit clicked |
-| on-click-item | Row clicked |
+| Event | Description | Callback args |
+|------|------|------|
+| on-select | Selection changed | `(item: ContactListItem, index: number)` |
+| on-add | Add clicked | - |
+| on-edit | Edit clicked | `(item: ContactListItem, index: number)` |
+| on-click-item | Row clicked | `(item: ContactListItem, index: number)` |
 
 ### Slots
 
