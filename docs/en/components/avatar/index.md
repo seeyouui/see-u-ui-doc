@@ -50,7 +50,7 @@ iframeSrc: /pages/seeAvatar/index
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | src | Image URL | string | empty |
-| size | Preset or custom | AvatarSize | normal |
+| size | Preset large/normal/small/mini, or a number (rpx) / CSS length | AvatarSize | normal |
 | shape | circle/square/round | AvatarShape | circle |
 | fit | Image fit | AvatarFit | aspectFill |
 | text | Text fallback | string | empty |
