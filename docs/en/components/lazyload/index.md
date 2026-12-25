@@ -54,6 +54,8 @@ Viewport lazy-render wrapper: mount the default slot only after the host enters 
 </see-lazyload>
 ```
 
+If the intersection observer cannot be created (unsupported platform or creation failure), the content is rendered immediately and `on-load` is emitted, instead of staying on the placeholder.
+
 ## API
 
 ### Props

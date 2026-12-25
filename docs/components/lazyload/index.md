@@ -54,6 +54,8 @@ iframeSrc: /pages/seeLazyload/index
 </see-lazyload>
 ```
 
+无法创建交叉观察器（平台不支持或创建失败）时，会直接渲染内容并触发 `on-load`，不会一直停留在占位状态。
+
 ## API
 
 ### Props
