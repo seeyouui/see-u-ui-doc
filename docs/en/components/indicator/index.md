@@ -38,7 +38,7 @@ Standalone page/carousel indicator with dots, line, or number styles. Supports h
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| count | number | 0 | Total items |
+| count | number | 0 | Total items. Floored and clamped to 0 or more; a value that cannot be converted to a number, or is 0, is treated as 0 |
 | modelValue | number | 0 | Active index (0-based) |
 | type | dots / line / number | dots | Style |
 | direction | horizontal / vertical | horizontal | Direction |

@@ -38,7 +38,7 @@ iframeSrc: /pages/seeIndicator/index
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| count | number | 0 | 指示点总数 |
+| count | number | 0 | 指示点总数。向下取整并限制为不小于 0；无法转成数字或为 0 时按 0 处理 |
 | modelValue | number | 0 | 当前下标（从 0 开始） |
 | type | dots / line / number | dots | 样式 |
 | direction | horizontal / vertical | horizontal | 方向 |
