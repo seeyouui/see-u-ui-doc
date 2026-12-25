@@ -23,6 +23,10 @@ iframeSrc: /pages/seeRollingText/index
 <see-rolling-text :text="1234" :start-text="0" />
 ```
 
+```html:line-numbers {}
+<see-rolling-text text="8888" start-text="0000" direction="down" stop-order="rtl" />
+```
+
 ## API
 
 ### Props

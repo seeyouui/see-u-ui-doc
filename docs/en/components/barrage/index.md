@@ -23,6 +23,10 @@ iframeSrc: /pages/seeBarrage/index
 <see-barrage :list="[{ text: 'Hello' }, { text: 'Barrage', color: '#3c9cff' }]" />
 ```
 
+```ts:line-numbers {}
+barrageRef.value?.add({ text: 'New barrage', speed: 1.2 })
+```
+
 ## API
 
 ### Props
