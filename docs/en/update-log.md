@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Anchor: on mini programs / App, measure anchor element positions and update the active item when scrollTop changes or the page scrolls (previously scrolling did not change the highlight outside H5), ignore stale measure results and results returned after unmount, and make anchor items focusable and activatable with Enter / Space (see-u-ui #234)
+
 > > - <Badge type="tip" text="Added" /> Add QueueCard with store, number, queue type, parties ahead, estimated wait, now serving number, four statuses, cancel queue and refresh buttons (see-u-ui #233)
 
 > > - <Badge type="warning" text="Fixed" /> Signature: bind touch and mouse drawing events on the canvas (touch drawing did not work before, and mini programs had no drawing input at all), ignore touch events without points so strokes no longer jump to the origin, end the current stroke on touchcancel, when disabled mid-draw or when the mouse is released outside the canvas, resolve CSS variable colors before canvas drawing, and find the real canvas inside the uni-app H5 wrapper (see-u-ui #232)

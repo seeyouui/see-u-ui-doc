@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Anchor：小程序 / App 端在 scrollTop 变化或页面滚动时测量各锚点元素位置并更新激活项（此前非 H5 端滚动不会改变高亮），忽略过期或卸载后返回的测量结果，锚点项可聚焦并支持 Enter / 空格键激活（see-u-ui #234）
+
 > > - <Badge type="tip" text="新增" /> 新增 QueueCard 排队卡片，支持门店、号码、桌型、前方等待数、预计等待分钟、当前叫号、四种状态及取消排队与刷新按钮（see-u-ui #233）
 
 > > - <Badge type="warning" text="修复" /> Signature：补齐画布的触摸与鼠标绘制事件（此前触摸无法绘制，小程序端完全无法书写），忽略没有触点的触摸事件避免笔迹跳到左上角，touchcancel、绘制中禁用或鼠标在画布外松开时结束当前笔画，画布绘制前解析 CSS 变量颜色，并在 uni-app H5 包装元素内查找真实 canvas（see-u-ui #232）
