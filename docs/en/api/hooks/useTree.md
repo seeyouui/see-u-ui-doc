@@ -96,7 +96,7 @@ These values only apply to the `selectMode` prop of the SeeTree component; `useT
 | selectNode | (key: string \| number) => void | Select node (single) |
 | expandAll | () => void | Expand all nodes |
 | collapseAll | () => void | Collapse all nodes |
-| filterNodes | (query: string) => void | Search filter |
+| filterNodes | (query: string) => void | Search filter. Matches the label with a case-insensitive substring check. A node stays visible when it or any descendant matches, so the ancestor path of a match is kept. An empty query does not filter. Children still appear in `flatNodes` only when their parent is expanded |
 | loadChildren | (key: string \| number, children: TreeNode[]) => void | Lazy load children |
 | getCheckedNodes | () => TreeNode[] | Get checked nodes |
 | getExpandedKeys | () => (string \| number)[] | Get expanded keys |
