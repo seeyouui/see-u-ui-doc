@@ -38,7 +38,7 @@ const onClick = () => console.log('click')
 </script>
 ```
 
-By default the middle of the card number is masked, keeping only the first 4 and last 4 digits, and digits are grouped by four. Set `:is-masked="false"` to show the full card number. Tapping the use button emits `onUse` and does not emit `onClick`.
+By default the middle of the card number is masked, keeping only the first 4 and last 4 digits, and digits are grouped by four. Set `:is-masked="false"` to show the full card number. If the card number is 8 characters or shorter after spaces are removed, the full number is shown even when `isMasked` is `true`. Tapping the use button emits `onUse` and does not emit `onClick`.
 
 ## Status and Theme
 
@@ -57,7 +57,7 @@ When the status is `used` or `expired`, the card is greyed out and the use butto
 |------|------|---------|-------------|
 | title | `string` | `''` | Gift card name; uses the built-in text when empty |
 | cardNo | `string` | `''` | Card number |
-| isMasked | `boolean` | `true` | Whether to mask the middle of the card number (keeps the first 4 and last 4 digits) |
+| isMasked | `boolean` | `true` | Whether to mask the middle of the card number (keeps the first 4 and last 4 digits). If the number is 8 characters or shorter after spaces are removed, the full number is shown even when this is `true` |
 | balance | `number` | `0` | Balance |
 | faceValue | `number` | `0` | Face value; shown when greater than 0 |
 | currency | `string` | `'¥'` | Currency symbol |

@@ -38,7 +38,7 @@ const onClick = () => console.log('click')
 </script>
 ```
 
-卡号默认隐藏中间部分，仅保留前 4 位与后 4 位，并按每 4 位分组显示；设置 `:is-masked="false"` 可显示完整卡号。点击使用按钮触发 `onUse`，不会触发 `onClick`。
+卡号默认隐藏中间部分，仅保留前 4 位与后 4 位，并按每 4 位分组显示；设置 `:is-masked="false"` 可显示完整卡号。去掉空格后卡号长度不超过 8 时，即使 `isMasked` 为 `true` 也显示完整卡号。点击使用按钮触发 `onUse`，不会触发 `onClick`。
 
 ## 状态与主题
 
@@ -57,7 +57,7 @@ const onClick = () => console.log('click')
 |------|------|--------|------|
 | title | `string` | `''` | 礼品卡名称；为空时使用内置文案 |
 | cardNo | `string` | `''` | 卡号 |
-| isMasked | `boolean` | `true` | 是否隐藏卡号中间部分（保留前 4 位与后 4 位） |
+| isMasked | `boolean` | `true` | 是否隐藏卡号中间部分（保留前 4 位与后 4 位）。去掉空格后长度不超过 8 时，即使为 `true` 也显示完整卡号 |
 | balance | `number` | `0` | 余额 |
 | faceValue | `number` | `0` | 面值；大于 0 时显示 |
 | currency | `string` | `'¥'` | 货币符号 |
