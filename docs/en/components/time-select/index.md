@@ -67,7 +67,7 @@ const time = ref('09:30')
 | maxTime | string | '' | Upper bound; options later than this are disabled. Empty or unparsable values have no effect |
 | placeholder | string | '' | Placeholder |
 | title | string | '' | Panel title |
-| isDisabled | boolean | false | Disabled |
+| isDisabled | boolean | false | Disabled. When disabled, the panel does not open and the clear button is hidden. The parent Form isDisabled also applies |
 | isReadonly | boolean | false | Readonly; when readonly the panel does not open and the clear button is hidden. The parent Form isReadonly also applies |
 | isClearable | boolean | false | Clearable |
 | maxHeight | string | '50vh' | List max height |

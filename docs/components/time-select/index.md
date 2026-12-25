@@ -67,7 +67,7 @@ const time = ref('09:30')
 | maxTime | string | '' | 可选上限，晚于此的选项禁用。为空或无法按 `start` 的格式解析时不生效 |
 | placeholder | string | '' | 占位文案 |
 | title | string | '' | 弹层标题 |
-| isDisabled | boolean | false | 是否禁用 |
+| isDisabled | boolean | false | 是否禁用。禁用时不打开面板、不显示清空按钮；父级 Form 的 isDisabled 也会生效 |
 | isReadonly | boolean | false | 是否只读，只读时不打开面板、不显示清空按钮；父级 Form 的 isReadonly 也会生效 |
 | isClearable | boolean | false | 是否可清空 |
 | maxHeight | string | '50vh' | 列表最大高度 |
