@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> CartBar：全选复选框与结算、删除按钮带有 tabindex，禁用或不可用时移出 Tab 顺序，复选框带有 aria-disabled；H5 下按 Enter 或 Space 可切换全选、结算或删除，Space 不会滚动页面，长按重复按键会被忽略；禁用时点击全选不再切换，通过暴露的 toggleAll 调用也会被忽略；checkedCount 为 NaN、Infinity 或负数时按 0 处理，小数向下取整；totalPrice 为负数、NaN、Infinity 或非数字时显示 0.00；currency 为 null 时渲染为空（see-u-ui #303）
 > > - <Badge type="tip" text="新增" /> 新增 PrescriptionCard 处方卡片，支持处方标题/诊断、处方编号与复制、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额、待审核/已审核/已配药/已过期/已驳回状态，已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮（see-u-ui #301）
 
 > > - <Badge type="warning" text="修复" /> AmountInput：输入框在未禁用时可通过 Tab 聚焦，清空按钮可聚焦；H5 下按 Enter 或 Space 可打开键盘或清空，Space 不会滚动页面，长按重复按键会被忽略；同一次点击同时触发 tap 与 click 时只触发一次清空；继承父级 Form 的禁用与只读状态；decimals 为 NaN、Infinity 或负数时回退为 2，小数向下取整；max 或 min 为 NaN、Infinity、非数字或负数时不参与限制；非数字、多个小数点或带多余前导零的 modelValue 会在显示与输入时被规范化（see-u-ui #302）
