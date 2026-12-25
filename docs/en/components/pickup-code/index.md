@@ -48,7 +48,7 @@ const onCopy = (code) => console.log(code)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| code | `string` | `''` | Pickup code |
+| code | `string` | `''` | Pickup code. The display removes whitespace from the code before grouping it by groupSize. Copying copies the original value, including any whitespace it contains |
 | groupSize | `number` | `4` | Insert a space every N characters (0 disables grouping). The value is floored; grouping is disabled when the floored value is not greater than 0 |
 | title | `string` | `''` | Title. Empty uses the locale pack: `取货码` in Chinese, `Pickup code` in English |
 | status | `'pending' \| 'used' \| 'expired'` | `'pending'` | Status |
