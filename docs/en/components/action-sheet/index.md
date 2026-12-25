@@ -102,8 +102,8 @@ const onSelect = (action, index) => {
 
 | Method | Description | Type |
 |--------|-------------|------|
-| open | Open the action sheet | `() => void` |
-| close | Close the action sheet | `() => void` |
+| open | Open the action sheet (emits `update:show` as `true`) | `() => void` |
+| close | Close the action sheet (emits `update:show` as `false`) | `() => void` |
 
 ### Platform Compatibility
 
