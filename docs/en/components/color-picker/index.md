@@ -47,7 +47,7 @@ Keyboard adjustment works only on H5. The root has `role="group"`, plus `aria-la
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| model-value / v-model | Hex color | string | #3c9cff |
+| model-value / v-model | Color hex. If the initial value cannot be parsed, the panel uses hue 210, saturation 70, value 100 and alpha 1. A later empty value keeps the current panel, and a later unparsable value also keeps the current panel | string | #3c9cff |
 | is-show-hue | Hue bar | boolean | true |
 | is-show-alpha | Alpha | boolean | false |
 | swatches | Presets | string[] | [] |

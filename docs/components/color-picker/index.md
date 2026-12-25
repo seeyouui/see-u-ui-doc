@@ -47,7 +47,7 @@ HSV 面板 + 色相条，可选 Alpha 与预设色板，输出 hex。
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| model-value / v-model | 颜色 hex | string | #3c9cff |
+| model-value / v-model | 颜色 hex。初始值无法解析时，面板使用色相 210、饱和度 70、明度 100、透明度 1。之后传入空值时保持当前面板；传入无法解析的值时也保持当前面板 | string | #3c9cff |
 | is-show-hue | 色相条 | boolean | true |
 | is-show-alpha | 透明度 | boolean | false |
 | swatches | 预设色 | string[] | [] |
