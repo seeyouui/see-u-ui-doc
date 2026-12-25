@@ -63,7 +63,7 @@ const onSend = async () => {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| seconds | `number` | `60` | Countdown seconds |
+| seconds | `number` | `60` | Countdown seconds. Floored when the countdown starts. A value of 0, an empty value, or a value that cannot be converted to a number is treated as 60; a value below 1 is treated as 1. Seconds passed to the exposed `start(seconds)` use the same rules |
 | text | `string` | `''` | Idle label (falls back to i18n) |
 | countingText | `string` | `''` | Counting label template; use `{s}` for remaining seconds. Empty uses the locale pack: `{s}s 后重新获取` in Chinese, `Retry in {s}s` in English |
 | variant | `'text' \| 'button'` | `'text'` | Appearance |

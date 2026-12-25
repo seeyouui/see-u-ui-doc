@@ -63,7 +63,7 @@ const onSend = async () => {
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| seconds | `number` | `60` | 倒计时秒数 |
+| seconds | `number` | `60` | 倒计时秒数。开始时会向下取整；为 0、空值或无法转成数字时按 60 处理；小于 1 时按 1 处理。expose 的 `start(seconds)` 传入的秒数使用同一规则 |
 | text | `string` | `''` | 默认按钮文案（默认读取国际化配置） |
 | countingText | `string` | `''` | 倒计时文案模板，使用 `{s}` 作为剩余秒数占位；为空时使用语言包：中文「{s}s 后重新获取」，英文「Retry in {s}s」 |
 | variant | `'text' \| 'button'` | `'text'` | 外观 |
