@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> AmountInput：输入框在未禁用时可通过 Tab 聚焦，清空按钮可聚焦；H5 下按 Enter 或 Space 可打开键盘或清空，Space 不会滚动页面，长按重复按键会被忽略；同一次点击同时触发 tap 与 click 时只触发一次清空；继承父级 Form 的禁用与只读状态；decimals 为 NaN、Infinity 或负数时回退为 2，小数向下取整；max 或 min 为 NaN、Infinity、非数字或负数时不参与限制；非数字、多个小数点或带多余前导零的 modelValue 会在显示与输入时被规范化（see-u-ui #302）
+
 > > - <Badge type="warning" text="修复" /> CityLocate：定位按钮、热门城市、最近访问、城市列表项与右侧索引字母带有 button 语义与 tabindex，H5 下按 Enter 或 Space 可激活，Space 不会滚动页面，长按重复按键会被忽略；hotCities 或 cities 不是数组或包含 null、缺少 id 或 name 的条目时可以安全渲染；历史记录缓存中的无效条目会被跳过，以数组形式存储的历史记录也能读取；maxHistory 为 NaN、Infinity 或负数时回退为 10，小数向下取整；组件卸载后返回的定位结果与权限弹窗回调会被忽略，定位进行中重复点击定位按钮不会重复发起定位（see-u-ui #300）
 
 > > - <Badge type="tip" text="新增" /> 新增 ClinicCard 就诊卡片，支持医院与科室、医生姓名与职称、就诊号/排队号与复制、就诊人、就诊时间、诊室/楼层、挂号费、已预约/候诊中/就诊中/已完成/已取消/已过号状态，已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示查看报告与重新预约按钮，已取消与已过号显示查看详情与重新预约按钮（see-u-ui #299）
