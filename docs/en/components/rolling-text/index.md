@@ -34,7 +34,7 @@ iframeSrc: /pages/seeRollingText/index
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | text | Target text | `string \| number` | `''` |
-| start-text | Start text | `string \| number` | `''` |
+| start-text | Start text | `string \| number` | `''` | Aligned to the length of the target text. An empty value is filled with zeros to the target length. A shorter value is padded with zeros on the left. A longer value keeps only the trailing characters that match the target length |
 | duration | Duration ms | `number` | `1000` |
 | direction | Direction | `'up' \| 'down'` | `up` |
 | stop-order | Stop order | `'ltr' \| 'rtl'` | `ltr` |
