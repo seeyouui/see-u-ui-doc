@@ -96,7 +96,7 @@ const handleReset = () => {
 | clearValidate | Clear validation messages | `fields?: string \| string[]` | `void` |
 | scrollToField | Scroll to the specified field. Only H5 finds the `[data-field]` element and smooth-scrolls it to the center. On mini programs and App it does nothing | `field: string` | `void` |
 | getFieldsValue | Get all field values | - | `Record<string, unknown>` |
-| setFieldsValue | Set field values | `values: Record<string, unknown>` | `void` |
+| setFieldsValue | Set field values. Only keys that already exist on the model are written; any other key is ignored | `values: Record<string, unknown>` | `void` |
 | fields | Registered form item instances | - | `Ref<FormItemInstance[]>` |
 | formContext | Form context provided to child fields, including model, rules, props, addField, removeField, and getRules | - | `FormContext` |
 
