@@ -459,6 +459,10 @@ export const commonSidebarEn = [
             link: "/en/components/shift-card/index.md",
           },
           {
+            text: "OvertimeCard",
+            link: "/en/components/overtime-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },

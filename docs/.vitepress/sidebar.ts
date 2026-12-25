@@ -459,6 +459,10 @@ export const commonSidebar = [
             link: "/components/shift-card/index.md",
           },
           {
+            text: "OvertimeCard 加班卡片",
+            link: "/components/overtime-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
