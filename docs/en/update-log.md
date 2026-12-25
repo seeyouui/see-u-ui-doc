@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ApprovalCard with title, approval number with copy, applicant, application time, amount, reason, pending/approved/rejected/withdrawn statuses, reject and approve buttons while pending and a view details button otherwise (see-u-ui #263)
 > > - <Badge type="tip" text="Added" /> Add InsuranceCard with policy name, policy number with copy, insured, coverage period, coverage, premium, days left, pending/active/expired/surrendered statuses and action button (see-u-ui #261)
 > > - <Badge type="warning" text="Fixed" /> Steps: make steps focusable when clickable, and support Enter / Space to activate a reachable step on H5 while preventing Space from scrolling the page; remove future steps from the tab order and mark them aria-disabled when free jump is off; render an empty list when steps is null or not an array, and no longer throw when a step entry is null while keeping the indexes of later steps; treat a NaN modelValue as step 0 and floor a fractional modelValue so one step is in process (see-u-ui #260)
 
