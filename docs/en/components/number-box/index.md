@@ -197,11 +197,11 @@ const onChange = (val: number) => {
 | Event Name | Description | Callback Parameters |
 | --- | --- | --- |
 | onChange | Triggered when value changes | value: Current value |
-| onOverlimit | Triggered when value exceeds range limits | value: Current value |
-| onPlus | Triggered when plus button is clicked | value: Current value |
-| onMinus | Triggered when minus button is clicked | value: Current value |
-| onFocus | Triggered when input gains focus | event: Focus event object |
-| onBlur | Triggered when input loses focus | event: Focus event object |
+| onOverlimit | Triggered when value exceeds range limits | - |
+| onPlus | Triggered when plus button is clicked | - |
+| onMinus | Triggered when minus button is clicked | - |
+| onFocus | Triggered when input gains focus | - |
+| onBlur | Triggered when input loses focus | - |
 | update:modelValue | `v-model` update event | `value: number` |
 
 ### Methods

@@ -197,11 +197,11 @@ const onChange = (val: number) => {
 | 事件名      | 说明                       | 回调参数                |
 | ----------- | -------------------------- | ----------------------- |
 | onChange    | 值变化时触发               | value: 当前值           |
-| onOverlimit | 数值超出范围限制时触发     | value: 当前值           |
-| onPlus      | 点击加号按钮时触发         | value: 当前值           |
-| onMinus     | 点击减号按钮时触发         | value: 当前值           |
-| onFocus     | 输入框获得焦点时触发       | event: 焦点事件对象     |
-| onBlur      | 输入框失去焦点时触发       | event: 焦点事件对象     |
+| onOverlimit | 数值超出范围限制时触发     | -                       |
+| onPlus      | 点击加号按钮时触发         | -                       |
+| onMinus     | 点击减号按钮时触发         | -                       |
+| onFocus     | 输入框获得焦点时触发       | -                       |
+| onBlur      | 输入框失去焦点时触发       | -                       |
 | update:modelValue | `v-model` 绑定值更新 | `value: number` |
 
 ### Methods
