@@ -157,7 +157,7 @@ export default {
 | endTime     | End timestamp (ms). When it is a number, the remaining time is `endTime - (serverTime ?? now)`, and a negative result is treated as 0. `time` is not used in that case | Number    | `undefined`                                 | Any timestamp                            | -              |
 | separator   | Separator character                  | String    | `':'`                                       | Any string                               | -              |
 | showDays    | Whether to show days                 | Boolean   | `false`                                     | `true`, `false`                          | -              |
-| zeroPad     | Whether to zero-pad numbers          | Boolean   | `true`                                      | `true`, `false`                          | -              |
+| zeroPad     | Whether to zero-pad numbers. The current implementation does not read this prop, so setting it to `false` does not remove padding. The default format is always padded; to show unpadded numbers, use unpadded placeholders in `format`, such as `D`, `H`, `m`, or `s` | Boolean   | `true`                                      | `true`, `false`                          | -              |
 | textColor   | Text color                           | String    | `'var(--see-text-color, #303133)'`          | Any CSS color value                      | -              |
 | fontSize    | Font size                            | String    | `'28rpx'`                                   | Any CSS font size value                  | -              |
 | block       | Whether to display as block          | Boolean   | `false`                                     | `true`, `false`                          | -              |
