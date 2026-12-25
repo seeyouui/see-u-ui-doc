@@ -128,7 +128,7 @@ const value = ref(4.5);
 
 | Parameter | Description | Type | Default | Optional Values | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
-| modelValue | Binding value | `number` | `0` | - | - |
+| modelValue | Binding value. The stars use the raw value and are not clamped to 0 through `count`: a value greater than `count` fills every star, and a value less than or equal to 0, or a non-finite value, fills none. When `allowHalf` is false, any positive fraction within a star is shown as a full star; when it is true, any positive fraction within a star is shown as a half star | `number` | `0` | - | - |
 | count | Total number of stars | `number` | `5` | Any positive integer | - |
 | size | Star size (px) | `number` | `24` | Any positive number | - |
 | isDisabled | Whether disabled | `boolean` | `false` | `true`, `false` | - |
