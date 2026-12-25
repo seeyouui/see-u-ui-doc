@@ -49,7 +49,7 @@ const onCopy = (code) => console.log(code)
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | code | `string` | `''` | Pickup code |
-| groupSize | `number` | `4` | Insert a space every N characters (0 disables grouping) |
+| groupSize | `number` | `4` | Insert a space every N characters (0 disables grouping). The value is floored; grouping is disabled when the floored value is not greater than 0 |
 | title | `string` | `''` | Title. Empty uses the locale pack: `取货码` in Chinese, `Pickup code` in English |
 | status | `'pending' \| 'used' \| 'expired'` | `'pending'` | Status |
 | statusText | `string` | `''` | Custom status text. Empty uses the locale pack for the status: pending is `待取货` / `Awaiting pickup`, used is `已取货` / `Picked up`, expired is `已失效` / `Expired` |
