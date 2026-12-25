@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Drag：消费拖拽尾随 tap 后重置 `moved` 避免后续点击被永久屏蔽，卸载或禁用时取消待执行 rAF，并补充 H5 键盘 Enter/Space 激活（see-u-ui #216）
+
 > > - <Badge type="warning" text="修复" /> FloatingBubble：消费拖拽尾随 tap 后重置 `moved` 避免后续点击被永久屏蔽，卸载或禁用时取消待执行 rAF，并补充 H5 键盘 Enter/Space 激活（see-u-ui #214）
 
 > > - <Badge type="tip" text="新增" /> 新增 MemberCard 会员卡，支持积分、成长值进度、操作按钮与三种主题（see-u-ui #213）
