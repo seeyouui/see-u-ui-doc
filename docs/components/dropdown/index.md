@@ -82,7 +82,7 @@ iframeSrc: /pages/seeDropdown/index
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| modelValue | Record<string, any> | `{}` | 当前选中值 |
+| modelValue | Record<string, any> | `{}` | 当前选中值。当前实现不会读取该属性，也不会通过它同步选中状态 |
 | zIndex | number | `100` | 层级 |
 | duration | number | `200` | 动画时长（ms）。当前实现不会读取该属性，修改它不会改变展开或收起动画 |
 | isOverlay | boolean | `true` | 是否显示遮罩 |

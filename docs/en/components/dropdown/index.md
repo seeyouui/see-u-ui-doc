@@ -82,7 +82,7 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| modelValue | Record<string, any> | `{}` | Current selected values |
+| modelValue | Record<string, any> | `{}` | Current selected values. The current implementation does not read this prop, and it does not sync the selected state |
 | zIndex | number | `100` | z-index |
 | duration | number | `200` | Animation duration (ms). The current implementation does not read this prop, so changing it does not change the open or close animation |
 | isOverlay | boolean | `true` | Whether to show overlay |
