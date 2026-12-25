@@ -403,6 +403,10 @@ export const commonSidebar = [
             link: "/components/installment/index.md",
           },
           {
+            text: "TaskCard 任务卡片",
+            link: "/components/task-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
