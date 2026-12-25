@@ -399,6 +399,10 @@ export const commonSidebar = [
             link: "/components/warranty-card/index.md",
           },
           {
+            text: "BillCard 账单卡片",
+            link: "/components/bill-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
