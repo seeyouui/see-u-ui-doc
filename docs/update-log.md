@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 RentCard 租赁卡片，支持房源/单元标题、合同编号与复制、房东/经纪人、月租金与货币、租期、下次应付日、地址、履约中/即将到期/已逾期/续租中/已结束状态，即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮（see-u-ui #313）
+
 > > - <Badge type="warning" text="修复" /> Barrage：list 中的 null、undefined 或非对象条目以及 add() 传入的 null 或 undefined 会被忽略，list 不是数组时按空列表处理；rows、duration、height 或 fontSize 为 NaN、无穷大、0 或负数时回退默认值，小数 rows 向下取整；弹幕 speed 为无穷大时按 1 处理；autoPlay 由 false 变为 true 时补投尚未投放的 list 条目；id 重复的弹幕相互独立，一条结束不会移除另一条；卸载后调用 add() 会被忽略（see-u-ui #312)
 
 > > - <Badge type="tip" text="新增" /> 新增 GymCard 健身卡，支持场馆名称、卡号/预约码与复制、课程/套餐名称、教练、时间/有效期、剩余次数/天数、位置、生效中/已预约/已签到/已完成/已过期/已冻结状态，已预约显示取消预约与签到按钮，生效中显示查看详情与预约按钮，已过期显示查看详情与续费按钮，已冻结显示查看详情与解冻按钮，已签到与已完成显示查看详情与评价按钮（see-u-ui #309）

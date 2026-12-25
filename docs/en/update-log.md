@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add RentCard with property/unit title, contract number and copy, landlord/agent, monthly rent and currency, lease period, next due date, address, active/dueSoon/overdue/renewing/ended statuses, view details and pay rent buttons while due soon or overdue, view details and renew buttons while active or renewing, and a view details button while ended (see-u-ui #313)
+
 > > - <Badge type="warning" text="Fixed" /> Barrage: null, undefined or non-object entries in list and null or undefined arguments to add() are ignored, and a non-array list is treated as empty; rows, duration, height or fontSize that is NaN, infinite, 0 or negative falls back to the default, and a fractional rows is floored; an infinite item speed is treated as 1; pending list items are pushed when autoPlay turns from false to true; items with duplicate ids are independent, so ending one does not remove the other; calling add() after unmount is ignored (see-u-ui #312)
 
 > > - <Badge type="tip" text="Added" /> Add GymCard with venue name, card/booking code and copy, class/plan title, coach, time/validity period, remaining sessions/days, location, active/booked/checkedIn/completed/expired/frozen statuses, cancel booking and check-in buttons while booked, view details and book buttons while active, view details and renew buttons while expired, view details and unfreeze buttons while frozen, and view details and review buttons while checked in or completed (see-u-ui #309)
