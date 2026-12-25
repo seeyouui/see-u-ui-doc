@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Steps：可点击时步骤可聚焦，H5 下支持 Enter / 空格键激活可达步骤，并阻止空格键滚动页面；非自由跳转时未来步骤移出 Tab 顺序并标记 aria-disabled；steps 为 null 或非数组时渲染为空列表，steps 中的 null 项不再导致渲染报错并保持后续步骤的索引；modelValue 为 NaN 时按第 0 步处理，为小数时向下取整，保证有一个步骤处于进行中（see-u-ui #260）
+
 > > - <Badge type="warning" text="修复" /> Pagination：上一页 / 下一页、页码与每页条数按钮增加 button 语义与 tabindex，禁用的按钮与省略号移出 Tab 顺序，当前页标记 aria-current；H5 下支持 Enter / 空格键激活，并阻止空格键滚动页面；禁用时点击页码不再切换，重复点击当前页不再重复触发事件；当前页收敛到有效范围，0、负数与 NaN 按第 1 页处理，越界时上一页 / 下一页可回到有效页；total 为 NaN 或负数时按 0 处理，pageSize 为 0、负数或 NaN 时回退为默认值，maxPages 非法时回退为默认值；忽略非法的每页条数选项与非数组的 pageSizeOptions，未知 mode 按 number 模式渲染（see-u-ui #259）
 
 > > - <Badge type="tip" text="新增" /> 新增 ContractCard 合同卡片，支持合同名称、合同编号及复制、签约方、合同期限、合同金额、签署进度、草稿/待签署/生效中/已到期/已终止状态及操作按钮（see-u-ui #258）
