@@ -113,7 +113,7 @@ const countdown = useCountdown({
 | pause         | `() => void`            | 暂停倒计时               |
 | reset         | `(time?: number) => void` | 重置倒计时并停止计时，不会自动重新开始。传入数字时重置到该时长；否则按初始规则重新计算。未传时长且使用了数字类型的 `endTime`、同时 `serverTime` 不是数字时，按调用时的当前时间重新计算剩余时间。结果向下取整，小于 0 时按 0 处理 |
 | finish        | `() => void`            | 立即结束倒计时，剩余时间设为 0 并停止。`onFinish` 仅在尚未结束时触发一次 |
-| cleanup       | `() => void`            | 清理定时器               |
+| cleanup       | `() => void`            | 清理定时器。清除计时器并把 `isRunning` 设为 `false`，保留当前剩余时间，也不会触发 `onFinish`。行为与 `pause` 相同 |
 
 ---
 

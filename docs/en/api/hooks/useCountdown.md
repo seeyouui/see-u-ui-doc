@@ -113,7 +113,7 @@ const countdown = useCountdown({
 | pause           | `() => void`            | Pause countdown                          |
 | reset           | `(time?: number) => void` | Reset countdown and stop the timer; it does not start again automatically. A numeric argument resets to that duration; otherwise the initial rule is applied again. If no duration is passed, `endTime` is a number, and `serverTime` is not a number, the remaining time is recalculated from the current time at the call. The result is floored, and a negative value is treated as 0 |
 | finish          | `() => void`            | Immediately finish countdown, set the remaining time to 0, and stop. `onFinish` fires only once if it has not already finished |
-| cleanup         | `() => void`            | Cleanup timer                            |
+| cleanup         | `() => void`            | Cleanup timer. It clears the timer and sets `isRunning` to `false`, keeps the current remaining time, and does not call `onFinish`. It behaves the same as `pause` |
 
 ---
 
