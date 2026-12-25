@@ -360,7 +360,7 @@ const columns = [
 | key       | 列唯一标识                     | String                                         | -           |
 | title     | 列标题                         | String                                         | -           |
 | dataIndex | 数据字段名，默认等于 key       | String                                         | `key`       |
-| width     | 列宽度                         | String / Number                                | -           |
+| width     | 列宽度。数字会拼上 `px` 作为样式；字符串原样作为样式。计算表格总宽度和固定列偏移时，字符串按 parseInt 取数值并当作 px；无法解析时按 0 计算 | String / Number                                | -           |
 | minWidth  | 最小列宽度                     | String / Number                                | -           |
 | align     | 文本对齐方式                   | `'left' \| 'center' \| 'right'`                | `'left'`    |
 | fixed     | 固定列方向                     | `'left' \| 'right'`                            | -           |
