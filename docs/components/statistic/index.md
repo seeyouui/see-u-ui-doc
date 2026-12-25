@@ -50,7 +50,7 @@ iframeSrc: /pages/seeStatistic/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | title | 标题 | string | empty |
-| value | 统计数值 | number / string | 0 |
+| value | 统计数值。字符串会先去掉逗号再转成数字；为空、或无法转成有限数字时按 0 处理 | number / string | 0 |
 | precision | 小数精度 | number | 0 |
 | prefix | 前缀 | string | empty |
 | suffix | 后缀 | string | empty |
