@@ -34,7 +34,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | list | 弹幕列表 | `BarrageItem[]` | `[]` |
-| rows | 通道数 | `number` | `4` |
+| rows | 通道数。小于 1 时按 1 处理 | `number` | `4` |
 | height | 高度 rpx | `number` | `240` |
 | duration | 基础时长 ms | `number` | `8000` |
 | auto-play | 自动播放 list | `boolean` | `true` |
