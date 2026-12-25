@@ -69,7 +69,8 @@ iframeSrc: /pages/seeScratchCard/index
 
 - `onStart` — fires on the first scratch (once per session).
 - `onProgress` — fires as scratch progress changes (percentage).
-- `onComplete` — fires when threshold is reached and `autoReveal` is `true`.
+- `onComplete` — fires when the threshold is reached, once per scratch cycle (it can fire again after `reset`).
+- A touch interrupted by the system (`touchcancel`) ends the current scratch, and touch events without points are ignored. On mini programs, touch points without client/page coordinates use the canvas-relative `x/y` (see-u-ui #237).
 
 ```html:line-numbers {}
 <see-scratch-card

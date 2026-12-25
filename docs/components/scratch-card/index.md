@@ -70,7 +70,8 @@ iframeSrc: /pages/seeScratchCard/index
 
 - `onStart`：首次开始刮时触发（仅触发一次）。
 - `onProgress`：刮开进度变化时触发（百分比）。
-- `onComplete`：达到阈值且 `autoReveal=true` 时自动触发。
+- `onComplete`：达到阈值时触发，每轮刮开只触发一次（`reset` 后可再次触发）。
+- 触摸被系统中断（`touchcancel`）时结束当前刮擦；没有触点的触摸事件会被忽略。小程序端触摸点缺少 client/page 坐标时使用相对 canvas 的 `x/y`（see-u-ui #237）。
 
 ```html:line-numbers {}
 <see-scratch-card

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> ScratchCard: bind touchcancel on the mini program canvas and the H5 wrapper to end scratching, ignore touch events without points and use changedTouches when touches is empty, support canvas-relative coordinates on mini programs, emit onComplete only once per cycle when autoReveal is false, fall back to the default for an invalid threshold, reset the pressing state when a touch ends after being disabled mid-scratch, and stop async init after unmount (see-u-ui #237)
+
 > > - <Badge type="tip" text="Added" /> Add InviteCard with invite code copy, invited count, total rewards, target progress, three statuses and invite button (see-u-ui #235)
 
 > > - <Badge type="warning" text="Fixed" /> BackTop: add role=button, an ariaLabel accessible label and a focusable state, support Enter / Space to go back to top on H5, re-evaluate visibility from the latest scroll position when visibilityHeight changes, and ignore invalid scroll values and page scroll callbacks after unmount (see-u-ui #236)
