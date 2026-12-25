@@ -9,7 +9,7 @@ iframeSrc: /pages/index/index
 
 # 树形数据（useTree）
 
-树形数据管理 Hook，提供扁平化、展开/折叠、选中/级联、搜索过滤、懒加载等功能。
+树形数据管理 Hook，提供扁平化、展开/折叠、选中、搜索过滤、懒加载等功能。
 
 ## 基础用法
 
@@ -43,10 +43,12 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | keyField | string | 否 | `'id'` | 主键字段名 |
 | labelField | string | 否 | `'label'` | 标签字段名 |
 | childrenField | string | 否 | `'children'` | 子节点字段名 |
-| selectMode | string | 否 | `'single'` | 选择模式 |
+| selectMode | string | 否 | - | 仅为类型声明，`useTree` 内部不会读取该选项，传入不会改变行为；选择模式由 SeeTree 组件自身处理 |
 | isLazy | boolean | 否 | `false` | 是否启用懒加载 |
 
 ### selectMode 可选值
+
+以下取值仅 SeeTree 组件的 `selectMode` 属性生效，`useTree` 不使用它们。
 
 | 值 | 说明 |
 |------|------|
@@ -117,15 +119,14 @@ expandAll()
 collapseAll()
 ```
 
-### 级联选择
+### 勾选节点
 
 ```typescript
 const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({
   data: treeData,
-  selectMode: 'check-cascade'
 })
 
-// 选中节点（自动联动子节点）
+// 切换该节点的勾选状态（仅切换该节点本身，不会联动父子节点）
 toggleCheck(1)
 
 // 获取所有选中节点

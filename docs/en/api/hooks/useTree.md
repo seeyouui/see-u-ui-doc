@@ -9,7 +9,7 @@ iframeSrc: /pages/index/index
 
 # Tree Data（useTree）
 
-Tree data management Hook providing flattening, expand/collapse, selection/cascade, search filtering, and lazy loading.
+Tree data management Hook providing flattening, expand/collapse, selection, search filtering, and lazy loading.
 
 ## Basic Usage
 
@@ -43,10 +43,12 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | keyField | string | No | `'id'` | Key field name |
 | labelField | string | No | `'label'` | Label field name |
 | childrenField | string | No | `'children'` | Children field name |
-| selectMode | string | No | `'single'` | Selection mode |
+| selectMode | string | No | - | Declared in the options type only. `useTree` never reads it, so passing it has no effect; selection mode is handled by the SeeTree component itself |
 | isLazy | boolean | No | `false` | Whether lazy loading |
 
 ### selectMode Values
+
+These values only apply to the `selectMode` prop of the SeeTree component; `useTree` does not use them.
 
 | Value | Description |
 |-------|-------------|
@@ -117,15 +119,14 @@ expandAll()
 collapseAll()
 ```
 
-### Cascade Selection
+### Checking Nodes
 
 ```typescript
 const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({
   data: treeData,
-  selectMode: 'check-cascade'
 })
 
-// Check node (auto-links children)
+// Toggle the checked state of this node only (children and parents are not linked)
 toggleCheck(1)
 
 // Get all checked nodes
