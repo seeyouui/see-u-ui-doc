@@ -383,6 +383,10 @@ export const commonSidebar = [
             link: "/components/flash-sale/index.md",
           },
           {
+            text: "GroupBuy 拼团",
+            link: "/components/group-buy/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
