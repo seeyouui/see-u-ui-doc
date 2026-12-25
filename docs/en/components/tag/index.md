@@ -119,7 +119,7 @@ Custom colors are hardcoded values and will not adapt to dark/light theme change
 | effect | Display effect | String | `'light'` | `'dark'` `'light'` `'plain'` |
 | closable | Whether closable | Boolean | `false` | - |
 | round | Whether round | Boolean | `false` | - |
-| color | Custom color | String | `''` | - |
+| color | Custom color | String | `''` | When `bgColor`, `textColor`, and `borderColor` are not set separately: `dark` uses this color as the background and the dark-text token for the text; `light` uses this color as the text and a 10% transparent version of it as the background (only `#rgb`, `#rrggbb`, and `#rrggbbaa` are converted; other colors are used as the background as-is); `plain` uses this color for the text and border and does not set a background. When `hit` is true and `borderColor` is not set, the border also uses this color |
 | bgColor | Custom background color | String | `''` | - |
 | textColor | Custom text color | String | `''` | - |
 | borderColor | Custom border color | String | `''` | - |
