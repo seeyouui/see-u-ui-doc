@@ -59,8 +59,8 @@ const onAction = (action) => console.log(action)
 | status | `'pending' \| 'paid' \| 'shipped' \| 'completed' \| 'cancelled'` | `'pending'` | 订单状态 |
 | statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包文案：中文依次为「待付款」「待发货」「待收货」「已完成」「已取消」，英文依次为 `Pending payment`、`To ship`、`To receive`、`Completed`、`Cancelled` |
 | orderNo | `string` | `''` | 订单号 |
-| items | `OrderCardItem[]` | `[]` | 商品列表（`{ title, desc?, thumb?, price?, num? }`） |
-| totalPrice | `number \| string` | `''` | 合计金额；为空时按商品单价 × 数量计算 |
+| items | `OrderCardItem[]` | `[]` | 商品列表（`{ title, desc?, thumb?, price?, num? }`）。price 为字符串时按 parseFloat 解析，无法转成有限数字时按 0 显示；单价始终保留两位小数 |
+| totalPrice | `number \| string` | `''` | 合计金额；为空时按商品单价 × 数量计算。字符串按 parseFloat 解析，无法转成有限数字时按 0 显示；始终保留两位小数 |
 | currency | `string` | `'¥'` | 货币符号 |
 | isActions | `boolean` | `true` | 是否显示底部操作区 |
 | isDisabled | `boolean` | `false` | 是否禁用点击 |
