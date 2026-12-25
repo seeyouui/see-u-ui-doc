@@ -41,7 +41,7 @@ iframeSrc: /pages/seeAvatarGroup/index
 | max | Max visible incl. overflow. `0` or a value below 1 is treated as 1 | number | 5 |
 | size | Avatar size | AvatarSize | normal |
 | shape | Shape | AvatarShape | circle |
-| spacing | Overlap gap | `number \| string` | `-16` |
+| spacing | Overlap gap. A number is suffixed with `rpx`; a string is used as-is | `number \| string` | `-16` |
 | border-color | Border color | string | bg |
 | border-width | Border width | string | 4rpx |
 | overflow-bg-color | Overflow bg | `string` | tips |

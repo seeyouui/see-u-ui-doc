@@ -41,7 +41,7 @@ iframeSrc: /pages/seeAvatarGroup/index
 | max | 最多展示个数（含溢出徽标）。`0` 或小于 1 时按 1 处理 | `number` | `5` |
 | size | 尺寸（透传 Avatar） | `AvatarSize` | `'normal'` |
 | shape | 形状 | `AvatarShape` | `'circle'` |
-| spacing | 重叠间距 | `number \| string` | `-16` |
+| spacing | 重叠间距。数字会拼上 `rpx`；字符串原样使用 | `number \| string` | `-16` |
 | border-color | 描边颜色 | `string` | bg token |
 | border-width | 描边宽度 | `string` | `'4rpx'` |
 | overflow-bg-color | 溢出徽标背景 | `string` | tips token |
