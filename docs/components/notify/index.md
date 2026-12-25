@@ -138,7 +138,7 @@ notify.hide()
 | show | 是否显示（v-model） | `boolean` | `false` | `true`、`false` |
 | message | 通知文字 | `string` | `''` | 任意字符串 |
 | type | 通知类型 | `'success' \| 'error' \| 'warning' \| 'info'` | `'info'` | - |
-| duration | 显示时长（ms） | `number` | `3000` | 任意数字 |
+| duration | 显示时长（ms）。只有大于 0 时才会自动关闭；为 0 或负数时不自动关闭。组件式调用和 `notify.show` 等命令式调用都使用这一规则 | `number` | `3000` | 任意数字 |
 | icon | 自定义图标 | `string` | `''` | 图标名称 |
 | color | 自定义文字颜色 | `string` | `''` | 任意 CSS 颜色值 |
 | background | 自定义背景色 | `string` | `''` | 任意 CSS 颜色值 |

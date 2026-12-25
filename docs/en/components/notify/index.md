@@ -137,7 +137,7 @@ notify.hide()
 | show | Visible (v-model) | `boolean` | `false` | `true` / `false` |
 | message | Message text | `string` | `''` | any string |
 | type | Notify type | `'success' \| 'error' \| 'warning' \| 'info'` | `'info'` | - |
-| duration | Duration (ms) | `number` | `3000` | any number |
+| duration | Duration (ms). The notification closes automatically only when this is greater than 0. A value of 0 or less does not close automatically. This applies to both the component and imperative calls such as `notify.show` | `number` | `3000` | any number |
 | icon | Custom icon | `string` | `''` | icon name |
 | color | Text color | `string` | `''` | any CSS color |
 | background | Background color | `string` | `''` | any CSS color |
