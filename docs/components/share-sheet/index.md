@@ -81,6 +81,18 @@ const options = [
 | isNativeShare | 为 true 时，点击后先尝试系统原生分享（H5 Web Share API / App `uni.share`）。成功触发 `onShareSuccess`，失败或不可用触发 `onShareFail`。随后仍会触发 `onSelect` 并关闭面板 | `boolean` | `false` |
 | share | 覆盖组件级 `share` 的原生分享内容。每个字段优先用选项 `share`，其次组件 `share`；`title` 再回退到组件 `title` 或选项 `name`，`summary` 再回退到组件 `description` | `ShareSheetNativePayload` | — |
 
+### ShareSheetNativePayload
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| title | `string` | 分享标题。解析时依次使用选项 `share.title`、组件 `share.title`、组件 `title`、选项 `name` |
+| url | `string` | 分享链接，用于 H5 Web Share。未提供时为空字符串 |
+| summary | `string` | 分享摘要。H5 作为分享文本。解析时依次使用选项 `share.summary`、组件 `share.summary`、组件 `description` |
+| imageUrl | `string` | 分享图片，用于 App `uni.share` |
+| provider | `string` | App `uni.share` 的 provider，如 `weixin`。为空时不会调用 App 原生分享 |
+| type | `number` | App `uni.share` 的场景 type。未提供时按 `0` 处理 |
+| href | `string` | App 分享链接。未提供时使用 `url` |
+
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
