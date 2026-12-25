@@ -69,7 +69,7 @@ The header drag bar has `tabindex="0"` and can be focused with Tab. On H5, Arrow
 
 | Method | Description |
 |------|------|
-| snapTo | Jump to anchor index or height |
+| snapTo | Jump to an anchor index or height. If the argument is an integer within the anchor index range and is not equal to any anchor height, it is treated as an index; otherwise it is treated as a height. So when an anchor height itself equals a valid index, that number is treated as a height |
 
 ### Slots
 
