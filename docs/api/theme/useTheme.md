@@ -88,11 +88,11 @@ const { isSwitchChecked, changeSwitch } = useTheme();
 
 | 平台   | 实现方式                                          |
 | ------ | ------------------------------------------------- |
-| H5     | 通过 `document.documentElement` 的 class 控制主题 |
+| H5     | 通过 `document.documentElement` 的 class 控制主题，并用 `localStorage` 的 `see-ui-theme-mode` 保存手动选择的浅色或暗黑模式 |
 | APP    | 通过 `plus.nativeUI.setUIStyle` 设置系统 UI 样式  |
 | 小程序 | 通过 `uni.$emit` 和 `uni.setStorageSync` 管理主题 |
 
-> 小程序平台会自动保存主题模式到本地存储，下次打开时会恢复上次的设置。
+> 小程序平台会把主题模式保存到 `mp-theme-mode`，下次打开时会恢复。H5 会把 `light` 或 `dark` 保存到 `localStorage` 的 `see-ui-theme-mode`；只有保存值为 `light` 或 `dark` 时才会恢复。`setFollowSystem()` 会删除这个 H5 存储项。
 
 ## API
 
@@ -174,7 +174,7 @@ const { isSwitchChecked, changeSwitch } = useTheme();
 
 2. **系统主题监听**：只有在 `themeMode` 为 `'system'` 时，才会响应系统主题变化。手动设置的主题不会受系统主题影响。
 
-3. **小程序持久化**：小程序平台会自动将主题模式保存到本地存储（`mp-theme-mode`），下次打开应用时会自动恢复。
+3. **持久化**：小程序平台会将主题模式保存到本地存储（`mp-theme-mode`），下次打开应用时会自动恢复。H5 会将手动选择的 `light` 或 `dark` 保存到 `localStorage`（`see-ui-theme-mode`），并在之后恢复。调用 `setFollowSystem()` 时会删除该 H5 存储项。
 
 4. **H5 平台**：H5 平台通过添加/移除 `see-theme-light` 和 `see-theme-dark` class 来控制主题，请确保你的 CSS 样式已正确配置。
 
