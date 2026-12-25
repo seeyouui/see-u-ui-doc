@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add Wallet card with balance, frozen amount, points, hide toggle, recharge and withdraw buttons and two themes (see-u-ui #222)
+
 > > - <Badge type="warning" text="Fixed" /> Tabs: keep tab order when pane props change, skip disabled tabs when selecting a neighbor after removing the active tab, add roving tabindex and H5 arrow/Home/End keyboard navigation on role=tab items, and ignore measure and scroll frames after unmount (see-u-ui #221)
 
 > > - <Badge type="tip" text="Added" /> Add CheckIn daily check-in card with streak, daily status and rewards, check-in button and checked state (see-u-ui #220)
