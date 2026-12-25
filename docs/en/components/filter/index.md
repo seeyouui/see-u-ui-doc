@@ -51,6 +51,14 @@ const groups = [
 ]
 ```
 
+## Keyboard and invalid values
+
+- The close button, enabled options, reset, and confirm can receive focus. A disabled option has `tabindex` `-1` and is removed from the tab order.
+- H5 only: pressing Enter or Space on an enabled option, reset, confirm, or close toggles the option or runs reset, confirm, or close, and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Pressing Escape inside the panel closes it.
+- When `groups` is not an array, no groups are rendered. A `null` or non-object group is ignored. When a group's `options` is not an array, it is treated as empty, and a `null` or non-object option is ignored.
+- When `modelValue` is not an object, the draft is treated as empty.
+- If a single-select group receives an array, only the first value is shown as selected. If a multiple-select group receives a scalar, that scalar is treated as one selected value, and it is kept when another option is added.
+
 ## API
 
 ### Props
