@@ -125,7 +125,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | isRunning       | `Ref<boolean>`          | Whether running                     |
 | start           | `() => void`            | Start animation                     |
 | pause           | `() => void`            | Pause animation                     |
-| resume          | `() => void`            | Resume animation                    |
+| resume          | `() => void`            | Resume animation. It continues from the current value toward the target saved before the pause, but times the animation over the full `duration` again rather than the remaining time. It does not call `onStart` again. It does nothing while already running, and does not continue if the value had already reached the target when paused |
 | reset           | `() => void`            | Reset to start value                |
 | update          | `(value: number) => void` | Update target and restart animation |
 | cleanup         | `() => void`            | Cleanup animation                   |

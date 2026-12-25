@@ -125,7 +125,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | isRunning      | `Ref<boolean>`          | 是否正在运行             |
 | start          | `() => void`            | 开始动画                 |
 | pause          | `() => void`            | 暂停动画                 |
-| resume         | `() => void`            | 继续动画                 |
+| resume         | `() => void`            | 继续动画。从当前值继续走向暂停前的目标值，但重新按完整 `duration` 计时，而不是只使用剩余时间。不会再次触发 `onStart`。已经在运行时不执行；若暂停时已经到达目标值则不继续 |
 | reset          | `() => void`            | 重置到起始值             |
 | update         | `(value: number) => void` | 更新目标值并重新动画   |
 | cleanup        | `() => void`            | 清理动画                 |
