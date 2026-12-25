@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add TicketCard with time, venue, seat, grouped ticket code, four statuses, copy, use button and three themes (see-u-ui #224)
+
 > > - <Badge type="warning" text="Fixed" /> ColorPicker: remove window mouse listeners and cancel pending move frames on unmount or when disabled mid-drag, ignore empty touch points that made the color jump to the origin, support pageX/pageY points, finish drags on touchcancel, keep hue when the bound value becomes black or gray, and make the panel, hue bar, alpha bar and swatches focusable with H5 keyboard adjustment (see-u-ui #223)
 
 > > - <Badge type="tip" text="Added" /> Add Wallet card with balance, frozen amount, points, hide toggle, recharge and withdraw buttons and two themes (see-u-ui #222)
