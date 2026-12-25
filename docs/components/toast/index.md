@@ -114,7 +114,7 @@ toast.info('提示信息')
 toast.loading('加载中...')
 
 // 自定义配置
-toast({
+toast.show({
   message: '自定义提示',
   type: 'info',
   duration: 3000
