@@ -47,7 +47,7 @@ await close()
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | options.show | `Ref<boolean>` | — | 外部控制显示的响应式状态 |
-| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | `undefined` | 关闭前守卫，返回 `false` 阻止关闭 |
+| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | `undefined` | 关闭前守卫，返回 `false` 阻止关闭；抛出异常时也会阻止关闭 |
 | options.duration | `number` | `300` | 动画时长(ms) |
 | options.onOpen | `() => void` | `undefined` | 打开时回调 |
 | options.onOpened | `() => void` | `undefined` | 打开动画完成后回调 |
