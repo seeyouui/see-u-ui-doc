@@ -92,7 +92,7 @@ const handleReset = () => {
 | ------ | ---- | ---- | ------ |
 | validate | 对整个表单进行校验 | - | `Promise<ValidateResult>` |
 | validateField | 对部分字段进行校验 | `props: string \| string[]` | `Promise<ValidateResult>` |
-| resetFields | 重置表单字段值 | `props?: string \| string[]` | `void` |
+| resetFields | 把字段恢复为调用 `useForm` 时保存的初始值，并清除对应的校验状态和错误信息。调用时 model 中不存在的字段不会被改写 | `props?: string \| string[]` | `void` |
 | clearValidate | 清除表单校验信息 | `props?: string \| string[]` | `void` |
 | scrollToField | 滚动到指定表单字段。仅 H5 会查找 `[data-field]` 并平滑滚动到中间；小程序和 App 端不执行任何操作 | `prop: string` | `void` |
 | getFieldsValue | 获取表单所有字段值 | - | `Record<string, unknown>` |
