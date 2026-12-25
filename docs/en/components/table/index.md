@@ -329,8 +329,8 @@ const columns = [
 | border             | Whether to show borders              | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | stripe             | Whether to show stripes              | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | size               | Table size                           | `'small' \| 'medium' \| 'large'`           | `'medium'`   | `small`, `medium`, `large`                | -              |
-| height             | Fixed table height                   | String / Number                            | `''`         | Any CSS length value                      | -              |
-| maxHeight          | Maximum table height                 | String / Number                            | `''`         | Any CSS length value                      | -              |
+| height             | Fixed table height. As a style, a number or a numeric string is suffixed with `px`; a string that already has a unit is used as-is | String / Number                            | `''`         | Any CSS length value                      | -              |
+| maxHeight          | Maximum table height. As a style, a number or a numeric string is suffixed with `px`; a string that already has a unit is used as-is | String / Number                            | `''`         | Any CSS length value                      | -              |
 | showHeader         | Whether to show header               | Boolean                                    | `true`       | `true`, `false`                           | -              |
 | stickyHeader       | Sticky header                        | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | selectable         | Whether rows are selectable          | Boolean                                    | `false`      | `true`, `false`                           | -              |
