@@ -126,7 +126,7 @@ iframeSrc: /pages/seeLayout/index
 | wrap | Flex 换行 | `string` | `'wrap'` | nowrap / wrap / wrap-reverse |
 | justify | 主轴对齐方式 | `string` | `'flex-start'` | flex-start / flex-end / center / space-between / space-around / space-evenly |
 | align | 交叉轴对齐方式 | `string` | `'flex-start'` | flex-start / flex-end / center / stretch / baseline |
-| gap | 栅格间距 | `number \| string` | `0` | - |
+| gap | 栅格间距。数字会拼上 `rpx`；字符串原样使用 | `number \| string` | `0` | - |
 
 ### Layout Slots
 
