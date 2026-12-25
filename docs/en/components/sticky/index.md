@@ -64,7 +64,7 @@ iframeSrc: /pages/seeSticky/index
 | offset-top | Distance from top when sticky (px) | `number` | `0` | - |
 | z-index | z-index | `number` | `99` | - |
 | is-enabled | Whether to enable sticky | `boolean` | `true` | true / false |
-| container | Container selector | `string` | - | - |
+| container | Container selector. Keeps the stuck element from extending past the bottom of the container | `string` | - | - |
 | scroll-top | scrollTop for scroll-view binding (px) | number | - | - |
 
 ### Events
