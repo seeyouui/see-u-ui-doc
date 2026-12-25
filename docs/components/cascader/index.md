@@ -176,14 +176,25 @@ const options = [
 ```
 
 
+## 键盘与选项规则
+
+- 触发区是按钮，带有 `aria-expanded` 和 `aria-disabled`。禁用或只读时不进入 Tab 顺序。层级 Tab 是 `tablist` / `tab`，带有 `aria-selected`，并使用 roving tabindex。选项区域是 `listbox`，选项是 `option`，带有 `aria-selected` 和 `aria-disabled`。只有当前层级选中且可用的选项，或没有选中项时的第一个可用选项，进入 Tab 顺序；禁用选项不进入 Tab 顺序。
+- 仅 H5：在触发区按 Enter 或空格会打开面板。面板已打开时不会再次打开。清除按钮和工具栏的取消、确认也可以用 Enter 或空格操作。长按产生的重复 keydown 不会再次触发。
+- 仅 H5：在选项上按 Enter 或空格会选择该项。ArrowUp 和 ArrowDown 在可用选项之间移动焦点，跳过禁用选项并循环；Home 和 End 移到第一个或最后一个可用选项。方向键只移动焦点，不改变选中项。ArrowLeft 返回上一级。
+- 仅 H5：在层级 Tab 上按 Enter 或空格会切换到该层级。ArrowLeft 和 ArrowRight 切换相邻层级并循环，Home 和 End 切换到第一个或最后一个层级。
+- 仅 H5：面板打开时按 Escape 会关闭面板。关闭或卸载时会移除这个监听。
+- `options` 不是数组时显示空面板。根级和子级中为 `null` 或非对象的选项会被隐藏。子选项不是数组时按没有子选项处理。
+- `modelValue` 是非空字符串或数字时，按只有这一级的路径处理；空字符串按空路径处理。
+- `lazyLoad` 的结果不是数组时按空列表处理。结果返回时如果组件已卸载，或加载中的面板已被替换，会丢弃这次结果。
+
 ## API
 
 ### Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 选中值路径数组（v-model） | `(string \| number)[]` | `[]` |
-| options | 选项数据（树形结构） | `CascaderOption[]` | `[]` |
+| modelValue | 选中值路径数组（v-model）。非空字符串或数字按单级路径处理，空字符串按空路径处理 | `(string \| number)[]` | `[]` |
+| options | 选项数据（树形结构）。不是数组时显示空面板；`null` 或非对象的选项会被隐藏 | `CascaderOption[]` | `[]` |
 | placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
 | isReadonly | 是否只读 | `boolean` | `false` |
@@ -195,7 +206,7 @@ const options = [
 | labelKey | 标签键名 | `string` | `'text'` |
 | childrenKey | 子选项键名 | `string` | `'children'` |
 | isLazy | 是否懒加载子选项 | `boolean` | `false` |
-| lazyLoad | 懒加载函数 | `(node: CascaderOption) => Promise<CascaderOption[]>` | - |
+| lazyLoad | 懒加载函数。结果不是数组时按空列表处理；返回时组件已卸载或加载面板已被替换时丢弃结果 | `(node: CascaderOption) => Promise<CascaderOption[]>` | - |
 | size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` |
 | isBorder | 是否显示边框 | `boolean` | `true` |
 | name | 表单字段名 | `string` | `''` |
