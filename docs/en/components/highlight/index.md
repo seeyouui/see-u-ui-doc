@@ -52,7 +52,7 @@ iframeSrc: /pages/seeHighlight/index
 | source-string | source text | string | empty |
 | keywords | keywords | string / string[] | empty |
 | is-case-sensitive | case sensitive | boolean | false |
-| is-auto-escape | escape regex specials | boolean | true |
+| is-auto-escape | escape regex specials | boolean | true | When false, keywords are matched as regular expressions. If the expression is invalid, nothing is highlighted and the source text is shown as-is |
 | color | highlight color | string | primary |
 | bg-color | highlight background | string | transparent |
 | text-color | plain text color | string | empty |
