@@ -40,5 +40,5 @@ const { isTeleported, targetSelector, isSupported } = useTeleport()
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
 | isTeleported | `ComputedRef<boolean>` | 是否应使用传送门 |
-| targetSelector | `ComputedRef<string>` | 传送目标选择器 |
+| targetSelector | `ComputedRef<string>` | 传送目标选择器。H5 且启用传送时为 `to`；未启用或非 H5 端为空字符串 |
 | isSupported | `boolean` | 当前平台是否支持原生 Teleport（仅 H5 为 true） |
