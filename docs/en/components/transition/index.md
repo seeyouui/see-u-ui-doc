@@ -49,7 +49,7 @@ iframeSrc: /pages/seeTransition/index
 |------|------|------|--------|
 | show | Visible (`v-model:show`) | boolean | `false` |
 | name | Animation name | TransitionName | `'fade'` |
-| duration | ms or `{ enter, leave }` | number / object | `300` |
+| duration | ms or `{ enter, leave }`. A number below 0 is treated as 0. In an object, a missing `enter` or `leave` is treated as 300, and a value below 0 is treated as 0 | number / object | `300` |
 | is-appear | Animate on first show | boolean | `false` |
 | custom-class | Custom class | string | empty |
 | is-destroy-on-hide | Destroy slot when hidden | boolean | `true` |
