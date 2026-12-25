@@ -363,6 +363,10 @@ export const commonSidebar = [
             link: "/components/gift-card/index.md",
           },
           {
+            text: "CheckIn 签到",
+            link: "/components/check-in/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },

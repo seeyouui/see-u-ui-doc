@@ -17,7 +17,7 @@ Giving AI a component doc traditionally has two approaches, each with a drawback
 
 | Approach | Problem |
 | --- | --- |
-| Stuff the whole doc into context | A 239KB full API fills the context window - expensive and inefficient |
+| Stuff the whole doc into context | A 240KB full API fills the context window - expensive and inefficient |
 | Let AI guess | Easy to get prop names, types, event names wrong |
 
 [MCP](https://modelcontextprotocol.io/) (Model Context Protocol) resolves this: AI queries a single component on demand and gets only that component's API - precise supply, no wasted context.
@@ -63,7 +63,7 @@ Or manually write to project-level `.mcp.json` / user-level `~/.claude.json`, sa
 
 ### Any MCP-capable Client
 
-Transport: **stdio**, start command `npx -y see-u-ui-mcp`. The published npm `see-u-ui-mcp@1.3.3` prints `[see-u-ui-mcp] ready · v1.3.3 · 84 components` to stderr, because its `data/registry.json` contains **84** components. stdout carries JSON-RPC only. The registry on the GitHub `seeyouui/see-u-ui-mcp` main branch currently has **171** components.
+Transport: **stdio**, start command `npx -y see-u-ui-mcp`. The published npm `see-u-ui-mcp@1.3.3` prints `[see-u-ui-mcp] ready · v1.3.3 · 84 components` to stderr, because its `data/registry.json` contains **84** components. stdout carries JSON-RPC only. The registry on the GitHub `seeyouui/see-u-ui-mcp` main branch currently has **172** components.
 
 ## Real Example
 
@@ -90,7 +90,7 @@ When a component is not found, the tool returns nearby suggestions, e.g. queryin
 ## Data & Version
 
 - **Source**: library SSOT `registry.json`, synced into the MCP package `data/` at build time, read from local copy at runtime - no cross-package dependency
-- **Coverage**: published npm `see-u-ui-mcp@1.3.3` has **84** components; the GitHub main-branch registry has **171**. These match npm see-u-ui@1.3.3 (84 component directories) and source uni_modules/see-u-ui (171 component directories); the npm packages are not yet at source parity.
+- **Coverage**: published npm `see-u-ui-mcp@1.3.3` has **84** components; the GitHub main-branch registry has **172**. These match npm see-u-ui@1.3.3 (84 component directories) and source uni_modules/see-u-ui (172 component directories); the npm packages are not yet at source parity.
 - **Transport**: stdio (JSON-RPC)
 - **Node**: >= 18
 - **Dependencies**: only `@modelcontextprotocol/sdk` + `zod`
