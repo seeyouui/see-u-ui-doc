@@ -169,7 +169,7 @@ Set the keyboard confirm button text via the `confirmType` property.
 | isReadonly | Whether readonly | boolean | false | - | - |
 | maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |
 | isShowWordLimit | Whether to show word count | boolean | false | - | - |
-| rows | Default visible rows | number | 3 | - | - |
+| rows | Default visible rows. When `isAutoHeight` is off and `rows` is greater than 0, height is set to `rows * 24` px; when `rows` is 0 or less, height is not set from the row count | number | 3 | - | - |
 | isAutoHeight | Whether to auto-grow height | boolean | false | - | - |
 | isBorder | Whether to show border | boolean | true | - | - |
 | isFocus | Whether to auto-focus | boolean | false | - | - |
