@@ -76,7 +76,7 @@ const onSelect = (item) => {
 | isShowSearch | boolean | `false` | 是否显示搜索框 |
 | isStickyHeader | boolean | `true` | 分组标题是否吸顶 |
 | stickyOffsetTop | number | `0` | 吸顶偏移（px），用于避开自定义导航栏 |
-| height | string \| number | `'100%'` | 列表高度 |
+| height | string \| number | `'100%'` | 列表高度。开启 isVirtual 后，用于计算可视窗口：数字按 px 计；字符串仅在以 px 结尾时解析，解析结果不是大于 0 的有限数字时按 600 处理；其他字符串（如 `100%`、rpx）也按 600 处理 |
 | isVirtual | boolean | `false` | 是否启用虚拟滚动（默认关闭；开启后吸顶改为浮动标题，索引导航改 scrollTop） |
 | ariaLabel | string | `''` | 根区域无障碍标签；为空时使用「索引列表」 |
 | ariaNavLabel | string | `''` | 右侧索引导航无障碍标签；为空时使用「索引导航」 |

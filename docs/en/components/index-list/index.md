@@ -76,7 +76,7 @@ Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.
 | isShowSearch | boolean | `false` | Show search box |
 | isStickyHeader | boolean | `true` | Sticky group headers |
 | stickyOffsetTop | number | `0` | Sticky top offset (px) |
-| height | string \| number | `'100%'` | List height |
+| height | string \| number | `'100%'` | List height. When isVirtual is on, this sets the visible window: a number is treated as px; a string is parsed only when it ends with px, and a result that is not a finite number greater than 0 uses 600; any other string, such as `100%` or rpx, also uses 600 |
 | isVirtual | boolean | `false` | Enable virtual window (default off; sticky uses floating header, index nav uses scrollTop) |
 | ariaLabel | string | `''` | Root region label. Empty falls back to the fixed Chinese string `索引列表` |
 | ariaNavLabel | string | `''` | Side navigation label. Empty falls back to the fixed Chinese string `索引导航` |
