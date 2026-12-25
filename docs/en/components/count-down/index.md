@@ -152,7 +152,7 @@ export default {
 | format      | Custom display format                | String    | `''` (auto: `HH:mm:ss` or `DD:HH:mm:ss`)   | String with `DD/HH/mm/ss/SSS`           | -              |
 | autoStart   | Whether to auto-start the countdown  | Boolean   | `true`                                      | `true`, `false`                          | -              |
 | millisecond | Enable millisecond precision         | Boolean   | `false`                                     | `true`, `false`                          | -              |
-| interval    | Countdown interval (ms)              | Number    | `0` (auto: 16ms for millisecond, 1000ms)    | Any positive integer                     | -              |
+| interval    | Countdown interval (ms). `0` selects the automatic interval: 16ms in millisecond mode, 1000ms otherwise. The actual interval is never below 16ms; a positive value below 16 runs at 16ms | Number    | `0` (auto: 16ms for millisecond, 1000ms)    | Any positive integer                     | -              |
 | serverTime  | Server timestamp (ms)                | Number    | `undefined`                                 | Any timestamp                            | -              |
 | endTime     | End timestamp (ms)                   | Number    | `undefined`                                 | Any timestamp                            | -              |
 | separator   | Separator character                  | String    | `':'`                                       | Any string                               | -              |
