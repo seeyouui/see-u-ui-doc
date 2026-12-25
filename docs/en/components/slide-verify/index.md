@@ -68,7 +68,7 @@ const onPass = (duration) => console.log('verified in', duration, 'ms')
 | sliderWidth | `number` | `48` | Slider thumb width in px |
 | trackWidth | `number` | `300` | Fallback track width in px when DOM measurement is unavailable |
 | radius | `number` | `8` | Border radius in px |
-| threshold | `number` | `0.95` | Pass ratio threshold (0.5–1) |
+| threshold | `number` | `0.95` | Pass ratio threshold. Clamped between 0.5 and 1. A value of 0, an empty value, or a value that cannot be converted to a number is treated as 0.95 |
 | trackBg | `string` | `''` | Track background color |
 | activeBg | `string` | `''` | Active progress background color |
 | successBg | `string` | `''` | Success progress background color |

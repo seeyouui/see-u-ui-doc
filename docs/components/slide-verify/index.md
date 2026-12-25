@@ -68,7 +68,7 @@ const onPass = (duration) => console.log('verified in', duration, 'ms')
 | sliderWidth | `number` | `48` | 滑块宽度（px） |
 | trackWidth | `number` | `300` | 轨道回退宽度（px），当环境无法测量 DOM 宽度时生效 |
 | radius | `number` | `8` | 圆角大小（px） |
-| threshold | `number` | `0.95` | 触发通过的滑动比例阈值（0.5–1） |
+| threshold | `number` | `0.95` | 触发通过的滑动比例阈值。会限制在 0.5 到 1 之间；为 0、空值或无法转成数字时按 0.95 处理 |
 | trackBg | `string` | `''` | 轨道背景色 |
 | activeBg | `string` | `''` | 滑动进度背景色 |
 | successBg | `string` | `''` | 验证成功后的进度背景色 |
