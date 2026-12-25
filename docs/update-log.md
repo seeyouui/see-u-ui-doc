@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 TripCard 出差卡片，支持出差标题、出差单号与复制、申请人、出发/目的城市、开始/结束日期、出差天数、交通方式、预算、出差事由、待审批/已通过/已驳回/出差中/已完成/已撤销状态，待审批时申请人视角显示撤销按钮、审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮（see-u-ui #276）
+
 > > - <Badge type="warning" text="修复" /> Grid：可点击的宫格项增加 button 语义与 tabindex，可通过 Tab 聚焦；H5 下支持 Enter / 空格键触发可点击宫格项，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，不可点击的宫格项保持不变；columns 为 NaN、无穷大、0、负数或非数字时回退为 4 列，不再丢失宫格项宽度或将宫格项压缩为 0% 宽度；columns 为小数时向下取整（see-u-ui #275）
 
 > > - <Badge type="warning" text="修复" /> DatetimePicker：触发区与工具栏取消、确认按钮增加 button 语义，触发区增加 aria-expanded、aria-disabled，禁用或只读的触发区移出 Tab 顺序；H5 下支持 Enter / 空格键打开、确认或取消，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，弹层内按 Escape 取消；minDate 晚于 maxDate 时交换两者，不再出现空的月份列；minDate 或 maxDate 非法时回退为默认边界，不再当作今天；modelValue 超出 minDate / maxDate 范围时滚轮显示收敛后的值；日期超出当月天数（如 2026-02-31）时收敛到当月最后一天，不再顺延到下个月；modelValue 为 Invalid Date 时回退为今天，不再触发 Invalid Date；time 模式支持解析 HH:mm 字符串，month-day 模式的 MM-DD 字符串保留月和日，不再被解析为 2001 年并重置为 minDate（see-u-ui #274）
