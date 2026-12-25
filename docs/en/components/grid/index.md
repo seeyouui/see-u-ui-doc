@@ -59,7 +59,7 @@ Default 4-column grid.
 | Property | Description | Type | Default | Options |
 |----------|-------------|------|---------|---------|
 | columns | Number of columns | `number` | `4` | - |
-| gap | Gap between items | `number \| string` | `0` | - |
+| gap | Gap between items. A number is suffixed with `rpx`; a string is used as-is; an empty string sets no gap | `number \| string` | `0` | - |
 | border | Whether to show border | `boolean` | `false` | true / false |
 | border-color | Border color | `string` | `var(--see-border-color)` | CSS color value |
 | is-square | Whether to display as square | `boolean` | `false` | true / false |

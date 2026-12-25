@@ -59,7 +59,7 @@ iframeSrc: /pages/seeGrid/index
 | 参数 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
 | columns | 列数 | `number` | `4` | - |
-| gap | 间距 | `number \| string` | `0` | - |
+| gap | 间距。数字会拼上 `rpx`；字符串原样使用；空字符串不设置间距 | `number \| string` | `0` | - |
 | border | 是否显示边框 | `boolean` | `false` | true / false |
 | border-color | 边框颜色 | `string` | `var(--see-border-color)` | CSS 颜色值 |
 | is-square | 是否正方形 | `boolean` | `false` | true / false |
