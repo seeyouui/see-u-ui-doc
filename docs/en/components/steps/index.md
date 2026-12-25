@@ -69,12 +69,18 @@ By default (when `isClickable=true`), users can only step back to previously com
 </template>
 ```
 
+## Keyboard and step rules
+
+- When `isClickable` is true, reachable steps can receive focus. When `isFreeJump` is off, steps after the current step are removed from the tab order and marked `aria-disabled`. When `isClickable` is false, no tabindex is set.
+- H5 only: Enter or Space activates a reachable step with the same rules as a click, and prevents the default Space scroll. Repeated keydown events from a held key do not activate it again.
+- Clicks and keyboard events after unmount have no effect.
+
 ## Props
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| modelValue | number | `0` | Current step index (out-of-range values are clamped to `[0, steps.length - 1]`) |
-| steps | StepItem[] | `[]` | Step list |
+| modelValue | number | `0` | Current step index. Out-of-range values are clamped to `[0, steps.length - 1]`. A non-finite value such as NaN, or a negative value, is treated as step 0. A fractional value is floored, so exactly one step is shown in process |
+| steps | StepItem[] | `[]` | Step list. A non-array value such as null is treated as an empty list. A null or non-object entry is replaced with a placeholder whose title is empty, and later indexes stay the same |
 | direction | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction |
 | activeColor | string | `''` | Color when active |
 | inactiveColor | string | `''` | Color when inactive |
