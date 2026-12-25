@@ -51,8 +51,8 @@ HSV 面板 + 色相条，可选 Alpha 与预设色板，输出 hex。
 | is-show-hue | 色相条 | boolean | true |
 | is-show-alpha | 透明度 | boolean | false |
 | swatches | 预设色 | string[] | [] |
-| width | 宽度 | number \| string | 100% |
-| panel-height | 面板高度 | number \| string | 160 |
+| width | 宽度。数字会拼上 `px`；字符串原样使用 | number \| string | 100% |
+| panel-height | 面板高度。数字会拼上 `px`；字符串原样使用 | number \| string | 160 |
 | is-disabled | 禁用 | boolean | false |
 | aria-label | 无障碍 | string | 颜色选择器 |
 

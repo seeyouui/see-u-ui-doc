@@ -51,8 +51,8 @@ Keyboard adjustment works only on H5. The root has `role="group"`, plus `aria-la
 | is-show-hue | Hue bar | boolean | true |
 | is-show-alpha | Alpha | boolean | false |
 | swatches | Presets | string[] | [] |
-| width | Width | number \| string | 100% |
-| panel-height | Panel height | number \| string | 160 |
+| width | Width. A number is suffixed with `px`; a string is used as-is | number \| string | 100% |
+| panel-height | Panel height. A number is suffixed with `px`; a string is used as-is | number \| string | 160 |
 | is-disabled | Disabled | boolean | false |
 | aria-label | A11y (zh-CN: 颜色选择器) | string | (zh-CN) |
 
