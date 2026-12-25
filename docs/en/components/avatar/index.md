@@ -54,7 +54,7 @@ iframeSrc: /pages/seeAvatar/index
 | shape | circle/square/round | AvatarShape | circle |
 | fit | Image fit | AvatarFit | aspectFill |
 | text | Text fallback. Leading and trailing whitespace is trimmed; if the text contains a Chinese character, only the last character is shown, otherwise the first two characters are shown in uppercase | string | empty |
-| icon | Icon fallback | string | user emoji |
+| icon | Icon fallback. The icon size is derived from the avatar size: when the size contains `rpx`, it is about 0.35 / 2 of that number; otherwise it is about 0.45 of the number. The unit is px, and the size is at least 12. When the size cannot be parsed as a number, or the parsed number is 0, the icon size is 20px | string | user emoji |
 | color | Color | string | #fff |
 | bg-color | Background | string | primary |
 | is-lazy-load | Lazy load | boolean | true |
