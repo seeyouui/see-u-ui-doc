@@ -51,11 +51,11 @@ iframeSrc: /pages/seePasswordInput/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-change | 值变化 |
-| on-complete | 输入完成 |
-| on-focus / on-blur | 聚焦 / 失焦 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-change | 值变化 | `(value: string)` |
+| on-complete | 输入完成 | `(value: string)` |
+| on-focus / on-blur | 聚焦 / 失焦 | - |
 
 ### Methods
 

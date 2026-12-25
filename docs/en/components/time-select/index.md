@@ -65,12 +65,12 @@ const time = ref('09:30')
 
 ## Events
 
-| Event | Description |
-|-------|-------------|
-| update:modelValue | v-model update |
-| onChange | Selection changed |
-| onClear | Cleared |
-| onOpen / onClose | Panel open/close |
+| Event | Description | Callback args |
+|-------|-------------|------|
+| update:modelValue | v-model update | `(value: string)` |
+| onChange | Selection changed | `(value: string)` |
+| onClear | Cleared | - |
+| onOpen / onClose | Panel open/close | - |
 
 ## Methods
 

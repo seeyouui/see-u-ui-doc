@@ -64,11 +64,11 @@ iframeSrc: /pages/seeFloatingBubble/index
 
 ### Events
 
-| Event | Desc |
-|------|------|
-| on-click | click (skipped after drag) |
-| update:offset | offset changed |
-| on-offset-change | drag ended (after magnet) |
+| Event | Desc | Callback args |
+|------|------|------|
+| on-click | click (skipped after drag) | - |
+| update:offset | offset changed | `(offset: FloatingBubbleOffset)` |
+| on-offset-change | drag ended (after magnet) | `(offset: FloatingBubbleOffset)` |
 
 ### Slots
 

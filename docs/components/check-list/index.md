@@ -59,11 +59,11 @@ iframeSrc: /pages/seeCheckList/index
 
 ## Events
 
-| 事件 | 说明 |
-|------|------|
-| update:modelValue | v-model |
-| onChange | 选中变化，参数 (value, option) |
-| onDisabledClick | 点击禁用项 |
+| 事件 | 说明 | 回调参数 |
+|------|------|------|
+| update:modelValue | v-model | `(value: Array<string \| number> \| string \| number \| undefined)` |
+| onChange | 选中变化，参数 (value, option) | `(value: Array<string \| number> \| string \| number \| undefined, option: CheckListOption)` |
+| onDisabledClick | 点击禁用项 | `(option: CheckListOption)` |
 
 ## 无障碍
 

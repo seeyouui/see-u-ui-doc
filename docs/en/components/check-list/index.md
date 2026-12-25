@@ -59,11 +59,11 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 
 ## Events
 
-| Event | Description |
-|-------|-------------|
-| update:modelValue | `v-model` update event |
-| onChange | Triggered when selection changes, params `(value, option)` |
-| onDisabledClick | Triggered when a disabled option is clicked |
+| Event | Description | Callback args |
+|-------|-------------|------|
+| update:modelValue | `v-model` update event | `(value: Array<string \| number> \| string \| number \| undefined)` |
+| onChange | Triggered when selection changes, params `(value, option)` | `(value: Array<string \| number> \| string \| number \| undefined, option: CheckListOption)` |
+| onDisabledClick | Triggered when a disabled option is clicked | `(option: CheckListOption)` |
 
 ## Accessibility
 

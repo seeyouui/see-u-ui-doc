@@ -51,11 +51,11 @@ iframeSrc: /pages/seePasswordInput/index
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-change | Value changed |
-| on-complete | Input complete |
-| on-focus / on-blur | Focus / blur |
+| Event | Description | Callback args |
+|------|------|------|
+| on-change | Value changed | `(value: string)` |
+| on-complete | Input complete | `(value: string)` |
+| on-focus / on-blur | Focus / blur | - |
 
 ### Methods
 

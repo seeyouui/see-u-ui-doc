@@ -51,8 +51,8 @@ iframeSrc: /pages/seeIndicator/index
 
 ## Events
 
-| 事件 | 说明 |
-|------|------|
-| update:modelValue | v-model 更新 |
-| onChange | 切换变化（仅 isClickable） |
-| onClick | 点击某一项 |
+| 事件 | 说明 | 回调参数 |
+|------|------|------|
+| update:modelValue | v-model 更新 | `(index: number)` |
+| onChange | 切换变化（仅 isClickable） | `(index: number)` |
+| onClick | 点击某一项 | `(index: number)` |

@@ -49,11 +49,11 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-click-action | Action tapped |
-| on-expand | Expanded |
-| on-collapse | Collapsed |
+| Event | Description | Callback args |
+|------|------|------|
+| on-click-action | Action tapped | `(expanded: boolean)` |
+| on-expand | Expanded | - |
+| on-collapse | Collapsed | - |
 
 ### Methods
 

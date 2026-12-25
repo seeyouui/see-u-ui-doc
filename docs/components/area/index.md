@@ -52,11 +52,11 @@ iframeSrc: /pages/seeArea/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-confirm | 确认，参数为 `AreaResult` |
-| on-cancel | 取消 |
-| on-change | 列变化 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-confirm | 确认，参数为 `AreaResult` | `(result: AreaResult)` |
+| on-cancel | 取消 | - |
+| on-change | 列变化 | `(result: AreaResult)` |
 
 ### AreaResult
 

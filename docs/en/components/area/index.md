@@ -57,11 +57,11 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ### Events
 
-| Event | Description |
-|-------|-------------|
-| on-confirm | Triggered on confirm with `AreaResult` |
-| on-cancel | Triggered on cancel |
-| on-change | Triggered when any column selection changes |
+| Event | Description | Callback args |
+|-------|-------------|------|
+| on-confirm | Triggered on confirm with `AreaResult` | `(result: AreaResult)` |
+| on-cancel | Triggered on cancel | - |
+| on-change | Triggered when any column selection changes | `(result: AreaResult)` |
 
 ### AreaResult
 

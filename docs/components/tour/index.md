@@ -88,14 +88,14 @@ iframeSrc: /pages/seeTour/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| update:modelValue | 显隐变化 |
-| update:current | 步骤变化 |
-| on-change | 步骤变化 |
-| on-prev / on-next | 上一步 / 下一步 |
-| on-finish / on-skip | 完成 / 跳过 |
-| on-missing | 目标未找到 `{ current, element, strategy }` |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| update:modelValue | 显隐变化 | `(show: boolean)` |
+| update:current | 步骤变化 | `(current: number)` |
+| on-change | 步骤变化 | `(payload: { current: number })` |
+| on-prev / on-next | 上一步 / 下一步 | `(payload: { current: number; total: number })` |
+| on-finish / on-skip | 完成 / 跳过 | `(payload: { current: number; total: number })` |
+| on-missing | 目标未找到 `{ current, element, strategy }` | `(payload: { current: number; element?: string; strategy: TourMissingStrategy })` |
 
 ### Methods
 
