@@ -185,7 +185,7 @@ const afterRead = (file) => {
 | thumb | 视频缩略图地址 | `string` |
 | file | 原始 `File` 对象（仅 H5） | `File` |
 | tempFilePath | 临时文件路径（小程序 / App） | `string` |
-| progress | 上传进度（0-100） | `number` |
+| progress | 上传进度（0-100）。进度条宽度会限制在 0 到 100 之间；不是数字或为 NaN 时按 0 | `number` |
 
 ### Events
 

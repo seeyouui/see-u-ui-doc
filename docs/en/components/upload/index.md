@@ -185,7 +185,7 @@ const afterRead = (file) => {
 | thumb | Video thumbnail URL | `string` |
 | file | Native `File` object (H5 only) | `File` |
 | tempFilePath | Temporary file path (Mini Program / App) | `string` |
-| progress | Upload progress (0-100) | `number` |
+| progress | Upload progress (0-100). The progress bar width is clamped between 0 and 100; a non-number or NaN is treated as 0 | `number` |
 
 ### Events
 
