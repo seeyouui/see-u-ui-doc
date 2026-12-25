@@ -395,6 +395,7 @@ export const apiSidebarEn = [
           { text: "useGesture", link: "/en/api/hooks/useGesture" },
           { text: "usePopoverPosition", link: "/en/api/hooks/usePopoverPosition" },
           { text: "useI18n", link: "/en/api/hooks/useI18n" },
+          { text: "useNavbarI18n", link: "/en/api/hooks/useNavbarI18n" },
           { text: "useCopy", link: "/en/api/hooks/useCopy" },
           { text: "useRoute", link: "/en/api/hooks/useRoute" },
           { text: "useSafeArea", link: "/en/api/hooks/useSafeArea" },

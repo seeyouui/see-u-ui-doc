@@ -392,6 +392,7 @@ export const apiSidebar = [
           { text: "手势识别", link: "/api/hooks/useGesture" },
           { text: "气泡定位", link: "/api/hooks/usePopoverPosition" },
           { text: "国际化翻译", link: "/api/hooks/useI18n" },
+          { text: "导航栏标题国际化", link: "/api/hooks/useNavbarI18n" },
           { text: "剪贴板复制", link: "/api/hooks/useCopy" },
           { text: "路由管理", link: "/api/hooks/useRoute" },
           { text: "安全区", link: "/api/hooks/useSafeArea" },
