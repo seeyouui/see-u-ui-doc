@@ -379,6 +379,10 @@ export const commonSidebar = [
             link: "/components/red-packet/index.md",
           },
           {
+            text: "FlashSale 秒杀",
+            link: "/components/flash-sale/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
