@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 DeviceCard 设备卡片，支持设备名称、设备 ID / SN 与复制、房间/位置、型号与固件版本、电量与信号强度、最近活跃时间、在线/离线/故障/升级中/待机状态，在线与待机显示开关与控制按钮，离线与故障显示诊断与重新连接按钮，升级中显示查看详情按钮（see-u-ui #293）
+
 > > - <Badge type="warning" text="修复" /> PasswordInput：容器可通过 Tab 聚焦，获得焦点时将焦点交给内部输入框，禁用时移出 Tab 顺序，并带有 aria-disabled 与 aria-readonly；H5 下容器获得焦点时按 Backspace 删除最后一位，按 Escape 或 Delete 清空，禁用或只读时忽略这些按键，长按产生的重复 Escape / Delete 不会重复触发；容器状态会继承父级 Form 的禁用与只读；length 为 NaN、Infinity、0、负数或 null 时回退为 6，小数向下取整，不再抛出 Invalid array length；数字 modelValue 可以正常显示，null 或 undefined 按空值处理，数组按元素拼接，超过 length 的值会被截断；gap 为 NaN、Infinity 或负数时回退为 16（see-u-ui #292）
 
 > > - <Badge type="warning" text="修复" /> Sku：关闭按钮和可用的规格选项可通过 Tab 聚焦，禁用或售罄的规格选项以及当前不可用的加入购物车、立即购买按钮移出 Tab 顺序；H5 下支持 Enter / 空格键选择规格、关闭、加入购物车与立即购买，并阻止空格键滚动页面，长按产生的重复按键不会重复触发；skuTree 或 skuList 为 null 或非数组、规格项、规格值或 SKU 项为 null、规格的 values 非数组、SKU 的 specs 为 null、goods 为 null 时不再报错；modelValue 不是数组时按未选择处理；startSaleNum 为 NaN、Infinity、负数或 0 时回退为 1，小数向下取整；num 为 NaN、Infinity、0、负数或 null 时回退为起售数量，小数向下取整，匹配到 SKU 后 num 超过库存或限购时限制为上限（see-u-ui #291）

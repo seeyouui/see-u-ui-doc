@@ -463,6 +463,10 @@ export const commonSidebar = [
             link: "/components/overtime-card/index.md",
           },
           {
+            text: "DeviceCard 设备卡片",
+            link: "/components/device-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
