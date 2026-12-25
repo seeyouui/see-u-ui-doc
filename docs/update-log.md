@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 BillCard 账单卡片，支持账单标题、账单号及复制、账期、应缴金额、缴费截止日期、逾期天数、待缴费/已缴费/已逾期/已退款状态及操作按钮（see-u-ui #256）
 > > - <Badge type="warning" text="修复" /> Tabbar：使用 roving tabindex，仅选中的可用项（选中项不存在或被禁用时为第一个可用项）可聚焦，禁用项移出 Tab 顺序；H5 下支持 Enter / 空格键激活，并阻止空格键滚动页面；支持方向键、Home / End 在可用项之间移动并激活，跳过禁用项并循环，同时移动焦点；switchTab 忽略禁用项与当前项，对中央按钮只触发点击事件而不改变选中值，与点击行为一致；tabs 为 null 或非数组时渲染为空而不再报错（see-u-ui #255）
 
 > > - <Badge type="tip" text="新增" /> 新增 WarrantyCard 保修卡，支持商品图片、名称、保修单号及复制、保修起止日期、剩余天数、保修进度、保障范围、保障中/即将到期/已过期/售后中状态及操作按钮（see-u-ui #254）
