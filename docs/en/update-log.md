@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add BookingCard with date, time slot, location, contact, people, booking number, four statuses, cancel booking and details buttons (see-u-ui #231)
+
 > > - <Badge type="warning" text="Fixed" /> Affix: cancel the pending scroll measure frame on unmount, ignore measure callbacks after unmount on both H5 and mini programs, re-measure the latest scroll position that arrived during a pending measure, re-measure when offsetTop, offsetBottom or container changes, and emit onChange(false) when disabled while fixed to the top or bottom (see-u-ui #230)
 
 > > - <Badge type="tip" text="Added" /> Add GroupBuy with image, group price, original price, group size, member avatars, remaining count, time hint, join button and four statuses (see-u-ui #229)
