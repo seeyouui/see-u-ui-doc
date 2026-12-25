@@ -42,7 +42,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| price | Order total amount. Converted to a number; a value of 0, an empty value, or a value that cannot be converted to a number is shown as 0. A negative, `NaN`, or infinite value is shown as `0.00` | `number` | `0` |
+| price | Order total amount. Converted to a number; a value of 0, an empty value, or a value that cannot be converted to a number is shown as 0. A negative, `NaN`, or infinite value is treated as 0 and then formatted with the normalized `decimalLength`. It is shown as `0.00` when the decimal length is 2, and as `0` when the decimal length is 0 | `number` | `0` |
 | decimal-length | Number of decimal places. A value below 0 is treated as 0; the decimal part is hidden when this is not greater than 0. `NaN`, `Infinity`, or a non-numeric value falls back to 2; a fractional value is floored, and the maximum is 100 | `number` | `2` |
 | currency | Currency symbol. `null` shows the default `¥` | `string` | `'¥'` |
 | label | Text before price (EN gloss: Total:). `null` shows the default | `string` | `(zh-CN)` |
