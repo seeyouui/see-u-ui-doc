@@ -41,6 +41,14 @@ const onSelect = (action, index) => {
 </template>
 ```
 
+## 键盘与选项规则
+
+- 选项和取消按钮是按钮。禁用或加载中的选项带有 `aria-disabled`，加载中的选项还带有 `aria-busy`，并且不进入 Tab 顺序。
+- 仅 H5：在可用选项或取消按钮上按 Enter 或空格会触发选择或取消，并阻止空格的默认滚动。长按产生的重复 keydown 不会再次触发。
+- `actions` 为 `null` 或不是数组时不渲染选项，因此字符串不会按单个字符渲染成多个选项。
+- 为 `null` 或非对象的选项会被隐藏，但后续选项的原始索引保持不变，`onSelect` 的 `index` 仍对应传入数组中的位置。
+- 组件卸载后的选项点击、取消和键盘操作不会再生效。
+
 ## API
 
 ### Props
@@ -50,7 +58,7 @@ const onSelect = (action, index) => {
 | show | 是否显示（v-model） | `Boolean` | `false` |
 | title | 标题 | `String` | `''` |
 | description | 描述文字 | `String` | `''` |
-| actions | 选项列表 | `ActionSheetAction[]` | `[]` |
+| actions | 选项列表。`null` 或不是数组时不渲染选项；`null` 或非对象的选项会被隐藏，后续选项的原始索引保持不变 | `ActionSheetAction[]` | `[]` |
 | cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `String` | `''` |
 | isShowCancelBtn | 是否显示取消按钮 | `Boolean` | `true` |
 | zIndex | z-index 层级 | `Number` | `1001` |
