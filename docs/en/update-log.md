@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add TrainCard with train number, train type, departure date, departure/arrival times and stations, duration, day offset, gate, carriage, seat, seat class, passenger, fare, pending/ticketed/departed/arrived/refunded statuses and action button (see-u-ui #252)
 > > - <Badge type="warning" text="Fixed" /> Checkbox: make checkboxes focusable (removed from the tab order when disabled or readonly, including when set by a parent Group / Form), support Enter / Space to toggle on H5 while preventing Space from scrolling the page, and ignore repeated keydown events from a held key; mark aria-readonly when readonly; no longer throw when the CheckboxGroup modelValue is null / undefined or a single non-array value; checkAll limited by max keeps checked items and fills up to max, and uncheckAll limited by min keeps min checked items; the all-checked / indeterminate state counts registered children only; re-register a child when its label changes, and keep a duplicated label registered after one instance with that label unmounts (see-u-ui #251)
 
 > > - <Badge type="tip" text="Added" /> Add HotelCard with image, name, rating, room type, address, check-in/check-out dates, nights, rooms, guests, total price, pending/confirmed/checkedIn/completed/cancelled statuses and action button (see-u-ui #249)
