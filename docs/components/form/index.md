@@ -103,15 +103,13 @@ const rules = {
   username: [
     { required: true, message: '请输入用户名', trigger: 'blur' },
     {
-      asyncValidator: (rule, value, callback) => {
-        // 模拟异步校验
-        setTimeout(() => {
-          if (value === 'admin') {
-            callback(new Error('用户名已存在'))
-          } else {
-            callback()
-          }
-        }, 1000)
+      asyncValidator: async (value) => {
+        // 模拟异步校验。返回 false 或字符串表示失败，返回 true 表示通过
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        if (value === 'admin') {
+          return '用户名已存在'
+        }
+        return true
       },
       trigger: 'blur'
     }
@@ -279,8 +277,8 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 
 | 方法名 | 说明 | 参数 | 返回值 |
 | ------ | ---- | ---- | ------ |
-| validate | 对整个表单进行校验 | callback?: (valid: boolean) => void | Promise&lt;boolean&gt; |
-| validateField | 对部分字段进行校验 | props: string \| string[], callback?: (valid: boolean) => void | Promise&lt;void&gt; |
+| validate | 对整个表单进行校验，不接收 callback | - | Promise&lt;ValidateResult&gt; |
+| validateField | 对部分字段进行校验，不接收 callback | props: string \| string[] | Promise&lt;ValidateResult&gt; |
 | resetFields | 重置表单字段值 | props?: string \| string[] | void |
 | clearValidate | 清除表单校验信息 | props?: string \| string[] | void |
 | scrollToField | 滚动到指定表单字段 | prop: string | void |
@@ -294,7 +292,7 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | field | 当前表单项字段名 | `string` |
 | validateStatus | 当前校验状态 | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
 | validateMessage | 当前校验错误信息 | `Ref<string>` |
-| validate | 校验当前字段 | `() => Promise<boolean>` |
+| validate | 校验当前字段 | `(trigger?: string) => Promise<ValidateResult>` |
 | resetField | 重置当前字段值与校验状态 | `() => void` |
 | clearValidate | 清除当前字段校验状态 | `() => void` |
 
@@ -312,12 +310,13 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | ------ | ---- | ---- |
 | required | 是否必填 | boolean |
 | message | 错误提示信息 | string |
-| type | 字段类型 | string |
-| trigger | 触发方式 | 'blur' \| 'change' |
+| type | 字段类型 | 'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email' |
+| trigger | 触发方式，也可以是数组 | 'blur' \| 'change' \| ('blur' \| 'change')[] |
 | min | 最小长度/值 | number |
 | max | 最大长度/值 | number |
 | len | 长度 | number |
 | enum | 枚举值 | unknown[] |
 | pattern | 正则表达式 | RegExp |
-| validator | 自定义校验函数 | (rule, value, callback) => void |
-| asyncValidator | 异步校验函数 | (rule, value, callback) => void |
+| validator | 自定义同步校验。参数是 `(value, rule)`。返回 `false` 表示失败并使用 `message`；返回字符串表示失败并使用该字符串；返回 `true` 表示通过 | `(value: unknown, rule: FormRule) => boolean \| string` |
+| asyncValidator | 自定义异步校验。参数是 `(value, rule)`，返回 `Promise<boolean \| string>`，结果含义与 `validator` 相同。抛出异常时，优先使用 `message`，否则使用异常信息 | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
+| whitespace | 当前实现不会产生额外效果。纯空白字符串在前面的空值判断中已被视为空：必填时按必填失败处理，非必填时会跳过后续规则，因此不会执行到这条空白检查 | boolean |

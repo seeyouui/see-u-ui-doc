@@ -103,15 +103,13 @@ const rules = {
   username: [
     { required: true, message: 'Please enter username', trigger: 'blur' },
     {
-      asyncValidator: (rule, value, callback) => {
-        // Simulate async validation
-        setTimeout(() => {
-          if (value === 'admin') {
-            callback(new Error('Username already exists'))
-          } else {
-            callback()
-          }
-        }, 1000)
+      asyncValidator: async (value) => {
+        // Simulate async validation. Return false or a string to fail, or true to pass
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        if (value === 'admin') {
+          return 'Username already exists'
+        }
+        return true
       },
       trigger: 'blur'
     }
@@ -279,8 +277,8 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 
 | Method | Description | Parameters | Return Value |
 | ------ | ----------- | ---------- | ------------ |
-| validate | Validate the entire form | callback?: (valid: boolean) => void | Promise&lt;boolean&gt; |
-| validateField | Validate specific fields | props: string \| string[], callback?: (valid: boolean) => void | Promise&lt;void&gt; |
+| validate | Validate the entire form. Does not accept a callback | - | Promise&lt;ValidateResult&gt; |
+| validateField | Validate specific fields. Does not accept a callback | props: string \| string[] | Promise&lt;ValidateResult&gt; |
 | resetFields | Reset form field values | props?: string \| string[] | void |
 | clearValidate | Clear form validation messages | props?: string \| string[] | void |
 | scrollToField | Scroll to the specified form field | prop: string | void |
@@ -294,7 +292,7 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | field | Current form item field name | `string` |
 | validateStatus | Current validation status | `Ref<'success' \| 'error' \| 'validating' \| ''>` |
 | validateMessage | Current validation error message | `Ref<string>` |
-| validate | Validate this field | `() => Promise<boolean>` |
+| validate | Validate this field | `(trigger?: string) => Promise<ValidateResult>` |
 | resetField | Reset this field value and validation state | `() => void` |
 | clearValidate | Clear this field validation state | `() => void` |
 
@@ -312,12 +310,13 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | --------- | ----------- | ---- |
 | required | Whether the field is required | boolean |
 | message | Error message | string |
-| type | Field type | string |
-| trigger | Trigger method | 'blur' \| 'change' |
+| type | Field type | 'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email' |
+| trigger | Trigger method, or an array of trigger methods | 'blur' \| 'change' \| ('blur' \| 'change')[] |
 | min | Minimum length/value | number |
 | max | Maximum length/value | number |
 | len | Length | number |
 | enum | Enum values | unknown[] |
 | pattern | Regular expression | RegExp |
-| validator | Custom validation function | (rule, value, callback) => void |
-| asyncValidator | Async validation function | (rule, value, callback) => void |
+| validator | Custom synchronous validator. Called as `(value, rule)`. Returning `false` fails and uses `message`; returning a string fails and uses that string; returning `true` passes | `(value: unknown, rule: FormRule) => boolean \| string` |
+| asyncValidator | Custom asynchronous validator. Called as `(value, rule)` and returns `Promise<boolean \| string>`, with the same result meaning as `validator`. If it throws, `message` is used when set; otherwise the error message is used | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
+| whitespace | Currently has no additional effect. A whitespace-only string is already treated as empty by the earlier empty check: if the field is required it fails as required, and if it is not required later rules are skipped, so this whitespace check is not reached | boolean |
