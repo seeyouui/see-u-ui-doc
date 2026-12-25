@@ -54,7 +54,7 @@ const newEnergy = ref(true)
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| modelValue | `string` | `''` | 车牌号（v-model，自动转大写，忽略空格与分隔点） |
+| modelValue | `string` | `''` | 车牌号（v-model，自动转大写，忽略空格与分隔点）。展示时按当前最大位数截断：普通车牌 7 位，新能源 8 位。超出部分只影响展示，不会改写绑定值；切回普通车牌时若规范化后超过 7 位，才会截断并更新绑定值 |
 | isNewEnergy | `boolean` | `false` | 是否新能源车牌（8 位，支持 v-model:is-new-energy） |
 | isNewEnergyToggle | `boolean` | `false` | 是否显示新能源切换按钮 |
 | activeIndex | `number` | `-1` | 当前高亮的字符下标（0 起，-1 表示无） |
