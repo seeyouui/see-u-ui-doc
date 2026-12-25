@@ -19,7 +19,7 @@ SeeYouUI 提供两个文件：
 
 | 文件 | 地址 | 内容 |
 | --- | --- | --- |
-| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | 精简索引：178 个组件的 tag + 一句话描述 + 文档链接，按分组组织 |
+| `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | 精简索引：179 个组件的 tag + 一句话描述 + 文档链接，按分组组织 |
 | `llms-full.txt` | [/llms-full.txt](https://www.seeuui.cn/llms-full.txt) | 全量 API：每个组件完整的 Props / Events / Slots / 示例表格 |
 
 文件头注明了版本、组件数、标签前缀 `see-`、事件 kebab-case 约定等关键信息，AI 一读就懂。
@@ -46,6 +46,6 @@ SeeYouUI 提供两个文件：
 | 形式 | 静态文本文件 | 运行时服务 |
 | 粒度 | 全量（一次给全部） | 按需（查哪个给哪个） |
 | 适合 | 一次性灌入上下文，建立全局认知 | 多轮对话中精准查证 |
-| 上下文占用 | 大（249KB） | 小（单组件） |
+| 上下文占用 | 大（251KB） | 小（单组件） |
 
 两者互补：llms.txt 让 AI 快速认识全库，MCP 让 AI 在写代码时精准查证。配合 [Agent 规则](./agents) 一起用效果最好。
