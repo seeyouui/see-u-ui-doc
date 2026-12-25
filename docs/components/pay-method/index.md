@@ -43,10 +43,10 @@ const onChange = (value, option) => console.log(value, option)
 |------|------|--------|------|
 | modelValue | `string \| number` | `''` | 当前选中的支付方式（v-model） |
 | options | `PayMethodOption[]` | `[]` | 支付方式列表（`{ value, label, desc?, icon?, iconUrl?, tag?, disabled? }`） |
-| title | `string` | `''` | 标题；为空时使用内置文案「支付方式」 |
+| title | `string` | `''` | 标题；为空时使用语言包：中文「支付方式」，英文「Payment method」 |
 | isTitle | `boolean` | `true` | 是否显示标题 |
 | isDisabled | `boolean` | `false` | 是否禁用整个组件 |
-| ariaLabel | `string` | `''` | 无障碍标签；为空时使用标题 |
+| ariaLabel | `string` | `''` | 无障碍标签；为空时使用解析后的标题（`title` 或语言包标题） |
 
 ## Events
 
