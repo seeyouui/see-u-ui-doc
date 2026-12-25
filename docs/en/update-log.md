@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> PullRefresh: guard `finish` and rAF callbacks in `onBeforeUnmount`, cancel pending drag state when `refreshing` becomes true externally mid-drag, and make `touching` reactive for track transitions (see-u-ui #211)
+
 > > - <Badge type="warning" text="Fixed" /> Search: guard `doFocus` `nextTick` timer on unmount and rapid re-entry, respect disabled/readonly on input/cancel/search/focus, add H5 `target.value` fallback and a11y roles (see-u-ui #210)
 
 > > - <Badge type="warning" text="Fixed" /> Tour: guard stale async measurement/scroll callbacks with a sequence counter and unmount check, clear scroll timers on completion/close/unmount, and allow upward pageScrollTo for targets above the viewport (see-u-ui #208)

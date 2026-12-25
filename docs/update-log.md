@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> PullRefresh：卸载前清理并守卫 `finish` 与 rAF 回调，拖拽中途外部切入 `refreshing=true` 时取消待执行的拖拽状态，并将 `touching` 改为响应式以正确切换轨道过渡动画（see-u-ui #211）
+
 > > - <Badge type="warning" text="修复" /> Search：为 `doFocus` 的 `nextTick` 定时器增加卸载与序号守卫，禁用/只读态屏蔽输入、取消、搜索与聚焦，补充 H5 `target.value` 回退及无障碍角色（see-u-ui #210）
 
 > > - <Badge type="warning" text="修复" /> Tour：为异步测量与滚动回调增加序号及卸载守卫，关闭/卸载或滚动完成时清理兜底定时器，并支持向上滚动至视口上方目标（see-u-ui #208）
