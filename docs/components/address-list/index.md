@@ -66,12 +66,12 @@ iframeSrc: /pages/seeAddressList/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-select | 选中地址变化 |
-| on-add | 点击新增 |
-| on-edit | 点击编辑 |
-| on-click-item | 点击整行 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-select | 选中地址变化 | `(item: AddressListItem, index: number)` |
+| on-add | 点击新增 | - |
+| on-edit | 点击编辑 | `(item: AddressListItem, index: number)` |
+| on-click-item | 点击整行 | `(item: AddressListItem, index: number)` |
 
 ### Slots
 
