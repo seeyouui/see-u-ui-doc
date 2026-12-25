@@ -403,6 +403,10 @@ export const commonSidebarEn = [
             link: "/en/components/bill-card/index.md",
           },
           {
+            text: "ContractCard",
+            link: "/en/components/contract-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },
