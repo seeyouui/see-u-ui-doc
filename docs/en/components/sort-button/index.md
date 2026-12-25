@@ -31,6 +31,12 @@ Toolbar / list sort button cycling through ascending, descending, and unsorted.
 <see-sort-button v-model="order" title="Sales" :is-allow-reset="false" />
 ```
 
+## Keyboard and invalid values
+
+- The button can receive focus with Tab. When disabled, `tabindex` is `-1` and it is removed from the tab order.
+- H5 only: pressing Enter or Space cycles the order the same way a click does, and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. When disabled, keyboard actions do not change the order.
+- A `modelValue` other than `''`, `asc`, or `desc` is treated as unsorted: the active color is not shown, and `aria-sort` is `none`. The next click or keyboard activation moves to ascending.
+
 ## API
 
 ### Props

@@ -31,6 +31,12 @@ iframeSrc: /pages/seeSortButton/index
 <see-sort-button v-model="order" title="销量" :is-allow-reset="false" />
 ```
 
+## 键盘与无效值
+
+- 按钮可通过 Tab 聚焦。禁用时 `tabindex` 为 `-1`，不进入 Tab 顺序。
+- 仅 H5：按 Enter 或空格会按点击同样的顺序切换排序，并阻止空格滚动页面。长按产生的重复 keydown 不会再次触发。禁用时键盘操作不会切换排序。
+- `modelValue` 不是 `''`、`asc` 或 `desc` 时按未排序处理：不显示激活色，`aria-sort` 为 `none`。下一次点击或键盘激活会切换到升序。
+
 ## API
 
 ### Props
