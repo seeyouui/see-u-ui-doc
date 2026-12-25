@@ -37,12 +37,12 @@ iframeSrc: /pages/seeSubmitBar/index
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| price | 金额。会转成数字；为 0、空值或无法转成数字时按 0 显示 | `number` | `0` |
-| decimal-length | 小数位数。小于 0 时按 0 处理；不大于 0 时不显示小数部分 | `number` | `2` |
-| currency | 货币符号 | `string` | `¥` |
-| label | 价格左侧文案 | `string` | `合计：` |
+| price | 金额。会转成数字；为 0、空值或无法转成数字时按 0 显示。负数、`NaN` 或无穷大按 `0.00` 显示 | `number` | `0` |
+| decimal-length | 小数位数。小于 0 时按 0 处理；不大于 0 时不显示小数部分。`NaN`、`Infinity` 或非数字时回退为 2，小数向下取整，最大为 100 | `number` | `2` |
+| currency | 货币符号。`null` 时显示默认的 `¥` | `string` | `¥` |
+| label | 价格左侧文案。`null` 时显示默认的 `合计：` | `string` | `合计：` |
 | suffix-label | 价格右侧文案 | `string` | `''` |
-| button-text | 按钮文字 | `string` | `提交订单` |
+| button-text | 按钮文字。`null` 时显示默认的 `提交订单` | `string` | `提交订单` |
 | button-type | 按钮类型 | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `primary` |
 | is-disabled | 禁用 | `boolean` | `false` |
 | is-loading | 加载中 | `boolean` | `false` |
@@ -51,6 +51,10 @@ iframeSrc: /pages/seeSubmitBar/index
 | is-fixed | 固定底部 | `boolean` | `true` |
 | z-index | 层级 | `number` | `100` |
 | aria-label | 无障碍标签；为空时使用「提交订单栏」 | `string` | `''` |
+
+### 键盘与无障碍
+
+提交按钮是原生 `button`，可通过 Tab 聚焦；禁用或加载中时带有 `aria-disabled`，并不会触发 `on-submit`。H5 下聚焦提交按钮后按 Enter 或 Space 即可提交。
 
 ### Events
 
