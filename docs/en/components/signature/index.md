@@ -26,6 +26,14 @@ iframeSrc: /pages/seeSignature/index
 <see-button title="Clear" @click="signRef?.clear()" />
 ```
 
+
+## Drawing
+
+- The canvas accepts both touch and mouse drawing. A touch event with no touch point is ignored, so the stroke is not drawn at the top-left corner.
+- A cancelled touch (`touchcancel`) ends the current stroke. Setting `isDisabled` to `true` while drawing also ends the current stroke.
+- On H5 only, releasing the mouse outside the canvas also ends the current stroke.
+- Canvas drawing cannot use CSS variables directly. When `penColor` or `backgroundColor` is `var(...)`, H5 resolves it to the computed color, and mini programs use the fallback color inside `var()` when one is provided.
+
 ## API
 
 ### Props

@@ -26,6 +26,14 @@ iframeSrc: /pages/seeSignature/index
 <see-button title="清空" @click="signRef?.clear()" />
 ```
 
+
+## 书写
+
+- 画布同时支持触摸和鼠标书写。触摸事件没有触点时会忽略，不会把笔迹画到左上角。
+- 触摸取消（`touchcancel`）会结束当前这一笔。书写过程中把 `isDisabled` 设为 `true` 也会结束当前这一笔。
+- 仅在 H5 上，鼠标在画布外松开时也会结束当前这一笔。
+- 画布不能直接使用 CSS 变量。`penColor` 或 `backgroundColor` 为 `var(...)` 时，H5 会解析成计算后的颜色；小程序端在 `var()` 写了兜底色时使用该兜底色。
+
 ## API
 
 ### Props
