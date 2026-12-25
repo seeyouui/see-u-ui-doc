@@ -242,6 +242,7 @@ const treeData = [
 - Set `virtual` to `true` to enable virtual row scrolling (vertical); set `false` to force it off.
 - **When `virtual` is omitted**: auto-enables only if `height`/`maxHeight` is set, `data.length >= virtualThreshold` (default `100`), and not tree.
 - Without a height, the table keeps full natural-height rendering (no forced `400px` viewport). Explicit `virtual` without height still uses the component default `400px`.
+- When virtual scrolling calculates visible rows, a string `height` or `maxHeight` is parsed with `parseInt`. If the result is 0 or less, or no usable height is set, `400` is used.
 - `virtualThreshold`: data-length threshold for auto virtual rows (default `100`).
 - Set `virtualX` to `true` to enable virtual column scrolling (horizontal).
 - `rowHeight`: Row height, recommended for virtual scrolling.
