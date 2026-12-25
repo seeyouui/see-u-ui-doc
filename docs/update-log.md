@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Coupon：操作按钮带有 button 语义、aria-disabled 与 tabindex，在禁用、已领取、已使用或已过期状态下移出 Tab 顺序；H5 下按 Enter 或 Space 可激活按钮且不触发卡片点击，卡片和按钮同时响应 click 与 tap 并对同一次点击去重；已使用或已过期状态下点击卡片不再触发 onClick，并带有 aria-disabled；NaN 或 Infinity 金额与 null 文本字段不再渲染为文本；未知 status 或 type 分别回退为 available 与 primary（see-u-ui #298）
+
 > > - <Badge type="tip" text="新增" /> 新增 ChargingCard 充电卡片，支持充电站名称、充电枪编号与复制、接口类型、功率、电池 SOC 百分比与进度条、已充电量、已充时长、费用、空闲/充电中/已完成/故障/已预约状态，空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮（see-u-ui #296）
 
 > > - <Badge type="warning" text="修复" /> Code：容器可通过 Tab 聚焦，禁用时移出 Tab 顺序，并带有 aria-disabled 与 aria-readonly；隐藏输入框不再单独进入 Tab 顺序，容器获得焦点时将焦点交给隐藏输入框；H5 下容器获得焦点时按 Backspace 删除最后一位，按 Escape 或 Delete 清空，禁用或只读时忽略这些按键；length 为 NaN、Infinity、0、负数或 null 时回退为 4，小数向下取整，不再抛出 Invalid array length；数字 modelValue 可以正常显示，null 或 NaN 按空值处理，超过 length 的值会被截断；gap 为 NaN、Infinity 或负数时回退为 10；size 或 type 为未知值时分别回退为 default 与 box（see-u-ui #297）
