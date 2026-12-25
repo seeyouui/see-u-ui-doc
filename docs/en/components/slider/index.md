@@ -145,7 +145,7 @@ const value = ref(50);
 | modelValue | Binding value | `number \| number[]` | `0` | - | - |
 | min | Minimum value | `number` | `0` | - | - |
 | max | Maximum value | `number` | `100` | - | - |
-| step | Step size | `number` | `1` | Any positive number | - |
+| step | Step size. When it is 0 or less, dragging does not snap to the step; H5 keyboard movement then uses 1 | `number` | `1` | Any positive number | - |
 | isDisabled | Whether disabled | `boolean` | `false` | `true`, `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | `true`, `false` | - |
 | isRange | Whether it is range selection | `boolean` | `false` | `true`, `false` | - |

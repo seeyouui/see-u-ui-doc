@@ -145,7 +145,7 @@ const value = ref(50);
 | modelValue    | 绑定值                 | `number \| number[]`           | `0`       | -                              | -        |
 | min           | 最小值                 | `number`                       | `0`       | -                              | -        |
 | max           | 最大值                 | `number`                       | `100`     | -                              | -        |
-| step          | 步长                   | `number`                       | `1`       | 任意正数                       | -        |
+| step          | 步长。小于等于 0 时拖动不对齐步长；H5 键盘操作此时按 1 增减 | `number`                       | `1`       | 任意正数                       | -        |
 | isDisabled    | 是否禁用               | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isReadonly    | 是否只读               | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isRange       | 是否为范围选择         | `boolean`                      | `false`   | `true`、`false`                | -        |
