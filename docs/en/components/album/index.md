@@ -44,7 +44,7 @@ iframeSrc: /pages/seeAlbum/index
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | urls | Image URLs | string[] | `[]` |
-| column | Columns per row (1-5) | number | `3` |
+| column | Columns per row (1-5). The column count actually used is clamped between 1 and 5; 0 or another falsy value is treated as 3 | number | `3` |
 | max-count | Max visible; 0 = unlimited | number | `0` |
 | single-size | Single image size | string | `360rpx` |
 | multiple-size | Multi tile size | string | empty |
