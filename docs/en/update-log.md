@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add HotelCard with image, name, rating, room type, address, check-in/check-out dates, nights, rooms, guests, total price, pending/confirmed/checkedIn/completed/cancelled statuses and action button (see-u-ui #249)
+
 > > - <Badge type="warning" text="Fixed" /> Collapse: add button semantics, aria-expanded, aria-disabled and a focusable state to item headers (disabled items are removed from the tab order), with Enter / Space to expand or collapse on H5; keep only the first expanded item when accordion mode receives multiple names, make expandAll / toggleAll expand only the first enabled item in accordion mode, and skip disabled items; drop the name of a dynamically removed expanded item and update v-model, and re-register an item when its name changes; treat a null / undefined modelValue as an empty array and a single name as a one-item array instead of throwing or splitting the string (see-u-ui #250)
 
 > > - <Badge type="warning" text="Fixed" /> Switch: make the switch focusable (removed from the tab order when disabled or readonly, including when set by a parent Form), support Enter / Space to toggle on H5 while preventing Space from scrolling the page, ignore repeated keydown events from a held key; mark aria-disabled and aria-readonly when readonly comes from a parent Form; ignore clicks after unmount (see-u-ui #247)
