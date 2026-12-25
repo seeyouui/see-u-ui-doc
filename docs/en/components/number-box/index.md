@@ -212,4 +212,5 @@ Call after obtaining the component instance via `ref`.
 | --- | --- | --- | --- |
 | getValue | Get current value | - | `number` |
 | plus | Execute plus operation | - | - |
+| isDisabled | Get whether it is currently disabled (including disabled state inherited from Form) | - | `boolean` |
 | minus | Execute minus operation | - | - |

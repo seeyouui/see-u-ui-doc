@@ -212,4 +212,5 @@ const onChange = (val: number) => {
 | -------- | -------------- | ---- | ------------ |
 | getValue | 获取当前值     | -    | `number`     |
 | plus     | 执行加操作     | -    | -            |
+| isDisabled | 获取当前是否禁用（含 Form 联动的禁用状态） | - | `boolean` |
 | minus    | 执行减操作     | -    | -            |

@@ -154,3 +154,4 @@ const code = ref('');
 | --- | --- | --- | --- |
 | focus | Focus the input field | - | `void` |
 | getValue | Get the current input value | - | `string` |
+| isDisabled | Get whether the input is currently disabled (including disabled state inherited from Form) | - | `boolean` |
