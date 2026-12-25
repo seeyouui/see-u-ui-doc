@@ -154,7 +154,7 @@ export default {
 | millisecond | Enable millisecond precision         | Boolean   | `false`                                     | `true`, `false`                          | -              |
 | interval    | Countdown interval (ms). `0` selects the automatic interval: 16ms in millisecond mode, 1000ms otherwise. The actual interval is never below 16ms; a positive value below 16 runs at 16ms | Number    | `0` (auto: 16ms for millisecond, 1000ms)    | Any positive integer                     | -              |
 | serverTime  | Server timestamp (ms)                | Number    | `undefined`                                 | Any timestamp                            | -              |
-| endTime     | End timestamp (ms)                   | Number    | `undefined`                                 | Any timestamp                            | -              |
+| endTime     | End timestamp (ms). When it is a number, the remaining time is `endTime - (serverTime ?? now)`, and a negative result is treated as 0. `time` is not used in that case | Number    | `undefined`                                 | Any timestamp                            | -              |
 | separator   | Separator character                  | String    | `':'`                                       | Any string                               | -              |
 | showDays    | Whether to show days                 | Boolean   | `false`                                     | `true`, `false`                          | -              |
 | zeroPad     | Whether to zero-pad numbers          | Boolean   | `true`                                      | `true`, `false`                          | -              |
