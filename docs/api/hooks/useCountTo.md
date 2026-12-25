@@ -103,7 +103,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | --------------- | ----------------------------------- | --------------- | ----------------------- |
 | options.startVal | `number`                           | `0`             | 起始值                  |
 | options.endVal   | `number`                           | `0`             | 目标值                  |
-| options.duration | `number`                           | `2000`          | 动画时长（毫秒）        |
+| options.duration | `number`                           | `2000`          | 动画时长（毫秒）。小于等于 0 时，动画按至少 1 毫秒计算 |
 | options.decimals | `number`                           | `0`             | 小数位数                |
 | options.decimal  | `string`                           | `'.'`           | 小数点符号              |
 | options.separator | `string`                          | `','`           | 千分位分隔符            |

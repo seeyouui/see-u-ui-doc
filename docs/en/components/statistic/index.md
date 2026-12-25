@@ -58,7 +58,7 @@ Metric display with title, prefix/suffix, precision, optional count-up animation
 | decimal-separator | Decimal char | string | . |
 | is-animate | Count-up animation | boolean | false |
 | start-value | Animation start | number | 0 |
-| duration | Duration (ms) | number | 2000 |
+| duration | Duration (ms). A value of 0 or less is treated as at least 1 ms while animating | number | 2000 |
 | trend | Trend | up / down / none | none |
 | trend-text | Trend text | string | empty |
 | description | Description | string | empty |
