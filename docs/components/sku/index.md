@@ -134,6 +134,16 @@ const skuList = [
 | specs | 按 tree 顺序的 id 数组，或 `key → id` 对象 |
 | originPrice / picture | 可选 |
 
+### SeeSkuSelectedDetail
+
+| 字段 | 说明 |
+|------|------|
+| selected | 当前已选规格值 id，按 `skuTree` 顺序排列；未选的规格为 `null` |
+| sku | 匹配到的 `SeeSkuListItem`；没有完整匹配时为 `null` |
+| goods | 传入的 `goods` 商品信息 |
+| num | 当前购买数量 |
+| isComplete | 是否匹配到完整 SKU。仅当 `skuTree` 非空、每个规格都已选择，并且 `skuList` 中存在对应项时为 `true` |
+
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
