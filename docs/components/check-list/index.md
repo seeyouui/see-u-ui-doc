@@ -74,7 +74,7 @@ iframeSrc: /pages/seeCheckList/index
 |------|------|------|
 | update:modelValue | v-model | `(value: Array<string \| number> \| string \| number \| undefined)` |
 | onChange | 选中变化，参数 (value, option) | `(value: Array<string \| number> \| string \| number \| undefined, option: CheckListOption)` |
-| onDisabledClick | 点击禁用项 | `(option: CheckListOption)` |
+| onDisabledClick | 点击禁用项。列表自身或父级 Form 处于禁用或只读时不触发 | `(option: CheckListOption)` |
 
 ## 无障碍
 
