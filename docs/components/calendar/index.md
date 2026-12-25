@@ -187,11 +187,11 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 绑定值（v-model）。单选时为单个日期，多选/范围为数组 | `Date \| string \| number \| Array` | `''` |
+| modelValue | 绑定值（v-model）。单选时为单个日期，多选/范围为数组。无法解析为有效日期的值会被忽略 | `Date \| string \| number \| Array` | `''` |
 | mode | 选择模式 | `'single' \| 'multiple' \| 'range'` | `'single'` |
-| minDate | 最小可选日期 | `Date \| string \| number` | `''` |
-| maxDate | 最大可选日期 | `Date \| string \| number` | `''` |
-| defaultDate | 默认展示月份（无 modelValue 时） | `Date \| string \| number` | 今日 |
+| minDate | 最小可选日期。无法解析为有效日期时视为未设置，不限制下限 | `Date \| string \| number` | `''` |
+| maxDate | 最大可选日期。无法解析为有效日期时视为未设置，不限制上限 | `Date \| string \| number` | `''` |
+| defaultDate | 默认展示月份（无 modelValue 时）。无法解析为有效日期时按今天 | `Date \| string \| number` | 今日 |
 | firstDayOfWeek | 一周起始日（0=日，1=一，...，6=六） | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
 | formatter | 自定义日期格子 | `(day: CalendarDay) => CalendarDay` | - |
 | maxRange | 范围模式最大可选天数（0=不限） | `number` | `0` |
