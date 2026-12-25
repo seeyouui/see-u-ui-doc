@@ -86,6 +86,18 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | isNativeShare | When true, a click first tries the system native share (H5 Web Share API / App `uni.share`). Success emits `onShareSuccess`; failure or unavailability emits `onShareFail`. The sheet still emits `onSelect` and closes afterwards | `boolean` | `false` |
 | share | Native share payload that overrides the component-level `share`. Each field prefers the option `share`, then the component `share`. `title` then falls back to the component `title` or the option `name`, and `summary` then falls back to the component `description` | `ShareSheetNativePayload` | — |
 
+### ShareSheetNativePayload
+
+| Field | Type | Description |
+|-------|------|-------------|
+| title | `string` | Share title. The resolved title uses the option `share.title`, then the component `share.title`, then the component `title`, then the option `name` |
+| url | `string` | Share URL for H5 Web Share. Empty string when omitted |
+| summary | `string` | Share summary, used as the share text on H5. The resolved summary uses the option `share.summary`, then the component `share.summary`, then the component `description` |
+| imageUrl | `string` | Share image for App `uni.share` |
+| provider | `string` | App `uni.share` provider, such as `weixin`. App native share is not called when it is empty |
+| type | `number` | App `uni.share` scene type. Treated as `0` when omitted |
+| href | `string` | App share link. Uses `url` when omitted |
+
 ### Events
 
 | Event | Description | Callback Parameters |
