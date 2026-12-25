@@ -39,8 +39,8 @@ Order-page invoice info card with empty and filled states. Supports personal/com
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | invoiceType | `'personal' \| 'company'` | `'personal'` | Title type: personal / company |
-| title | `string` | `''` | Invoice title (empty shows the empty state) |
-| taxNo | `string` | `''` | Tax number (company title) |
+| title | `string` | `''` | Invoice title. The empty state is shown when the title is empty after trimming leading and trailing whitespace |
+| taxNo | `string` | `''` | Tax number (company title). A company title shows the missing-tax-number warning when the tax number is empty after trimming |
 | emptyText | `string` | `''` | Empty-state text. Empty uses the locale pack: `请填写发票信息` in Chinese, `Add invoice details` in English |
 | isDefault | `boolean` | `false` | Show default badge |
 | editable | `boolean` | `true` | Clickable (shows right arrow) |
@@ -63,5 +63,5 @@ Order-page invoice info card with empty and filled states. Supports personal/com
 
 | Field | Type | Description |
 |-------|------|-------------|
-| isEmpty | `boolean` | Whether no title is set |
-| isValid | `boolean` | Valid (title set; company titles also need a tax number) |
+| isEmpty | `boolean` | Whether no title is set. True when `title` is empty after trimming leading and trailing whitespace |
+| isValid | `boolean` | Valid when `title` is not empty after trimming, and a company title also has a `taxNo` that is not empty after trimming |
