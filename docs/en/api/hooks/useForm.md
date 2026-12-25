@@ -115,7 +115,7 @@ const handleReset = () => {
 | type | Value type | `'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email'` |
 | validator | Custom sync validator | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | Custom async validator | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
-| whitespace | When `false`, a whitespace-only string is treated as empty | `boolean` |
+| whitespace | Currently has no additional effect. A whitespace-only string is already treated as empty by the earlier empty check: if the field is required it fails as required, and if it is not required later rules are skipped, so this whitespace check is not reached | `boolean` |
 
 ## ValidateResult Type
 
