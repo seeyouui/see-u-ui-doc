@@ -74,7 +74,7 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 |-------|-------------|------|
 | update:modelValue | `v-model` update event | `(value: Array<string \| number> \| string \| number \| undefined)` |
 | onChange | Triggered when selection changes, params `(value, option)` | `(value: Array<string \| number> \| string \| number \| undefined, option: CheckListOption)` |
-| onDisabledClick | Triggered when a disabled option is clicked | `(option: CheckListOption)` |
+| onDisabledClick | Triggered when a disabled option is clicked. Not emitted when the list itself, or a parent Form, is disabled or readonly | `(option: CheckListOption)` |
 
 ## Accessibility
 
