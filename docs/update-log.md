@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 TaskCard 任务卡片，支持奖励文案、完成进度、待完成/进行中/可领取/已领取四种状态及操作按钮（see-u-ui #240）
+
 > > - <Badge type="warning" text="修复" /> Rate：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序），H5 下支持方向键按 1 星（allowHalf 时 0.5 星）增减、Home 清零、End 设为满分，并对越界值与非法值做限制，半星点击区域对辅助技术隐藏，不再作为嵌套按钮暴露（see-u-ui #239）
 > > - <Badge type="tip" text="新增" /> 新增 Installment 分期付款，支持分期方案、每期金额与手续费计算、免息标记、v-model 选中与确认按钮（see-u-ui #238）
 

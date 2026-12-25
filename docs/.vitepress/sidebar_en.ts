@@ -403,6 +403,10 @@ export const commonSidebarEn = [
             link: "/en/components/installment/index.md",
           },
           {
+            text: "TaskCard",
+            link: "/en/components/task-card/index.md",
+          },
+          {
             text: "ContactCard",
             link: "/en/components/contact-card/index.md",
           },
