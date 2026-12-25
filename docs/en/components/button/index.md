@@ -184,8 +184,8 @@ export default {
 | loading | Show loading state (disables clicks while loading) | `boolean` | `false` | `true`, `false` | - |
 | loadingText | Text displayed while loading. Empty uses the locale pack: `加载中...` in Chinese, `Loading...` in English | `string` | `''` | - | - |
 | title | Button text content | String | `''` | Any string | - |
-| size | Button size | `"default" | "large" | "small" | "mini"` | `'default'` | `default`, `large`, `small`, `mini` | - |
-| type | Button type (preset styles) | `"info" | "primary" | "error" | "warning" | "success"` | `'info'` | `info`, `primary`, `error`, `warning`, `success` | - |
+| size | Button size | `"default" \| "large" \| "small" \| "mini"` | `'default'` | `default`, `large`, `small`, `mini` | - |
+| type | Button type (preset styles) | `"info" \| "primary" \| "error" \| "warning" \| "success"` | `'info'` | `info`, `primary`, `error`, `warning`, `success` | - |
 | color | Custom background color (overrides default type color) | String | `''` | Any CSS color value | - |
 | textColor | Text color | String | `''` | Any CSS color value | - |
 | isRipple | Whether to enable the ripple click effect | Boolean | `false` | `true`, `false` | - |
@@ -195,7 +195,7 @@ export default {
 | rippleStyle | Custom style for the ripple (e.g., opacity, animation type) | `CSSProperties \| null` | `null` | Style object | - |
 | customStyle | Custom button style (overrides outer view + inner button) | `CSSProperties \| null` | `null` | Style object | - |
 | hoverClass | Hover style when clicked (valid for H5 & Mini Programs) | String / Null | `''` | Custom class name | - |
-| border | Border toggle (simulates border using box-shadow) | `1 | 0` | `1` | `1` (with border), `0` (no border) | - |
+| border | Border toggle (simulates border using box-shadow) | `1 \| 0` | `1` | `1` (with border), `0` (no border) | - |
 | isDisabled | Whether the button is disabled | Boolean | `false` | `true`, `false` | - |
 | radius | Button corner radius (px) | Number | `4` | Any number | - |
 | isHollow | Whether the button is a hollow button (inverted colors) | Boolean | `false` | `true`, `false` | - |

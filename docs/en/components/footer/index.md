@@ -52,7 +52,7 @@ Page footer with links, copyright, and extra text. Supports fixed bottom and saf
 | links | FooterLink[] | [] | Link list |
 | copyright | string | '' | Copyright text |
 | extra | string | '' | Extra text |
-| separator | string | '|' | Link separator |
+| separator | string | '\|' | Link separator |
 | isFixed | boolean | false | Fix to bottom |
 | isSafeArea | boolean | true | Adapt safe area |
 | background | string | 'transparent' | Background |
