@@ -156,3 +156,16 @@ const value = ref(4.5);
 | currentValue | Get the current rating value | `() => number` |
 | isDisabled | Check whether disabled (including parent Form) | `() => boolean` |
 | isReadonly | Check whether readonly (including parent Form) | `() => boolean` |
+
+## Keyboard and accessibility
+
+The root has `role="slider"`. `tabindex` is `0` when the control is neither disabled nor readonly, so it can receive focus, and `-1` when it is disabled or readonly. The half-star hit areas have `aria-hidden="true"`.
+
+Keyboard adjustment works on H5 only, and is ignored when disabled or readonly:
+
+- `ArrowRight` / `ArrowUp`: increase by one step. The step is 0.5 when `allowHalf` is true, otherwise 1. If the current value is not on a step, it first snaps to the next step.
+- `ArrowLeft` / `ArrowDown`: decrease by one step, with the same step size. If the current value is not on a step, it first snaps to the previous step.
+- `Home`: set the value to 0.
+- `End`: set the value to `count`.
+
+For keyboard changes, a non-finite `modelValue` is treated as 0, and the result is clamped between 0 and `count`. No update is emitted when the value does not change.
