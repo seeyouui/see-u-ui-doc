@@ -44,6 +44,16 @@ const options = [
 SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
 :::
 
+## Keyboard and option rules
+
+- The sheet root has `role="dialog"`. Enabled options and the cancel button can receive focus; disabled options are removed from the tab order.
+- H5 only: pressing Enter or Space on an enabled option or the cancel button selects or cancels, and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Disabled options cannot be selected from the keyboard.
+- When `options` is not an array, no options are rendered.
+- A `null` or non-object option is hidden, but later options keep their original indexes, so the `index` passed to `onSelect` still matches the position in the provided data.
+- If any entry is an array, `options` is treated as multiple rows. In multi-row mode, a `null` row or a row that is not an array is ignored.
+- One-dimensional options are split into rows by `columnNum`. When `columnNum` is `NaN`, infinite, less than 1, or cannot be converted to a number, it falls back to 4. A fractional value is floored.
+- After the component is unmounted, option clicks, cancel, keyboard actions, and a native share result that has not finished no longer emit events.
+
 ## API
 
 ### Props
@@ -53,10 +63,10 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | show / v-model:show | Whether visible | `boolean` | `false` |
 | title | Sheet title | `string` | `''` |
 | description | Sheet description | `string` | `''` |
-| options | Share options (1D or 2D array) | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
+| options | Share options (1D or 2D array). When it is not an array, no options are rendered. A `null` or non-object option is hidden, and later options keep their original indexes. If any entry is an array, it is treated as multiple rows; in multi-row mode, a `null` row or a row that is not an array is ignored | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
 | cancelText | Cancel button text (EN gloss: Cancel) | `string` | `(zh-CN)` |
 | isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
-| columnNum | Items per row (for 1D options). A value below 1 is treated as 1 | `number` | `4` |
+| columnNum | Items per row (for 1D options). When it is `NaN`, infinite, less than 1, or cannot be converted to a number, it falls back to 4. A fractional value is floored | `number` | `4` |
 | zIndex | z-index stacking level | `number` | `1001` |
 | duration | Transition duration (ms) | `number` | `300` |
 | isCloseOnClickOverlay | Whether clicking the overlay closes the sheet | `boolean` | `true` |
