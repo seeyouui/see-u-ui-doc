@@ -115,3 +115,19 @@ const activeTab = ref('tab1')
 | 插槽名 | 说明 |
 |--------|------|
 | default | 标签内容 |
+
+## 键盘操作
+
+标签栏的 `role` 为 `tablist`，每个标签的 `role` 为 `tab`，并带有 `aria-selected`、`aria-disabled`，以及标题对应的 `aria-label`。面板的 `role` 为 `tabpanel`。
+
+可聚焦的标签使用 roving `tabindex`：当前激活且未禁用的标签为 `0`；若当前激活标签已禁用，则为第一个未禁用标签。其余标签和所有禁用标签的 `tabindex` 为 `-1`。
+
+H5 下聚焦标签后：
+
+- `ArrowRight` / `ArrowDown`：切换到下一个未禁用标签，到末尾后回到开头
+- `ArrowLeft` / `ArrowUp`：切换到上一个未禁用标签，到开头后回到末尾
+- `Home`：切换到第一个未禁用标签
+- `End`：切换到最后一个未禁用标签
+- `Enter` / 空格：按点击当前标签处理
+
+方向键、`Home` 和 `End` 会跳过禁用标签，并在切换后把焦点移到目标标签。切换到其他标签时触发 `onClick`、`update:modelValue` 和 `onChange`。
