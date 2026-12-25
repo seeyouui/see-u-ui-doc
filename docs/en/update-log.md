@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add Delivery delivery method selector with description, fee and disabled options (see-u-ui #203)
+
 > > - <Badge type="warning" text="Fixed" /> NoNetwork: ignore async network results and status callbacks after unmount so the retry timer cannot start after teardown (see-u-ui #202)
 
 > > - <Badge type="tip" text="Added" /> Add CartBar cart bottom bar with select all, total, checkout and edit-mode delete (see-u-ui #201)

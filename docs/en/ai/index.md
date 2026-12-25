@@ -36,7 +36,7 @@ One SSOT, seven artifacts, covering almost every AI tool entry point:
 
 ```mermaid
 flowchart TD
-    A["registry.json<br/>SSOT · 164 components"]
+    A["registry.json<br/>SSOT · 165 components"]
     A --> B["MCP Service<br/>see-u-ui-mcp · query on demand"]
     A --> C["llms.txt / llms-full.txt<br/>LLM crawl"]
     A --> D["AGENTS.md / .cursorrules / CLAUDE.md<br/>Agent rules"]
@@ -47,8 +47,8 @@ Change one source (component source + `meta.ts`), run `pnpm ai:gen`, and every A
 
 ## Coverage
 
-- **164 components** 100% covered, each with full metadata (`withMeta = 164 / 164`)
-- **1847 props** / **152 events** / **220 slots**, all structured and exposed
+- **165 components** 100% covered, each with full metadata (`withMeta = 165 / 165`)
+- **1854 props** / **152 events** / **220 slots**, all structured and exposed
 - **Union literals inlined**: legal values like `'primary' | 'error' | 'warning'` are directly visible to AI - no guessing
 - **Consistency checks**: `missingMeta` / `metaError` / `noProps` / `noVue` validated at generation time, data you can trust
 
