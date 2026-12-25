@@ -360,7 +360,7 @@ const columns = [
 | key        | Unique column identifier             | String                                         | -          |
 | title      | Column title                         | String                                         | -          |
 | dataIndex  | Data field name, defaults to key     | String                                         | `key`      |
-| width      | Column width                         | String / Number                                | -          |
+| width      | Column width. A number is given a `px` unit in the style; a string is used as the style as-is. When calculating the total table width and fixed-column offsets, a string is parsed with parseInt and treated as px; an unparsable string counts as 0 | String / Number                                | -          |
 | minWidth   | Minimum column width                 | String / Number                                | -          |
 | align      | Text alignment                       | `'left' \| 'center' \| 'right'`                | `'left'`   |
 | fixed      | Fixed column direction               | `'left' \| 'right'`                            | -          |
