@@ -65,7 +65,7 @@ const fetchRemote = (query) =>
 | modelValue | `string` | `''` | Input value (v-model) |
 | options | `(string \| AutoCompleteOption)[]` | `[]` | Static suggestion list |
 | fetchSuggestions | `(query: string) => AutoCompleteOptionInput[] \| Promise<...>` | `-` | Sync/async suggestion fetcher (takes precedence over options) |
-| debounce | `number` | `150` | Debounce interval in ms (only for fetchSuggestions) |
+| debounce | `number` | `150` | Debounce interval in ms (only for fetchSuggestions). A value below 0 is treated as 0; a value of 0, an empty value, or a value that cannot be converted to a number is treated as 0 |
 | isFilterLocal | `boolean` | `true` | Apply local case-insensitive filtering to static options |
 | isHighlight | `boolean` | `true` | Highlight matched segments in option labels |
 | isTriggerOnFocus | `boolean` | `true` | Open panel immediately on focus |

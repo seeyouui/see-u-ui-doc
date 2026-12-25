@@ -65,7 +65,7 @@ const fetchRemote = (query) =>
 | modelValue | `string` | `''` | 输入值（v-model） |
 | options | `(string \| AutoCompleteOption)[]` | `[]` | 静态候选项列表 |
 | fetchSuggestions | `(query: string) => AutoCompleteOptionInput[] \| Promise<...>` | `-` | 异步/同步联想查询函数（优先于 options） |
-| debounce | `number` | `150` | 输入防抖间隔（ms，仅 fetchSuggestions 生效） |
+| debounce | `number` | `150` | 输入防抖间隔（ms，仅 fetchSuggestions 生效）。小于 0 时按 0 处理；为 0、空值或无法转成数字时按 0 处理 |
 | isFilterLocal | `boolean` | `true` | 是否对静态 options 执行本地忽略大小写筛选 |
 | isHighlight | `boolean` | `true` | 是否高亮候选文案中匹配输入的片段 |
 | isTriggerOnFocus | `boolean` | `true` | 聚焦时是否立即展开候选面板 |
