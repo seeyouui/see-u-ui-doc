@@ -298,6 +298,14 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | resetField | 重置当前字段值与校验状态 | `() => void` |
 | clearValidate | 清除当前字段校验状态 | `() => void` |
 
+### FormItem Slots
+
+| 插槽名 | 说明 |
+| ------ | ---- |
+| default | 表单项内容 |
+| label | 自定义标签。仅在设置了 `label`，或 Form 的 `labelPosition` 为 `top` 时渲染 |
+| error | 自定义错误信息。仅在显示错误信息且校验状态为 error 时渲染 |
+
 ### FormRule 类型
 
 | 参数名 | 说明 | 类型 |
