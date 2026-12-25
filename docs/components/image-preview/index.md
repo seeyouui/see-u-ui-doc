@@ -77,7 +77,7 @@ const images = [
 | is-lock-scroll | 是否锁定背景滚动 | `boolean` | `true` |
 | mode | 图片裁剪模式 | `string` | `'aspectFit'` |
 | is-zoomable | 是否允许双击/捏合缩放 | `boolean` | `true` |
-| max-zoom | 最大缩放倍数 | `number` | `3` |
+| max-zoom | 最大缩放倍数。不大于 1 时按 3 处理；缩放倍数限制在 1 到该上限之间 | `number` | `3` |
 | double-tap-zoom | 双击目标缩放倍数 | `number` | `2` |
 | aria-label | 无障碍标签 | `string` | `'图片预览'` |
 
