@@ -87,3 +87,11 @@ const rightActions = [
 | threshold | Supported | Supported | Supported |
 | isAnimated | Supported | Supported | Supported |
 | name (group mutual exclusion) | Supported | Supported | Supported |
+
+## Keyboard
+
+Each action button has `role="button"`. Its `tabindex` is `0` when neither the button nor the component is disabled, and `-1` when the button or the component is disabled, so a disabled action is not in the tab order. On H5, Enter or Space on a focused action button is handled like a click: it emits `onClick`, and closes the actions when `isCloseOnClick` is `true`.
+
+## Position after a swipe
+
+The drag offset is measured from the offset at the start of the gesture, so an already open side does not jump back toward 0. When a swipe ends below the threshold while the cell is closed, the offset returns to 0 instead of stopping in between. `touchcancel`, and the end of a vertical scroll that never became a horizontal drag, restore the open or closed position from before the gesture.
