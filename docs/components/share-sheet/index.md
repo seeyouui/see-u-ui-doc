@@ -51,7 +51,7 @@ const options = [
 | options | 选项（一维或二维） | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
 | cancel-text | 取消文字 | `string` | `'取消'` |
 | is-show-cancel-btn | 是否显示取消 | `boolean` | `true` |
-| column-num | 每行个数（一维时） | `number` | `4` |
+| column-num | 每行个数（一维时）。小于 1 时按 1 处理 | `number` | `4` |
 | z-index | 层级 | `number` | `1001` |
 | duration | 动画时长（ms） | `number` | `300` |
 | is-close-on-click-overlay | 点击遮罩关闭 | `boolean` | `true` |
