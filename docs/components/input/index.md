@@ -226,13 +226,13 @@ const formatPhone = (value) => {
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
-| modelValue | 绑定值（`v-model`） | string \| number | '' | - | - |
+| modelValue | 绑定值（`v-model`）。`null`、`undefined` 或 `NaN` 时显示为空，不会显示 `NaN` | string \| number | '' | - | - |
 | type | 输入类型 | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
 | placeholder | 占位符；为空时使用语言包：中文「请输入」，英文「Please enter」 | string | '' | - | - |
 | isDisabled | 是否禁用 | boolean | false | - | - |
 | isReadonly | 是否只读 | boolean | false | - | - |
 | isClearable | 是否显示清除按钮 | boolean | false | - | - |
-| maxlength | 最大输入长度。不大于 0 时不限制（默认 `-1`） | number | -1 | - | - |
+| maxlength | 最大输入长度。`NaN`、无穷大或不大于 0 时不限制（默认 `-1`）；小数向下取整。对 `number`、`digit` 以及使用 `formatter` 时同样按字符数截断 | number | -1 | - | - |
 | isShowWordLimit | 是否显示字数统计 | boolean | false | - | - |
 | prefixIcon | 前缀图标 | string | '' | - | - |
 | suffixIcon | 后缀图标 | string | '' | - | - |
@@ -241,7 +241,7 @@ const formatPhone = (value) => {
 | isFocus | 是否自动聚焦 | boolean | false | - | - |
 | inputStyle | 自定义输入框内联样式 | `CSSProperties` | `{}` | - | - |
 | name | 表单字段名 | string | '' | - | - |
-| formatter | 输入格式化函数 | `(value: string) => string` | - | - | - |
+| formatter | 输入格式化函数。返回 `null` 或 `undefined` 时显示空字符串；抛错时显示原始值 | `(value: string) => string` | - | - | - |
 | parser | 格式化内容解析函数 | `(value: string) => string` | - | - | - |
 | isShowPassword | 是否显示密码切换按钮 | boolean | false | - | - |
 | autocomplete | 原生自动完成属性 | string | 'off' | - | 仅 H5 |
@@ -289,3 +289,11 @@ const formatPhone = (value) => {
 
 - **H5**：支持 `autocomplete` 属性控制浏览器自动填充；`type="password"` 搭配 `isShowPassword` 可切换明文/密文显示。
 - **微信小程序 / App**：支持 `onKeyboardHeightChange` 监听软键盘高度变化；`type="idcard"` / `type="digit"` 会拉起系统对应的数字/身份证键盘。
+
+## 操作按钮
+
+清除按钮和密码切换按钮是 `role="button"`，`tabindex` 为 `0`，并带有无障碍标签：清除为「清除」，密码切换在隐藏时为「显示密码」、显示时为「隐藏密码」。密码切换按钮在密码可见时 `aria-pressed` 为 `true`，否则为 `false`。
+
+H5 上，聚焦这些按钮后按 Enter 或 Space 会清除或切换密码可见性，并阻止 Space 滚动页面；重复的 keydown 会被忽略。按下这些按钮时会阻止输入框失焦，因此清除按钮不会在点击前被移除。
+
+输入框自身或父级 Form 处于禁用或只读时，清除和密码切换都不会执行。

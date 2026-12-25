@@ -226,13 +226,13 @@ Set `isBorder` to `false` to hide the input border.
 
 | Parameter | Description | Type | Default | Optional Values | Platform |
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
-| modelValue | Bound value (`v-model`) | string \| number | '' | - | - |
+| modelValue | Bound value (`v-model`). `null`, `undefined`, or `NaN` is shown as empty, and `NaN` is not displayed | string \| number | '' | - | - |
 | type | Input type | string | 'text' | 'text' / 'number' / 'password' / 'digit' / 'tel' / 'idcard' | - |
 | placeholder | Placeholder text. Empty uses the locale pack: `请输入` in Chinese, `Please enter` in English | string | '' | - | - |
 | isDisabled | Whether disabled | boolean | false | - | - |
 | isReadonly | Whether readonly | boolean | false | - | - |
 | isClearable | Whether to show clear button | boolean | false | - | - |
-| maxlength | Maximum input length. A value of 0 or less means unlimited (default `-1`) | number | -1 | - | - |
+| maxlength | Maximum input length. `NaN`, infinity, or a value of 0 or less means unlimited (default `-1`); a fractional value is floored. The limit is also applied by character count to `number` and `digit` input, and when a `formatter` is used | number | -1 | - | - |
 | isShowWordLimit | Whether to show word count | boolean | false | - | - |
 | prefixIcon | Prefix icon | string | '' | - | - |
 | suffixIcon | Suffix icon | string | '' | - | - |
@@ -241,7 +241,7 @@ Set `isBorder` to `false` to hide the input border.
 | isFocus | Whether to auto-focus | boolean | false | - | - |
 | inputStyle | Custom inline style for the inner input | `CSSProperties` | `{}` | - | - |
 | name | Form field name | string | '' | - | - |
-| formatter | Input formatter function | `(value: string) => string` | - | - | - |
+| formatter | Input formatter function. A `null` or `undefined` return is shown as an empty string; if it throws, the raw value is shown | `(value: string) => string` | - | - | - |
 | parser | Parser function to reverse `formatter` | `(value: string) => string` | - | - | - |
 | isShowPassword | Whether to show password visibility toggle | boolean | false | - | - |
 | autocomplete | Native autocomplete attribute | string | 'off' | - | H5 only |
@@ -289,3 +289,11 @@ Accessible via component `ref`:
 
 - **H5**: Supports `autocomplete` to control browser autofill; combine `type="password"` with `isShowPassword` to toggle password visibility.
 - **WeChat Mini Program / App**: Supports `onKeyboardHeightChange` to track soft keyboard height; `type="idcard"` and `type="digit"` open native numeric/ID keyboards.
+
+## Action Buttons
+
+The clear button and the password toggle are `role="button"` with `tabindex` `0` and an accessible label: the clear button uses "Clear", and the password toggle uses "Show password" while hidden and "Hide password" while visible. The password toggle sets `aria-pressed` to `true` when the password is visible, and `false` otherwise.
+
+On H5, pressing Enter or Space while one of these buttons is focused clears the input or toggles password visibility, and prevents Space from scrolling the page. Repeated keydown events are ignored. Pressing these buttons prevents the input from blurring, so the clear button is not removed before the click.
+
+Clear and password toggle do nothing when the input is disabled or readonly, including when that state comes from a parent Form.
