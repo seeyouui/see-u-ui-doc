@@ -57,7 +57,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | icon | 图标（emoji / 字符） | `string` | `''` |
 | text | 文字 | `string` | `''` |
 | color | 图标颜色 | `string` | `''` |
-| badge | 徽标内容 | `string \| number` | `''` |
+| badge | 徽标内容。转成数字后大于 99 时显示 `99+`；无法转成数字时按原内容显示 | `string \| number` | `''` |
 | is-dot | 红点 | `boolean` | `false` |
 | is-disabled | 禁用 | `boolean` | `false` |
 | aria-label | 无障碍标签；为空时使用 text，text 也为空时使用「操作」 | `string` | `''` |

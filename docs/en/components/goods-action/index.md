@@ -57,7 +57,7 @@ iframeSrc: /pages/seeGoodsAction/index
 | icon | Icon (emoji / icon name) | `string` | `''` |
 | text | Label text | `string` | `''` |
 | color | Custom icon color | `string` | `''` |
-| badge | Badge content | `string \| number` | `''` |
+| badge | Badge content. When converted to a number and greater than 99, it is shown as `99+`; a value that cannot be converted to a number is shown as-is | `string \| number` | `''` |
 | is-dot | Show red dot indicator | `boolean` | `false` |
 | is-disabled | Whether disabled | `boolean` | `false` |
 | aria-label | Accessibility label. Empty falls back to text, then the fixed Chinese string `操作` when text is also empty | `string` | `''` |
