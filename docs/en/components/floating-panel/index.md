@@ -48,7 +48,7 @@ The header drag bar has `tabindex="0"` and can be focused with Tab. On H5, Arrow
 | Prop | Description | Type | Default |
 |------|------|------|--------|
 | height | Current height (px), v-model:height | number | 0 (first anchor) |
-| anchors | Anchor heights (px) | number[] | [100, windowHeight*0.6] |
+| anchors | Anchor heights (px). Each item is converted to a number; a value that cannot be converted, or that is 0, is treated as 0, and a negative value is treated as 0. The list is then sorted from low to high. When omitted or empty, the default anchors are used | number[] | [100, windowHeight*0.6] |
 | duration | Transition seconds | number | 0.3 |
 | is-content-draggable | Allow dragging content | boolean | true |
 | is-lock-scroll | Lock background scroll when idle | boolean | false |

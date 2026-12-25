@@ -48,7 +48,7 @@ iframeSrc: /pages/seeFloatingPanel/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | height | 当前高度（px），支持 v-model:height | number | 0（落到首锚点） |
-| anchors | 锚点高度列表（px） | number[] | [100, windowHeight*0.6] |
+| anchors | 锚点高度列表（px）。每一项会转成数字，无法转成数字或为 0 时按 0 处理，负数按 0 处理，然后从小到大排序。未传或为空数组时使用默认锚点 | number[] | [100, windowHeight*0.6] |
 | duration | 过渡时长（秒） | number | 0.3 |
 | is-content-draggable | 内容区是否可拖 | boolean | true |
 | is-lock-scroll | 非拖拽时锁定背景滚动 | boolean | false |
