@@ -41,12 +41,19 @@ Single/multiple option chip group for filters, quick picks, and form tags.
 </template>
 ```
 
+## Keyboard and selection rules
+
+- Each enabled button can receive focus and has `aria-pressed`. Disabled buttons, and all buttons while the group is disabled, are removed from the tab order.
+- H5 only: Enter or Space toggles the current button and prevents the default Space scroll. Repeated keydown events from a held key do not activate it again.
+- In multiple mode, a scalar selected value counts toward `max`. After `max` is reached, choosing another button does not add it.
+- Clicks, keyboard events, and `clear` after unmount have no effect.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | `string \| number \| Array<string \| number>` | `-` | Selected value(s) |
-| options | `CheckButtonOption[]` | `[]` | Option list |
+| modelValue | `string \| number \| Array<string \| number>` | `-` | Selected value(s). In multiple mode, a non-array scalar is treated as one selected value, and `null`, `undefined`, or an empty string is treated as no selection. In single mode, an array shows only its first value as selected |
+| options | `CheckButtonOption[]` | `[]` | Option list. A non-array value such as null is treated as an empty list. A null or non-object entry is hidden |
 | isMultiple | `boolean` | `false` | Enable multiple selection |
 | max | `number` | `0` | Max selected count (`<=0` unlimited) |
 | size | `'small' \| 'default' \| 'large'` | `'default'` | Size |
