@@ -131,7 +131,7 @@ toast.show({
 | message | 提示文字 | `string` | `''` | 任意字符串 |
 | type | 提示类型 | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | `'default'` | - |
 | icon | 自定义图标 | `string` | `''` | 图标名称 |
-| duration | 显示时长（ms），0 表示不自动关闭 | `number` | `2000` | 任意数字 |
+| duration | 显示时长（ms）。只有大于 0 时才会自动关闭；为 0 或负数时不自动关闭。组件式调用和 `toast` 命令式调用都使用这一规则 | `number` | `2000` | 任意数字 |
 | position | 显示位置 | `'center' \| 'top' \| 'bottom'` | `'center'` | - |
 | isOverlay | 是否显示遮罩 | `boolean` | `false` | `true`、`false` |
 | zIndex | z-index 层级 | `number` | `2000` | 任意数字 |

@@ -130,7 +130,7 @@ toast.show({
 | message | Message text | `string` | `''` |
 | type | Toast type | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | `'default'` |
 | icon | Custom icon | `string` | `''` |
-| duration | Duration (ms), 0 = no auto close | `number` | `2000` |
+| duration | Duration (ms). The toast closes automatically only when this is greater than 0. A value of 0 or less does not close automatically. This applies to both the component and imperative `toast` calls | `number` | `2000` |
 | position | Position | `'center' \| 'top' \| 'bottom'` | `'center'` |
 | isOverlay | Show overlay | `boolean` | `false` |
 | zIndex | z-index | `number` | `2000` |
