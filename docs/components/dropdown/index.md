@@ -69,6 +69,15 @@ iframeSrc: /pages/seeDropdown/index
 </template>
 ```
 
+## 展开状态与键盘
+
+- 点击菜单项会切换对应面板：再次点击已展开的菜单项会关闭它。点击另一个菜单项会先关闭当前面板并触发 `onClose`，再打开新面板并触发 `onOpen`。
+- 菜单栏位于遮罩之上，因此面板展开时仍可直接点击其它菜单项进行切换。
+- 通过暴露方法 `open` 打开面板时，如果该面板已经展开则保持不变，不会关闭；目标菜单项被禁用时不会打开。
+- 展开中的菜单项被移除，或在展开期间变为禁用时，面板和遮罩会关闭，并触发 `onClose`。
+- 菜单项的 `role` 为 `button`，并带有 `aria-expanded` 与 `aria-disabled`。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。
+- H5 下，聚焦的菜单项可用 Enter 或空格键切换面板；按 Escape 会关闭当前展开的面板。
+
 ## Props (Dropdown)
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -108,7 +117,7 @@ iframeSrc: /pages/seeDropdown/index
 
 | 方法名 | 参数 | 说明 |
 |--------|------|------|
-| open | name | 打开指定面板 |
+| open | name | 打开指定面板。该面板已展开时保持不变；目标菜单项被禁用时不打开 |
 | close | name | 关闭指定面板 |
 | closeAll | - | 关闭所有面板 |
 | reset | - | 重置所有选项 |
