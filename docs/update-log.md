@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ClinicCard 就诊卡片，支持医院与科室、医生姓名与职称、就诊号/排队号与复制、就诊人、就诊时间、诊室/楼层、挂号费、已预约/候诊中/就诊中/已完成/已取消/已过号状态，已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示查看报告与重新预约按钮，已取消与已过号显示查看详情与重新预约按钮（see-u-ui #299）
+
 > > - <Badge type="warning" text="修复" /> Coupon：操作按钮带有 button 语义、aria-disabled 与 tabindex，在禁用、已领取、已使用或已过期状态下移出 Tab 顺序；H5 下按 Enter 或 Space 可激活按钮且不触发卡片点击，卡片和按钮同时响应 click 与 tap 并对同一次点击去重；已使用或已过期状态下点击卡片不再触发 onClick，并带有 aria-disabled；NaN 或 Infinity 金额与 null 文本字段不再渲染为文本；未知 status 或 type 分别回退为 available 与 primary（see-u-ui #298）
 
 > > - <Badge type="tip" text="新增" /> 新增 ChargingCard 充电卡片，支持充电站名称、充电枪编号与复制、接口类型、功率、电池 SOC 百分比与进度条、已充电量、已充时长、费用、空闲/充电中/已完成/故障/已预约状态，空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮（see-u-ui #296）

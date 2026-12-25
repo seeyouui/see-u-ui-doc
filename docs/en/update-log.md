@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ClinicCard with hospital and department, doctor name and title, visit/queue number and copy, patient, appointment time, room/floor, consultation fee, booked/waiting/inProgress/completed/canceled/missed statuses, cancel and check-in buttons while booked, a view queue button while waiting, a view details button while in progress, view report and rebook buttons while completed, and view details and rebook buttons while canceled or missed (see-u-ui #299)
+
 > > - <Badge type="warning" text="Fixed" /> Coupon: the action button has button semantics, aria-disabled and a tabindex, and is removed from the tab order when disabled, received, used or expired; on H5, Enter or Space activates the button without triggering the card click, both the card and button respond to click as well as tap while emitting each click once; card clicks are ignored when the coupon is used or expired and aria-disabled is exposed on the card; NaN or infinite amounts and null text fields are not rendered as text; an unknown status or type falls back to available and primary (see-u-ui #298)
 
 > > - <Badge type="tip" text="Added" /> Add ChargingCard with station name, charger code and copy, connector type, power, battery SOC percentage bar, energy, duration, fee, idle/charging/completed/fault/reserved statuses, reserve and start buttons while idle, a stop button while charging, view details and pay buttons while completed, view details and report buttons while fault, and cancel and start buttons while reserved (see-u-ui #296)

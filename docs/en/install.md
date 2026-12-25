@@ -24,7 +24,7 @@ iframeSrc: /pages/index/index
 
 ## Install via NPM
 
-Current npm package version is **1.3.3**. The published `see-u-ui@1.3.3` tarball contains **84** component directories, and its `web-types.json` lists **84** tags. The source tree `uni_modules/see-u-ui` currently has **208** component directories, so it is not in sync with that npm package.
+Current npm package version is **1.3.3**. The published `see-u-ui@1.3.3` tarball contains **84** component directories, and its `web-types.json` lists **84** tags. The source tree `uni_modules/see-u-ui` currently has **209** component directories, so it is not in sync with that npm package.
 
 Run the following command in your project root directory:
 
