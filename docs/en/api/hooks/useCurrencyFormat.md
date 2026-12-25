@@ -93,4 +93,4 @@ formatCurrency(1234.567, {
 
 **Returns:** `string`
 
-If the value cannot be converted to a number, the function returns an empty string and does not use `placeholder`. `placeholder` applies only to `useCurrencyFormat`: it is shown when the value is `null`, `undefined`, or an empty string, or when the formatted result is an empty string.
+If the value cannot be converted to a number, the function returns an empty string and does not use `placeholder`. `placeholder` applies only to `useCurrencyFormat`: it is shown when the value is `null`, `undefined`, or an empty string, or when the formatted result is an empty string. Infinity or -Infinity, including the strings `Infinity` and `-Infinity`, can be converted to a number, so the function does not return an empty string. It outputs ∞ and -∞ respectively, and a symbol is placed in front when symbol is set. useCurrencyFormat does not fall back to placeholder for these values either.

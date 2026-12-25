@@ -91,4 +91,4 @@ formatCurrency(1234.567, {
 
 **返回：** `string`
 
-无法转成数字时返回空字符串，不会使用 `placeholder`。`placeholder` 只在 `useCurrencyFormat` 中生效：值为 `null`、`undefined`、空字符串，或格式化结果为空字符串时，显示 `placeholder`。
+无法转成数字时返回空字符串，不会使用 `placeholder`。`placeholder` 只在 `useCurrencyFormat` 中生效：值为 `null`、`undefined`、空字符串，或格式化结果为空字符串时，显示 `placeholder`。Infinity 或 -Infinity（包括字符串 `Infinity` 和 `-Infinity`）可以转成数字，因此不会返回空字符串，而是分别输出 ∞ 和 -∞；设置了 symbol 时，符号加在前面。useCurrencyFormat 遇到这些值也不会改用 placeholder。
