@@ -57,7 +57,7 @@ iframeSrc: /pages/seeImgCropper/index
 | is-show-rotate | 是否显示旋转 | boolean | true |
 | export-type | 导出类型 | png / jpg | png |
 | quality | JPG 质量 | number | 0.92 |
-| output-width | 导出宽度 px（0 为按原图像素） | number | 0 |
+| output-width | 导出宽度 px。为 0 时：H5 按裁剪区域对应的原图像素宽度，非 H5 按裁剪框的显示宽度。结果小于 1 时按 1。导出高度按裁剪比例由宽度计算 | number | 0 |
 | cancel-text | 取消文案 | string | 取消 |
 | confirm-text | 确认文案 | string | 完成 |
 | title | 标题 | string | 裁剪 |
