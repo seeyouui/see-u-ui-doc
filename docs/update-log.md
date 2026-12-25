@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Cascader：触发区增加 button 语义、aria-expanded 与 aria-disabled，禁用或只读时移出 Tab 顺序；tab 增加 tablist / tab 语义与 aria-selected，选项增加 listbox / option 语义、aria-selected 与 aria-disabled，选项和 tab 使用 roving tabindex，禁用选项移出 Tab 顺序；H5 下支持 Enter / 空格键打开面板、选择选项、切换 tab 与操作工具栏按钮，方向键、Home / End 在选项间移动焦点并跳过禁用选项，选项上按 ArrowLeft 返回上一级，tab 上按左右方向键切换层级；H5 下按 Escape 取消并关闭面板，关闭或卸载时移除监听；options 为 null 或非数组时渲染空面板，options 与 children 中为 null 或非对象的选项会被隐藏；modelValue 为字符串或数字时视为单级路径；懒加载返回非数组时按空列表处理（see-u-ui #268）
+
 > > - <Badge type="tip" text="新增" /> 新增 LeaveCard 请假卡片，支持请假类型/标题、请假单号及复制、申请人、开始/结束时间、请假时长、请假事由、待审批/已通过/已驳回/已撤销状态，待审批时申请人视角显示撤销按钮、审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮（see-u-ui #267）
 > > - <Badge type="warning" text="修复" /> TreeSelect：右侧选项区增加 listbox 语义与 aria-multiselectable，选项使用 roving tabindex，仅选中的可用选项（没有时为第一个可用选项）进入 Tab 顺序，禁用选项移出 Tab 顺序；H5 下支持方向键、Home / End 在选项间移动焦点并跳过禁用选项、循环移动，Enter / 空格键选中选项，并阻止空格键滚动页面；items 为 null 或非数组时不渲染导航与选项，items 中为 null 的分类替换为禁用占位并保持后续索引，children 非数组时按空列表处理，children 中为 null 或非对象的选项会被隐藏；mainActiveIndex 为 NaN 等非有限值时显示第一个分类，为小数时向下取整；数字与数字字符串形式的 id 视为同一选项；单选时 modelValue 误传数组只将第一个值显示为选中（see-u-ui #266）
 
