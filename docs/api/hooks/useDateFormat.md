@@ -64,6 +64,14 @@ formatDate("2025-01-01 12:00:00", "YYYY-MM-DD");
 | `WW`      | 周（周一）       | 周一、周二… |
 | `WWW`     | 周（星期一）     | 星期一…     |
 
+## 输入解析
+
+- `null` 或 `undefined` 视为无效日期，显示 `placeholder`；`placeholder` 为空时显示空字符串。
+- 数字按毫秒时间戳解析。
+- 只包含数字的字符串按毫秒时间戳解析，例如 `"1672502400000"`。
+- 其他字符串会先把其中的 `-` 全部替换为 `/`，再交给 `Date` 解析，以兼容 iOS / Safari 无法解析 `2023-01-01` 这类写法的情况。
+- 解析结果无效时显示 `placeholder`。
+
 ## API
 
 ### `useDateFormat(date, formatStr?, options?)`

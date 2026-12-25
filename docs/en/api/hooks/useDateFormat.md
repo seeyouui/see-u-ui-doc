@@ -66,6 +66,14 @@ formatDate("2025-01-01 12:00:00", "YYYY-MM-DD");
 | `WW` | Week (prefix) | Mon, Tue... |
 | `WWW` | Week (full name) | Monday... |
 
+## Input parsing
+
+- `null` or `undefined` is an invalid date and shows `placeholder`, or an empty string when `placeholder` is empty.
+- A number is parsed as a millisecond timestamp.
+- A string that contains only digits is parsed as a millisecond timestamp, for example `"1672502400000"`.
+- Any other string has every `-` replaced with `/` before it is passed to `Date`, so values such as `2023-01-01` can be parsed on iOS / Safari.
+- If the parsed result is invalid, `placeholder` is shown.
+
 ## API
 
 ### `useDateFormat(date, formatStr?, options?)`
