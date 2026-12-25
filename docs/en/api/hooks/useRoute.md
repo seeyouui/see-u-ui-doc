@@ -58,6 +58,8 @@ const {
 | none | No animation |
 | slide-in-right | Slide in from right |
 | slide-in-left | Slide in from left |
+| slide-out-right | Slide out to the right |
+| slide-out-left | Slide out to the left |
 | fade-in | Fade in |
 | zoom-out | Zoom out |
 | zoom-fade-out | Zoom fade out |
