@@ -54,7 +54,7 @@ iframeSrc: /pages/seeAvatar/index
 | shape | 形状：circle / square / round | AvatarShape | circle |
 | fit | 图片裁剪模式 | AvatarFit | aspectFill |
 | text | 无图片时的文字（如姓名首字母）。会先去掉首尾空白；包含中文时只显示最后一个字符，否则显示前两个字符并转为大写 | string | empty |
-| icon | 无图片时的图标（Unicode / 图片路径，走 see-icon） | string | user emoji |
+| icon | 无图片时的图标（Unicode / 图片路径，走 see-icon）。图标尺寸由头像尺寸推导：尺寸含 `rpx` 时约为该数值的 0.35 / 2，否则约为数值的 0.45，单位为 px，且不小于 12；尺寸无法解析出数字或解析结果为 0 时为 20px | string | user emoji |
 | color | 文字/图标颜色 | string | #fff |
 | bg-color | 背景色 | string | primary |
 | is-lazy-load | 图片是否懒加载 | boolean | true |
