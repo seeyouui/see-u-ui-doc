@@ -193,13 +193,23 @@ function filter(type: string, values: string[]) {
 />
 ```
 
+## 键盘与日期解析
+
+- 触发区域为 `role="button"`，带有 `aria-haspopup="dialog"` 和 `aria-expanded`。禁用或只读时 `aria-disabled` 为 `true`，并且不进入 Tab 顺序。弹出层为 `role="dialog"`、`aria-modal="true"`。工具栏的取消和确认按钮可以获得焦点。
+- 仅 H5：在触发区域按 Enter 或空格会打开面板，在取消或确认按钮上按 Enter 或空格会取消或确认，并阻止空格的默认滚动。长按产生的重复 keydown 不会再次触发。在弹出层内按 Escape 会取消并关闭。禁用或只读时不能打开。
+- `minDate` 或 `maxDate` 为空或无法解析时，分别回退为当前年份减 10 年的 1 月 1 日，以及当前年份加 10 年的 12 月 31 日 23:59:59。`minDate` 晚于 `maxDate` 时交换两者。
+- `modelValue` 超出 `minDate` 与 `maxDate` 时，滚轮显示收敛到范围内的值。
+- 日期超出当月天数时，例如 `2026-02-31`，收敛到当月最后一天，不会进入下个月。
+- 非法的 `modelValue`，例如 Invalid Date，在滚轮上按当前日期处理，时、分、秒为 0；触发区域显示当前时间。
+- `time` 类型支持 `HH:mm` 和 `HH:mm:ss` 字符串。`month-day` 类型的 `MM-DD` 字符串使用当前年份，并保留月和日。
+
 ## API
 
 ### Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 绑定值（v-model）。字符串中的 `-` 会先替换为 `/` 再解析；非空且无法解析为日期的字符串按当前时间处理 | `Date \| string \| number` | `''` |
+| modelValue | 绑定值（v-model）。字符串中的 `-` 会先替换为 `/` 再解析；无法解析的值在滚轮上按当前日期处理，时、分、秒为 0，触发区域显示当前时间。`time` 类型支持 `HH:mm` 和 `HH:mm:ss`；`month-day` 类型的 `MM-DD` 使用当前年份。超出当月天数的日期收敛到当月最后一天。超出 `minDate` 与 `maxDate` 时，滚轮显示收敛到范围内的值 | `Date \| string \| number` | `''` |
 | type | 选择器类型 | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | `'datetime'` |
 | placeholder | 占位符；为空时使用语言包：中文「请选择」，英文「Please select」 | `string` | `''` |
 | isDisabled | 是否禁用 | `boolean` | `false` |
@@ -208,8 +218,8 @@ function filter(type: string, values: string[]) {
 | toolbarTitle | 工具栏标题 | `string` | `''` |
 | confirmText | 确认按钮文字；为空时使用语言包：中文「确定」，英文「Confirm」 | `string` | `''` |
 | cancelText | 取消按钮文字；为空时使用语言包：中文「取消」，英文「Cancel」 | `string` | `''` |
-| minDate | 最小日期 | `Date \| string \| number` | `''` |
-| maxDate | 最大日期 | `Date \| string \| number` | `''` |
+| minDate | 最小日期。为空或无法解析时回退为当前年份减 10 年的 1 月 1 日；晚于 `maxDate` 时与 `maxDate` 交换 | `Date \| string \| number` | `''` |
+| maxDate | 最大日期。为空或无法解析时回退为当前年份加 10 年的 12 月 31 日 23:59:59；早于 `minDate` 时与 `minDate` 交换 | `Date \| string \| number` | `''` |
 | minHour | 最小小时 | `number` | `0` |
 | maxHour | 最大小时 | `number` | `23` |
 | minMinute | 最小分钟 | `number` | `0` |
