@@ -11,7 +11,7 @@ iframeSrc: /pages/seeKeyboard/index
 
 > A custom keyboard component that supports number keyboard, ID card keyboard, full keyboard, and more. Commonly used with verification code input, password input, and similar components.
 >
-> - Supports number, ID card, and full keyboard types
+> - Supports number, ID card (`idcard` or `card`), and full text keyboard types
 > - Supports security keyboard (random number layout)
 > - Supports custom toolbar
 > - Supports closing on overlay click
@@ -74,12 +74,12 @@ const handleInput = (value) => {
 
 ## Full Keyboard
 
-- Set `type` to `keyboard` to show the full keyboard, which includes letters and symbols.
+- Set `type` to `text` to show the full keyboard, which includes letters and symbols.
 
 ```html:line-numbers {}
 <template>
   <see-button @click="show = true">Full Keyboard</see-button>
-  <see-keyboard v-model="show" type="keyboard" @on-input="handleInput" />
+  <see-keyboard v-model="show" type="text" @on-input="handleInput" />
 </template>
 
 <script lang="ts" setup>
@@ -177,7 +177,7 @@ const handleConfirm = () => {
 | Parameter | Description | Type | Default | Optional Values |
 | --- | --- | --- | --- | --- |
 | modelValue | Whether to show the keyboard | `boolean` | `false` | - |
-| type | Keyboard type | `'number' \| 'idcard' \| 'keyboard'` | `'number'` | - |
+| type | Keyboard type | `'number' \| 'card' \| 'idcard' \| 'text'` | `'number'` | - |
 | isShowToolbar | Whether to show the toolbar | `boolean` | `true` | - |
 | confirmText | Confirm button text. Empty uses the locale pack: `完成` in Chinese, `Done` in English | `string` | `''` | - |
 | isShowConfirm | Whether to show the confirm button | `boolean` | `true` | - |
