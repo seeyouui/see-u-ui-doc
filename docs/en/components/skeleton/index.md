@@ -97,7 +97,7 @@ Set `loading` to `false` to display the actual content slot.
 |------|-------------|------|---------|---------|
 | loading | Whether to show skeleton (loading state) | `boolean` | `true` | true / false |
 | rows | Number of skeleton rows | `number` | `3` | Positive integer |
-| row-width | Width of each row | `string \| string[]` | - | CSS width value |
+| row-width | Width of each row. An array is reused cyclically across rows, and an empty array uses `100%`; when unset, the last row is `60%` and the other rows are `100%` | `string \| string[]` | - | CSS width value |
 | row-height | Row height | `string` | `'32rpx'` | CSS height value |
 | row-gap | Gap between rows | `string` | `'20rpx'` | CSS spacing value |
 | avatar | Whether to show avatar placeholder | `boolean` | `false` | true / false |

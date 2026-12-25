@@ -97,7 +97,7 @@ iframeSrc: /pages/seeSkeleton/index
 |------|------|------|--------|--------|
 | loading | 是否显示骨架屏（加载中） | `boolean` | `true` | true / false |
 | rows | 骨架屏行数 | `number` | `3` | 正整数 |
-| row-width | 每行的宽度 | `string \| string[]` | - | CSS 宽度值 |
+| row-width | 每行的宽度。数组会按行循环取值，空数组按 `100%`；未设置时最后一行是 `60%`，其余行是 `100%` | `string \| string[]` | - | CSS 宽度值 |
 | row-height | 行高 | `string` | `'32rpx'` | CSS 高度值 |
 | row-gap | 行间距 | `string` | `'20rpx'` | CSS 间距值 |
 | avatar | 是否显示头像占位 | `boolean` | `false` | true / false |
