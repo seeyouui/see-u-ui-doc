@@ -77,7 +77,7 @@ iframeSrc: /pages/seeSticky/index
 
 | Method | Description | Args |
 |--------|-------------|------|
-| check | Manually re-check sticky state | scrollTop?: number |
+| check | Manually re-check sticky state. Call it from scroll-view `@scroll` | scrollTop?: number |
 
 ### Slots
 
