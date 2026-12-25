@@ -193,6 +193,14 @@ const value = ref('')
 | onLineChange | 输入框行数变化时触发 | `(lines: number) => void` | - |
 | update:modelValue | `v-model` 绑定值更新 | `(value: string) => void` | - |
 
+### TextareaInputEvent
+
+`onFocus` 和 `onBlur` 原样转发文本域的聚焦或失焦事件。
+
+| 字段 | 说明 |
+|------|------|
+| detail.value | 当前输入值 |
+
 ### Expose
 
 通过 `ref` 可访问组件实例暴露的方法与状态：

@@ -193,6 +193,14 @@ Set the keyboard confirm button text via the `confirmType` property.
 | onLineChange | Triggered when line count changes | `(lines: number) => void` | - |
 | update:modelValue | `v-model` update event | `(value: string) => void` | - |
 
+### TextareaInputEvent
+
+`onFocus` and `onBlur` forward the textarea focus or blur event as-is.
+
+| Field | Description |
+|-------|-------------|
+| detail.value | Current input value |
+
 ### Expose
 
 Accessible via component `ref`:
