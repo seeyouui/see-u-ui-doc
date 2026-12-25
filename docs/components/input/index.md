@@ -35,6 +35,8 @@ const value = ref('')
 
 通过 `type` 属性设置输入类型，支持 `text`、`number`、`password`、`digit`、`tel`、`idcard`。
 
+`type` 为 `number` 或 `digit` 时，只有完整且可解析的数值才会以数字对外更新；空字符串、`-`、以小数点结尾的中间态，以及 `01`、`1.0` 这类转成数字后再转回字符串会变化的输入，仍以字符串更新。输入框会保留这些中间态的显示。
+
 ```html:line-numbers {}
 <template>
   <seeInput v-model="textValue" type="text" placeholder="文本输入" />
