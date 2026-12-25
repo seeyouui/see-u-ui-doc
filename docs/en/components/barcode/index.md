@@ -66,4 +66,4 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | Event | Description | Payload |
 | --- | --- | --- |
 | onClick | Tap barcode | — |
-| onError | Encode failure | `(error: Error)` |
+| onError | Encode failure | `(error: Error)` | Emitted only when `value` changes and the new value cannot be encoded. An initial value that cannot be encoded does not emit this event, and the barcode image is not rendered |

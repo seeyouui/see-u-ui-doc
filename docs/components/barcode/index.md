@@ -64,4 +64,4 @@ iframeSrc: /pages/seeBarcode/index
 | 事件名 | 说明 | 回调参数 |
 | --- | --- | --- |
 | onClick | 点击条码 | — |
-| onError | 编码失败 | `(error: Error)` |
+| onError | 编码失败 | `(error: Error)` | 仅在 `value` 变化且新值无法编码时触发。初始值无法编码时不会触发，此时不渲染条码图片 |
