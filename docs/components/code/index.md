@@ -154,3 +154,4 @@ const code = ref('');
 | ------ | ---- | ---- | ------ |
 | focus | 使输入框聚焦 | - | `void` |
 | getValue | 获取当前输入值 | - | `string` |
+| isDisabled | 获取当前是否禁用（含 Form 联动的禁用状态） | - | `boolean` |
