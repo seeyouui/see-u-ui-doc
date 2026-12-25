@@ -46,7 +46,7 @@ await close()
 
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| options.show | `Ref<boolean>` | — | 外部控制显示的响应式状态 |
+| options.show | `Ref<boolean>` | — | 外部控制显示的响应式状态。变为 `false` 时仍会执行 `beforeClose`；若守卫返回 `false` 或抛出异常，关闭被阻止，`show` 保持 `false`，而 `isVisible` 仍为 `true` |
 | options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | `undefined` | 关闭前守卫，返回 `false` 阻止关闭；抛出异常时也会阻止关闭 |
 | options.duration | `number` | `300` | 动画时长(ms) |
 | options.onOpen | `() => void` | `undefined` | 打开时回调 |
@@ -61,7 +61,7 @@ await close()
 |-----------|------|------|
 | isVisible | `Ref<boolean>` | 内部可见状态。打开时立即变为 `true`；关闭时要等关闭动画结束（`duration` 到期）才变为 `false` |
 | isAnimating | `Ref<boolean>` | 是否正在动画中 |
-| open | `() => Promise<void>` | 打开弹出层 |
+| open | `() => Promise<void>` | 打开弹出层。`isVisible` 已为 `true` 时直接返回。关闭动画期间 `isVisible` 仍为 `true`，因此此时调用 `open()`，或把 `show` 改回 `true`，都不会重新打开；关闭动画结束后也不会补开 |
 | close | `() => Promise<void>` | 关闭弹出层（受 beforeClose 守卫） |
 | toggle | `() => Promise<void>` | 切换状态 |
 | cleanup | `() => void` | 清理定时器 |
