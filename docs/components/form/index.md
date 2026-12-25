@@ -247,7 +247,7 @@ const handleLogin = async () => {
 | model | 表单数据对象（必填） | Record&lt;string, unknown&gt; | - | - | - |
 | rules | 校验规则 | Record&lt;string, FormRule \| FormRule[]&gt; | {} | - | - |
 | labelPosition | 标签位置 | string | 'right' | 'left' / 'right' / 'top' | - |
-| labelWidth | 标签宽度 | string \| number | 'auto' | - | - |
+| labelWidth | 标签宽度。数字会拼上 `rpx`；字符串原样使用 | string \| number | 'auto' | - | - |
 | isDisabled | 是否禁用整组 | boolean | false | - | - |
 | isReadonly | 是否只读整组 | boolean | false | - | - |
 | isRequiredAsterisk | 是否显示必填星号 | boolean | true | - | - |
@@ -261,7 +261,7 @@ const handleLogin = async () => {
 | ------ | ---- | ---- | ------ | ------ | -------- |
 | field | 表单域字段名（用于校验与重置） | string | '' | - | - |
 | label | 标签文本 | string | '' | - | - |
-| labelWidth | 标签宽度（覆盖 Form 级别设置） | string \| number | - | - | - |
+| labelWidth | 标签宽度（覆盖 Form 级别设置）。数字会拼上 `rpx`；字符串原样使用 | string \| number | - | - | - |
 | labelPosition | 标签位置（覆盖 Form 级别设置） | string | - | 'left' / 'right' / 'top' | - |
 | isDisabled | 是否禁用该项 | boolean | false | - | - |
 | isReadonly | 是否只读该项 | boolean | false | - | - |
