@@ -68,7 +68,7 @@ WeChat Mini Program custom components enable style isolation by default, so pare
 | --- | --- | --- | --- |
 | Phone dialing & sharing | Browsers restrict native dialing; Web Share API supported | Uses `uni.makePhoneCall` / `uni.share` | Handle platform differences inside click/share callbacks |
 | Soft keyboard events | No native keyboard height callback | Supports `onKeyboardHeightChange` | Adjust fixed bottom bars dynamically on MP/App |
-| Large lists | Too many DOM nodes degrade frame rate | Large `setData` payloads cause jank | Enable `isVirtual` virtualization on `Select`, `IndexList`, and `Tree` for large datasets |
+| Large lists | Too many DOM nodes degrade frame rate | Large `setData` payloads cause jank | Enable `isVirtual` virtualization on `IndexList` and `Tree` for large datasets; `Select` virtualizes automatically when flat options exceed 50 and there are no groups |
 | CSS units | Supports `px` / `rpx` / `rem` | Prefer consistent `rpx` or numeric `px` values | Avoid mixing incompatible unit bases across breakpoints |
 
 ## FAQ & Performance Tips
@@ -85,6 +85,6 @@ WeChat Mini Program custom components enable style isolation by default, so pare
 
 ### 3. How to optimize large lists, frequent gestures, or barrage feeds?
 
-- **Virtual window rendering**: When rendering hundreds or thousands of items in `Select` (flat options), `IndexList`, or `Tree`, enable `isVirtual` to render only visible rows and keep both H5 DOM nodes and Mini Program `setData` payloads small.
+- **Virtual window rendering**: When rendering hundreds or thousands of items in `IndexList` or `Tree`, enable `isVirtual` to render only visible rows. `Select` has no `isVirtual` prop; it virtualizes automatically when there are more than 50 flat options and no groups, keeping both H5 DOM nodes and Mini Program `setData` payloads small.
 - **Incremental barrage updates**: With `Barrage`, prefer calling the `add()` method or appending to `list` instead of replacing the entire array on every tick.
 - **Keep high-frequency callbacks lightweight**: `Slider`, `FloatingPanel`, `FloatingBubble`, `ColorPicker`, `ImagePreview`, `ImgCropper`, `Tabs`, and `Anchor` already coalesce touchmove/scroll updates via `requestAnimationFrame`; avoid heavy synchronous work or unrelated reactive state mutations inside their event handlers.
