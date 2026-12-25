@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Textarea: the clear button has button semantics, an aria-label and a tabindex, can be activated with Enter or Space on H5, and no longer blurs the textarea when pressed; a null, undefined or NaN modelValue is treated as empty, and a numeric modelValue is shown as text; maxlength is treated as unlimited when it is NaN, Infinity, null or not positive, a fractional maxlength is floored, and input is truncated to the normalized maxlength; rows falls back to 3 when it is NaN, Infinity or smaller than 1, and a fractional rows is floored (see-u-ui #295)
+
 > > - <Badge type="tip" text="Added" /> Add CourseCard with course title, course code and copy, instructor, category/tag, schedule/next class, completed/total lessons and progress percentage bar, notStarted/learning/completed/expired statuses, a start button while not started, a continue button while learning, review and certificate buttons while completed, and view details and renew buttons while expired (see-u-ui #294)
 
 > > - <Badge type="tip" text="Added" /> Add DeviceCard with device name, device ID / SN and copy, room/location, model and firmware, battery and signal levels, last active time, online/offline/fault/upgrading/standby statuses, toggle and control buttons while online or standby, diagnose and reconnect buttons while offline or fault, and a view details button while upgrading (see-u-ui #293)
