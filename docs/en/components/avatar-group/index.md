@@ -48,6 +48,18 @@ iframeSrc: /pages/seeAvatarGroup/index
 | overflow-text-color | Overflow badge text color | `string` | dark-text |
 | custom-class | Class | string | empty |
 
+### AvatarGroupItem
+
+Each item is passed through to SeeAvatar.
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| src | Image URL. The image is shown when `src` is set and the image has not failed to load | `string` | — |
+| text | Text shown when there is no image, or the image failed to load. Leading and trailing whitespace is trimmed; if the text contains a Chinese character, only the last character is shown, otherwise the first two characters are shown in uppercase | `string` | — |
+| icon | Icon shown when there is no image and no text (Unicode / image path). When omitted, the Avatar default icon `👤` is used | `string` | — |
+| bgColor | Background color. The background is transparent while an image is shown and has not failed to load | `string` | — |
+| color | Text or icon color | `string` | — |
+
 ### Events
 
 | Event | Description | Callback args |
