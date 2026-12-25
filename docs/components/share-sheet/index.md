@@ -69,6 +69,18 @@ const options = [
 | is-safe-area | 安全区 | `boolean` | `true` |
 | share | 默认原生分享内容 | `ShareSheetNativePayload` | - |
 
+### ShareSheetOption
+
+| 字段 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| name | 选项名称 | `string` | — |
+| icon | 图标（emoji / 字符）。为空时显示 `🔗` | `string` | — |
+| description | 选项描述 | `string` | — |
+| value | 选项值 | `string \| number` | — |
+| isDisabled | 是否禁用。为 true 时点击或键盘激活不会触发原生分享，也不会触发 `onSelect` 或关闭面板 | `boolean` | — |
+| isNativeShare | 为 true 时，点击后先尝试系统原生分享（H5 Web Share API / App `uni.share`）。成功触发 `onShareSuccess`，失败或不可用触发 `onShareFail`。随后仍会触发 `onSelect` 并关闭面板 | `boolean` | `false` |
+| share | 覆盖组件级 `share` 的原生分享内容。每个字段优先用选项 `share`，其次组件 `share`；`title` 再回退到组件 `title` 或选项 `name`，`summary` 再回退到组件 `description` | `ShareSheetNativePayload` | — |
+
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
