@@ -50,9 +50,9 @@ status 为 opened 时显示格式化后的金额；为 expired 或 empty 时显�
 |------|------|--------|------|
 | `sender` | `string` | `''` | 发送者名称；为空时不显示 |
 | `blessing` | `string` | `''` | 祝福语；为空时使用内置文案 |
-| `amount` | `number` | `0` | 红包金额（已领取时显示） |
+| `amount` | `number` | `0` | 红包金额（已领取时显示）。无法转成有限数字时按 0 显示；负数保留负号，并按绝对值加千分位 |
 | `currency` | `string` | `'¥'` | 货币符号 |
-| `decimals` | `number` | `2` | 小数位数（限制在 0 到 4 之间） |
+| `decimals` | `number` | `2` | 小数位数。先向下取整，再限制在 0 到 4；无法转成有限数字时按 0 处理 |
 | `status` | `'unopened' \\| 'opened' \\| 'expired' \\| 'empty'` | `'unopened'` | 状态；非法值回退为 unopened |
 | `openText` | `string` | `''` | 开红包按钮文案；为空时使用内置文案 |
 | `expireText` | `string` | `''` | 过期时间提示；为空时不显示 |

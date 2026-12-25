@@ -50,9 +50,9 @@ When status is opened, the formatted amount is shown. When it is expired or empt
 |------|------|---------|-------------|
 | `sender` | `string` | `''` | Sender name; hidden when empty |
 | `blessing` | `string` | `''` | Blessing; uses the built-in text when empty |
-| `amount` | `number` | `0` | Red packet amount (shown when claimed) |
+| `amount` | `number` | `0` | Red packet amount (shown when claimed). A value that is not a finite number is shown as 0; a negative amount keeps its minus sign and is grouped by thousands on the absolute value |
 | `currency` | `string` | `'¥'` | Currency symbol |
-| `decimals` | `number` | `2` | Decimal places (clamped between 0 and 4) |
+| `decimals` | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
 | `status` | `'unopened' \\| 'opened' \\| 'expired' \\| 'empty'` | `'unopened'` | Status; invalid values fall back to unopened |
 | `openText` | `string` | `''` | Open button text; uses the built-in text when empty |
 | `expireText` | `string` | `''` | Expiry hint; hidden when empty |
