@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 FlightCard 航班卡片，支持航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口、座位、计划/登机中/已起飞/已到达/延误/已取消状态及操作按钮（see-u-ui #248）
+
 > > - <Badge type="tip" text="新增" /> 新增 PointsCard 积分卡片，支持可用积分、会员等级、即将过期积分、到期提示、升级进度、正常/已冻结/已过期状态及明细与兑换按钮（see-u-ui #246）
 
 > > - <Badge type="warning" text="修复" /> Waterfall：组件在延迟创建 footer IntersectionObserver 之前卸载、hasMore 变为 false，或已被更新的重建 / 清理取代时不再创建 observer，避免卸载后创建或泄漏 observer；同一渲染周期内重复重建只保留一个 observer；忽略已被替换 / 断开的 observer 及卸载后的回调；IntersectionObserver 创建失败时不再抛出异常；小数列数向下取整，NaN / Infinity 等非法列数回退为 2 列，list 非数组时按空列表渲染（see-u-ui #245）
