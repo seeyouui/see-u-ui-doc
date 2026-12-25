@@ -126,6 +126,8 @@ const formatText = (percentage: number) => {
 <see-line-progress :percentage="150" :max="200" />
 ```
 
+显示用的百分比按 `percentage / max * 100` 计算，并限制在 0 到 100，再四舍五入到两位小数。`max` 小于等于 0 时按 100 计算。`onChange` 和文字插槽拿到的也是这个限制后的百分比。
+
 ## API
 
 ### Props

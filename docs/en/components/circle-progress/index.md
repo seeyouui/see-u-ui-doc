@@ -76,6 +76,8 @@ iframeSrc: /pages/seeCircleProgress/index
 </see-circle-progress>
 ```
 
+The displayed percentage is `percentage / max * 100`, clamped to 0 through 100, then rounded to two decimal places. If `max` is less than or equal to 0, it is treated as 100. `onChange` and the center text slot receive this clamped percentage.
+
 ## API
 
 ### Props
