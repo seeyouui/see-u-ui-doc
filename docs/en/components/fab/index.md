@@ -51,6 +51,12 @@ iframeSrc: /pages/seeFab/index
 <see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
 ```
 
+### Keyboard and the tap after a drag
+
+The root has `role="button"`. `tabindex` is `0` when enabled and `-1` when disabled. On H5 only, Enter or Space emits `onClick`; it does not emit when disabled.
+
+The tap that immediately follows a drag does not emit `onClick`. That suppression is then cleared, so a later click or keyboard activation emits normally.
+
 
 ::: tip Text prop defaults
 SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.

@@ -51,6 +51,12 @@ iframeSrc: /pages/seeFab/index
 <see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
 ```
 
+### 键盘与拖拽后的点击
+
+根节点为 `role="button"`。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。仅在 H5 上，按下 Enter 或 Space 会触发 `onClick`；禁用时不触发。
+
+拖拽结束后紧跟着的一次 tap 不会触发 `onClick`，随后会清除这次屏蔽，之后的点击或键盘激活可以正常触发。
+
 ## API
 
 ### Props
