@@ -48,4 +48,6 @@ const { visible, overlayStyle, handleClick } = useOverlay({
 | visible | `Ref<boolean>` | Visibility state |
 | overlayZIndex | `ComputedRef<number>` | Computed z-index |
 | overlayStyle | `ComputedRef<CSSProperties>` | Overlay styles |
+| onAfterEnter | `() => void` | Called when the enter animation finishes |
+| onAfterLeave | `() => void` | Called when the leave animation finishes; clears the fallback timer and sets visible to false |
 | handleClick | `() => void` | Click handler |
