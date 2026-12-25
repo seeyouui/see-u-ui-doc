@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Dropdown：expose open 对已展开的面板不再切换为关闭，并忽略禁用的菜单项；菜单栏层级提升到遮罩之上，展开后可直接点击其它菜单项切换；展开中的菜单项被移除或变为禁用时关闭面板与遮罩；H5 下按 Escape 关闭面板并在卸载时移除监听；菜单项补充 button 语义、aria-expanded、aria-disabled 与可聚焦状态，H5 下支持 Enter / 空格键展开或收起（see-u-ui #241）
+
 > > - <Badge type="tip" text="新增" /> 新增 TaskCard 任务卡片，支持奖励文案、完成进度、待完成/进行中/可领取/已领取四种状态及操作按钮（see-u-ui #240）
 
 > > - <Badge type="warning" text="修复" /> Rate：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序），H5 下支持方向键按 1 星（allowHalf 时 0.5 星）增减、Home 清零、End 设为满分，并对越界值与非法值做限制，半星点击区域对辅助技术隐藏，不再作为嵌套按钮暴露（see-u-ui #239）
