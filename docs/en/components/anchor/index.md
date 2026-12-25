@@ -69,9 +69,10 @@ Section anchors with click-to-scroll, active highlight, vertical/horizontal layo
 
 ## Accessibility
 
-`role=navigation`; active item `aria-current=true`.
+`role=navigation`; active item `aria-current=true`. Each anchor item has `role="link"` and `tabindex="0"`, so it can receive focus. On H5 only, Enter or Space while an item is focused activates it, the same as a click.
 
 ## Scroll and platform notes
 
 - After an anchor is clicked: H5 uses `window.scrollTo` to smooth-scroll to the matching element, minus `offsetTop`. Other platforms call `uni.pageScrollTo` with selector `'#' + id` and `duration` 300; if that fails, the page scrolls to `scrollTop: 0`.
-- Highlighting the current section while scrolling happens only on H5, from each anchor element's position. The non-H5 branch does not update the active item from the scroll position, and passing `scrollTop` does not change the highlight there.
+- While scrolling, H5 updates the active item from each anchor element's position. On mini programs and App, a page scroll or a change to the passed `scrollTop` measures the anchor targets with a page-scope selector query and updates the active item, so the parent does not have to pass `scrollTop`. Only a finite numeric `scrollTop` triggers that measurement; if a finite numeric `scrollTop` is already set on mount, it is measured once.
+- On mini programs and App, stale query results and measurement callbacks that arrive after unmount are ignored. Unmount cancels a pending scroll measurement frame on every platform.

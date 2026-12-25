@@ -69,9 +69,10 @@ iframeSrc: /pages/seeAnchor/index
 
 ## 无障碍
 
-`role=navigation`；激活项 `aria-current=true`。
+`role=navigation`；激活项 `aria-current=true`。每个锚点项为 `role="link"` 且 `tabindex="0"`，可以获得焦点。仅 H5 上，焦点在锚点项时按 Enter 或 Space 会激活该项，效果与点击相同。
 
 ## 滚动与平台差异
 
 - 点击锚点后：H5 用 `window.scrollTo` 平滑滚动到对应元素，并减去 `offsetTop`。其他平台调用 `uni.pageScrollTo`，选择器为 `'#' + id`，`duration` 为 300；失败时滚到 `scrollTop: 0`。
-- 滚动时高亮当前节：仅 H5 会根据各锚点元素的位置更新激活项。非 H5 分支不会根据滚动位置更新激活项，`scrollTop` 传入后也不会改变当前高亮。
+- 滚动时高亮当前节：H5 根据各锚点元素的位置更新激活项。小程序和 App 在页面滚动，或传入的 `scrollTop` 变化时，从页面范围查询各锚点目标的位置并更新激活项，父级不必传入 `scrollTop`。只有有限数字的 `scrollTop` 会触发测量；挂载时如果已经传入有限数字的 `scrollTop`，也会测量一次。
+- 小程序和 App 会忽略过期的查询结果，以及卸载之后才返回的测量回调。卸载时会取消尚未执行的滚动测量帧，各平台都如此。
