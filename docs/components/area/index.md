@@ -60,6 +60,16 @@ iframeSrc: /pages/seeArea/index
 | on-cancel | 取消 | - |
 | on-change | 列变化 | `(result: AreaResult)` |
 
+### AreaList
+
+传入 `areaList` 时使用它生成选项，不再使用 `options`。
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| province_list | `Record<string, string>` | 省级数据，键为地区码，值为名称 |
+| city_list | `Record<string, string>` | 市级数据。城市码的前 2 位与省级码的前 2 位相同时，归入该省 |
+| county_list | `Record<string, string>` | 区县数据。区县码的前 4 位与市级码的前 4 位相同时，归入该市。`columnsNum` 为 2 时不生成区县 |
+
 ### AreaOption
 
 | 字段 | 说明 | 类型 |
