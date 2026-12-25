@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Rate: make the slider focusable (removed from the tab order when disabled or readonly), support arrow keys on H5 to step by 1 star (0.5 with allowHalf), Home to clear and End to set the full score, clamp out-of-range and invalid values, and hide the half-star hit areas from assistive technology instead of exposing nested buttons (see-u-ui #239)
 > > - <Badge type="tip" text="Added" /> Add Installment with plans, monthly amount and fee calculation, interest-free badge, v-model selection and confirm button (see-u-ui #238)
 
 > > - <Badge type="warning" text="Fixed" /> ScratchCard: bind touchcancel on the mini program canvas and the H5 wrapper to end scratching, ignore touch events without points and use changedTouches when touches is empty, support canvas-relative coordinates on mini programs, emit onComplete only once per cycle when autoReveal is false, fall back to the default for an invalid threshold, reset the pressing state when a touch ends after being disabled mid-scratch, and stop async init after unmount (see-u-ui #237)

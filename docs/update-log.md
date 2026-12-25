@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Rate：补充可聚焦状态（禁用 / 只读时移出 Tab 顺序），H5 下支持方向键按 1 星（allowHalf 时 0.5 星）增减、Home 清零、End 设为满分，并对越界值与非法值做限制，半星点击区域对辅助技术隐藏，不再作为嵌套按钮暴露（see-u-ui #239）
 > > - <Badge type="tip" text="新增" /> 新增 Installment 分期付款，支持分期方案、每期金额与手续费计算、免息标记、v-model 选中与确认按钮（see-u-ui #238）
 
 > > - <Badge type="warning" text="修复" /> ScratchCard：小程序 canvas 与 H5 包装元素补齐 touchcancel 以结束刮擦，忽略没有触点的触摸事件并在 touches 为空时使用 changedTouches，小程序端支持 canvas 相对坐标，autoReveal=false 时 onComplete 每轮只触发一次，非法 threshold 回退默认值，刮擦中禁用后结束触摸会复位按下状态，卸载后不再继续异步初始化（see-u-ui #237）
