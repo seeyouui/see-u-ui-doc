@@ -60,7 +60,7 @@ formatTimeAgo("2025-01-01 12:00:00");
 | < 365 days | `2 months ago` |
 | ≥ 365 days | `1 year ago` |
 | Future | `just now` |
-| Invalid | Empty string. `null`, `undefined`, `0`, and an empty string are treated as invalid, because the value is checked for being falsy before parsing |
+| Invalid | Empty string. `null`, `undefined`, `0`, and an empty string are treated as invalid, because the value is checked for being falsy before parsing. An unparsable string or an invalid `Date` does not return an empty string; it outputs `NaN years ago` |
 
 ## API
 
