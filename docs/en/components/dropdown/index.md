@@ -94,8 +94,8 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 |----------|------|---------|-------------|
 | name | string | - | Unique identifier (required), matches the `name` of a `see-dropdown-panel` |
 | title | string | `''` | Display title |
-| menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | Menu type |
-| options | DropdownOption[] | `[]` | Option list |
+| menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | Menu type. The current implementation only stores it on the registered menu item; neither the menu nor the panel reads it, so changing it does not change the display |
+| options | DropdownOption[] | `[]` | Option list. The current implementation only stores it on the registered menu item; neither the menu nor the panel reads it. Panel content comes only from the `see-dropdown-panel` slot, so passing options does not render options |
 | isDisabled | boolean | `false` | Whether disabled |
 | placeholder | string | `''` | Placeholder text; when both title and placeholder are empty, shows the locale text “请选择” / “Please select” |
 

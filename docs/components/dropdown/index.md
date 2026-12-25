@@ -94,8 +94,8 @@ iframeSrc: /pages/seeDropdown/index
 |------|------|--------|------|
 | name | string | - | 唯一标识（必填），与 `see-dropdown-panel` 的 name 对应 |
 | title | string | `''` | 显示标题 |
-| menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | 菜单类型 |
-| options | DropdownOption[] | `[]` | 选项列表 |
+| menuType | `'single' \| 'multiple' \| 'cascade' \| 'date' \| 'custom'` | `'single'` | 菜单类型。当前实现只会把它登记到菜单项记录中，菜单和面板都不会读取它，修改它不会改变展示 |
+| options | DropdownOption[] | `[]` | 选项列表。当前实现只会把它登记到菜单项记录中，菜单和面板都不会读取它。面板内容只来自 `see-dropdown-panel` 的插槽，传入 options 不会渲染选项 |
 | isDisabled | boolean | `false` | 是否禁用 |
 | placeholder | string | `''` | 占位文字；title 与 placeholder 都为空时显示当前语言的“请选择”/“Please select” |
 
