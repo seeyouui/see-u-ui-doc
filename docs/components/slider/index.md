@@ -153,7 +153,7 @@ const value = ref(50);
 | barHeight     | 滑轨高度（px）         | `number`                       | `4`       | 任意正数                       | -        |
 | activeColor   | 已选中部分的滑轨颜色   | `string`                       | `''` | 任意 CSS 颜色值                | -        |
 | inactiveColor | 未选中部分的滑轨颜色   | `string`                       | `''` | 任意 CSS 颜色值                | -        |
-| isShowValue   | 是否显示当前值         | `boolean`                      | `false`   | `true`、`false`                | -        |
+| isShowValue   | 是否显示当前值。显示文本按 `step` 的小数位数格式化：`step` 含小数点时，按小数点后的位数使用 toFixed；`step` 为整数时四舍五入为整数 | `boolean`                      | `false`   | `true`、`false`                | -        |
 | isShowStep    | 是否显示刻度标记       | `boolean`                      | `false`   | `true`、`false`                | -        |
 | size          | 尺寸                   | `"small" \| "default" \| "large"` | `'default'` | `small`、`default`、`large` | -        |
 | name          | 表单字段名             | `string`                       | `''`      | -                              | -        |
