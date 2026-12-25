@@ -51,8 +51,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | show | Expanded (v-model:show) | boolean | false |
 | list | Nav items | FixedNavItem[] | [] |
 | position | Dock side | left / right | right |
-| offset-top | Top offset | number / string | auto |
-| offset-bottom | Bottom offset | number / string | 40% |
+| offset-top | Top offset. A number is suffixed with `px`; a string is used as-is. When it is `auto` or unset, offset-bottom is used instead | number / string | auto |
+| offset-bottom | Bottom offset. A number is suffixed with `px`; a string is used as-is. Used only when offset-top is `auto` or unset | number / string | 40% |
 | active-text | Expanded button text (EN gloss: Collapse nav) | string | `(zh-CN)` |
 | inactive-text | Collapsed button text (EN gloss: Quick nav) | string | `(zh-CN)` |
 | is-overlay | Show overlay when open | boolean | true |

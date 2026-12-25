@@ -46,8 +46,8 @@ iframeSrc: /pages/seeFixedNav/index
 | show | 是否展开（v-model:show） | boolean | false |
 | list | 导航项 | FixedNavItem[] | [] |
 | position | 贴边方向 | left / right | right |
-| offset-top | 距顶部 | number / string | auto |
-| offset-bottom | 距底部 | number / string | 40% |
+| offset-top | 距顶部。数字会拼上 `px`；字符串原样使用。为 `auto` 或未设置时改用 offset-bottom | number / string | auto |
+| offset-bottom | 距底部。数字会拼上 `px`；字符串原样使用。仅在 offset-top 为 `auto` 或未设置时生效 | number / string | 40% |
 | active-text | 展开态按钮文案 | string | 收起导航 |
 | inactive-text | 收起态按钮文案 | string | 快速导航 |
 | is-overlay | 展开时遮罩 | boolean | true |
