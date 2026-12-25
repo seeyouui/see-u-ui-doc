@@ -232,7 +232,7 @@ Set `isBorder` to `false` to hide the input border.
 | isDisabled | Whether disabled | boolean | false | - | - |
 | isReadonly | Whether readonly | boolean | false | - | - |
 | isClearable | Whether to show clear button | boolean | false | - | - |
-| maxlength | Maximum input length (`-1` for unlimited) | number | -1 | - | - |
+| maxlength | Maximum input length. A value of 0 or less means unlimited (default `-1`) | number | -1 | - | - |
 | isShowWordLimit | Whether to show word count | boolean | false | - | - |
 | prefixIcon | Prefix icon | string | '' | - | - |
 | suffixIcon | Suffix icon | string | '' | - | - |
