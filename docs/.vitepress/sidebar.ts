@@ -387,6 +387,10 @@ export const commonSidebar = [
             link: "/components/group-buy/index.md",
           },
           {
+            text: "BookingCard 预约卡片",
+            link: "/components/booking-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
