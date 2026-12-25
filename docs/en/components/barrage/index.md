@@ -41,9 +41,9 @@ iframeSrc: /pages/seeBarrage/index
 
 ### Events
 
-| Event | Description |
-|------|-------------|
-| on-end | Triggered when a single barrage item finishes |
+| Event | Description | Callback args |
+|------|------|------|
+| on-end | Triggered when a single barrage item finishes | `(item: BarrageItem)` |
 
 ### Methods
 

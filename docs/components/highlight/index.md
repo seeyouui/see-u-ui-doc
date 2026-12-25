@@ -62,9 +62,9 @@ iframeSrc: /pages/seeHighlight/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-click-highlight | 点击高亮片段 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-click-highlight | 点击高亮片段 | `(payload: { text: string; index: number })` |
 
 ## 主题
 

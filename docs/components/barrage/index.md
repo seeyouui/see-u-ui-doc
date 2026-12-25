@@ -45,9 +45,9 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-end | 单条弹幕结束 |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-end | 单条弹幕结束 | `(item: BarrageItem)` |
 
 ### Methods
 

@@ -73,10 +73,10 @@ iframeSrc: /pages/seeLoadMore/index
 
 ### Events
 
-| 事件名 | 说明 |
-|------|------|
-| on-load | 点击加载更多或失败重试 |
-| on-click | 任意点击，回调当前 status |
+| 事件名 | 说明 | 回调参数 |
+|------|------|------|
+| on-load | 点击加载更多或失败重试 | - |
+| on-click | 任意点击，回调当前 status | `(status: LoadMoreStatus)` |
 
 ### Slots
 

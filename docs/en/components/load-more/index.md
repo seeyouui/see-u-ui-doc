@@ -73,10 +73,10 @@ iframeSrc: /pages/seeLoadMore/index
 
 ### Events
 
-| Event | Description |
-|------|------|
-| on-load | Fired when tapping more or error retry |
-| on-click | Fired on any tap with current status |
+| Event | Description | Callback args |
+|------|------|------|
+| on-load | Fired when tapping more or error retry | - |
+| on-click | Fired on any tap with current status | `(status: LoadMoreStatus)` |
 
 ### Slots
 
