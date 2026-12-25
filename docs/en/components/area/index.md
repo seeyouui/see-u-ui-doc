@@ -65,6 +65,16 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | on-cancel | Triggered on cancel | - |
 | on-change | Triggered when any column selection changes | `(result: AreaResult)` |
 
+### AreaList
+
+When `areaList` is provided, options are built from it and `options` is not used.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| province_list | `Record<string, string>` | Province data. Keys are region codes and values are names |
+| city_list | `Record<string, string>` | City data. A city belongs to a province when the first 2 digits of the city code match the first 2 digits of the province code |
+| county_list | `Record<string, string>` | District data. A district belongs to a city when the first 4 digits of the district code match the first 4 digits of the city code. Districts are not generated when `columnsNum` is 2 |
+
 ### AreaOption
 
 | Field | Description | Type |
