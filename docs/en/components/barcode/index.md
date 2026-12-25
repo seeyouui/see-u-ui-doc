@@ -52,8 +52,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | --- | --- | --- | --- |
 | value | Barcode content (Code128B) | `string` | `''` |
 | format | Format | `'code128'` | `'code128'` |
-| width | Width | `number \| string` | `240` |
-| height | Bar height | `number \| string` | `80` |
+| width | Width. A string is used as the CSS width as-is. When drawing the barcode, a string is parsed with parseInt; a result of 0 or an unparsable string uses 240 | `number \| string` | `240` |
+| height | Bar height. A string is parsed with parseInt; a result of 0 or an unparsable string uses 80 | `number \| string` | `80` |
 | color | Foreground | `string` | `'#000000'` |
 | backgroundColor | Background | `string` | `'#ffffff'` |
 | quietZone | Quiet-zone modules | `number` | `10` |
