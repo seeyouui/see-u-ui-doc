@@ -31,6 +31,16 @@ HSV panel + hue bar; optional alpha and swatches; hex output.
 <see-color-picker v-model="color" is-show-alpha />
 ```
 
+## Keyboard
+
+Keyboard adjustment works only on H5. The root has `role="group"`, plus `aria-label` and `aria-disabled`. Keyboard adjustment is ignored while the picker is disabled.
+
+- The saturation and value panel has `role="slider"`, `aria-label="饱和度与明度"`, and an `aria-valuetext` with the current saturation and value. `tabindex` is `0` when enabled and `-1` when disabled. `ArrowLeft` / `ArrowRight` decrease / increase saturation by 1, and `ArrowUp` / `ArrowDown` increase / decrease value by 1. Holding Shift uses a step of 10. `Home` sets saturation to 0, and `End` sets saturation to 100. Saturation and value are clamped to 0 through 100.
+- The hue bar has `role="slider"`, `aria-label="色相"`, `aria-orientation="horizontal"`, and a range of 0 to 360. `tabindex` is `0` when enabled and `-1` when disabled. `ArrowLeft` / `ArrowDown` decrease hue by 1, and `ArrowRight` / `ArrowUp` increase hue by 1. Holding Shift uses a step of 10. `Home` sets hue to 0, and `End` sets hue to 360.
+- The alpha bar has `role="slider"`, `aria-label="透明度"`, `aria-orientation="horizontal"`, and a range of 0 to 100. `tabindex` is `0` when enabled and `-1` when disabled. Arrow keys change alpha by 1 percentage point, or by 10 while Shift is held: `ArrowLeft` / `ArrowDown` decrease it, and `ArrowRight` / `ArrowUp` increase it. `Home` sets alpha to 0, and `End` sets alpha to 100.
+- Each preset swatch has `role="button"` and an `aria-label` equal to its color. `tabindex` is `0` when enabled and `-1` when disabled. When a swatch is focused, `Enter`, Space, or `Spacebar` selects that color.
+- A keyboard change on the panel, hue bar, or alpha bar emits `update:modelValue`, `onChange`, and `onFinish`. Selecting a preset swatch emits the same three events.
+
 ## API
 
 ### Props
