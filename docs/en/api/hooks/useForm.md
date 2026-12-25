@@ -95,7 +95,7 @@ const handleReset = () => {
 | resetFields | Restore fields to the initial values saved when `useForm` was called, and clear the matching validation status and messages. A field that was not in the model at that time is left unchanged | `fields?: string \| string[]` | `void` |
 | clearValidate | Clear validation messages | `fields?: string \| string[]` | `void` |
 | scrollToField | Scroll to the specified field. Only H5 finds the `[data-field]` element and smooth-scrolls it to the center. On mini programs and App it does nothing | `field: string` | `void` |
-| getFieldsValue | Get all field values | - | `Record<string, unknown>` |
+| getFieldsValue | Get a copy of all field values. It deep-copies with `JSON.parse(JSON.stringify(...))`, so fields whose value is `undefined` and functions are dropped, and a `Date` becomes a string. If serialization fails, it returns the model reference itself and logs a warning | - | `Record<string, unknown>` |
 | setFieldsValue | Set field values. Only keys that already exist on the model are written; any other key is ignored | `values: Record<string, unknown>` | `void` |
 | fields | Registered form item instances | - | `Ref<FormItemInstance[]>` |
 | formContext | Form context provided to child fields, including model, rules, props, addField, removeField, and getRules | - | `FormContext` |
