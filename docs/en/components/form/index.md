@@ -269,6 +269,12 @@ const handleLogin = async () => {
 | isShowMessage | Whether to show validation error messages | boolean | - | - | - |
 | isRequired | Whether required (overrides automatic rule detection) | boolean | - | - | - |
 
+### Disabled and readonly inheritance
+
+Form `isDisabled` and `isReadonly` are inherited by controls that inject the Form context. Radio and RadioGroup inherit Form `isDisabled`, but they do not inherit Form `isReadonly`. RadioGroup only reads its own `isReadonly`.
+
+FormItem does not provide context to child controls. FormItem `isDisabled` only adds `is-disabled` on that item (`opacity: 0.6` and `pointer-events: none`). FormItem `isReadonly` only adds the `is-readonly` class on that item and does not make the inner control readonly.
+
 ### Form Expose Methods
 
 | Method | Description | Parameters | Return Value |
