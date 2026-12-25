@@ -96,7 +96,7 @@ const countdown = useCountdown({
 | 参数                | 类型                        | 默认值      | 说明                                        |
 | ------------------- | --------------------------- | ----------- | ------------------------------------------- |
 | options.time        | `number`                    | `0`         | 倒计时时长（毫秒）                          |
-| options.interval    | `number`                    | `自动`      | 倒计时间隔（毫秒），毫秒模式 16ms，普通模式 1000ms |
+| options.interval    | `number`                    | `自动`      | 倒计时间隔（毫秒），毫秒模式 16ms，普通模式 1000ms。实际间隔不小于 16ms，传入更小的值时按 16ms 处理 |
 | options.millisecond | `boolean`                   | `false`     | 是否开启毫秒级精度                          |
 | options.serverTime  | `number`                    | `undefined` | 服务端当前时间戳（毫秒）                    |
 | options.endTime     | `number`                    | `undefined` | 结束时间戳（毫秒），配合 serverTime 使用    |

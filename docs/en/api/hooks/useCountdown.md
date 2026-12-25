@@ -96,7 +96,7 @@ const countdown = useCountdown({
 | Parameter           | Type                        | Default     | Description                                            |
 | ------------------- | --------------------------- | ----------- | ------------------------------------------------------ |
 | options.time        | `number`                    | `0`         | Countdown duration (ms)                                |
-| options.interval    | `number`                    | `auto`      | Countdown interval (ms), 16ms for millisecond, 1000ms  |
+| options.interval    | `number`                    | `auto`      | Countdown interval (ms), 16ms for millisecond, 1000ms otherwise. The actual interval is at least 16ms; a smaller value is treated as 16ms |
 | options.millisecond | `boolean`                   | `false`     | Enable millisecond precision                           |
 | options.serverTime  | `number`                    | `undefined` | Server current timestamp (ms)                          |
 | options.endTime     | `number`                    | `undefined` | End timestamp (ms), used with serverTime               |
