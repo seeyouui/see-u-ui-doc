@@ -65,6 +65,14 @@ Pass offset-bottom (including 0) to enable bottom mode:
 </template>
 ```
 
+
+## Scroll measurement
+
+- Unmounting cancels a pending scroll measurement frame. A measurement callback that finishes after unmount does not update state and does not emit `onChange` or `onScroll`.
+- If a new scroll position arrives while a measurement is still running, the component keeps the latest position and measures again after the current measurement finishes, so that scroll is not dropped.
+- Changing `offsetTop`, `offsetBottom`, or `container` measures again, so the fixed position or container bounds do not stay at the old value. If `scrollTop` is a number at that time, that scroll position is used.
+- Setting `isEnabled` to `false` while the element is fixed releases it and emits `onChange(false)` and `onScroll` with `isFixed` set to `false`.
+
 ## Props
 
 | Prop | Type | Default | Description |
