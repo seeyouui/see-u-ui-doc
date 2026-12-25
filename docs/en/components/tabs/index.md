@@ -115,3 +115,19 @@ const activeTab = ref('tab1')
 | Slot Name | Description |
 |-----------|-------------|
 | default | Tab content |
+
+## Keyboard
+
+The tab bar has `role="tablist"`. Each tab has `role="tab"`, plus `aria-selected`, `aria-disabled`, and an `aria-label` from its title. Each pane has `role="tabpanel"`.
+
+Focusable tabs use a roving `tabindex`: the active tab is `0` when it is enabled; if the active tab is disabled, the first enabled tab is `0`. Other tabs, and every disabled tab, have `tabindex` `-1`.
+
+On H5, with a tab focused:
+
+- `ArrowRight` / `ArrowDown`: move to the next enabled tab, wrapping from the end to the start
+- `ArrowLeft` / `ArrowUp`: move to the previous enabled tab, wrapping from the start to the end
+- `Home`: move to the first enabled tab
+- `End`: move to the last enabled tab
+- `Enter` / Space: handled like a click on the current tab
+
+Arrow keys, `Home`, and `End` skip disabled tabs and then move focus to the target tab. Switching to another tab emits `onClick`, `update:modelValue`, and `onChange`.
