@@ -212,6 +212,15 @@ Set the checked color via `checkedColor` property.
 </template>
 ```
 
+## Keyboard and Group Selection
+
+- A checkbox is focusable with `tabindex` `0`. When it is disabled or readonly, including disabled or readonly inherited from a parent CheckboxGroup or Form, `tabindex` is `-1` and it is removed from the tab order. When it is readonly, it is marked `aria-readonly`.
+- H5 only: after focus, Enter or Space toggles the checkbox. Space prevents the default page scroll. Repeated keydown events from a held key do not toggle again. Keyboard input does not toggle when the checkbox is disabled or readonly, or when the toggle would exceed the selection limit. A click or keyboard action after unmount no longer toggles it.
+- When CheckboxGroup `v-model` is `null`, `undefined`, or an empty string, it is treated as an empty array. A single non-array value is treated as a one-item array.
+- When `checkAll` is limited by `max`, already checked registered items are kept first, then remaining registered items are added in registration order until `max` is reached. Values that are still in the bound value but are not registered stay unchanged.
+- When `min` is greater than 0, `uncheckAll` keeps the first `min` checked items; otherwise it clears the selection.
+- `isAllChecked` and `isIndeterminate` count only registered children.
+
 ## API
 
 ### Checkbox Props
