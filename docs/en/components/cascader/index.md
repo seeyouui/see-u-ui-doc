@@ -176,14 +176,25 @@ const options = [
 ```
 
 
+## Keyboard and option rules
+
+- The trigger is a button with `aria-expanded` and `aria-disabled`. It is not in the tab order when disabled or readonly. Level tabs are a `tablist` of `tab` items with `aria-selected`, and they use a roving tabindex. The option area is a `listbox` of `option` items with `aria-selected` and `aria-disabled`. Only the selected enabled option of the current level, or the first enabled option when none is selected, is in the tab order. Disabled options are not in the tab order.
+- H5 only: Enter or Space on the trigger opens the panel. It does not open the panel again if it is already open. The clear button and the toolbar cancel and confirm buttons can also be activated with Enter or Space. Repeated keydown events from holding a key do not activate again.
+- H5 only: Enter or Space on an option selects it. ArrowUp and ArrowDown move focus between enabled options, skipping disabled options and wrapping around. Home and End move to the first or last enabled option. Arrow keys only move focus and do not change the selection. ArrowLeft goes back one level.
+- H5 only: Enter or Space on a level tab switches to that level. ArrowLeft and ArrowRight switch to the adjacent level and wrap around. Home and End switch to the first or last level.
+- H5 only: Escape closes the panel while it is open. The listener is removed when the panel closes and when the component unmounts.
+- When `options` is not an array, the panel is empty. `null` or non-object options at the root and in children are hidden. Children that are not an array are treated as having no children.
+- A non-empty string or number `modelValue` is treated as a single-level path. An empty string is treated as an empty path.
+- A `lazyLoad` result that is not an array is treated as an empty list. If the component has unmounted, or the loading panel has been replaced, the result is discarded.
+
 ## API
 
 ### Props
 
 | Parameter | Description | Type | Default |
 | --- | --- | --- | --- |
-| modelValue | Selected value path array (v-model) | `(string \| number)[]` | `[]` |
-| options | Option data (tree structure) | `CascaderOption[]` | `[]` |
+| modelValue | Selected value path array (v-model). A non-empty string or number is treated as a single-level path, and an empty string is treated as an empty path | `(string \| number)[]` | `[]` |
+| options | Option data (tree structure). A non-array shows an empty panel, and `null` or non-object options are hidden | `CascaderOption[]` | `[]` |
 | placeholder | Placeholder text. Empty uses the locale pack: `请选择` in Chinese, `Please select` in English | `string` | `''` |
 | isDisabled | Whether disabled | `boolean` | `false` |
 | isReadonly | Whether readonly | `boolean` | `false` |
@@ -195,7 +206,7 @@ const options = [
 | labelKey | Key name for label | `string` | `'text'` |
 | childrenKey | Key name for children | `string` | `'children'` |
 | isLazy | Whether to lazy-load child options | `boolean` | `false` |
-| lazyLoad | Lazy loading function | `(node: CascaderOption) => Promise<CascaderOption[]>` | - |
+| lazyLoad | Lazy loading function. A result that is not an array is treated as an empty list. The result is discarded if the component has unmounted or the loading panel has been replaced | `(node: CascaderOption) => Promise<CascaderOption[]>` | - |
 | size | Size | `'small' \| 'default' \| 'large'` | `'default'` |
 | isBorder | Whether to show border | `boolean` | `true` |
 | name | Form field name | `string` | `''` |
