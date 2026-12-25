@@ -150,8 +150,8 @@ const code = ref('');
 | --- | --- | --- |
 | onChange | Triggered when the input value changes | `value: string` |
 | onComplete | Triggered when the verification code input is complete | `value: string` |
-| onFocus | Triggered when the input field gains focus | `event: Event` |
-| onBlur | Triggered when the input field loses focus | `event: Event` |
+| onFocus | Triggered when the input field gains focus | - |
+| onBlur | Triggered when the input field loses focus | - |
 | update:modelValue | `v-model` update event | `value: string` |
 
 ### Expose
