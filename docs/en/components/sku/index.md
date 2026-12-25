@@ -99,7 +99,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | model-value / v-model | Selected value IDs (ordered by `sku-tree`) | `Array<string \| number \| null>` | `[]` |
 | num / v-model:num | Purchase quantity | `number` | `1` |
 | start-sale-num | Minimum purchase quantity | `number` | `1` |
-| quota | Purchase limit (`0` = unlimited aside from stock) | `number` | `0` |
+| quota | Purchase limit (`0` = unlimited aside from stock). When greater than 0, the quantity maximum is the smaller of stock and the limit; otherwise it is the stock. The maximum is never below the minimum purchase quantity, so if stock or the limit is below the minimum purchase quantity, the maximum stays at the minimum purchase quantity. When no complete SKU is selected, stock is treated as 0 | `number` | `0` |
 | currency | Currency symbol | `string` | `'¥'` |
 | add-cart-text | Add-to-cart button label (EN gloss: Add to cart) | `string` | `(zh-CN)` |
 | buy-text | Buy-now button label (EN gloss: Buy now) | `string` | `(zh-CN)` |
