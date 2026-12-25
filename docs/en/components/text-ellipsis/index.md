@@ -43,7 +43,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | expand-text | Expand label (EN gloss: Expand) | string | `(zh-CN)` |
 | collapse-text | Collapse label (EN gloss: Collapse) | string | `(zh-CN)` |
 | dots | Ellipsis marks | string | ... |
-| position | Ellipsis position | start / middle / end | end |
+| position | Ellipsis position. When rows is greater than 1, the ellipsis is always at the end | start / middle / end | end |
 | is-expandable | Allow expand/collapse | boolean | true |
 | custom-class | Custom class | string | '' |
 
