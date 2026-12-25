@@ -59,7 +59,7 @@ await close()
 
 | 属性/方法 | 类型 | 说明 |
 |-----------|------|------|
-| isVisible | `Ref<boolean>` | 内部可见状态 |
+| isVisible | `Ref<boolean>` | 内部可见状态。打开时立即变为 `true`；关闭时要等关闭动画结束（`duration` 到期）才变为 `false` |
 | isAnimating | `Ref<boolean>` | 是否正在动画中 |
 | open | `() => Promise<void>` | 打开弹出层 |
 | close | `() => Promise<void>` | 关闭弹出层（受 beforeClose 守卫） |

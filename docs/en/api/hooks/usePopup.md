@@ -51,7 +51,7 @@ await close()
 
 | Property | Type | Description |
 |----------|------|-------------|
-| isVisible | `Ref<boolean>` | Internal visibility |
+| isVisible | `Ref<boolean>` | Internal visibility. It becomes `true` immediately when opening, and stays `true` until the close animation ends after `duration` |
 | isAnimating | `Ref<boolean>` | Animating state |
 | open | `() => Promise<void>` | Open popup |
 | close | `() => Promise<void>` | Close the popup, subject to the beforeClose guard |
