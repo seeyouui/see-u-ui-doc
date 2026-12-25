@@ -148,7 +148,7 @@ const afterRead = (file) => {
 | Parameter | Description | Type | Default | Optional Values | Platform |
 | --------- | ----------- | ---- | ------- | --------------- | -------- |
 | modelValue | File list (`v-model`) | `UploadFileItem[]` | `[]` | - | - |
-| accept | Accepted file type | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | Mini Program `'file'` uses `wx.chooseMessageFile` |
+| accept | Accepted file type | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | `'file'` opens a file picker only on H5; non-H5 falls back to `uni.chooseImage`. `'media'` calls `uni.chooseMedia` only on WeChat, Alipay, Toutiao, and Lark mini programs, and falls back to `uni.chooseImage` elsewhere |
 | isMultiple | Whether to enable multiple selection | `boolean` | `false` | - | - |
 | maxCount | Maximum file count | `number` | `9` | - | - |
 | maxSize | Maximum file size per file (MB) | `number` | `-` | - | - |
@@ -223,3 +223,5 @@ Callable via component `ref`:
 - **H5**: `UploadFileItem` includes the native `file: File` object for `FormData` uploads inside your `upload` callback; temporary `ObjectURL`s are automatically revoked on deletion.
 - **WeChat Mini Program / App**: Control album/camera and compression via `sourceType` and `sizeType`; pass `file.tempFilePath` directly to `uni.uploadFile` inside the `upload` callback.
 - **H5**: Cancelling the file picker settles the selection Promise with an empty list instead of leaving it pending; `clearFiles`, deleting a file, and unmounting revoke H5 blob URLs.
+- **`accept="file"`**: Only H5 opens a hidden `<input type="file">` for arbitrary files. Non-H5 platforms have no file picker and fall back to `uni.chooseImage`, so only images can be selected.
+- **`accept="media"`**: `uni.chooseMedia` is used only on WeChat, Alipay, Toutiao, and Lark mini programs, where both images and videos can be selected. H5, App, and other mini programs fall back to `uni.chooseImage`, so only images can be selected.

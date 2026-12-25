@@ -148,7 +148,7 @@ const afterRead = (file) => {
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 | 平台差异 |
 | ------ | ---- | ---- | ------ | ------ | -------- |
 | modelValue | 文件列表（`v-model`） | `UploadFileItem[]` | `[]` | - | - |
-| accept | 接受的文件类型 | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | 小程序端 `'file'` 依赖 `wx.chooseMessageFile` |
+| accept | 接受的文件类型 | `'image' \| 'video' \| 'file' \| 'media'` | `'image'` | - | `'file'` 仅 H5 使用文件选择器；非 H5 降级为 `uni.chooseImage`。`'media'` 仅微信、支付宝、头条、飞书小程序调用 `uni.chooseMedia`，其他平台降级为 `uni.chooseImage` |
 | isMultiple | 是否支持多选 | `boolean` | `false` | - | - |
 | maxCount | 最大文件数量 | `number` | `9` | - | - |
 | maxSize | 单个文件大小限制（MB） | `number` | `-` | - | - |
@@ -223,3 +223,5 @@ const afterRead = (file) => {
 - **H5**：返回的 `UploadFileItem` 包含原始 `file: File` 对象，适合直接构造 `FormData` 通过 `upload` 回调上传；删除文件时组件会自动释放临时 `ObjectURL`。
 - **微信小程序 / App**：通过 `sourceType` 与 `sizeType` 控制相册/相机及压缩行为，文件对象提供 `tempFilePath`，可在 `upload` 回调中直接配合 `uni.uploadFile` 上传。
 - **H5**：取消文件选择时会结束选择 Promise（返回空列表），避免一直悬挂；`clearFiles`、删除文件以及组件卸载时会释放 H5 的 blob URL。
+- **`accept="file"`**：仅 H5 通过隐藏的 `<input type="file">` 选择任意文件。非 H5 端没有文件选择器，会降级为 `uni.chooseImage`，因此只能选到图片。
+- **`accept="media"`**：仅在微信、支付宝、头条、飞书小程序调用 `uni.chooseMedia`，可同时选择图片和视频。H5、App，以及其他小程序会降级为 `uni.chooseImage`，只能选择图片。
