@@ -383,6 +383,10 @@ export const commonSidebarEn = [
             link: "/en/components/flash-sale/index.md",
           },
           {
+            text: "GroupBuy",
+            link: "/en/components/group-buy/index.md",
+          },
+          {
             text: "ContactCard",
             link: "/en/components/contact-card/index.md",
           },
