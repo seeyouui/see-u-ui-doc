@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 OvertimeCard 加班卡片，支持加班标题、加班单号与复制、申请人、开始/结束时间与加班时长、补偿方式（加班费/调休）、加班事由、待审批/已通过/已驳回/已撤销状态，待审批时申请人视角显示撤销按钮、审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮（see-u-ui #290）
+
 > > - <Badge type="warning" text="修复" /> Input：清除按钮与密码切换按钮具有 button 语义和 aria-label，可通过 Tab 聚焦，密码切换按钮带有 aria-pressed；H5 下支持 Enter / 空格键清除或切换密码可见性，并阻止空格键滚动页面，长按产生的重复按键不会重复触发；按下清除按钮时不会因输入框失焦而提前移除按钮，点击可以正常清除；禁用或只读（包括来自父级 Form）时忽略清除与切换；maxlength 为 NaN、Infinity 或非正数时视为不限制，小数向下取整；数字、digit 类型以及使用 formatter 时同样按 maxlength 截断；modelValue 为 NaN 时按空值显示，不再显示 NaN；formatter 返回 null 或 undefined 时显示空字符串，抛错时显示原值（see-u-ui #289）
 
 > > - <Badge type="tip" text="新增" /> 新增 ShiftCard 排班卡片，支持班次名称、班次编号与复制、日期与星期、开始/结束时间与时长、地点/岗位、值班人、交接备注、待上班/值班中/已完成/已换班/休息状态，待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮（see-u-ui #288）
