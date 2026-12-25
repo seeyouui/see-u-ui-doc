@@ -52,9 +52,9 @@ const onToggleHidden = (hidden) => console.log(hidden)
 | `title` | `string` | `''` | 标题；为空时使用内置文案 |
 | `balance` | `number` | `0` | 余额 |
 | `frozen` | `number` | - | 冻结金额；不传时不显示 |
-| `points` | `number` | - | 积分；不传时不显示 |
+| `points` | `number` | - | 积分；不传时不显示。显示时向下取整，负数显示为 0 |
 | `currency` | `string` | `'¥'` | 货币符号 |
-| `decimals` | `number` | `2` | 小数位数 |
+| `decimals` | `number` | `2` | 小数位数。先向下取整，再限制在 0 到 4；无法转成有限数字时按 0 处理 |
 | `isHidden` | `boolean` | `false` | 是否隐藏金额（初始值，变化时同步） |
 | `isHideable` | `boolean` | `true` | 是否显示隐藏/显示金额按钮 |
 | `isRechargeable` | `boolean` | `true` | 是否显示充值按钮 |
