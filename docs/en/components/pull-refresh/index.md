@@ -76,7 +76,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | success-duration | Success duration (ms) | `number` | `500` |
 | pull-distance | Trigger distance (px) | `number` | `50` |
 | head-height | Head height (px) | `number` | `50` |
-| damping | Damping (0-1) | `number` | `0.5` |
+| damping | Damping. The value actually used is clamped between 0.05 and 1 | `number` | `0.5` |
 | scroll-top | External scroll top (px); >0 blocks pull | `number` | - |
 
 ### Events

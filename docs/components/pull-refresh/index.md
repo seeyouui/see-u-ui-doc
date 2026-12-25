@@ -71,7 +71,7 @@ iframeSrc: /pages/seePullRefresh/index
 | success-duration | 成功提示展示时长（ms） | `number` | `500` |
 | pull-distance | 触发刷新的下拉距离（px） | `number` | `50` |
 | head-height | 头部高度（px） | `number` | `50` |
-| damping | 下拉阻尼系数（0-1） | `number` | `0.5` |
+| damping | 下拉阻尼系数。实际使用时限制在 0.05 到 1 之间 | `number` | `0.5` |
 | scroll-top | 外部滚动位置（px）；>0 时禁止下拉 | `number` | - |
 
 ### Events
