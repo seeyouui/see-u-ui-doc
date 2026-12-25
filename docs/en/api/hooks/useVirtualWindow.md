@@ -53,7 +53,7 @@ const virtual = useVirtualWindow({
   itemSize: 50,
   viewportSize: 400,
   dynamic: true,                    // Enable dynamic height
-  estimatedItemHeight: 80,          // Estimated height
+  estimatedItemSize: 80,          // Estimated height
   scrollOffset: currentScrollTop
 })
 </script>
