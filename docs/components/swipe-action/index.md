@@ -65,7 +65,7 @@ const onClick = (action, index, side) => {
 | style | 按钮样式 | `'default' \| 'primary' \| 'danger' \| 'success' \| 'warning'` | `'default'` |
 | background | 按钮背景色 | `String` | - |
 | color | 按钮文字颜色 | `String` | - |
-| width | 按钮宽度 | `Number` | - |
+| width | 按钮宽度（px）。有值时作为按钮宽度；未传或为 0 时不设置按钮宽度，按钮最小宽度为 `120rpx`。`swipeWidth` 为 0 时，自动计算滑动距离会把未传或为 0 的按钮宽度按 `120` px 计入 | `Number` | - |
 | icon | 按钮图标 | `String` | - |
 | isDisabled | 是否禁用该按钮 | `Boolean` | `false` |
 
