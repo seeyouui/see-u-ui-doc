@@ -371,6 +371,10 @@ export const commonSidebar = [
             link: "/components/wallet/index.md",
           },
           {
+            text: "TicketCard 票券卡片",
+            link: "/components/ticket-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
