@@ -56,7 +56,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | options | Share options (1D or 2D array) | `ShareSheetOption[] \| ShareSheetOption[][]` | `[]` |
 | cancelText | Cancel button text (EN gloss: Cancel) | `string` | `(zh-CN)` |
 | isShowCancelBtn | Whether to show the cancel button | `boolean` | `true` |
-| columnNum | Items per row (for 1D options) | `number` | `4` |
+| columnNum | Items per row (for 1D options). A value below 1 is treated as 1 | `number` | `4` |
 | zIndex | z-index stacking level | `number` | `1001` |
 | duration | Transition duration (ms) | `number` | `300` |
 | isCloseOnClickOverlay | Whether clicking the overlay closes the sheet | `boolean` | `true` |
