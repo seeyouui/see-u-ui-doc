@@ -59,7 +59,8 @@ formatTimeAgo("2025-01-01 12:00:00");
 | < 30 days | `1 week ago` |
 | < 365 days | `2 months ago` |
 | ≥ 365 days | `1 year ago` |
-| Future / Invalid | `Just now` or empty str |
+| Future | `just now` |
+| Invalid | Empty string. `null`, `undefined`, `0`, and an empty string are treated as invalid, because the value is checked for being falsy before parsing |
 
 ## API
 
