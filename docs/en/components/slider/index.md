@@ -173,3 +173,22 @@ const value = ref(50);
 | ------ | ----------- | ---- |
 | getValue | Get the current slider value | `() => number \| number[]` |
 | isDisabled | Check whether disabled (including parent Form) | `() => boolean` |
+
+## Keyboard
+
+Each thumb has `role="slider"`. Its `tabindex` is `0` when the slider is neither disabled nor readonly, and `-1` when it is disabled or readonly, so it is then not in the tab order. In range mode there are two thumbs, with `aria-label` `最小值` and `最大值`.
+
+On H5, with a thumb focused:
+
+- `ArrowRight` / `ArrowUp`: increase by one `step`
+- `ArrowLeft` / `ArrowDown`: decrease by one `step`
+- `PageUp`: increase by `step * 10`
+- `PageDown`: decrease by `step * 10`
+- `Home`: move to the lowest value allowed for that thumb
+- `End`: move to the highest value allowed for that thumb
+
+In range mode, the minimum thumb cannot pass the current maximum, and the maximum thumb cannot go below the current minimum. A value change emits `update:modelValue` and `onChange`. Keyboard changes do not emit `onDragStart` or `onDragEnd`.
+
+## Quick taps
+
+A click or touch on the track first measures the track. If the pointer is released before that measurement finishes, the value is still updated to the tapped position and `onDragEnd` is emitted, so the slider does not stay in the dragging state.
