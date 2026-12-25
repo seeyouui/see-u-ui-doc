@@ -50,8 +50,8 @@ iframeSrc: /pages/seeBarcode/index
 | --- | --- | --- | --- |
 | value | 条码内容（Code128B） | `string` | `''` |
 | format | 编码格式 | `'code128'` | `'code128'` |
-| width | 宽度 | `number \| string` | `240` |
-| height | 条码高度 | `number \| string` | `80` |
+| width | 宽度。字符串原样作为 CSS 宽度；生成条码时字符串按 parseInt 取像素，解析结果为 0 或无法解析时按 240 | `number \| string` | `240` |
+| height | 条码高度。字符串按 parseInt 取像素，解析结果为 0 或无法解析时按 80 | `number \| string` | `80` |
 | color | 前景色 | `string` | `'#000000'` |
 | backgroundColor | 背景色 | `string` | `'#ffffff'` |
 | quietZone | 静区模块数 | `number` | `10` |
