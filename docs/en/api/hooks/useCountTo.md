@@ -129,7 +129,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | reset           | `() => void`            | Reset to start value                |
 | update          | `(value: number) => void` | Update target and restart animation |
 | cleanup         | `() => void`            | Cleanup animation. It cancels a pending animation frame and sets `isRunning` to `false`. It does not reset `currentValue` to the start value, and it does not call `onFinish` or `onReset` |
-| syncOptions     | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | Sync duration, endVal and startVal; duration takes effect on the next start or update |
+| syncOptions     | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | Sync duration, endVal and startVal. Passing duration updates the internal duration immediately: a running animation uses the new duration on later frames, and resume after a pause also uses it. start and update write options.duration into the internal duration again |
 
 ---
 

@@ -129,7 +129,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | reset          | `() => void`            | 重置到起始值             |
 | update         | `(value: number) => void` | 更新目标值并重新动画   |
 | cleanup        | `() => void`            | 清理动画。取消尚未执行的动画帧，并把 `isRunning` 设为 `false`。不会把 `currentValue` 重置回起始值，也不会触发 `onFinish` 或 `onReset` |
-| syncOptions    | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | 同步 duration、endVal、startVal；duration 在下一次 start 或 update 时生效 |
+| syncOptions    | `(partial: Partial<Pick<UseCountToOptions, 'duration' \| 'endVal' \| 'startVal'>>) => void` | 同步 duration、endVal、startVal。传入 duration 时会立刻更新内部时长：正在运行的动画在后续帧按新的时长计算进度，暂停后调用 resume 也使用这个时长。start 和 update 会再次用 options.duration 写入内部时长 |
 
 ---
 
