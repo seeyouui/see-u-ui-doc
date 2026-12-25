@@ -66,6 +66,8 @@ type GestureDirection = 'horizontal' | 'vertical' | 'both'
 
 ::: tip Note
 You must call `bindEvents()` manually to attach touch listeners; they are cleaned up automatically on unmount. Swiping past the movement threshold cancels any pending long-press callback.
+
+`onSwipe` and `onSwipeEnd` fire on `touchend` or `touchcancel`, and only if the swipe had started and the distance at the end is still greater than `threshold`. If the finger returns within the threshold, neither callback fires even if `onSwipeStart` already fired. The direction reported at the end is recomputed from the final movement.
 :::
 
 ::: info Platform notes
