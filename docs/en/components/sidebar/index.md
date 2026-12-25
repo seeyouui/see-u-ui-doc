@@ -67,5 +67,6 @@ iframeSrc: /pages/seeSidebar/index
 
 | Event | Description | Params |
 |------|-------------|--------|
+| update:modelValue | `v-model` update. Emitted when an enabled, unselected item is clicked. The value is the item `name`, or its index when `name` is absent | `(value: string \| number)` |
 | on-change | Selection changed | `(value, index, item)` |
 | on-click | Item clicked | `(value, index, item)` |

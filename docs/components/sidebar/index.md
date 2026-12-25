@@ -67,5 +67,6 @@ iframeSrc: /pages/seeSidebar/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
+| update:modelValue | `v-model` 更新。点击未选中且未禁用的选项时触发，参数为该项的 `name`，没有 `name` 时为索引 | `(value: string \| number)` |
 | on-change | 选中变化 | `(value, index, item)` |
 | on-click | 点击选项 | `(value, index, item)` |
