@@ -83,5 +83,5 @@ const onBenefits = () => console.log('benefits')
 
 | 名称 | 类型 | 说明 |
 |------|------|------|
-| progress | `number` | 升级进度百分比（0-100 的整数） |
+| progress | `number` | 升级进度百分比。nextGrowth 大于 0 时为 growth / nextGrowth × 100，四舍五入并限制在 0 到 100 的整数；nextGrowth 不大于 0 时为 0。无法转成有限数字的 growth 或 nextGrowth 按 0 处理 |
 | formattedPoints | `string` | 千分位格式化后的积分 |
