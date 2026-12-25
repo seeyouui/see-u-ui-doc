@@ -56,7 +56,7 @@ const items = [
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | model-value / v-model | 选中选项 id（多选为数组） | `string \| number \| Array<string \| number>` | - |
-| main-active-index / v-model:main-active-index | 左侧导航激活索引 | `number` | `0` |
+| main-active-index / v-model:main-active-index | 左侧导航激活索引。右侧内容按该索引限制在 0 到最后一项之间显示；items 为空时按 0 处理。超出范围时不会自动改写绑定值 | `number` | `0` |
 | items | 分类数据 | `TreeSelectItem[]` | `[]` |
 | is-multiple | 是否多选 | `boolean` | `false` |
 | max | 多选上限（0 不限制） | `number` | `0` |
