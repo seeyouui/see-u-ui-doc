@@ -63,5 +63,5 @@ await close()
 | isAnimating | `Ref<boolean>` | 是否正在动画中 |
 | open | `() => Promise<void>` | 打开弹出层。`isVisible` 已为 `true` 时直接返回。关闭动画期间 `isVisible` 仍为 `true`，因此此时调用 `open()`，或把 `show` 改回 `true`，都不会重新打开；关闭动画结束后也不会补开 |
 | close | `() => Promise<void>` | 关闭弹出层（受 beforeClose 守卫） |
-| toggle | `() => Promise<void>` | 切换状态 |
+| toggle | `() => Promise<void>` | 切换状态。`isVisible` 为 `false` 时调用 `open()`，为 `true` 时调用 `close()`。关闭动画期间 `isVisible` 仍为 `true`，因此此时调用 `toggle()` 会再次执行 `close()`：再次经过 `beforeClose`，重新开始关闭动画，并再次触发 `onClose` |
 | cleanup | `() => void` | 清理定时器。只清除尚未执行的打开或关闭定时器，不改变 `isVisible` 或 `isAnimating`。如果在关闭动画期间调用，`isVisible` 会保持 `true`，`onClosed` 也不会触发 |

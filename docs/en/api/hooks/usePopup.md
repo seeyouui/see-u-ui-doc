@@ -55,5 +55,5 @@ await close()
 | isAnimating | `Ref<boolean>` | Animating state |
 | open | `() => Promise<void>` | Open the popup. It returns immediately when `isVisible` is already `true`. During the close animation `isVisible` is still `true`, so calling `open()`, or setting `show` back to `true`, does not reopen it, and it is not opened later when the close animation ends |
 | close | `() => Promise<void>` | Close the popup, subject to the beforeClose guard |
-| toggle | `() => Promise<void>` | Toggle state |
+| toggle | `() => Promise<void>` | Toggle state. Calls `open()` when `isVisible` is `false`, and `close()` when it is `true`. During the close animation `isVisible` is still `true`, so calling `toggle()` then runs `close()` again: `beforeClose` runs again, the close animation restarts, and `onClose` is emitted again |
 | cleanup | `() => void` | Cleanup timers. It only clears a pending open or close timer and does not change `isVisible` or `isAnimating`. If it is called during the close animation, `isVisible` stays `true` and `onClosed` is not called |
