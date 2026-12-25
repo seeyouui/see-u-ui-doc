@@ -63,7 +63,7 @@ If the intersection observer cannot be created (unsupported platform or creation
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | disabled | Disable lazyload and render immediately | boolean | false |
-| offset | Preload margin in px | number / string | 0 |
+| offset | Preload margin in px. A string is parsed with parseFloat; a value that is not a finite number is treated as 0 | number / string | 0 |
 | height | Placeholder height. A number is suffixed with `px`; a string is used as-is. The height is not applied after the content is shown | number / string | empty |
 | unload | Unmount content after leaving viewport | boolean | false |
 | custom-class | Root class | string | empty |
