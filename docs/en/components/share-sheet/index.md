@@ -74,6 +74,18 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | isSafeArea | Whether to adapt bottom safe area | `boolean` | `true` |
 | share | Default native share payload | `ShareSheetNativePayload` | `-` |
 
+### ShareSheetOption
+
+| Field | Description | Type | Default |
+|-------|-------------|------|---------|
+| name | Option name | `string` | — |
+| icon | Icon (emoji / character). Empty falls back to `🔗` | `string` | — |
+| description | Option description | `string` | — |
+| value | Option value | `string \| number` | — |
+| isDisabled | Whether the option is disabled. When true, a click or keyboard activation does not start native share, emit `onSelect`, or close the sheet | `boolean` | — |
+| isNativeShare | When true, a click first tries the system native share (H5 Web Share API / App `uni.share`). Success emits `onShareSuccess`; failure or unavailability emits `onShareFail`. The sheet still emits `onSelect` and closes afterwards | `boolean` | `false` |
+| share | Native share payload that overrides the component-level `share`. Each field prefers the option `share`, then the component `share`. `title` then falls back to the component `title` or the option `name`, and `summary` then falls back to the component `description` | `ShareSheetNativePayload` | — |
+
 ### Events
 
 | Event | Description | Callback Parameters |
