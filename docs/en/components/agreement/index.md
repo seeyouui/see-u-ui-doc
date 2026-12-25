@@ -74,3 +74,7 @@ const submit = () => {
 |------|------|-------------|
 | toggle | `() => void` | Toggle checked state |
 | shake | `() => void` | Shake hint (call when unchecked) |
+
+::: info Keyboard
+On H5 the checkbox is focusable with Tab (`tabindex` is `0`, or `-1` when disabled so it leaves the tab order). When focused, Space or Enter toggles the checked state, and Space does not scroll the page. Keyboard toggles emit `update:modelValue` and `onChange`, the same as a tap.
+:::
