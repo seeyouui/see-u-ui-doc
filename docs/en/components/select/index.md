@@ -216,7 +216,7 @@ const options = [
 | remoteMethod | Remote search method | `(query: string) => void` | - |
 | loading | Whether loading | `boolean` | `false` |
 | size | Size | `'small' \| 'default' \| 'large'` | `'default'` |
-| maxTagCount | Maximum number of tags displayed in multiple mode | `number` | - |
+| maxTagCount | Maximum number of tags displayed in multiple mode. When unset or negative, every selected tag is shown and `+N` is hidden; `0` hides the selected tags and shows only `+N` | `number` | - |
 | isBorder | Whether to show border | `boolean` | `true` |
 | name | Form field name | `string` | `''` |
 | valueKey | Key name for option value | `string` | `'value'` |

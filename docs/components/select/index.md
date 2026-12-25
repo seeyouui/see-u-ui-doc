@@ -216,7 +216,7 @@ const options = [
 | remoteMethod | 远程搜索方法 | `(query: string) => void` | - |
 | loading | 是否加载中 | `boolean` | `false` |
 | size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` |
-| maxTagCount | 多选最多显示标签数 | `number` | - |
+| maxTagCount | 多选最多显示标签数。未设置或为负数时显示全部已选标签，不显示 `+N`；为 0 时不显示已选标签，只显示 `+N` | `number` | - |
 | isBorder | 是否显示边框 | `boolean` | `true` |
 | name | 表单字段名 | `string` | `''` |
 | valueKey | 选项值的键名 | `string` | `'value'` |
