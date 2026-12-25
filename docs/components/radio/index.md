@@ -237,3 +237,9 @@ const formData = reactive({
 | ------ | ---- | ---- | ------ | ------ | ------------ |
 | onChange | 值变化时触发 | (value: string \| number \| boolean) => void | - | - | - |
 | update:modelValue | `v-model` 绑定值更新 | (value: string \| number \| boolean) => void | - | - | - |
+
+### Slots
+
+| 插槽名 | 说明 |
+| ------ | ---- |
+| default | Radio 的标签内容，未提供时显示 `label`；RadioGroup 的默认插槽放置子 Radio |

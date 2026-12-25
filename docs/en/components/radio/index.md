@@ -237,3 +237,9 @@ const formData = reactive({
 | ----- | ----------- | ---- | -------- |
 | onChange | Triggered when value changes | (value: string \| number \| boolean) => void | - |
 | update:modelValue | `v-model` update event | (value: string \| number \| boolean) => void | - |
+
+### Slots
+
+| Slot | Description |
+| ---- | ----------- |
+| default | Radio label content. Falls back to `label` when omitted. RadioGroup uses the default slot for child Radio components |
