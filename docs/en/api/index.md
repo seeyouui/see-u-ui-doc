@@ -27,3 +27,4 @@ import { useDateFormat } from "see-u-ui";
 const date = ref("2025-01-01");
 const formatted = useDateFormat(date, "YYYY/MM/DD");
 </script>
+```
