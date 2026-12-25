@@ -50,7 +50,7 @@ Dependency-free QR code: byte mode, L/M/Q/H ECC, SVG cross-platform render; size
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | value | Content | string | '' |
-| size | Size | number \| string | 160 |
+| size | Size. A string is used as the CSS size as-is. When drawing the code, a string is parsed with parseInt; a result of 0 or an unparsable string uses 160 | number \| string | 160 |
 | color | Foreground | string | #000000 |
 | background-color | Background | string | #ffffff |
 | error-level | ECC level | L \| M \| Q \| H | M |
