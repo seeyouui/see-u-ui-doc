@@ -59,13 +59,15 @@ iframeSrc: /pages/seeWaterfall/index
 <see-waterfall :list="list" has-more @on-load-more="onLoadMore" />
 ```
 
+If the intersection observer cannot be created (unsupported platform or creation failure), the component does not throw and does not emit `onLoadMore` automatically. Loading can still be driven from outside with the exposed `resetLoading` method.
+
 ## API
 
 ### Props
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| list | Waterfall data | WaterfallItem[] | [] |
+| list | Waterfall data. A non-array is treated as an empty array | WaterfallItem[] | [] |
 | columns | Column count. `0` or a value below 1 is treated as 1 column; fractional values are floored; invalid values such as `NaN` or `Infinity` fall back to 2 columns | number | 2 |
 | gap | Gap | string | 16rpx |
 | hasMore | Show load-more footer | boolean | false |
