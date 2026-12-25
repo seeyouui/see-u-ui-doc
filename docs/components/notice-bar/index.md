@@ -129,7 +129,7 @@ iframeSrc: /pages/seeNoticeBar/index
 |--------|------|------|--------|
 | text | 通知文字 | String | `''` |
 | type | 通知类型 | `'info'` \| `'warning'` \| `'error'` | `'info'` |
-| speed | 滚动速度（px/s） | Number | `50` |
+| speed | 滚动速度（px/s）。按文本长度估算的滚动时长最短为 1 秒；speed 为负数时时长为 1 秒 | Number | `50` |
 | isScrollable | 是否滚动 | Boolean | `true` |
 | delay | 滚动开始前停顿（ms） | Number | `1000` |
 | isClosable | 是否可关闭 | Boolean | `false` |

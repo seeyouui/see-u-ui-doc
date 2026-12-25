@@ -128,7 +128,7 @@ iframeSrc: /pages/seeNoticeBar/index
 |------|-------------|------|---------|
 | text | Notice text | `string` | `''` |
 | type | Notice type | `'info' \| 'warning' \| 'error'` | `'info'` |
-| speed | Scroll speed (px/s) | `number` | `50` |
+| speed | Scroll speed (px/s). The scroll duration estimated from the text length is at least 1 second; a negative speed uses 1 second | `number` | `50` |
 | delay | Start delay (ms) | `number` | `1000` |
 | isScrollable | Enable horizontal scroll | `boolean` | `true` |
 | isPauseOnTouch | Pause while touching | `boolean` | `true` |
