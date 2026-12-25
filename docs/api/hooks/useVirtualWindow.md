@@ -66,11 +66,16 @@ const virtual = useVirtualWindow({
 ### 固定高度模式
 
 ```
-visibleStart = Math.floor(scrollOffset / itemSize)
-visibleEnd = visibleStart + visibleCount + buffer * 2
-translateOffset = visibleStart * itemSize
+visibleCount = Math.ceil(viewportSize / itemSize)
+visibleStart = Math.max(0, Math.floor(scrollOffset / itemSize))
+visibleEnd = Math.min(total, visibleStart + visibleCount)
+startIndex = Math.max(0, visibleStart - buffer)
+endIndex = Math.min(total, visibleEnd + buffer)
+translateOffset = startIndex * itemSize
 totalSize = total * itemSize
 ```
+
+`visibleStart` 和 `visibleEnd` 不含 buffer，`startIndex` 和 `endIndex` 含 buffer。`translateOffset` 按含 buffer 的 `startIndex` 计算。`itemSize` 或 `viewportSize` 不大于 0 时，`visibleCount`、`visibleStart`、`visibleEnd`、`translateOffset` 和 `totalSize` 都为 0。`setScrollOffset` 会把负数偏移按 0 处理。
 
 ### 动态高度模式
 

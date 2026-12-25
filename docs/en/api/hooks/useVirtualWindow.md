@@ -66,11 +66,16 @@ const virtual = useVirtualWindow({
 ### Fixed Height Mode
 
 ```
-visibleStart = Math.floor(scrollOffset / itemSize)
-visibleEnd = visibleStart + visibleCount + buffer * 2
-translateOffset = visibleStart * itemSize
+visibleCount = Math.ceil(viewportSize / itemSize)
+visibleStart = Math.max(0, Math.floor(scrollOffset / itemSize))
+visibleEnd = Math.min(total, visibleStart + visibleCount)
+startIndex = Math.max(0, visibleStart - buffer)
+endIndex = Math.min(total, visibleEnd + buffer)
+translateOffset = startIndex * itemSize
 totalSize = total * itemSize
 ```
+
+`visibleStart` and `visibleEnd` exclude the buffer. `startIndex` and `endIndex` include the buffer. `translateOffset` is based on `startIndex`, which includes the buffer. When `itemSize` or `viewportSize` is not greater than 0, `visibleCount`, `visibleStart`, `visibleEnd`, `translateOffset`, and `totalSize` are all 0. `setScrollOffset` treats a negative offset as 0.
 
 ### Dynamic Height Mode
 
