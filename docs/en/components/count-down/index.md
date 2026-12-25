@@ -33,7 +33,7 @@ This component is implemented based on the `useCountdown` Hook, supporting preci
 ## Custom Format
 
 - Customize the display format via `format`.
-- Supported placeholders: `DD` (days), `HH`/`hh` (hours), `mm` (minutes), `ss` (seconds), `SSS` (milliseconds).
+- Supported placeholders: `DD` (days), `HH`/`hh` (hours), `mm` (minutes), `ss` (seconds), `SSS` (milliseconds), and `SS` (centiseconds: the first two digits of the milliseconds padded to three digits). Unpadded `D`, `H`, `h`, `m`, `s`, and `S` are also supported. Placeholders are matched as a whole run of the same letter, so an unknown run such as `sss` stays literal instead of being split into `ss` plus `s`.
 
 ```html:line-numbers {}
 <!-- Show minutes and seconds only -->
@@ -148,13 +148,13 @@ export default {
 
 | Parameter   | Description                          | Type      | Default                                     | Optional Values                          | Platform Notes |
 | ----------- | ------------------------------------ | --------- | ------------------------------------------- | ---------------------------------------- | -------------- |
-| time        | Countdown duration (ms)              | Number    | `0`                                         | Any non-negative integer                 | -              |
+| time        | Countdown duration (ms). `NaN`, `Infinity`, a non-number, or a negative value is treated as 0, so the display is `00:00:00` instead of `NaN:NaN:NaN`. A numeric string is converted to a number first | Number    | `0`                                         | Any non-negative integer                 | -              |
 | format      | Custom display format                | String    | `''` (auto: `HH:mm:ss` or `DD:HH:mm:ss`)   | String with `DD/HH/mm/ss/SSS`           | -              |
 | autoStart   | Whether to auto-start the countdown  | Boolean   | `true`                                      | `true`, `false`                          | -              |
 | millisecond | Enable millisecond precision         | Boolean   | `false`                                     | `true`, `false`                          | -              |
 | interval    | Countdown interval (ms). `0` selects the automatic interval: 16ms in millisecond mode, 1000ms otherwise. The actual interval is never below 16ms; a positive value below 16 runs at 16ms | Number    | `0` (auto: 16ms for millisecond, 1000ms)    | Any positive integer                     | -              |
-| serverTime  | Server timestamp (ms)                | Number    | `undefined`                                 | Any timestamp                            | -              |
-| endTime     | End timestamp (ms). When it is a number, the remaining time is `endTime - (serverTime ?? now)`, and a negative result is treated as 0. `time` is not used in that case | Number    | `undefined`                                 | Any timestamp                            | -              |
+| serverTime  | Server timestamp (ms). A non-finite value is treated as not provided, and the current time is used instead | Number    | `undefined`                                 | Any timestamp                            | -              |
+| endTime     | End timestamp (ms). When it is a finite number, the remaining time is `endTime - (serverTime ?? now)`, and a negative result is treated as 0. `time` is not used in that case. A non-finite value is treated as not provided | Number    | `undefined`                                 | Any timestamp                            | -              |
 | separator   | Separator character                  | String    | `':'`                                       | Any string                               | -              |
 | showDays    | Whether to show days                 | Boolean   | `false`                                     | `true`, `false`                          | -              |
 | zeroPad     | Whether to zero-pad numbers. The current implementation does not read this prop, so setting it to `false` does not remove padding. The default format is always padded; to show unpadded numbers, use unpadded placeholders in `format`, such as `D`, `H`, `m`, or `s` | Boolean   | `true`                                      | `true`, `false`                          | -              |
@@ -188,5 +188,7 @@ Call via component instance obtained through `ref`.
 | ------ | ------------------------ | ----------------------------------- |
 | start  | Start the countdown and emit `onStart`. If it is already running, or the remaining time is 0 or less, timing does not start, but `onStart` is still emitted | None                                |
 | pause  | Pause the countdown and emit `onPause`, even if it is not running | None                                |
-| reset  | Reset the countdown and stop the timer; it does not start again automatically, and `onReset` is emitted. A numeric argument resets to that duration. With no argument, it returns to the initial duration from when the component was created, not to a later `time`, `endTime`, or `serverTime`. If `endTime` was a number at creation and `serverTime` was not, omitting the duration recalculates from the current time at the call. The result is floored, and a negative value is treated as 0 | `time?: number` Optional, reset to specified duration |
+| reset  | Reset the countdown and stop the timer; it does not start again automatically, and `onReset` is emitted. A numeric argument resets to that duration. With no argument, it returns to the initial duration from when the component was created, not to a later `time`, `endTime`, or `serverTime`. If `endTime` was a number at creation and `serverTime` was not, omitting the duration recalculates from the current time at the call. The result is floored, and a negative value is treated as 0. A numeric argument of `NaN` or `Infinity` is treated as 0 | `time?: number` Optional, reset to specified duration |
 | finish | Immediately finish the countdown, set the remaining time to 0, and stop. `onFinish` fires only once if it has not already finished | None                                |
+
+When `time`, `endTime`, or `serverTime` changes, the countdown is reset internally to the new remaining time, and `onReset` is not emitted. If it was running before the change, it keeps counting, but `onStart` is not emitted; it does not continue if the new remaining time is 0 or less. If it was paused, or had never started, it stays stopped.
