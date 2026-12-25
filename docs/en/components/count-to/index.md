@@ -159,7 +159,7 @@ export default {
 | ---------- | ----------------------------------- | --------------------------------------- | ------------------------------------ | --------------------------- | -------------- |
 | startVal   | Start value                         | Number                                  | `0`                                  | Any number                  | -              |
 | endVal     | Target value                        | Number                                  | `0`                                  | Any number                  | -              |
-| duration   | Animation duration (ms)             | Number                                  | `2000`                               | Any positive integer        | -              |
+| duration   | Animation duration (ms). A value of 0 or less is treated as at least 1 ms while animating | Number                                  | `2000`                               | Any positive integer        | -              |
 | autoplay   | Whether to auto-start animation     | Boolean                                 | `true`                               | `true`, `false`             | -              |
 | decimals   | Decimal places                      | Number                                  | `0`                                  | 0–20                        | -              |
 | decimal    | Decimal point character             | String                                  | `'.'`                                | Any string                  | -              |
