@@ -65,12 +65,12 @@ const time = ref('09:30')
 
 ## Events
 
-| 事件 | 说明 |
-|------|------|
-| update:modelValue | v-model 更新 |
-| onChange | 选中变化 |
-| onClear | 清空 |
-| onOpen / onClose | 弹层开关 |
+| 事件 | 说明 | 回调参数 |
+|------|------|------|
+| update:modelValue | v-model 更新 | `(value: string)` |
+| onChange | 选中变化 | `(value: string)` |
+| onClear | 清空 | - |
+| onOpen / onClose | 弹层开关 | - |
 
 ## Methods
 

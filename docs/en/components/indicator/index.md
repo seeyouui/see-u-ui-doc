@@ -51,8 +51,8 @@ Standalone page/carousel indicator with dots, line, or number styles. Supports h
 
 ## Events
 
-| Event | Description |
-|-------|-------------|
-| update:modelValue | v-model update |
-| onChange | Changed (clickable only) |
-| onClick | Item clicked |
+| Event | Description | Callback args |
+|-------|-------------|------|
+| update:modelValue | v-model update | `(index: number)` |
+| onChange | Changed (clickable only) | `(index: number)` |
+| onClick | Item clicked | `(index: number)` |

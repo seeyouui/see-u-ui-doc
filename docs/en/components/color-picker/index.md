@@ -48,4 +48,8 @@ HSV panel + hue bar; optional alpha and swatches; hex output.
 
 ### Events
 
-update:modelValue / on-change / on-finish
+| Event | Description | Callback args |
+|------|------|------|
+| update:modelValue | Two-way binding | `(value: string)` |
+| on-change | Fires while dragging | `(value: string)` |
+| on-finish | Fires when the pointer is released | `(value: string)` |

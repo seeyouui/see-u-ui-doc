@@ -134,12 +134,12 @@ iframeSrc: /pages/seeAlert/index
 
 ### Events
 
-| 属性名 | 说明 |
-|--------|------|
-| onClose | 关闭时触发 |
-| onAction | 点击操作文字时触发 |
-| update:isShow | v-model 更新 |
-| update:isCollapsed | 折叠状态更新 |
+| 属性名 | 说明 | 回调参数 |
+|--------|------|------|
+| onClose | 关闭时触发 | `(event: Event)` |
+| onAction | 点击操作文字时触发 | `(event: Event)` |
+| update:isShow | v-model 更新 | `(value: boolean)` |
+| update:isCollapsed | 折叠状态更新 | `(value: boolean)` |
 
 ### Slots
 

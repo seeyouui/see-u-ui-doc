@@ -131,12 +131,12 @@ iframeSrc: /pages/seeAlert/index
 
 ### Events
 
-| Event | Description |
-|-------|-------------|
-| onClose | Closed |
-| onAction | Action clicked |
-| update:isShow | v-model sync |
-| update:isCollapsed | Collapse state sync |
+| Event | Description | Callback args |
+|-------|-------------|------|
+| onClose | Closed | `(event: Event)` |
+| onAction | Action clicked | `(event: Event)` |
+| update:isShow | v-model sync | `(value: boolean)` |
+| update:isCollapsed | Collapse state sync | `(value: boolean)` |
 
 ### Slots
 

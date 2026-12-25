@@ -48,8 +48,8 @@ HSV 面板 + 色相条，可选 Alpha 与预设色板，输出 hex。
 
 ### Events
 
-| 事件名 | 说明 |
-|--------|------|
-| update:modelValue | 双向绑定 |
-| on-change | 拖动变化 |
-| on-finish | 松手完成 |
+| 事件名 | 说明 | 回调参数 |
+|--------|------|------|
+| update:modelValue | 双向绑定 | `(value: string)` |
+| on-change | 拖动变化 | `(value: string)` |
+| on-finish | 松手完成 | `(value: string)` |
