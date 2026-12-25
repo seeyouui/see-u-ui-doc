@@ -163,7 +163,7 @@ const value = ref(50);
 | 事件名      | 说明                 | 回调参数                |
 | ----------- | -------------------- | ----------------------- |
 | onChange    | 值变化时触发         | value: 当前值           |
-| onDragStart | 开始拖动滑块时触发   | value: 当前值           |
+| onDragStart | 开始拖动滑块时触发   | -                       |
 | onDragEnd   | 结束拖动滑块时触发   | -                       |
 | update:modelValue | `v-model` 绑定值更新 | `value: number \| number[]` |
 
