@@ -68,7 +68,7 @@ const onImage = (index, src) => console.log(index, src)
 | nickname | `string` | `''` | User nickname. Empty, or isAnonymous true, shows the locale anonymous text: `Anonymous` in English, `匿名用户` in Chinese |
 | avatar | `string` | `''` | Avatar URL |
 | isAnonymous | `boolean` | `false` | Anonymous review (shows the anonymous name and default avatar) |
-| rate | `number` | `5` | Rating (0-5, decimals allowed, rounded to whole stars) |
+| rate | `number` | `5` | Rating (0-5, decimals allowed, rounded to whole stars). After rounding, the value is clamped between 0 and 5; a value that is not a finite number is treated as 0 |
 | isRate | `boolean` | `true` | Show the star rating |
 | time | `string` | `''` | Review time |
 | spec | `string` | `''` | Purchased spec |
