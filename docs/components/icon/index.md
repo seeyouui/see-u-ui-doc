@@ -102,7 +102,7 @@ iframeSrc: /pages/seeIcon/index
 | 属性 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
 | name | 图标名称或图片路径 | String | `''` | - |
-| size | 图标大小 | String \| Number | - | - |
+| size | 图标大小。数字会拼上 `px`；字符串原样使用。图片图标还会把该值用作宽高 | String \| Number | - | - |
 | color | 图标颜色 | String | `''` | - |
 | customPrefix | 自定义图标类名前缀 | String | `''` | - |
 | customFont | 自定义图标字体名称 | String | `''` | - |
