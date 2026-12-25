@@ -49,7 +49,7 @@ iframeSrc: /pages/seeTransition/index
 |------|------|------|--------|
 | show | 是否展示（`v-model:show`） | boolean | `false` |
 | name | 动画类型 | TransitionName | `'fade'` |
-| duration | 时长 ms 或 `{ enter, leave }` | number / object | `300` |
+| duration | 时长 ms 或 `{ enter, leave }`。数字小于 0 时按 0 处理；对象中缺少 `enter` 或 `leave` 时该项按 300 处理，小于 0 时按 0 处理 | number / object | `300` |
 | is-appear | 初次显示播放进入动画 | boolean | `false` |
 | custom-class | 自定义 class | string | empty |
 | is-destroy-on-hide | 隐藏后销毁插槽 | boolean | `true` |
