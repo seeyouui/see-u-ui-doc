@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Affix：卸载时取消待执行的滚动测量帧，H5 与小程序统一忽略卸载后的测量回调，测量期间到达的最新滚动位置会在结束后补测，offsetTop、offsetBottom 或 container 变化后重新测量，吸顶或吸底状态下关闭固钉时触发 onChange(false)（see-u-ui #230）
+
 > > - <Badge type="tip" text="新增" /> 新增 GroupBuy 拼团，支持商品图片、拼团价、原价、成团人数、成员头像、还差人数、时间提示、参团按钮及四种状态（see-u-ui #229）
 
 > > - <Badge type="warning" text="修复" /> Fab：拖拽结束后的尾随 tap 不再永久屏蔽后续点击，卸载或禁用时取消待执行的拖拽帧，并支持聚焦后用 Enter / 空格键触发点击（see-u-ui #227）

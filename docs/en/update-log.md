@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Affix: cancel the pending scroll measure frame on unmount, ignore measure callbacks after unmount on both H5 and mini programs, re-measure the latest scroll position that arrived during a pending measure, re-measure when offsetTop, offsetBottom or container changes, and emit onChange(false) when disabled while fixed to the top or bottom (see-u-ui #230)
+
 > > - <Badge type="tip" text="Added" /> Add GroupBuy with image, group price, original price, group size, member avatars, remaining count, time hint, join button and four statuses (see-u-ui #229)
 
 > > - <Badge type="warning" text="Fixed" /> Fab: the trailing tap after a drag no longer blocks later clicks, cancel the pending drag frame on unmount or disable, and support activating with Enter or Space after focus (see-u-ui #227)
