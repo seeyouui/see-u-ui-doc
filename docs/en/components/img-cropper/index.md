@@ -57,7 +57,7 @@ Image crop dialog: pan / pinch inside a fixed frame, optional rotate, and export
 | is-show-rotate | Show rotate | boolean | true |
 | export-type | Export type | png / jpg | png |
 | quality | JPG quality | number | 0.92 |
-| output-width | Output width px | number | 0 |
+| output-width | Output width in px. When it is 0, H5 uses the crop area width in source-image pixels, and non-H5 uses the crop box display width. A result below 1 is treated as 1. The output height is derived from the width and the crop ratio | number | 0 |
 | cancel-text | Cancel label (zh-CN: 取消) | string | (zh-CN) |
 | confirm-text | Confirm label (zh-CN: 完成) | string | (zh-CN) |
 | title | Title (zh-CN: 裁剪) | string | (zh-CN) |
