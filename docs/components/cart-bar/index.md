@@ -54,7 +54,7 @@ const onDelete = () => console.log('delete')
 |------|------|--------|------|
 | isCheckedAll | `boolean` | `false` | 是否全选（v-model:is-checked-all） |
 | checkedCount | `number` | `0` | 已选商品件数；为 0 时结算/删除按钮禁用 |
-| totalPrice | `number \| string` | `0` | 合计金额 |
+| totalPrice | `number \| string` | `0` | 合计金额。字符串按 parseFloat 解析；无法转成有限数字时按 0 显示。始终保留两位小数 |
 | currency | `string` | `'¥'` | 货币符号 |
 | isEdit | `boolean` | `false` | 是否编辑（管理）模式：隐藏合计并显示删除按钮 |
 | checkoutText | `string` | `''` | 结算按钮文案；为空时使用语言包文案：中文「结算」，英文「Checkout」。已选件数大于 0 时文案后追加 `(件数)` |

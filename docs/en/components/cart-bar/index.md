@@ -54,7 +54,7 @@ const onDelete = () => console.log('delete')
 |------|------|---------|-------------|
 | isCheckedAll | `boolean` | `false` | Select-all state (v-model:is-checked-all) |
 | checkedCount | `number` | `0` | Number of selected items; 0 disables checkout/delete |
-| totalPrice | `number \| string` | `0` | Total amount |
+| totalPrice | `number \| string` | `0` | Total amount. A string is parsed with parseFloat; a value that is not a finite number is shown as 0. Always shown with two decimal places |
 | currency | `string` | `'¥'` | Currency symbol |
 | isEdit | `boolean` | `false` | Edit (manage) mode: hides the total and shows the delete button |
 | checkoutText | `string` | `''` | Checkout button text. Empty uses the locale pack: `结算` in Chinese, `Checkout` in English. When the selected count is greater than 0, `(count)` is appended |
