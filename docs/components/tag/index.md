@@ -121,7 +121,7 @@ iframeSrc: /pages/seeTag/index
 | effect | 显示效果 | String | `'light'` | `'dark'` `'light'` `'plain'` |
 | closable | 是否可关闭 | Boolean | `false` | - |
 | round | 是否圆角 | Boolean | `false` | - |
-| color | 自定义颜色 | String | `''` | - |
+| color | 自定义颜色 | String | `''` | 未单独设置 `bgColor`、`textColor`、`borderColor` 时：`dark` 用该颜色作背景，文字为深色文字 token；`light` 用该颜色作文字，背景为该颜色 10% 透明度（仅支持 `#rgb`、`#rrggbb`、`#rrggbbaa`，其他颜色原样作为背景）；`plain` 用该颜色作文字和边框，不设置背景。`hit` 为 true 且未设置 `borderColor` 时，边框也使用该颜色 |
 | bgColor | 自定义背景颜色 | String | `''` | - |
 | textColor | 自定义文字颜色 | String | `''` | - |
 | borderColor | 自定义边框颜色 | String | `''` | - |
