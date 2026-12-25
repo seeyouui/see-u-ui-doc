@@ -173,3 +173,22 @@ const value = ref(50);
 | ------ | ---- | ---- |
 | getValue | 获取当前滑块值 | `() => number \| number[]` |
 | isDisabled | 获取当前是否禁用（含 Form 继承） | `() => boolean` |
+
+## 键盘操作
+
+滑块的 `role` 为 `slider`。未禁用且未只读时，`tabindex` 为 `0`；禁用或只读时为 `-1`，不进入 Tab 顺序。范围选择有两个滑块，`aria-label` 分别为「最小值」和「最大值」。
+
+H5 下聚焦滑块后：
+
+- `ArrowRight` / `ArrowUp`：增加一个 `step`
+- `ArrowLeft` / `ArrowDown`：减少一个 `step`
+- `PageUp`：增加 `step * 10`
+- `PageDown`：减少 `step * 10`
+- `Home`：移到该滑块允许的最小值
+- `End`：移到该滑块允许的最大值
+
+范围选择时，最小值滑块不能超过当前最大值，最大值滑块不能低于当前最小值。值变化时触发 `update:modelValue` 和 `onChange`。键盘操作不会触发 `onDragStart` 或 `onDragEnd`。
+
+## 快速点击
+
+点击或触摸轨道会先测量轨道位置。如果在测量完成前手指或鼠标已经抬起，组件仍会把值更新到点击位置，并补发 `onDragEnd`，不会一直停留在拖拽状态。
