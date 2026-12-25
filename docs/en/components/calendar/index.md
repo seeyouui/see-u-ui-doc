@@ -181,19 +181,26 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 />
 ```
 
+## Keyboard and date rules
+
+- Each month is a `grid`, and each date cell is a `gridcell` with `aria-selected`, `aria-disabled`, and an `aria-label`. Only the first selected enabled date, or the first enabled date when none is selected, is in the tab order. Disabled dates are not in the tab order.
+- H5 only: Enter or Space on a date selects it. Repeated keydown events from holding a key do not select it again.
+- H5 only: ArrowLeft and ArrowRight move focus to the previous or next enabled date, ArrowUp and ArrowDown move by 7 days, and Home and End move to the first or last enabled date. Focus stops at either end and does not wrap. Arrow keys only move focus and do not change the selected date.
+- The confirm button is a button with `aria-disabled`. H5 only: Enter or Space confirms.
+
 ## API
 
 ### Props
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| modelValue | v-model value. A single date in single mode; an array in multiple/range mode. Values that cannot be parsed as a valid date are ignored | `Date \| string \| number \| Array` | `''` |
+| modelValue | v-model value. A single date in single mode; an array in multiple/range mode. Values that cannot be parsed as a valid date are ignored. Range mode uses only the first two dates and orders them by time, so a reversed range still highlights the days in between | `Date \| string \| number \| Array` | `''` |
 | mode | Selection mode | `'single' \| 'multiple' \| 'range'` | `'single'` |
-| minDate | Minimum selectable date. A value that cannot be parsed as a valid date is treated as unset, so there is no lower bound | `Date \| string \| number` | `''` |
+| minDate | Minimum selectable date. A value that cannot be parsed as a valid date is treated as unset, so there is no lower bound. If `minDate` is later than `maxDate`, the two are swapped instead of disabling every date | `Date \| string \| number` | `''` |
 | maxDate | Maximum selectable date. A value that cannot be parsed as a valid date is treated as unset, so there is no upper bound | `Date \| string \| number` | `''` |
 | defaultDate | Initial month to display (when modelValue is empty). A value that cannot be parsed as a valid date falls back to today | `Date \| string \| number` | today |
-| firstDayOfWeek | First day of week (0 = Sun, 1 = Mon, ..., 6 = Sat) | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
-| formatter | Customize each day cell | `(day: CalendarDay) => CalendarDay` | - |
+| firstDayOfWeek | First day of week (0 = Sun, 1 = Mon, ..., 6 = Sat). A value outside 0 to 6 is normalized by modulo 7, including negative values. A value that cannot be converted to a finite number is treated as 0 | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
+| formatter | Customize each day cell. If it returns `null` or a non-object, the default day cell is kept | `(day: CalendarDay) => CalendarDay` | - |
 | maxRange | Max days for range mode (0 = unlimited) | `number` | `0` |
 | start-text | Start day bottom label. Empty uses the locale pack: `开始` in Chinese, `Start` in English | `string` | `''` |
 | end-text | End day bottom label. Empty uses the locale pack: `结束` in Chinese, `End` in English | `string` | `''` |
@@ -211,7 +218,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | confirmText | Confirm button text. Empty uses the locale pack: `确定` in Chinese, `Confirm` in English | `string` | `''` |
 | confirmDisabledText | Confirm button text when range is incomplete. Empty uses the locale pack: `请选择起止日期` in Chinese, `Please select start and end dates` in English | `string` | `''` |
 | isShowConfirm | Whether to show the confirm button | `boolean` | `true` |
-| monthsCount | Number of months to render forward | `number` | `6` |
+| monthsCount | Number of months to render forward. `NaN`, infinity, zero, or a negative value falls back to the default 6. A fractional value is floored. The maximum is 120 | `number` | `6` |
 
 ### Events
 
