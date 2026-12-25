@@ -163,7 +163,7 @@ const value = ref(50);
 | Event Name | Description | Callback Parameters |
 | --- | --- | --- |
 | onChange | Triggered when value changes | value: Current value |
-| onDragStart | Triggered when starting to drag the slider thumb | value: Current value |
+| onDragStart | Triggered when starting to drag the slider thumb | - |
 | onDragEnd | Triggered when ending drag of the slider thumb | - |
 | update:modelValue | `v-model` update event | `value: number \| number[]` |
 
