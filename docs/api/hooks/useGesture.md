@@ -76,6 +76,8 @@ type GestureDirection = 'horizontal' | 'vertical' | 'both'
 
 ::: tip 注意
 需要手动调用 `bindEvents()` 绑定事件，组件卸载时自动解绑。滑动超过阈值会取消待触发的长按。
+
+`onSwipe` 和 `onSwipeEnd` 在 `touchend` 或 `touchcancel` 时触发，且仅当滑动已经开始、结束时的位移仍大于 `threshold`。如果手指回到阈值以内，即使已经触发过 `onSwipeStart`，这两个回调也不会触发。结束时的方向按最终位移重新计算。
 :::
 
 ::: info 跨端说明
