@@ -90,7 +90,7 @@ Open Sku from ProductCard; write back price/thumb/desc.
 | thumb | Thumbnail | `string` | `''` |
 | price | Price | `string \| number` | `''` |
 | origin-price | Origin price | `string \| number` | `''` |
-| num | Quantity | `string \| number` | `''` |
+| num | Quantity. A number is shown with an `x` prefix; a string is shown as-is | `string \| number` | `''` |
 | currency | Currency | `string` | `'¥'` |
 | tags | Tags | `string[]` | `[]` |
 | is-lazy-load | Lazy load thumb | `boolean` | `true` |
