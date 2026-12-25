@@ -56,13 +56,13 @@ Vertical timeline for events: nodes, time, content; reverse and hollow/icon dots
 
 | Event | Description | Params |
 |-------|-------------|--------|
-| on-click | Item clicked | `(item, index)` |
+| on-click | Item clicked. index is the original index in items, including when reversed | `(item, index)` |
 
 ### Slots
 
 | Slot | Description |
 |------|-------------|
-| item | Custom item `{ item, index }` |
+| item | Custom item `{ item, index }`. index is the index in the displayed order |
 
 ## Accessibility
 
