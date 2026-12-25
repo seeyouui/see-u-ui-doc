@@ -66,7 +66,7 @@ iframeSrc: /pages/seeWaterfall/index
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
 | list | Waterfall data | WaterfallItem[] | [] |
-| columns | Column count | number | 2 |
+| columns | Column count. `0` or a value below 1 is treated as 1 column | number | 2 |
 | gap | Gap | string | 16rpx |
 | hasMore | Show load-more footer | boolean | false |
 | distribute | Column strategy index/shortest | string | index |
