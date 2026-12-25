@@ -49,15 +49,22 @@ const items = [
 <see-tree-select v-model="activeIds" :items="items" :is-multiple="true" :max="3" />
 ```
 
+## Keyboard and selection rules
+
+- The right-side options are a `listbox`, with `aria-multiselectable` in multiple mode. Only the selected enabled option, or the first enabled option when none is selected, is in the tab order. Disabled options are not in the tab order.
+- H5 only: Enter or Space on an option selects it and prevents the default Space scroll. Repeated keydown events from holding a key do not select it again.
+- H5 only: Arrow keys, Home, and End move focus between enabled options, skipping disabled options and wrapping around, without changing the selection.
+- Clicks and keyboard events after unmount have no effect.
+
 ## API
 
 ### Props
 
 | Prop | Description | Type | Default |
 |------|------|------|--------|
-| model-value / v-model | Selected id(s) | `string \| number \| Array<string \| number>` | - |
-| main-active-index / v-model:main-active-index | Active nav index. The right-side content uses this index clamped between 0 and the last item, or 0 when items is empty. An out-of-range value is not written back to the binding | `number` | `0` |
-| items | Data | `TreeSelectItem[]` | `[]` |
+| model-value / v-model | Selected id(s). A numeric id and its numeric-string form are treated as the same option, for example `1` and `'1'`, including when removing a selected id in multiple mode. In single mode, an array shows only its first value as selected | `string \| number \| Array<string \| number>` | - |
+| main-active-index / v-model:main-active-index | Active nav index. The right-side content uses this index clamped between 0 and the last item, or 0 when items is empty. An out-of-range value is not written back to the binding. `NaN` or a non-finite value is treated as 0, and a fractional index is floored | `number` | `0` |
+| items | Category data. `null` or a non-array renders no navigation and no options. A `null` or non-object category is shown as a disabled placeholder, so later indexes stay the same. Non-array `children` are treated as empty, and `null` or non-object options are hidden | `TreeSelectItem[]` | `[]` |
 | is-multiple | Multiple select | `boolean` | `false` |
 | max | Max selections (0 = unlimited) | `number` | `0` |
 | height | Height | `string` | `'600rpx'` |
