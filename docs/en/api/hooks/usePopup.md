@@ -39,7 +39,7 @@ await close()
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
 | options.show | `Ref<boolean>` | — | External show control |
-| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | - | Close guard. Returning `false` prevents closing |
+| options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | - | Close guard. Returning `false` prevents closing. If it throws, closing is also prevented |
 | options.duration | `number` | `300` | Duration (ms) |
 | options.onOpen | `() => void` | - | Open callback |
 | options.onOpened | `() => void` | - | After open animation |
