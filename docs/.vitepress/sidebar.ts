@@ -347,6 +347,10 @@ export const commonSidebar = [
             link: "/components/address-edit/index.md",
           },
           {
+            text: "AddressCard 收货地址卡片",
+            link: "/components/address-card/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },

@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add AddressCard shipping address card with default and custom tags, arrow, edit button and empty state (see-u-ui #209)
+
 > > - <Badge type="warning" text="Fixed" /> PullRefresh: guard `finish` and rAF callbacks in `onBeforeUnmount`, cancel pending drag state when `refreshing` becomes true externally mid-drag, and make `touching` reactive for track transitions (see-u-ui #211)
 
 > > - <Badge type="warning" text="Fixed" /> Search: guard `doFocus` `nextTick` timer on unmount and rapid re-entry, respect disabled/readonly on input/cancel/search/focus, add H5 `target.value` fallback and a11y roles (see-u-ui #210)
