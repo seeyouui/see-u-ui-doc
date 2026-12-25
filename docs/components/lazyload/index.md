@@ -63,7 +63,7 @@ iframeSrc: /pages/seeLazyload/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | disabled | 禁用懒加载，立即渲染 | boolean | false |
-| offset | 预加载边距（px） | number / string | 0 |
+| offset | 预加载边距（px）。字符串会按 parseFloat 解析；无法转成有限数字时按 0 处理 | number / string | 0 |
 | height | 占位高度。数字会拼上 `px`；字符串原样使用。内容显示后不再应用该高度 | number / string | empty |
 | unload | 离开视口后卸载内容 | boolean | false |
 | custom-class | 自定义根 class | string | empty |
