@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 RedPacket 红包，支持发送者、祝福语、领取金额、开红包按钮、四种状态及两种主题（see-u-ui #226）
+
 > > - <Badge type="warning" text="修复" /> Sticky：卸载时取消待执行的滚动测量帧，H5 与小程序统一忽略卸载后的测量回调，测量期间到达的最新滚动位置会在结束后补测，offsetTop 或 container 变化后重新测量以更新吸顶位置（see-u-ui #225）
 
 > > - <Badge type="tip" text="新增" /> 新增 TicketCard 票券卡片，支持时间、地点、座位、分组票券码、四种状态、复制票券码、使用按钮及三种主题（see-u-ui #224）

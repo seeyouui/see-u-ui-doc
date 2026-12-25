@@ -375,6 +375,10 @@ export const commonSidebar = [
             link: "/components/ticket-card/index.md",
           },
           {
+            text: "RedPacket 红包",
+            link: "/components/red-packet/index.md",
+          },
+          {
             text: "ContactCard 联系人卡片",
             link: "/components/contact-card/index.md",
           },
