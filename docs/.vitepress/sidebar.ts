@@ -475,6 +475,10 @@ export const commonSidebar = [
             link: "/components/charging-card/index.md",
           },
           {
+            text: "ClinicCard 就诊卡片",
+            link: "/components/clinic-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
