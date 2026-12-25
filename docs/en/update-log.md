@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Tabbar: use a roving tabindex so only the selected enabled tab (or the first enabled tab when the selected tab is missing or disabled) is focusable, and remove disabled tabs from the tab order; support Enter / Space to activate on H5 while preventing Space from scrolling the page; move and activate with arrow keys, Home and End between enabled tabs, skipping disabled tabs, wrapping around and moving focus; make switchTab ignore disabled tabs and the current tab, and make it trigger only the click events for the center button without changing the selected value, matching a tap; render an empty bar instead of throwing when tabs is null or not an array (see-u-ui #255)
+
 > > - <Badge type="tip" text="Added" /> Add WarrantyCard with product image, name, warranty number with copy, start and end dates, remaining days, progress, coverage, active/expiring/expired/claimed statuses and action button (see-u-ui #254)
 > > - <Badge type="warning" text="Fixed" /> Radio: make a standalone radio focusable, and use a roving tabindex inside a RadioGroup (only the checked enabled radio is focusable, or the first enabled radio when none is checked); support Enter / Space to select on H5 while preventing Space from scrolling the page; inside a group, move and select with arrow keys, Home and End between enabled radios, skipping disabled / readonly radios, wrapping around and moving focus; propagate readonly from a parent Form to the RadioGroup and standalone radios; mark aria-readonly when readonly; no longer re-emit the group update when the already selected radio is chosen again from the keyboard (see-u-ui #253)
 
