@@ -58,8 +58,8 @@ const onClick = () => console.log('click')
 | title | `string` | `''` | 礼品卡名称；为空时使用内置文案 |
 | cardNo | `string` | `''` | 卡号 |
 | isMasked | `boolean` | `true` | 是否隐藏卡号中间部分（保留前 4 位与后 4 位）。去掉空格后长度不超过 8 时，即使为 `true` 也显示完整卡号 |
-| balance | `number` | `0` | 余额 |
-| faceValue | `number` | `0` | 面值；大于 0 时显示 |
+| balance | `number` | `0` | 余额。无法转成有限数字时按 0 处理 |
+| faceValue | `number` | `0` | 面值；大于 0 时显示。无法转成有限数字时按 0 处理，因此不显示 |
 | currency | `string` | `'¥'` | 货币符号 |
 | decimals | `number` | `2` | 小数位数。先向下取整，再限制在 0 到 4；无法转成有限数字时按 0 处理 |
 | expireText | `string` | `''` | 有效期说明 |

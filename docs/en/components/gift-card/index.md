@@ -58,8 +58,8 @@ When the status is `used` or `expired`, the card is greyed out and the use butto
 | title | `string` | `''` | Gift card name; uses the built-in text when empty |
 | cardNo | `string` | `''` | Card number |
 | isMasked | `boolean` | `true` | Whether to mask the middle of the card number (keeps the first 4 and last 4 digits). If the number is 8 characters or shorter after spaces are removed, the full number is shown even when this is `true` |
-| balance | `number` | `0` | Balance |
-| faceValue | `number` | `0` | Face value; shown when greater than 0 |
+| balance | `number` | `0` | Balance. A value that is not a finite number is treated as 0 |
+| faceValue | `number` | `0` | Face value; shown when greater than 0. A value that is not a finite number is treated as 0, so it is not shown |
 | currency | `string` | `'¥'` | Currency symbol |
 | decimals | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
 | expireText | `string` | `''` | Expiry description |
