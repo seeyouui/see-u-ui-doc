@@ -49,6 +49,16 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 |------|------|------|
 | on-end | 单条弹幕结束 | `(item: BarrageItem)` |
 
+
+### BarrageItem
+
+| 字段 | 说明 | 类型 |
+|------|------|------|
+| id | 唯一 id，不传则自动生成 | `string \| number` |
+| text | 弹幕文案 | `string` |
+| color | 颜色 | `string` |
+| speed | 速度倍率，越大越快。未传、为 0 或不大于 0 时按 1 处理 | `number` |
+
 ### Methods
 
 | 方法名 | 说明 |
