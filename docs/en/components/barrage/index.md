@@ -33,7 +33,7 @@ barrageRef.value?.add({ text: 'New barrage', speed: 1.2 })
 
 | Prop | Description | Type | Default |
 |------|------|------|--------|
-| list | Items | `BarrageItem[]` | `[]` |
+| list | Barrage items. Items are pushed only when `auto-play` is `true`. When the same array grows, only the newly appended items are pushed. When the array is replaced with a new array, every item is pushed again from the start, including items that were already shown. Changing a field of an existing item does not push it again | `BarrageItem[]` | `[]` |
 | rows | Lanes. A value below 1 is treated as 1 | `number` | `4` |
 | height | Height rpx | `number` | `240` |
 | duration | Base duration ms | `number` | `8000` |
