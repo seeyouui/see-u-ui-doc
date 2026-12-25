@@ -91,7 +91,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Method | Description | Args |
 |------|------|--------|
-| finish | End refresh | `showSuccess?: boolean` |
+| finish | End refresh. If `success-text` is set, the success state can be shown first | `showSuccess?: boolean` |
 
 ### Slots
 
