@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> AutoComplete: cancel the pending blur close when expose open reopens the panel within 150ms after blur, and ignore async suggestion results after unmount (see-u-ui #204)
+
 > > - <Badge type="tip" text="Added" /> Add Delivery delivery method selector with description, fee and disabled options (see-u-ui #203)
 
 > > - <Badge type="warning" text="Fixed" /> NoNetwork: ignore async network results and status callbacks after unmount so the retry timer cannot start after teardown (see-u-ui #202)

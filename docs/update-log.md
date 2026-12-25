@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> AutoComplete：失焦后 150ms 内通过 expose open 重新打开时取消待执行的关闭，避免面板被回弹关闭；卸载后忽略异步联想结果（see-u-ui #204）
+
 > > - <Badge type="tip" text="新增" /> 新增 Delivery 配送方式选择，支持说明、运费与禁用选项（see-u-ui #203）
 
 > > - <Badge type="warning" text="修复" /> NoNetwork：卸载后忽略异步返回的网络检测结果与状态回调，避免卸载后仍启动重试定时器（see-u-ui #202）
