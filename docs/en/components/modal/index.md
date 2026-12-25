@@ -141,5 +141,5 @@ On H5, the imperative API mounts the real SeeModal component with `createApp`, s
 
 | Method | Description | Type |
 |--------|-------------|------|
-| open | Open the modal | `() => void` |
-| close | Close the modal | `() => void` |
+| open | Open the modal (emits `update:show` as `true`) | `() => void` |
+| close | Close the modal (emits `update:show` as `false`) | `() => void` |
