@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Agreement: the checkbox is keyboard focusable and toggles with Space or Enter on H5, is removed from the tab order when disabled, and shake no longer creates timers after unmount (see-u-ui #205)
+
 > > - <Badge type="warning" text="Fixed" /> AutoComplete: cancel the pending blur close when expose open reopens the panel within 150ms after blur, and ignore async suggestion results after unmount (see-u-ui #204)
 
 > > - <Badge type="tip" text="Added" /> Add Delivery delivery method selector with description, fee and disabled options (see-u-ui #203)
