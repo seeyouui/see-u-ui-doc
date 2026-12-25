@@ -61,7 +61,7 @@ const onClick = () => console.log('click')
 | balance | `number` | `0` | 余额 |
 | faceValue | `number` | `0` | 面值；大于 0 时显示 |
 | currency | `string` | `'¥'` | 货币符号 |
-| decimals | `number` | `2` | 小数位数 |
+| decimals | `number` | `2` | 小数位数。先向下取整，再限制在 0 到 4；无法转成有限数字时按 0 处理 |
 | expireText | `string` | `''` | 有效期说明 |
 | status | `'available' \| 'used' \| 'expired'` | `'available'` | 状态；非法值回退为 available |
 | statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用内置文案 |

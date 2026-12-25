@@ -61,7 +61,7 @@ When the status is `used` or `expired`, the card is greyed out and the use butto
 | balance | `number` | `0` | Balance |
 | faceValue | `number` | `0` | Face value; shown when greater than 0 |
 | currency | `string` | `'¥'` | Currency symbol |
-| decimals | `number` | `2` | Decimal places |
+| decimals | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
 | expireText | `string` | `''` | Expiry description |
 | status | `'available' \| 'used' \| 'expired'` | `'available'` | Status; invalid values fall back to available |
 | statusText | `string` | `''` | Custom status text; uses the built-in text for status when empty |
