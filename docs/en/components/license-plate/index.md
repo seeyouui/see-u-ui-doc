@@ -54,7 +54,7 @@ const newEnergy = ref(true)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | `string` | `''` | Plate value (v-model; uppercased, spaces and separator dots ignored) |
+| modelValue | `string` | `''` | Plate value (v-model; uppercased, spaces and separator dots ignored). The display is truncated to the current maximum length: 7 for a normal plate, 8 for a new-energy plate. Extra characters affect only the display and do not rewrite the bound value. The bound value is truncated only when switching back to a normal plate and the normalized value is longer than 7 |
 | isNewEnergy | `boolean` | `false` | New-energy plate (8 characters, supports v-model:is-new-energy) |
 | isNewEnergyToggle | `boolean` | `false` | Show the new-energy toggle |
 | activeIndex | `number` | `-1` | Highlighted character index (0-based, -1 for none) |
