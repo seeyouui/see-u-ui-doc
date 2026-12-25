@@ -130,6 +130,6 @@ interface SwiperItemData {
   /** 链接 */
   url?: string
   /** 自定义数据 */
-  [key: string]: any
+  [key: string]: unknown
 }
 ```

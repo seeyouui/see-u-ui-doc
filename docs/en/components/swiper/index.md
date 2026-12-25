@@ -130,6 +130,6 @@ interface SwiperItemData {
   /** Link URL */
   url?: string
   /** Custom data */
-  [key: string]: any
+  [key: string]: unknown
 }
 ```
