@@ -43,6 +43,10 @@ iframeSrc: /pages/seeFloatingBubble/index
 <see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
 ```
 
+## Keyboard
+
+The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled bubble is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. The trailing tap after a drag does not emit `on-click`; that tap resets the lock, so a later click can emit again.
+
 ## API
 
 ### Props
