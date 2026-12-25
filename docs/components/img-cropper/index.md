@@ -52,7 +52,7 @@ iframeSrc: /pages/seeImgCropper/index
 | show | 是否显示（v-model:show） | boolean | false |
 | src | 图片地址 | string | empty |
 | aspect-ratio | 裁剪框宽高比。转为数字后不大于 0，或无法转成数字时，按 1 处理 | number | 1 |
-| crop-width | 裁剪框宽度提示 | string | 560rpx |
+| crop-width | 裁剪框宽度提示。当前实现不会读取该属性；裁剪框宽度按舞台较短边的约 78% 计算，并受宽高比约束 | string | 560rpx |
 | max-zoom | 最大缩放倍数 | number | 3 |
 | is-show-rotate | 是否显示旋转 | boolean | true |
 | export-type | 导出类型 | png / jpg | png |
