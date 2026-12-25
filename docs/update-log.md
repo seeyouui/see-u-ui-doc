@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 WarrantyCard 保修卡，支持商品图片、名称、保修单号及复制、保修起止日期、剩余天数、保修进度、保障范围、保障中/即将到期/已过期/售后中状态及操作按钮（see-u-ui #254）
 > > - <Badge type="warning" text="修复" /> Radio：独立使用时可聚焦，在 RadioGroup 中使用 roving tabindex（仅选中的可用项可聚焦，未选中时为第一个可用项）；H5 下支持 Enter / 空格键选中，并阻止空格键滚动页面；在 Group 中支持方向键、Home / End 在可用项之间移动并选中，跳过禁用 / 只读项并循环，同时移动焦点；父级 Form 的只读状态会传递给 RadioGroup 与独立 Radio；只读时标记 aria-readonly；通过键盘再次选择已选中项时不再重复触发 Group 的更新（see-u-ui #253）
 
 > > - <Badge type="tip" text="新增" /> 新增 TrainCard 火车票卡片，支持车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人、票价、待支付/已出票/已发车/已到达/已退票状态及操作按钮（see-u-ui #252）

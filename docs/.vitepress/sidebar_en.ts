@@ -395,6 +395,10 @@ export const commonSidebarEn = [
             link: "/en/components/train-card/index.md",
           },
           {
+            text: "WarrantyCard",
+            link: "/en/components/warranty-card/index.md",
+          },
+          {
             text: "GroupBuy",
             link: "/en/components/group-buy/index.md",
           },
