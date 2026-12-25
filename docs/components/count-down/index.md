@@ -157,7 +157,7 @@ export default {
 | endTime     | 结束时间戳（毫秒）。传入数字时，剩余时间按 `endTime - (serverTime ?? 当前时间)` 计算，小于 0 时按 0 处理，此时不再使用 `time` | Number    | `undefined`                                 | 任意时间戳             | -        |
 | separator   | 分隔符                       | String    | `':'`                                       | 任意字符串             | -        |
 | showDays    | 是否显示天数                 | Boolean   | `false`                                     | `true`、`false`        | -        |
-| zeroPad     | 是否补零                     | Boolean   | `true`                                      | `true`、`false`        | -        |
+| zeroPad     | 是否补零。当前实现不会读取该属性，设为 `false` 也不会取消补零。默认格式始终补零；需要不补零时，在 `format` 中使用不补零的占位符，如 `D`、`H`、`m`、`s` | Boolean   | `true`                                      | `true`、`false`        | -        |
 | textColor   | 文字颜色                     | String    | `'var(--see-text-color, #303133)'`          | 任意 CSS 颜色值        | -        |
 | fontSize    | 字体大小                     | String    | `'28rpx'`                                   | 任意 CSS 字体大小值    | -        |
 | block       | 是否为块级显示               | Boolean   | `false`                                     | `true`、`false`        | -        |
