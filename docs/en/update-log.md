@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Dropdown: expose open no longer toggles an already open panel closed and ignores disabled items; raise the menu bar above the overlay so another menu item can be clicked to switch while a panel is open; close the panel and overlay when the open item is removed or becomes disabled; close the panel on Escape on H5 and remove the listener on unmount; add button semantics, aria-expanded, aria-disabled and a focusable state to menu items, with Enter / Space to expand or collapse on H5 (see-u-ui #241)
+
 > > - <Badge type="tip" text="Added" /> Add TaskCard with reward text, progress, todo/doing/claimable/claimed statuses and action button (see-u-ui #240)
 
 > > - <Badge type="warning" text="Fixed" /> Rate: make the slider focusable (removed from the tab order when disabled or readonly), support arrow keys on H5 to step by 1 star (0.5 with allowHalf), Home to clear and End to set the full score, clamp out-of-range and invalid values, and hide the half-star hit areas from assistive technology instead of exposing nested buttons (see-u-ui #239)
