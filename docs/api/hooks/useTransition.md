@@ -40,7 +40,7 @@ const { isVisible, transitionClass, enter, leave } = useTransition({
 .fade-enter-active, .fade-leave-active {
   transition: opacity 0.3s ease;
 }
-.fade-enter-from, .fade-leave-to {
+.fade-enter, .fade-leave-to {
   opacity: 0;
 }
 </style>
@@ -84,3 +84,5 @@ leave → leaving  → left        (离开动画)
 ```ts
 type TransitionState = 'enter' | 'entering' | 'entered' | 'leave' | 'leaving' | 'left'
 ```
+
+`transitionClass` 按状态返回类名：`enter` 和 `entering` 为 `{name}-enter {name}-enter-active`，`entered` 为 `{name}-enter-to`，`leave` 和 `leaving` 为 `{name}-leave {name}-leave-active`，`left` 为 `{name}-leave-to`。进入起始态使用 `{name}-enter`，不是 `{name}-enter-from`。

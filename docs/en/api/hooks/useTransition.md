@@ -67,3 +67,5 @@ leave → leaving  → left     (leave animation)
 ```ts
 type TransitionState = 'enter' | 'entering' | 'entered' | 'leave' | 'leaving' | 'left'
 ```
+
+`transitionClass` returns classes by state: `enter` and `entering` use `{name}-enter {name}-enter-active`, `entered` uses `{name}-enter-to`, `leave` and `leaving` use `{name}-leave {name}-leave-active`, and `left` uses `{name}-leave-to`. The enter start state uses `{name}-enter`, not `{name}-enter-from`.
