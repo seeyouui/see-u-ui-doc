@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ReceiptCard with merchant, receipt number, time, item list, total amount, pending/issued/void statuses and action button (see-u-ui #244)
+
 > > - <Badge type="warning" text="Fixed" /> Lazyload: no longer create an observer when the component unmounts before the deferred IntersectionObserver setup or when a newer setup / cleanup superseded it, avoiding observers created after unmount or leaked; skip observer creation when disabled before the deferred setup; ignore callbacks from replaced / disconnected observers and after unmount; render the content when the IntersectionObserver cannot be created instead of staying on the placeholder (see-u-ui #243)
 
 > > - <Badge type="tip" text="Added" /> Add ParkingCard with plate, lot, entry time, duration, fee, parking/unpaid/paid/finished statuses and action button (see-u-ui #242)
