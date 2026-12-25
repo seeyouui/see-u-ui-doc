@@ -181,7 +181,7 @@ You can also customize the skeleton content via the default slot:
 
 | Prop | Description | Type | Default | Options |
 |------|-------------|------|---------|---------|
-| rows | Number of skeleton rows | `number` | `5` | Positive integer |
+| rows | Number of skeleton rows. A finite value greater than 0 is floored. A value that is not greater than 0, or that is not a finite number, is treated as 0 rows. A value greater than 0 but less than 1 also floors to 0 rows | `number` | `5` | Positive integer |
 | animate | Whether to enable the skeleton animation | `boolean` | `true` | true / false |
 | bg-color | Skeleton background color; falls back to the theme variable `--see-info` (dark-mode aware) | `string` | `''` | CSS color value |
 | highlight-color | Animation highlight color; falls back to the theme variable `--see-bg-color` (dark-mode aware) | `string` | `''` | CSS color value |
