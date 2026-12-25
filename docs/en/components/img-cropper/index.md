@@ -51,7 +51,7 @@ Image crop dialog: pan / pinch inside a fixed frame, optional rotate, and export
 |------|-------------|------|---------|
 | show | Visible (v-model:show) | boolean | false |
 | src | Image URL | string | empty |
-| aspect-ratio | Crop aspect ratio | number | 1 |
+| aspect-ratio | Crop aspect ratio. After conversion to a number, a value that is not greater than 0, or that cannot be converted, is treated as 1 | number | 1 |
 | crop-width | Crop width hint | string | 560rpx |
 | max-zoom | Max zoom | number | 3 |
 | is-show-rotate | Show rotate | boolean | true |
