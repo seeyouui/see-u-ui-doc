@@ -48,6 +48,8 @@ const { locked, lock, unlock } = useLockScroll(isShow)
 
 强制重置全局锁定状态（引用计数归零、恢复 body 样式）。适用于页面导航或 keep-alive 场景。
 
+H5 上，第一次锁定会记录 `document.documentElement.scrollTop` 或 `document.body.scrollTop`，并把 `body` 设为 `overflow: hidden`、`position: fixed`、`top` 为负的滚动位置、`width: 100%`。最后一个锁释放时恢复这些样式，并把滚动位置写回记录值。`resetLockScroll()` 只恢复 `body` 样式，不会把滚动位置写回记录值。
+
 ```ts
 import { resetLockScroll } from 'see-u-ui'
 
