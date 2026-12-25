@@ -94,7 +94,7 @@ const handleReset = () => {
 | validateField | 对部分字段进行校验 | `props: string \| string[]` | `Promise<ValidateResult>` |
 | resetFields | 重置表单字段值 | `props?: string \| string[]` | `void` |
 | clearValidate | 清除表单校验信息 | `props?: string \| string[]` | `void` |
-| scrollToField | 滚动到指定表单字段 | `prop: string` | `void` |
+| scrollToField | 滚动到指定表单字段。仅 H5 会查找 `[data-field]` 并平滑滚动到中间；小程序和 App 端不执行任何操作 | `prop: string` | `void` |
 | getFieldsValue | 获取表单所有字段值 | - | `Record<string, unknown>` |
 | setFieldsValue | 设置表单字段值 | `values: Record<string, unknown>` | `void` |
 | fields | 已注册的表单项实例列表 | - | `Ref<FormItemInstance[]>` |
