@@ -258,6 +258,6 @@ export default {
 
 | 方法名       | 说明                   | 参数                                  |
 | ------------ | ---------------------- | ------------------------------------- |
-| scrollToIndex | 滚动到指定索引        | `index: number, animated?: boolean`   |
-| scrollToOffset | 滚动到指定偏移量      | `offset: number, animated?: boolean`  |
+| scrollToIndex | 滚动到指定索引。索引会限制在 0 到最后一项之间；列表为空时按 0 处理 | `index: number, animated?: boolean`   |
+| scrollToOffset | 滚动到指定偏移量。小于 0 的偏移按 0 处理 | `offset: number, animated?: boolean`  |
 | reset        | 重置滚动位置           | 无                                    |

@@ -258,6 +258,6 @@ Call via component instance obtained through `ref`.
 
 | Method         | Description                | Parameters                                |
 | -------------- | -------------------------- | ----------------------------------------- |
-| scrollToIndex  | Scroll to specified index  | `index: number, animated?: boolean`       |
-| scrollToOffset | Scroll to specified offset | `offset: number, animated?: boolean`      |
+| scrollToIndex  | Scroll to specified index. The index is clamped between 0 and the last item; an empty list uses 0 | `index: number, animated?: boolean`       |
+| scrollToOffset | Scroll to specified offset. A negative offset is treated as 0 | `offset: number, animated?: boolean`      |
 | reset          | Reset scroll position      | None                                      |
