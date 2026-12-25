@@ -13,6 +13,7 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add ExpenseCard with title, expense number with copy, applicant, category, date, amount, item count, note, draft/pending/approved/rejected/paid statuses, edit and submit buttons for draft, view details and edit buttons for rejected and a view details button otherwise (see-u-ui #265)
 > > - <Badge type="tip" text="Added" /> Add ApprovalCard with title, approval number with copy, applicant, application time, amount, reason, pending/approved/rejected/withdrawn statuses, reject and approve buttons while pending and a view details button otherwise (see-u-ui #263)
 
 > > - <Badge type="warning" text="Fixed" /> Subsection: add tablist semantics to the root and tab semantics, aria-selected and aria-disabled to each option, with a roving tabindex so only the selected enabled option, or the first enabled option when the selected one is unavailable, is in the tab order; support Arrow keys, Home and End on H5 to move between options, skipping disabled options and wrapping around, and Enter / Space to activate an option while preventing Space from scrolling the page; render an empty list when options is null or not an array, and hide null or non-object option entries; size the pill slider by the visible options so hidden entries no longer shift it (see-u-ui #262)

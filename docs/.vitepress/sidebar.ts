@@ -415,6 +415,10 @@ export const commonSidebar = [
             link: "/components/approval-card/index.md",
           },
           {
+            text: "ExpenseCard 报销卡片",
+            link: "/components/expense-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
