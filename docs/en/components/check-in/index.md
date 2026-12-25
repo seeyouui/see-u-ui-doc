@@ -59,7 +59,7 @@ With is-checked-today set, the button shows "Checked in" and is greyed out; tapp
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `title` | `string` | `''` | Title; uses the built-in text when empty |
-| `streak` | `number` | `0` | Consecutive check-in days; invalid or negative values become 0 |
+| `streak` | `number` | `0` | Consecutive check-in days. Floored first; a result not greater than 0, or a value that cannot be converted to a finite number, is treated as 0 |
 | `days` | `CheckInDay[]` | `[]` | Daily check-in list, see CheckInDay below |
 | `isCheckedToday` | `boolean` | `false` | Whether checked in today |
 | `buttonText` | `string` | `''` | Check-in button text; uses the built-in text when empty |
@@ -88,6 +88,6 @@ With is-checked-today set, the button shows "Checked in" and is greyed out; tapp
 
 | Name | Type | Description |
 |------|------|-------------|
-| `streak` | `number` | Consecutive check-in days (invalid values become 0) |
+| `streak` | `number` | Consecutive check-in days (floored; 0 when the result is not greater than 0 or the value is not finite) |
 | `checkedCount` | `number` | Number of checked-in days |
 | `buttonLabel` | `string` | Current button text |

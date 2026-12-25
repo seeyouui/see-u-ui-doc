@@ -59,7 +59,7 @@ const onDayClick = (index) => console.log(index)
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `title` | `string` | `''` | 标题；为空时使用内置文案 |
-| `streak` | `number` | `0` | 连续签到天数；非法值或负数归零 |
+| `streak` | `number` | `0` | 连续签到天数。先向下取整；结果不大于 0，或无法转成有限数字时按 0 处理 |
 | `days` | `CheckInDay[]` | `[]` | 每日签到列表，见下方 CheckInDay |
 | `isCheckedToday` | `boolean` | `false` | 今天是否已签到 |
 | `buttonText` | `string` | `''` | 签到按钮文案；为空时使用内置文案 |
@@ -88,6 +88,6 @@ const onDayClick = (index) => console.log(index)
 
 | 名称 | 类型 | 说明 |
 |------|------|------|
-| `streak` | `number` | 连续签到天数（非法值归零） |
+| `streak` | `number` | 连续签到天数（向下取整；结果不大于 0 或非有限数字时为 0） |
 | `checkedCount` | `number` | 已签到的天数 |
 | `buttonLabel` | `string` | 当前按钮文案 |
