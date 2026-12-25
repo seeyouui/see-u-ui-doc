@@ -491,6 +491,10 @@ export const commonSidebar = [
             link: "/components/gym-card/index.md",
           },
           {
+            text: "RentCard 租赁卡片",
+            link: "/components/rent-card/index.md",
+          },
+          {
             text: "GroupBuy 拼团",
             link: "/components/group-buy/index.md",
           },
