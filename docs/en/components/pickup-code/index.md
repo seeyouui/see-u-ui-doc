@@ -50,13 +50,13 @@ const onCopy = (code) => console.log(code)
 |------|------|---------|-------------|
 | code | `string` | `''` | Pickup code |
 | groupSize | `number` | `4` | Insert a space every N characters (0 disables grouping) |
-| title | `string` | `''` | Title. Empty uses the built-in "Pickup code" |
+| title | `string` | `''` | Title. Empty uses the locale pack: `取货码` in Chinese, `Pickup code` in English |
 | status | `'pending' \| 'used' \| 'expired'` | `'pending'` | Status |
-| statusText | `string` | `''` | Custom status text. Empty uses the built-in text for status |
+| statusText | `string` | `''` | Custom status text. Empty uses the locale pack for the status: pending is `待取货` / `Awaiting pickup`, used is `已取货` / `Picked up`, expired is `已失效` / `Expired` |
 | storeName | `string` | `''` | Pickup point name |
 | address | `string` | `''` | Pickup point address |
 | expireText | `string` | `''` | Validity text |
-| tip | `string` | `''` | Tip text. Empty uses the built-in "Show this code to the staff" |
+| tip | `string` | `''` | Tip text. Empty uses the locale pack: `请向店员出示取货码` in Chinese, `Show this code to the staff` in English |
 | isCopyable | `boolean` | `true` | Show the copy button (only while awaiting pickup) |
 | ariaLabel | `string` | `''` | Accessible label. Empty joins the title, grouped code and status text with spaces |
 

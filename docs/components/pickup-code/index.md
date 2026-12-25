@@ -50,13 +50,13 @@ const onCopy = (code) => console.log(code)
 |------|------|--------|------|
 | code | `string` | `''` | 取货码 |
 | groupSize | `number` | `4` | 每隔几位插入一个空格（0 表示不分组） |
-| title | `string` | `''` | 标题；为空时使用内置文案「取货码」 |
+| title | `string` | `''` | 标题；为空时使用语言包：中文「取货码」，英文「Pickup code」 |
 | status | `'pending' \| 'used' \| 'expired'` | `'pending'` | 状态 |
-| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用内置文案 |
+| statusText | `string` | `''` | 自定义状态文案；为空时按 status 使用语言包：pending 为「待取货」/「Awaiting pickup」，used 为「已取货」/「Picked up」，expired 为「已失效」/「Expired」 |
 | storeName | `string` | `''` | 自提点名称 |
 | address | `string` | `''` | 自提点地址 |
 | expireText | `string` | `''` | 有效期说明 |
-| tip | `string` | `''` | 提示文案；为空时使用内置文案「请向店员出示取货码」 |
+| tip | `string` | `''` | 提示文案；为空时使用语言包：中文「请向店员出示取货码」，英文「Show this code to the staff」 |
 | isCopyable | `boolean` | `true` | 是否显示复制按钮（仅待取货状态显示） |
 | ariaLabel | `string` | `''` | 无障碍标签；为空时由标题、分组后的取货码与状态文案以空格拼接 |
 
