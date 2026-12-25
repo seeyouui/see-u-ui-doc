@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> ActionSheet：选项与取消按钮增加 button 语义，禁用或加载中的选项标记 aria-disabled，加载中的选项标记 aria-busy，禁用与加载中的选项移出 Tab 顺序；H5 下支持 Enter / 空格键选择可用选项或点击取消，并阻止空格键滚动页面，长按产生的重复按键不会重复触发；actions 为 null 或非数组时不渲染选项，不再把字符串按字符逐个渲染；actions 中为 null 或非对象的选项会被隐藏，后续选项在 onSelect 中的索引保持不变，不再因读取 null 选项而报错（see-u-ui #270）
+
 > > - <Badge type="tip" text="新增" /> 新增 MeetingCard 会议卡片，支持会议标题、会议号及复制、组织者、开始/结束时间、会议时长、会议室/地点或线上会议标记、参会人数、未开始/进行中/已结束/已取消状态，未开始时显示取消与加入/签到按钮，进行中显示加入/签到按钮，已结束与已取消显示查看详情按钮（see-u-ui #269）
 > > - <Badge type="warning" text="修复" /> Cascader：触发区增加 button 语义、aria-expanded 与 aria-disabled，禁用或只读时移出 Tab 顺序；tab 增加 tablist / tab 语义与 aria-selected，选项增加 listbox / option 语义、aria-selected 与 aria-disabled，选项和 tab 使用 roving tabindex，禁用选项移出 Tab 顺序；H5 下支持 Enter / 空格键打开面板、选择选项、切换 tab 与操作工具栏按钮，方向键、Home / End 在选项间移动焦点并跳过禁用选项，选项上按 ArrowLeft 返回上一级，tab 上按左右方向键切换层级；H5 下按 Escape 取消并关闭面板，关闭或卸载时移除监听；options 为 null 或非数组时渲染空面板，options 与 children 中为 null 或非对象的选项会被隐藏；modelValue 为字符串或数字时视为单级路径；懒加载返回非数组时按空列表处理（see-u-ui #268）
 
