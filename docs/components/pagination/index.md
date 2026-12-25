@@ -73,7 +73,7 @@ const page = ref(1)
 |------|------|--------|------|
 | modelValue | number | `1` | 当前页码 |
 | total | number | `0` | 总条数 |
-| pageSize | number | `10` | 每页条数 |
+| pageSize | number | `10` | 每页条数。通过条数选择器切换时，按当前页第一条的序号重新计算页码，使该条仍在新页内，页码至少为 1 |
 | mode | `'button' \| 'simple' \| 'number'` | `'number'` | 显示模式 |
 | maxPages | number | `7` | 最多显示页码数 |
 | isShowTotal | boolean | `false` | 是否显示总数 |
