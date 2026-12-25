@@ -60,10 +60,10 @@ const onBenefits = () => console.log('benefits')
 |------|------|---------|-------------|
 | level | `string` | `''` | Member level name. Empty uses the built-in "Member" |
 | name | `string` | `''` | Member nickname or card number |
-| points | `number` | `0` | Current points (shown with thousands separators) |
+| points | `number` | `0` | Current points (shown with thousands separators). A value that is not a finite number is treated as 0 |
 | pointsLabel | `string` | `''` | Points label. Empty uses the built-in "Points" |
-| growth | `number` | `0` | Current growth value |
-| nextGrowth | `number` | `0` | Growth needed for the next level. Values of 0 or less hide the progress |
+| growth | `number` | `0` | Current growth value. A value that is not a finite number is treated as 0 |
+| nextGrowth | `number` | `0` | Growth needed for the next level. Values of 0 or less hide the progress. A value that is not a finite number is treated as 0 |
 | growthText | `string` | `''` | Growth description. Empty shows "Growth growth/nextGrowth" when nextGrowth is above 0 |
 | expireText | `string` | `''` | Validity text |
 | isAction | `boolean` | `true` | Show the action button |
