@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add Installment with plans, monthly amount and fee calculation, interest-free badge, v-model selection and confirm button (see-u-ui #238)
+
 > > - <Badge type="warning" text="Fixed" /> ScratchCard: bind touchcancel on the mini program canvas and the H5 wrapper to end scratching, ignore touch events without points and use changedTouches when touches is empty, support canvas-relative coordinates on mini programs, emit onComplete only once per cycle when autoReveal is false, fall back to the default for an invalid threshold, reset the pressing state when a touch ends after being disabled mid-scratch, and stop async init after unmount (see-u-ui #237)
 
 > > - <Badge type="tip" text="Added" /> Add InviteCard with invite code copy, invited count, total rewards, target progress, three statuses and invite button (see-u-ui #235)
