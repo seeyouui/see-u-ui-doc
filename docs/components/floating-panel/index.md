@@ -37,6 +37,10 @@ iframeSrc: /pages/seeFloatingPanel/index
 </see-floating-panel>
 ```
 
+## 键盘操作
+
+头部拖动条带有 `tabindex="0"`，可通过 Tab 聚焦。H5 下聚焦后，ArrowUp / ArrowRight 跳到更高的下一个锚点，ArrowDown / ArrowLeft 跳到更低的下一个锚点，Home 跳到第一个锚点，End 跳到最后一个锚点。
+
 ## API
 
 ### Props
