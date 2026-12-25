@@ -17,6 +17,8 @@ iframeSrc: /pages/seePopover/index
 | :--------: | :---------: | :--: | :----: |
 |     √      |      √      |  √   |   √    |
 
+- `trigger="hover"` 仅在 H5 生效：`mouseenter` / `mouseleave` 的处理包在 `#ifdef H5` 中。App 与小程序端悬停不会打开或关闭气泡。
+
 ## 基本使用
 
 - 通过 `v-model:show` 控制弹出框的显示与隐藏。

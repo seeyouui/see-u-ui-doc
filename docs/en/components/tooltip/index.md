@@ -17,6 +17,8 @@ iframeSrc: /pages/seeTooltip/index
 | :-------: | :--------: | :-: | :----------: |
 |     √     |      √     |  √  |       √      |
 
+- `trigger="hover"` works only on H5: the `mouseenter` / `mouseleave` handlers are wrapped in `#ifdef H5`. On App and mini programs, hovering does not open or close the tooltip.
+
 ## Basic Usage
 
 - Set tip text with `content`.
