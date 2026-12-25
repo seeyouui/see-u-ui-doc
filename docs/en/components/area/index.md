@@ -65,6 +65,17 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | on-cancel | Triggered on cancel | - |
 | on-change | Triggered when any column selection changes | `(result: AreaResult)` |
 
+### AreaOption
+
+| Field | Description | Type |
+|-------|-------------|------|
+| text | Display text | `string` |
+| value | Option value | `string \| number` |
+| children | Next-level options | `AreaOption[]` |
+| disabled | Whether the option is disabled. When true, clicking it does not change the selection and does not emit `onChange`. When the selected value is synced, including when the popup opens or after a column is clicked, a disabled option that matches the current code is replaced by the first enabled option in that column; if every option in the column is disabled, the first option is kept | `boolean` |
+
+When a column has no options, a disabled placeholder `-` is shown.
+
 ### AreaResult
 
 | Field | Description |
