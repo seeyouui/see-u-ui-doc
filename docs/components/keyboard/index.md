@@ -74,12 +74,12 @@ const handleInput = (value) => {
 
 ## 完整键盘
 
-- 将 `type` 设置为 `keyboard` 可弹出完整键盘，包含字母和符号。
+- 将 `type` 设置为 `text` 可弹出完整键盘，包含字母和符号。
 
 ```html:line-numbers {}
 <template>
   <see-button @click="show = true">完整键盘</see-button>
-  <see-keyboard v-model="show" type="keyboard" @on-input="handleInput" />
+  <see-keyboard v-model="show" type="text" @on-input="handleInput" />
 </template>
 
 <script lang="ts" setup>
@@ -177,7 +177,7 @@ const handleConfirm = () => {
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 |
 | ------ | ---- | ---- | ------ | ------ |
 | modelValue | 是否显示键盘 | `boolean` | `false` | - |
-| type | 键盘类型 | `'number' \| 'idcard' \| 'keyboard'` | `'number'` | - |
+| type | 键盘类型 | `'number' \| 'card' \| 'idcard' \| 'text'` | `'number'` | - |
 | isShowToolbar | 是否显示工具栏 | `boolean` | `true` | - |
 | confirmText | 确认按钮文字；为空时使用语言包：中文「完成」，英文「Done」 | `string` | `''` | - |
 | isShowConfirm | 是否显示确认按钮 | `boolean` | `true` | - |
