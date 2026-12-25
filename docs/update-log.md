@@ -15,6 +15,8 @@ iframeSrc: /pages/index/index
 
 > > - <Badge type="tip" text="新增" /> 新增 GiftCard 礼品卡，支持卡号隐藏、余额、面值、状态、使用按钮与三种主题（see-u-ui #217）
 
+> > - <Badge type="warning" text="修复" /> SwipeAction：未达阈值松手或 touchcancel 后回弹归位，已打开时继续拖拽基于当前偏移计算，忽略空触点，禁用时取消待执行 rAF 并屏蔽操作按钮，操作按钮支持 H5 键盘 Enter/Space 激活（see-u-ui #218）
+
 > > - <Badge type="tip" text="新增" /> 新增 StoreCard 门店卡片，支持营业状态、距离、标签、电话与导航按钮（see-u-ui #215）
 
 > > - <Badge type="warning" text="修复" /> Drag：消费拖拽尾随 tap 后重置 `moved` 避免后续点击被永久屏蔽，卸载或禁用时取消待执行 rAF，并补充 H5 键盘 Enter/Space 激活（see-u-ui #216）
