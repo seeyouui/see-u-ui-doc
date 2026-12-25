@@ -259,6 +259,14 @@ Set `isBorder` to `false` to hide the input border.
 | onKeyboardHeightChange | Triggered when soft keyboard height changes | `(height: number) => void` | Mini Program / App |
 | update:modelValue | `v-model` update event | `(value: string \| number) => void` | - |
 
+### InputEvent
+
+`onFocus` and `onBlur` forward the input focus or blur event as-is.
+
+| Field | Description |
+|-------|-------------|
+| detail.value | Current input value |
+
 ### Slots
 
 | Slot | Description |

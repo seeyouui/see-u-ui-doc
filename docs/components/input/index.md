@@ -259,6 +259,14 @@ const formatPhone = (value) => {
 | onKeyboardHeightChange | 键盘高度变化时触发 | `(height: number) => void` | 小程序 / App |
 | update:modelValue | `v-model` 绑定值更新 | `(value: string \| number) => void` | - |
 
+### InputEvent
+
+`onFocus` 和 `onBlur` 原样转发输入框的聚焦或失焦事件。
+
+| 字段 | 说明 |
+|------|------|
+| detail.value | 当前输入值 |
+
 ### Slots
 
 | 插槽名 | 说明 |
