@@ -269,6 +269,12 @@ const handleLogin = async () => {
 | isShowMessage | 是否显示校验错误信息 | boolean | - | - | - |
 | isRequired | 是否必填（覆盖自动检测） | boolean | - | - | - |
 
+### 禁用与只读的联动
+
+Form 的 `isDisabled` 和 `isReadonly` 会传给注入了 Form 上下文的控件。Radio 与 RadioGroup 会继承 Form 的 `isDisabled`，但不会继承 Form 的 `isReadonly`；RadioGroup 只读取自身的 `isReadonly`。
+
+FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该项加上 `is-disabled`（`opacity: 0.6` 且 `pointer-events: none`）。FormItem 的 `isReadonly` 只给该项加上 `is-readonly` 类，不会让内部控件进入只读。
+
 ### Form Expose 方法
 
 | 方法名 | 说明 | 参数 | 返回值 |
