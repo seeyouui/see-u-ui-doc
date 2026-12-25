@@ -49,7 +49,7 @@ Dependency-free QR code: byte mode, L/M/Q/H ECC, SVG cross-platform render; size
 
 | Prop | Description | Type | Default |
 |------|-------------|------|---------|
-| value | Content | string | '' |
+| value | Content. Encoded as UTF-8 bytes. The highest version is 10. If the content exceeds the capacity of the current error-correction level, encoding fails and the QR image is not rendered: L allows up to 271 bytes, M up to 213, Q up to 151, and H up to 119 | string | '' |
 | size | Size. A string is used as the CSS size as-is. When drawing the code, a string is parsed with parseInt; a result of 0 or an unparsable string uses 160 | number \| string | 160 |
 | color | Foreground | string | #000000 |
 | background-color | Background | string | #ffffff |
