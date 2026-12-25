@@ -119,6 +119,12 @@ const code = ref('');
 </script>
 ```
 
+## Input and paste
+
+- Typed input is truncated to `length`. `onComplete` fires when the value reaches `length`.
+- Pasted text is trimmed, filtered according to `keyboard`, and truncated to `length`. The pasted text is appended after the existing value, and the combined result is truncated to `length`, so existing characters are not replaced.
+- While disabled or readonly, typing and pasting do not update the value.
+
 ## API
 
 ### Props
@@ -135,7 +141,7 @@ const code = ref('');
 | isMask | Whether to enable mask mode | `boolean` | `false` | - |
 | gap | Gap between input fields (rpx) | `number` | `10` | - |
 | name | Form field name | `string` | `''` | - |
-| keyboard | Keyboard type | `'number' \| 'text'` | `'number'` | - |
+| keyboard | Keyboard type | `'number' \| 'text'` | `'number'` | When `number`, typed and pasted input drops non-digit characters; when `text`, characters are not filtered |
 | isCursor | Whether to show cursor | `boolean` | `false` | - |
 
 ### Events
