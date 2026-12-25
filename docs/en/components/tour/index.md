@@ -90,7 +90,11 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Event | Description | Callback args |
 |------|------|------|
-| on-change / on-prev / on-next / on-finish / on-skip | Navigation events | on-change: `(payload: { current: number })`; on-prev / on-next / on-finish / on-skip: `(payload: { current: number; total: number })` |
+| update:modelValue | Visibility change | `(show: boolean)` |
+| update:current | Current step change | `(current: number)` |
+| on-change | Step change | `(payload: { current: number })` |
+| on-prev / on-next | Previous / next | `(payload: { current: number; total: number })` |
+| on-finish / on-skip | Finish / skip | `(payload: { current: number; total: number })` |
 | on-missing | Target not found `{ current, element, strategy }` | `(payload: { current: number; element?: string; strategy: TourMissingStrategy })` |
 
 ### Methods
