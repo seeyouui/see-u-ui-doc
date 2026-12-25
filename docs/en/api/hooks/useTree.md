@@ -45,6 +45,8 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | childrenField | string | No | `'children'` | Children field name |
 | selectMode | string | No | - | Declared in the options type only. `useTree` never reads it, so passing it has no effect; selection mode is handled by the SeeTree component itself |
 | isLazy | boolean | No | `false` | Whether lazy loading |
+| checkedKeys | Ref&lt;(string \| number)[]&gt; | No | - | Declared in the options type only; `useTree` does not read it. To set initial checked keys, update the returned `checkedKeys` after calling the hook |
+| expandedKeys | Ref&lt;(string \| number)[]&gt; | No | - | Declared in the options type only; `useTree` does not read it. To set initial expanded keys, use the returned `setExpandedKeys` |
 
 ### selectMode Values
 
@@ -78,7 +80,8 @@ These values only apply to the `selectMode` prop of the SeeTree component; `useT
 | hasChildren | boolean | Whether has children |
 | visible | boolean | Whether visible (search filter) |
 | checked | boolean | Whether checked |
-| indeterminate | boolean | Whether indeterminate |
+| indeterminate | boolean | Whether indeterminate. `useTree` always returns `false`; it does not compute an indeterminate state |
+| loading | boolean | Whether loading. `loadingKeys` is only removed from in `loadChildren` and never added to, so this is always `false` |
 
 ### Returns
 
