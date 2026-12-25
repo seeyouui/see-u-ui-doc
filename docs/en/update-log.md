@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Drag: reset `moved` after suppressing the trailing post-drag tap so subsequent clicks are not permanently blocked, cancel pending drag rAF on unmount/disable, and add H5 Enter/Space keyboard activation (see-u-ui #216)
+
 > > - <Badge type="warning" text="Fixed" /> FloatingBubble: reset `moved` after suppressing the trailing post-drag tap so subsequent clicks are not permanently blocked, cancel pending drag rAF on unmount/disable, and add H5 Enter/Space keyboard activation (see-u-ui #214)
 
 > > - <Badge type="tip" text="Added" /> Add MemberCard membership card with points, growth progress, action button and three themes (see-u-ui #213)
