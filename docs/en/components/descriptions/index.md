@@ -41,7 +41,7 @@ Group read-only fields with multi-column layout, borders, horizontal/vertical or
 |------|------|---------|-------------|
 | title | string | '' | Title |
 | items | DescriptionsItem[] | [] | Items |
-| column | number | 1 | Columns per row |
+| column | number | 1 | Columns per row. A value below 1, 0, or a value that cannot be converted to a number is treated as 1 |
 | bordered | boolean | false | Border |
 | size | small / default / large | default | Size |
 | layout | horizontal / vertical | horizontal | Layout |
@@ -57,7 +57,7 @@ Group read-only fields with multi-column layout, borders, horizontal/vertical or
 |------|------|-------------|
 | label | string | Label |
 | value | string / number | Value |
-| span | number | Column span |
+| span | number | Column span. Missing or 0 is treated as 1, a value below 1 is treated as 1, and a value above column is treated as column |
 | isHidden | boolean | Hide item |
 | key | string / number | Key |
 
