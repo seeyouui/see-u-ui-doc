@@ -46,6 +46,15 @@ const time = ref('09:30')
 </template>
 ```
 
+## Keyboard and focus
+
+- The trigger has `role="combobox"`, `aria-expanded`, and `aria-haspopup="listbox"`. When disabled or readonly, the trigger `tabindex` is `-1`; otherwise it is `0`.
+- Options use a roving tabindex: only the selected enabled option is in the tab order. If there is no such option, the first enabled option is in the tab order. Disabled options are removed from the tab order.
+- H5 only: pressing Enter or Space on the trigger opens or closes the panel and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Pressing ArrowDown or ArrowUp on the trigger opens the panel and moves focus to the currently focusable option.
+- H5 only: pressing Enter or Space on the clear button or the cancel button clears the value or closes the panel.
+- H5 only: pressing Enter or Space on an enabled option selects it. Arrow keys, Home, and End move focus between enabled options, skipping disabled options and wrapping around, without changing the selection. Pressing Escape inside the panel closes it.
+- When disabled or readonly, keyboard actions on the trigger do not open or close the panel.
+
 ## Props
 
 | Prop | Type | Default | Description |
