@@ -59,8 +59,8 @@ const onAction = (action) => console.log(action)
 | status | `'pending' \| 'paid' \| 'shipped' \| 'completed' \| 'cancelled'` | `'pending'` | Order status |
 | statusText | `string` | `''` | Custom status text. Empty uses the locale pack text for status: `Pending payment`, `To ship`, `To receive`, `Completed`, `Cancelled` in English, and `待付款`, `待发货`, `待收货`, `已完成`, `已取消` in Chinese |
 | orderNo | `string` | `''` | Order number |
-| items | `OrderCardItem[]` | `[]` | Items (`{ title, desc?, thumb?, price?, num? }`) |
-| totalPrice | `number \| string` | `''` | Total amount. Empty computes it from item price × quantity |
+| items | `OrderCardItem[]` | `[]` | Items (`{ title, desc?, thumb?, price?, num? }`). A string price is parsed with parseFloat; a value that is not a finite number is shown as 0. The unit price always keeps two decimal places |
+| totalPrice | `number \| string` | `''` | Total amount. Empty computes it from item price × quantity. A string is parsed with parseFloat; a value that is not a finite number is shown as 0. Always shown with two decimal places |
 | currency | `string` | `'¥'` | Currency symbol |
 | isActions | `boolean` | `true` | Show the footer actions |
 | isDisabled | `boolean` | `false` | Disable clicks |
