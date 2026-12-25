@@ -57,6 +57,8 @@ iframeSrc: /pages/seeFab/index
 
 拖拽结束后紧跟着的一次 tap 不会触发 `onClick`，随后会清除这次屏蔽，之后的点击或键盘激活可以正常触发。
 
+吸边只在 `is-magnet` 为 `true`，且 `drag-axis` 为 `both` 或 `x` 时发生。`drag-axis` 为 `y` 时，拖拽结束不会左右吸边。吸边按按钮中心判断：中心在屏幕左半边时贴到距左边 `magnet-gap` 的位置，否则贴到距右边 `magnet-gap` 的位置。
+
 ## API
 
 ### Props
