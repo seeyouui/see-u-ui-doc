@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Barrage: null, undefined or non-object entries in list and null or undefined arguments to add() are ignored, and a non-array list is treated as empty; rows, duration, height or fontSize that is NaN, infinite, 0 or negative falls back to the default, and a fractional rows is floored; an infinite item speed is treated as 1; pending list items are pushed when autoPlay turns from false to true; items with duplicate ids are independent, so ending one does not remove the other; calling add() after unmount is ignored (see-u-ui #312)
+
 > > - <Badge type="tip" text="Added" /> Add GymCard with venue name, card/booking code and copy, class/plan title, coach, time/validity period, remaining sessions/days, location, active/booked/checkedIn/completed/expired/frozen statuses, cancel booking and check-in buttons while booked, view details and book buttons while active, view details and renew buttons while expired, view details and unfreeze buttons while frozen, and view details and review buttons while checked in or completed (see-u-ui #309)
 
 > > - <Badge type="warning" text="Fixed" /> CheckIn: the check-in button and day items are focusable, and day items have button semantics and an accessible label; the check-in button is removed from the tab order when checked today or disabled, and day items are removed from the tab order when disabled; on H5, Enter or Space checks in or clicks a day item, Space no longer scrolls the page and repeated key presses are ignored; null or non-object entries in days are skipped (see-u-ui #311)
