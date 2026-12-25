@@ -17,6 +17,18 @@ iframeSrc: /pages/seeContactEdit/index
 <see-contact-edit v-model="contact" @on-save="onSave" />
 ```
 
+## Keyboard and Accessibility
+
+The save button and the delete button are focusable. The delete button has `tabindex` `0`. The save button has `tabindex` `0` when it is not disabled; when `isDisableSave` is `true`, it has `tabindex` `-1` and `aria-disabled="true"`.
+
+On H5, Enter or Space on the save button or the delete button is handled like a click: the save button validates first, and the delete button emits `onDelete`. Space does not scroll the page, and repeated keydown events are ignored. A disabled save button does not save.
+
+## Data and Validation
+
+A `modelValue` that is `null` or not an object, including an array, is treated as an empty contact. Name and phone are converted to strings when they are finite numbers. `null`, objects, and non-finite numbers become empty strings. `id` is kept only when it is a string or a number; other types are dropped.
+
+During save validation, spaces in the phone number are ignored, so `138 0013 8000` can pass as `13800138000`.
+
 ## API
 
 ### Props
