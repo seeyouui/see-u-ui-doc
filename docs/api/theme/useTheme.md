@@ -166,6 +166,7 @@ const { isSwitchChecked, changeSwitch } = useTheme();
 - 设置 `isManual` 为 `false`
 - 根据当前系统主题设置 `isSwitchChecked`
 - 应用当前系统主题
+- H5 上随后会从 `document.documentElement` 移除 `see-theme-light` 和 `see-theme-dark`，因此调用后这两个 class 都不存在
 - 监听系统主题变化，自动更新
 
 ## 注意事项

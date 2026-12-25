@@ -166,6 +166,7 @@ Switches to follow-system mode and automatically reacts to OS/host theme changes
 - Sets `isManual` to `false`
 - Updates `isSwitchChecked` according to the current system theme
 - Applies the current system theme
+- On H5 it then removes both `see-theme-light` and `see-theme-dark` from `document.documentElement`, so neither class remains after the call
 - Listens for system theme changes and updates automatically
 
 ## Notes
