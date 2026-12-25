@@ -84,7 +84,7 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 |----------|------|---------|-------------|
 | modelValue | Record<string, any> | `{}` | Current selected values |
 | zIndex | number | `100` | z-index |
-| duration | number | `200` | Animation duration (ms) |
+| duration | number | `200` | Animation duration (ms). The current implementation does not read this prop, so changing it does not change the open or close animation |
 | isOverlay | boolean | `true` | Whether to show overlay |
 | closeOnClickOverlay | boolean | `true` | Whether to close on overlay click |
 
