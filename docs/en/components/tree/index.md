@@ -87,6 +87,7 @@ const data = [
 
 | Event | Parameters | Description |
 |-------|-----------|-------------|
+| update:modelValue | `(string \| number)[]` | `v-model` update. Emitted when checking or selection changes. In single select without checkboxes it is an array of the selected key, or an empty array when nothing is selected |
 | onNodeClick | node | Node click |
 | onNodeExpand | node, expanded | Node expand/collapse |
 | onCheckChange | checkedKeys, node | Check change |

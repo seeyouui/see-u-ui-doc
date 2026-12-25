@@ -53,6 +53,7 @@ iframeSrc: /pages/seePasswordInput/index
 
 | Event | Description | Callback args |
 |------|------|------|
+| update:modelValue | `v-model` update. Emitted when the inner input value changes | `(value: string)` |
 | on-change | Value changed | `(value: string)` |
 | on-complete | Input complete | `(value: string)` |
 | on-focus / on-blur | Focus / blur | - |

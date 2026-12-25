@@ -57,6 +57,7 @@ iframeSrc: /pages/seeCouponList/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|------|
+| update:modelValue | `v-model` 更新。选中可用券时参数为该券 `id`；再次点击已选券时参数为 `''` | `(value: string \| number)` |
 | on-change | 选中变化（再次点击已选项可取消） | `(item: CouponListItem \| null, index: number)` |
 | on-click-coupon | 点击可用券 | `(item: CouponListItem, index: number)` |
 | on-click-disabled | 点击不可用券 | `(item: CouponListItem, index: number)` |

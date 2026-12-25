@@ -87,6 +87,7 @@ const data = [
 
 | 事件名 | 参数 | 说明 |
 |--------|------|------|
+| update:modelValue | `(string \| number)[]` | `v-model` 更新。勾选或选择变化时触发；单选且不可勾选时为当前选中 key 的数组，未选中时为空数组 |
 | onNodeClick | node | 节点点击 |
 | onNodeExpand | node, expanded | 节点展开/折叠 |
 | onCheckChange | checkedKeys, node | 选中状态变更 |

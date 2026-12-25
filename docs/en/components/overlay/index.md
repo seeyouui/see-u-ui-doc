@@ -70,6 +70,7 @@ Set `clickable` to `false` to prevent the overlay from closing when clicked.
 
 | Event | Description | Callback Parameters |
 |-------|-------------|---------------------|
+| update:show | `v-model:show` update. Clicking the overlay emits `false` when `clickable` is `true` | `(value: boolean)` |
 | onClick | Triggered when the overlay is clicked | - |
 | onClose | Triggered when the overlay is closed | - |
 | onOpen | Triggered when the overlay is opened | - |

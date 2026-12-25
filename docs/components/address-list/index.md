@@ -68,6 +68,7 @@ iframeSrc: /pages/seeAddressList/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|------|
+| update:modelValue | `v-model` 更新。点击可切换且未禁用、并且不是当前选中项的地址时触发，参数为该地址 `id` | `(value: string \| number)` |
 | on-select | 选中地址变化 | `(item: AddressListItem, index: number)` |
 | on-add | 点击新增 | - |
 | on-edit | 点击编辑 | `(item: AddressListItem, index: number)` |
