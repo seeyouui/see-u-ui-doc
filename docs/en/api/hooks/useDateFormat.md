@@ -62,6 +62,8 @@ formatDate("2025-01-01 12:00:00", "YYYY-MM-DD");
 | `mm` | Minute | 00–59 |
 | `ss` | Second | 00–59 |
 | `S`/`SSS` | Millisecond (auto zero-padded) | 0–999 → 000 |
+| `q` | Quarter (not zero-padded) | 1–4 |
+| `qq` | Quarter (zero-padded) | 01–04 |
 | `W` | Week (short) | Mon, Tue... |
 | `WW` | Week (prefix) | Mon, Tue... |
 | `WWW` | Week (full name) | Monday... |
