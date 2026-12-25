@@ -49,6 +49,16 @@ barrageRef.value?.add({ text: 'New barrage', speed: 1.2 })
 |------|------|------|
 | on-end | Triggered when a single barrage item finishes | `(item: BarrageItem)` |
 
+
+### BarrageItem
+
+| Field | Description | Type |
+|------|------|------|
+| id | Unique id; generated when omitted | `string \| number` |
+| text | Barrage text | `string` |
+| color | Color | `string` |
+| speed | Speed multiplier; larger is faster. Missing, `0`, or a value not greater than 0 is treated as 1 | `number` |
+
 ### Methods
 
 | Method | Description |
