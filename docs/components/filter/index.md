@@ -79,6 +79,14 @@ const groups = [
 | type | 单选 / 多选 | single / multiple | single |
 | options | 选项 | FilterOption[] | — |
 
+### FilterOption
+
+| 字段 | 说明 | 类型 | 默认值 |
+|------|------|------|--------|
+| label | 展示文案 | string | — |
+| value | 选项值 | string \| number | — |
+| isDisabled | 是否禁用。为 true 时点击不会切换选中状态 | boolean | — |
+
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
