@@ -39,8 +39,8 @@ iframeSrc: /pages/seeInvoice/index
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | invoiceType | `'personal' \| 'company'` | `'personal'` | 抬头类型：个人 / 企业 |
-| title | `string` | `''` | 发票抬头（为空时展示未填写态） |
-| taxNo | `string` | `''` | 税号（企业抬头） |
+| title | `string` | `''` | 发票抬头。去掉首尾空白后为空时展示未填写态 |
+| taxNo | `string` | `''` | 税号（企业抬头）。去掉首尾空白后为空时，企业抬头会显示缺税号提示 |
 | emptyText | `string` | `''` | 未填写态文案；为空时使用语言包：中文「请填写发票信息」，英文「Add invoice details」 |
 | isDefault | `boolean` | `false` | 是否默认发票 |
 | editable | `boolean` | `true` | 是否可点击（显示右侧箭头） |
@@ -63,5 +63,5 @@ iframeSrc: /pages/seeInvoice/index
 
 | 属性 | 类型 | 说明 |
 |------|------|------|
-| isEmpty | `boolean` | 是否未填写 |
-| isValid | `boolean` | 是否有效（已填写抬头，企业抬头还需税号） |
+| isEmpty | `boolean` | 是否未填写。`title` 去掉首尾空白后为空时为 true |
+| isValid | `boolean` | 是否有效。`title` 去掉首尾空白后不为空，且企业抬头的 `taxNo` 去掉首尾空白后不为空 |
