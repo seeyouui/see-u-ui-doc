@@ -153,7 +153,7 @@ const value = ref(50);
 | barHeight | Track height (px) | `number` | `4` | Any positive number | - |
 | activeColor | Active track color | `string` | `''` | Any CSS color value | - |
 | inactiveColor | Inactive track color | `string` | `''` | Any CSS color value | - |
-| isShowValue | Whether to show current value | `boolean` | `false` | `true`, `false` | - |
+| isShowValue | Whether to show current value. The displayed text is formatted from the decimal places of `step`: if `step` contains a decimal point, it uses toFixed with the number of digits after that point; if `step` is an integer, the value is rounded to an integer | `boolean` | `false` | `true`, `false` | - |
 | isShowStep | Whether to show tick marks | `boolean` | `false` | `true`, `false` | - |
 | size | Size | `"small" \| "default" \| "large"` | `'default'` | `small`, `default`, `large` | - |
 | name | Form field name | `string` | `''` | - | - |
