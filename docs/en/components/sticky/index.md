@@ -49,6 +49,12 @@ iframeSrc: /pages/seeSticky/index
 </see-sticky>
 ```
 
+## Scroll measurement
+
+- On unmount, a pending scroll measurement frame is cancelled. A measurement callback that finishes after unmount no longer updates state or emits `onScroll`.
+- If a new scroll position arrives while a measurement is still pending, the latest position is kept and measured again after the current measurement finishes, so that scroll is not dropped.
+- Changing `offsetTop` or `container` triggers a new measurement, so the fixed `top` or container boundary does not stay at the old value. If `scrollTop` is a number at that time, that scroll position is used for the new measurement.
+
 ## API
 
 ### Props
