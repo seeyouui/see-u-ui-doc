@@ -197,7 +197,7 @@ iframeSrc: /pages/seeBadge/index
 | show | 是否显示徽标 | Boolean | `true` | - |
 | showZero | 数值为0时是否显示 | Boolean | `false` | - |
 | shape | 徽标形状 | String | `'circle'` | `'circle'` `'horn'` |
-| numberType | 数字显示方式 | String | `'overflow'` | `'overflow'` `'ellipsis'` `'limit'` |
+| numberType | 数字显示方式 | String | `'overflow'` | `'overflow'` `'ellipsis'` `'limit'`。`limit` 时：数值大于等于 10000 显示为除以 10000 后的 `w`，大于等于 1000 且小于 10000 显示为除以 1000 后的 `k`；最多保留 2 位小数，并去掉末尾的 0；小于 1000 或无法转成数字时原样显示。`limit` 不使用 `max` |
 | offset | 徽标位置偏移 [top, right]，单位 rpx | Array | `[0, 0]` | - |
 | absolute | 是否使用绝对定位 | Boolean | `false` | - |
 | inverted | 是否反转背景和文字颜色 | Boolean | `false` | - |
