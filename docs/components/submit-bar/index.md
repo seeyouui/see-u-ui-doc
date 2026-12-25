@@ -38,7 +38,7 @@ iframeSrc: /pages/seeSubmitBar/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | price | 金额。会转成数字；为 0、空值或无法转成数字时按 0 显示。负数、`NaN` 或无穷大按 0 处理，再按规范化后的 `decimalLength` 格式化；小数位数为 2 时显示 `0.00`，为 0 时显示 `0` | `number` | `0` |
-| decimal-length | 小数位数。小于 0 时按 0 处理；不大于 0 时不显示小数部分。`NaN`、`Infinity` 或非数字时回退为 2，小数向下取整，最大为 100 | `number` | `2` |
+| decimal-length | 小数位数。小于 0 时按 0 处理；不大于 0 时不显示小数部分。`null`、`undefined`、`NaN`、`Infinity` 或非数字时回退为 2，小数向下取整，最大为 100 | `number` | `2` |
 | currency | 货币符号。`null` 时显示默认的 `¥` | `string` | `¥` |
 | label | 价格左侧文案。`null` 时显示默认的 `合计：` | `string` | `合计：` |
 | suffix-label | 价格右侧文案 | `string` | `''` |
