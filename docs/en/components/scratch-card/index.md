@@ -94,8 +94,8 @@ const onComplete = (percent: number) => console.log('Revealed', percent, '%')
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| width | Width (number = rpx) | `number \| string` | `600` |
-| height | Height (number = rpx) | `number \| string` | `300` |
+| width | Width (number = rpx). A string is used as the CSS width as-is. For the canvas size, a string is parsed with parseFloat and treated as px, ignoring any unit in the string; a parsed result of 0 or an unparsable string falls back to 300. Non-H5 uses that size as the canvas size. H5 prefers the canvas display width, and uses that size only when the display width is 0 | `number \| string` | `600` |
+| height | Height (number = rpx). A string is used as the CSS height as-is. For the canvas size, a string is parsed with parseFloat and treated as px, ignoring any unit in the string; a parsed result of 0 or an unparsable string falls back to 150. Non-H5 uses that size as the canvas size. H5 prefers the canvas display height, and uses that size only when the display height is 0 | `number \| string` | `300` |
 | coverColor | Cover color (H5 resolves CSS vars at draw time) | `string` | `'#b8b8b8'` |
 | coverImage | Coating image URL (overrides coverColor) | `string` | `''` |
 | coverText | Coating text. Empty uses the locale pack: `刮一刮` in Chinese, `Scratch Here` in English | `string` | `''` |

@@ -95,8 +95,8 @@ const onComplete = (percent: number) => console.log('揭晓', percent, '%')
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| width | 宽度（数值默认 rpx） | `number \| string` | `600` |
-| height | 高度（数值默认 rpx） | `number \| string` | `300` |
+| width | 宽度（数值默认 rpx）。字符串原样作为 CSS 宽度。计算画布尺寸时，字符串按 parseFloat 取数值并当作 px，忽略其中的单位；解析结果为 0 或无法解析时按 300。非 H5 用该尺寸作为画布尺寸；H5 优先使用画布的实际显示宽度，仅在显示宽度为 0 时使用该尺寸 | `number \| string` | `600` |
+| height | 高度（数值默认 rpx）。字符串原样作为 CSS 高度。计算画布尺寸时，字符串按 parseFloat 取数值并当作 px，忽略其中的单位；解析结果为 0 或无法解析时按 150。非 H5 用该尺寸作为画布尺寸；H5 优先使用画布的实际显示高度，仅在显示高度为 0 时使用该尺寸 | `number \| string` | `300` |
 | coverColor | 覆盖层纯色（H5 支持 CSS 变量，绘制时解析） | `string` | `'#b8b8b8'` |
 | coverImage | 覆盖图片地址（优先于 coverColor） | `string` | `''` |
 | coverText | 覆盖层文字；为空时使用语言包：中文「刮一刮」，英文「Scratch Here」 | `string` | `''` |
