@@ -77,14 +77,14 @@ const {
 | isReadonly | Whether the field is readonly | `Ref<boolean>` |
 | isShowMessage | Whether to show validation error messages | `Ref<boolean>` |
 | validate | Validate the field | `(trigger?: string) => Promise<ValidateResult>` |
-| resetField | Reset field value and validation state | `() => void` |
+| resetField | Clear the validation status and error message. Does not change the field value | `() => void` |
 | clearValidate | Clear field validation messages | `() => void` |
 | handleChange | Handle field value change (triggers change validation) | `(value: unknown) => void` |
 | handleBlur | Handle field blur (triggers blur validation) | `() => void` |
 
 ## Notes
 
-- `useField` automatically registers with the parent `SeeForm` component via `provide/inject`
-- If a `name` prop is provided on the form component, `useField` will automatically register the field for form-level validation
-- Validation rules can be defined at the field level via the `rules` option, or at the form level via the `SeeForm` `rules` prop
-- Field-level rules take priority over form-level rules
+- `useField` registers with the parent `SeeForm` on mount through `inject`, and unregisters before unmount. An empty `field` skips registration.
+- Validation rules can be defined at the field level via the `rules` option, or at the form level via the `SeeForm` `rules` prop.
+- Field-level rules take priority over form-level rules.
+- `resetField` only clears the validation status and error message. It does not restore the field value.
