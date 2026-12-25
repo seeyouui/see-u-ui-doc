@@ -12,7 +12,7 @@ iframeSrc: /pages/seeCode/index
 > A verification code input component that supports custom length, type, mask mode, cursor animation, and more.
 >
 > - Supports custom verification code length
-> - Supports box, line, middleLine, and bottomLine styles
+> - Supports box, line, and bottom styles
 > - Supports password mask mode
 > - Supports cursor blinking animation
 > - Supports custom keyboard type
@@ -64,20 +64,18 @@ const handleComplete = (value) => {
 
 ## Different Types
 
-- Set the input style via `type`, supporting `box` (box), `line` (baseline), `middleLine` (middle line), and `bottomLine` (underline).
+- Set the input style via `type`, supporting `box` (box), `line` (baseline), and `bottom` (underline).
 
 ```html:line-numbers {}
 <see-code v-model="code1" type="box" />
 <see-code v-model="code2" type="line" />
-<see-code v-model="code3" type="middleLine" />
-<see-code v-model="code4" type="bottomLine" />
+<see-code v-model="code3" type="bottom" />
 
 <script lang="ts" setup>
 import { ref } from 'vue';
 const code1 = ref('');
 const code2 = ref('');
 const code3 = ref('');
-const code4 = ref('');
 </script>
 ```
 
@@ -133,7 +131,7 @@ const code = ref('');
 | isDisabled | Whether disabled | `boolean` | `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | - |
 | size | Size | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| type | Input style type | `'box' \| 'line' \| 'middleLine' \| 'bottomLine'` | `'box'` | - |
+| type | Input style type | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | Whether to enable mask mode | `boolean` | `false` | - |
 | gap | Gap between input fields (px) | `number` | `10` | - |
 | name | Form field name | `string` | `''` | - |
