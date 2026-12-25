@@ -156,3 +156,16 @@ const value = ref(4.5);
 | currentValue | 获取当前评分值 | `() => number` |
 | isDisabled | 获取当前是否禁用（含 Form 继承） | `() => boolean` |
 | isReadonly | 获取当前是否只读（含 Form 继承） | `() => boolean` |
+
+## 键盘与无障碍
+
+根节点为 `role="slider"`。未禁用且非只读时 `tabindex` 为 `0`，可以获得焦点；禁用或只读时为 `-1`。半星点击区域带有 `aria-hidden="true"`。
+
+仅 H5 支持键盘调整，禁用或只读时不响应：
+
+- `ArrowRight` / `ArrowUp`：增加一步。`allowHalf` 为 true 时步长为 0.5，否则为 1。当前值不在步进上时，先对齐到下一个步进。
+- `ArrowLeft` / `ArrowDown`：减少一步，规则同上；当前值不在步进上时，先对齐到上一个步进。
+- `Home`：设为 0。
+- `End`：设为 `count`。
+
+键盘计算时，非有限的 `modelValue` 按 0 处理，结果限制在 0 到 `count` 之间。值没有变化时不触发更新。
