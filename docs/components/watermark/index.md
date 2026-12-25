@@ -76,7 +76,7 @@ iframeSrc: /pages/seeWatermark/index
 | content | 水印文字，数组为多行 | `string \| string[]` | `''` |
 | gap | 水印间距 [x, y]（rpx） | `[number, number]` | `[80, 80]` |
 | offset | 起始偏移 [x, y]（rpx） | `[number, number]` | `[0, 0]` |
-| rotate | 旋转角度（deg） | `number` | `-22` |
+| rotate | 旋转角度（deg） | `number \| string` | `-22` |
 | fontSize | 字号（数值默认 rpx，字符串原样） | `number \| string` | `28` |
 | fontColor | 字色 | `string` | `'rgba(0,0,0,0.15)'` |
 | fontWeight | 字重 | `string \| number` | `'normal'` |

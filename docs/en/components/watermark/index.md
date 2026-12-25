@@ -76,7 +76,7 @@ iframeSrc: /pages/seeWatermark/index
 | content | Watermark text, array for multi-line | `string \| string[]` | `''` |
 | gap | Spacing between cells [x, y] (rpx) | `[number, number]` | `[80, 80]` |
 | offset | Starting offset [x, y] (rpx) | `[number, number]` | `[0, 0]` |
-| rotate | Rotation angle (deg) | `number` | `-22` |
+| rotate | Rotation angle (deg) | `number \| string` | `-22` |
 | fontSize | Font size (number = rpx, string = as-is) | `number \| string` | `28` |
 | fontColor | Font color | `string` | `'rgba(0,0,0,0.15)'` |
 | fontWeight | Font weight | `string \| number` | `'normal'` |
