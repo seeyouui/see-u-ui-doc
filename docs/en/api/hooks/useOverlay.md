@@ -46,7 +46,7 @@ const { visible, overlayStyle, handleClick } = useOverlay({
 | Property | Type | Description |
 |----------|------|-------------|
 | visible | `Ref<boolean>` | Whether the overlay is visible. After `show` becomes `false`, it stays `true` until the leave animation ends: either `duration` elapses, or `onAfterLeave` is called |
-| overlayZIndex | `ComputedRef<number>` | Computed z-index |
+| overlayZIndex | `ComputedRef<number>` | Computed z-index. It is `1000` when `zIndex` is omitted or its value is `null` / `undefined` |
 | overlayStyle | `ComputedRef<CSSProperties>` | Overlay styles |
 | onAfterEnter | `() => void` | Called when the enter animation finishes |
 | onAfterLeave | `() => void` | Called when the leave animation finishes; clears the fallback timer and sets visible to false |
