@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Tour：为异步测量与滚动回调增加序号及卸载守卫，关闭/卸载或滚动完成时清理兜底定时器，并支持向上滚动至视口上方目标（see-u-ui #208）
+
 > > - <Badge type="tip" text="新增" /> 新增 PickupCode 取货码卡片，支持分组展示、复制、状态与自提点信息（see-u-ui #207）
 
 > > - <Badge type="tip" text="新增" /> 新增 PayMethod 支付方式选择，支持图标、说明、标签与禁用选项（see-u-ui #206）
