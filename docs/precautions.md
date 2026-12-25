@@ -11,7 +11,7 @@ iframeSrc: /pages/index/index
 
 ## Sass 报警
 
-在 `sass1.8.0` 以上版本报错 _Deprecation Warning: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0._ 因为新版本 Sass 的 `@use` 语法较为激进，如果升级为 `@use` 将会是破坏式更新，所以推荐将 `sass` 固定在以下版本结局报警。
+在 `sass 1.80.0` 以上版本报错 _Deprecation Warning: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0._ 因为新版本 Sass 的 `@use` 语法较为激进，如果升级为 `@use` 将会是破坏式更新，所以推荐将 `sass` 固定在以下版本结局报警。
 
 ```json
 "sass": "1.63.2",
