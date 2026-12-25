@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> ContactEdit: the save and delete buttons are focusable, and a disabled save button is removed from the tab order; on H5, Enter or Space saves or deletes, Space no longer scrolls the page and repeated key presses are ignored; a null or non-object modelValue is treated as an empty contact; validation no longer throws when name or tel is a number; spaces in the tel are ignored during validation (see-u-ui #310)
+
 > > - <Badge type="warning" text="Fixed" /> AddressEdit: the area row and the save and delete buttons are focusable, and a disabled save button is removed from the tab order; on H5, Enter or Space opens the area picker, saves or deletes, Space no longer scrolls the page and repeated key presses are ignored; the accessible label of the area row now uses the selected area; a null or non-object modelValue is treated as an empty address; validation no longer throws when name, tel, detail or postal code is a number; a whitespace-only area fails validation; spaces in the tel are ignored during validation; an invalid postal code is reported when the postal field is shown and filled with something other than 6 digits (see-u-ui #308)
 
 > > - <Badge type="tip" text="Added" /> Add ExamCard with exam title, exam code and copy, subject/category, start/end time and duration, question count, score and pass score, upcoming/ongoing/grading/passed/failed/missed statuses, an enter exam button while ongoing, view details and remind buttons while upcoming, a view report button while passed, view report and retake buttons while failed, view details and retake buttons while missed, and a view details button while grading (see-u-ui #305)
