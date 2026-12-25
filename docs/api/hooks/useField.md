@@ -77,7 +77,13 @@ const {
 | isReadonly | 是否只读 | `Ref<boolean>` |
 | isShowMessage | 是否显示校验错误信息 | `Ref<boolean>` |
 | validate | 对字段进行校验 | `(trigger?: string) => Promise<ValidateResult>` |
-| resetField | 重置字段值和校验状态 | `() => void` |
+| resetField | 清除校验状态和错误信息，不会改写字段值 | `() => void` |
 | clearValidate | 清除字段校验信息 | `() => void` |
 | handleChange | 处理字段值变更（触发 change 校验） | `(value: unknown) => void` |
 | handleBlur | 处理字段失焦（触发 blur 校验） | `() => void` |
+
+## 说明
+
+- `useField` 在挂载时通过 `inject` 注册到父级 `SeeForm`，并在卸载前注销。`field` 为空时跳过注册。
+- 字段级 `rules` 优先于表单级规则。
+- `resetField` 只清除校验状态和错误信息，不会把字段值恢复为初始值。
