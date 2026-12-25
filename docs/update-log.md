@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> Area：取消、确认按钮和选项可通过 Tab 聚焦，每列采用 roving tabindex，只有该列选中且可用的选项（没有时为该列第一个可用选项）进入 Tab 顺序，禁用选项移出 Tab 顺序，每列具有 listbox 语义；H5 下支持 Enter / 空格键选择选项、取消与确认，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，ArrowUp / ArrowDown、Home 与 End 在同一列的可用选项之间移动焦点，按 Escape 取消并关闭；options 为 null 或非数组时显示占位列，options 中为 null 或非对象的选项会被忽略，选项的 children 非数组时按没有下级处理，不再报错；areaList 不是对象时忽略并改用 options，province_list、city_list 或 county_list 不是对象时按空对象处理；modelValue 不是数组时按未选择处理，不再报错；columnsNum 为 null、空字符串或非有限数时回退为 3，小数向下取整，小于 2 时按 2 列、大于 3 时按 3 列处理（see-u-ui #285）
+
 > > - <Badge type="tip" text="新增" /> 新增 VehicleCard 车辆卡片，支持品牌/型号、车牌号与复制、驾驶员、行驶里程、油量/电量、年检与保险到期日、可预约/使用中/已预约/维修中/离线状态，可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮（see-u-ui #284）
 > > - <Badge type="warning" text="修复" /> CheckList：选项可通过 Tab 聚焦，采用 roving tabindex，只有第一个选中且可用的选项（没有时为第一个可用选项）进入 Tab 顺序，禁用选项移出 Tab 顺序；H5 下支持 Enter / 空格键切换选项，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，方向键、Home 与 End 在可用选项之间移动焦点；新增 isDisabled 与 isReadonly 属性，并继承父级 Form 的禁用与只读状态，禁用或只读时点击或按键不会改变选中值，所有选项移出 Tab 顺序；options 为 null 或非数组时不渲染选项，不再把字符串逐字符渲染成选项，options 中为 null 或非对象的选项会被忽略，不再报错；单选时 modelValue 误传数组只将第一个值显示为选中；max 为小数时向下取整（see-u-ui #283）
 
