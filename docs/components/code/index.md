@@ -131,15 +131,15 @@ const code = ref('');
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 |
 | ------ | ---- | ---- | ------ | ------ |
-| modelValue | 输入值 | `string` | `''` | - |
-| length | 验证码长度 | `number` | `4` | - |
+| modelValue | 输入值。数字会转为字符串显示，`NaN` 显示为空；`null` 或 `undefined` 视为空；数组会拼接各项（忽略 `null` 项）；其他类型视为空。`keyboard` 为 `number` 时会去掉非数字字符。超过验证码长度的值会被截断 | `string` | `''` | - |
+| length | 验证码长度。为 `NaN`、无穷大、0、负数或 `null` 时回退为 4；小数向下取整 | `number` | `4` | - |
 | isFocus | 是否自动聚焦 | `boolean` | `true` | - |
 | isDisabled | 是否禁用 | `boolean` | `false` | - |
 | isReadonly | 是否只读 | `boolean` | `false` | - |
-| size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| type | 输入框类型 | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
+| size | 尺寸。未知值回退为 `default` | `'small' \| 'default' \| 'large'` | `'default'` | - |
+| type | 输入框类型。未知值回退为 `box` | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | 是否遮罩模式 | `boolean` | `false` | - |
-| gap | 输入框间距（rpx） | `number` | `10` | - |
+| gap | 输入框间距（rpx）。为 `NaN`、无穷大或负数时回退为 10 | `number` | `10` | - |
 | name | 表单字段名 | `string` | `''` | - |
 | keyboard | 键盘类型 | `'number' \| 'text'` | `'number'` | `number` 时输入和粘贴都会去掉非数字字符；`text` 时不过滤字符 |
 | isCursor | 是否显示光标 | `boolean` | `false` | - |
@@ -159,5 +159,11 @@ const code = ref('');
 | 方法名 | 说明 | 参数 | 返回值 |
 | ------ | ---- | ---- | ------ |
 | focus | 使输入框聚焦 | - | `void` |
-| getValue | 获取当前输入值 | - | `string` |
+| getValue | 获取规范化后的当前输入值 | - | `string` |
 | isDisabled | 获取当前是否禁用（含 Form 联动的禁用状态） | - | `boolean` |
+
+## 键盘与焦点
+
+容器可通过 Tab 聚焦，并带有 `role` `group`、`aria-disabled` 和 `aria-readonly`。禁用时 `tabindex` 为 `-1`，不进入 Tab 顺序。隐藏的原生输入框 `tabindex` 为 `-1`。容器获得焦点时，若未禁用且未只读，焦点会交给隐藏输入框。
+
+H5 上，当焦点在容器上而不是内部输入框时，Backspace 删除最后一位；焦点在内部输入框时，Backspace 交给原生处理。Escape 或 Delete 清空当前值。禁用或只读时忽略这些按键。重复的 Escape 或 Delete 会被忽略。

@@ -131,15 +131,15 @@ const code = ref('');
 
 | Parameter | Description | Type | Default | Optional Values |
 | --- | --- | --- | --- | --- |
-| modelValue | Input value | `string` | `''` | - |
-| length | Verification code length | `number` | `4` | - |
+| modelValue | Input value. A number is shown as a string, and `NaN` is shown as empty. `null` or `undefined` is treated as empty. An array is joined, ignoring `null` items. Other types are treated as empty. When `keyboard` is `number`, non-digit characters are removed. A value longer than the code length is truncated | `string` | `''` | - |
+| length | Verification code length. `NaN`, infinity, `0`, a negative value, or `null` falls back to `4`. A fractional value is floored | `number` | `4` | - |
 | isFocus | Whether to auto-focus | `boolean` | `true` | - |
 | isDisabled | Whether disabled | `boolean` | `false` | - |
 | isReadonly | Whether readonly | `boolean` | `false` | - |
-| size | Size | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| type | Input style type | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
+| size | Size. An unknown value falls back to `default` | `'small' \| 'default' \| 'large'` | `'default'` | - |
+| type | Input style type. An unknown value falls back to `box` | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | Whether to enable mask mode | `boolean` | `false` | - |
-| gap | Gap between input fields (rpx) | `number` | `10` | - |
+| gap | Gap between input fields (rpx). `NaN`, infinity, or a negative value falls back to `10` | `number` | `10` | - |
 | name | Form field name | `string` | `''` | - |
 | keyboard | Keyboard type | `'number' \| 'text'` | `'number'` | When `number`, typed and pasted input drops non-digit characters; when `text`, characters are not filtered |
 | isCursor | Whether to show cursor | `boolean` | `false` | - |
@@ -159,5 +159,11 @@ const code = ref('');
 | Method | Description | Parameters | Return Value |
 | --- | --- | --- | --- |
 | focus | Focus the input field | - | `void` |
-| getValue | Get the current input value | - | `string` |
+| getValue | Get the normalized current input value | - | `string` |
 | isDisabled | Get whether the input is currently disabled (including disabled state inherited from Form) | - | `boolean` |
+
+## Keyboard and focus
+
+The container can be focused with Tab, and it exposes `role` `group`, `aria-disabled`, and `aria-readonly`. When disabled, `tabindex` is `-1` and the container is removed from the tab order. The hidden native input has `tabindex` `-1`. When the container receives focus and is neither disabled nor readonly, focus moves to the hidden input.
+
+On H5, when focus is on the container rather than the inner input, Backspace deletes the last character. When focus is on the inner input, Backspace is left to native handling. Escape or Delete clears the value. These keys are ignored when the field is disabled or readonly. Repeated Escape or Delete is ignored.
