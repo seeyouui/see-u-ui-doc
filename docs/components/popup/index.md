@@ -50,7 +50,7 @@ iframeSrc: /pages/seePopup/index
 
 ## 关闭前钩子
 
-- 通过 `beforeClose` 在关闭前执行异步校验，返回 `false` 阻止关闭。
+- 通过 `beforeClose` 在点击遮罩关闭前执行异步校验，返回 `false` 阻止关闭。它只在 `isCloseOnClickOverlay` 为 `true` 且点击遮罩时调用；关闭按钮、返回键和把 `show` 设为 `false` 不会调用它。Promise 被拒绝时保持弹层打开。
 
 ```html
 <see-popup v-model:show="show" :beforeClose="onBeforeClose">

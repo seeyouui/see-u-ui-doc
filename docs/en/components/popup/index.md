@@ -50,7 +50,7 @@ iframeSrc: /pages/seePopup/index
 
 ## beforeClose Hook
 
-- `beforeClose` can return `false` or `Promise<boolean>` to block closing.
+- `beforeClose` runs before an overlay click closes the popup, and can return `false` or `Promise<boolean>` to block closing. It is called only when `isCloseOnClickOverlay` is `true` and the overlay is clicked. The close button, the back key, and setting `show` to `false` do not call it. If the promise rejects, the popup stays open.
 
 ```html
 <see-popup v-model:show="show" :before-close="onBeforeClose">
