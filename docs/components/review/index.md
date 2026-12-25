@@ -68,7 +68,7 @@ const onImage = (index, src) => console.log(index, src)
 | nickname | `string` | `''` | 用户昵称；为空或 isAnonymous 为 true 时显示语言包匿名文案：中文「匿名用户」，英文「Anonymous」 |
 | avatar | `string` | `''` | 用户头像地址 |
 | isAnonymous | `boolean` | `false` | 是否匿名评价（显示匿名昵称与默认头像） |
-| rate | `number` | `5` | 评分（0-5，支持小数，四舍五入到整星展示） |
+| rate | `number` | `5` | 评分（0-5，支持小数，四舍五入到整星展示）。四舍五入后限制在 0 到 5；无法转成有限数字时按 0 处理 |
 | isRate | `boolean` | `true` | 是否显示评分星级 |
 | time | `string` | `''` | 评价时间 |
 | spec | `string` | `''` | 已购规格描述 |
