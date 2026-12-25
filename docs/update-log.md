@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> DatetimePicker：触发区与工具栏取消、确认按钮增加 button 语义，触发区增加 aria-expanded、aria-disabled，禁用或只读的触发区移出 Tab 顺序；H5 下支持 Enter / 空格键打开、确认或取消，并阻止空格键滚动页面，长按产生的重复按键不会重复触发，弹层内按 Escape 取消；minDate 晚于 maxDate 时交换两者，不再出现空的月份列；minDate 或 maxDate 非法时回退为默认边界，不再当作今天；modelValue 超出 minDate / maxDate 范围时滚轮显示收敛后的值；日期超出当月天数（如 2026-02-31）时收敛到当月最后一天，不再顺延到下个月；modelValue 为 Invalid Date 时回退为今天，不再触发 Invalid Date；time 模式支持解析 HH:mm 字符串，month-day 模式的 MM-DD 字符串保留月和日，不再被解析为 2001 年并重置为 minDate（see-u-ui #274）
+
 > > - <Badge type="warning" text="修复" /> ShareSheet：可用选项与取消按钮可通过 Tab 聚焦，禁用选项移出 Tab 顺序；H5 下支持 Enter / 空格键选择可用选项或点击取消，并阻止空格键滚动页面，长按产生的重复按键不会重复触发；options 为 null 或非数组时不渲染选项，不再把字符串按字符逐个渲染；一维或多行 options 中为 null 或非对象的选项、以及为 null 或非数组的行会被隐藏，不再导致渲染报错，后续选项在 onSelect 中的索引保持不变；columnNum 为 NaN、无穷大、0 或负数时回退为每行 4 个，为小数时向下取整；组件卸载后返回的原生分享结果不再触发事件（see-u-ui #273）
 
 > > - <Badge type="tip" text="新增" /> 新增 AttendanceCard 考勤卡片，支持日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长、备注、待打卡/正常/迟到/早退/缺勤/请假状态，待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮（see-u-ui #272）
