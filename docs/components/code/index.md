@@ -64,20 +64,18 @@ const handleComplete = (value) => {
 
 ## 不同类型
 
-- 通过 `type` 设置输入框样式类型，支持 `box`（方框）、`line`（底线）、`middleLine`（中线）、`bottomLine`（下划线）。
+- 通过 `type` 设置输入框样式类型，支持 `box`（方框）、`line`（底线）、`bottom`（下划线）。
 
 ```html:line-numbers {}
 <see-code v-model="code1" type="box" />
 <see-code v-model="code2" type="line" />
-<see-code v-model="code3" type="middleLine" />
-<see-code v-model="code4" type="bottomLine" />
+<see-code v-model="code3" type="bottom" />
 
 <script lang="ts" setup>
 import { ref } from 'vue';
 const code1 = ref('');
 const code2 = ref('');
 const code3 = ref('');
-const code4 = ref('');
 </script>
 ```
 
@@ -133,7 +131,7 @@ const code = ref('');
 | isDisabled | 是否禁用 | `boolean` | `false` | - |
 | isReadonly | 是否只读 | `boolean` | `false` | - |
 | size | 尺寸 | `'small' \| 'default' \| 'large'` | `'default'` | - |
-| type | 输入框类型 | `'box' \| 'line' \| 'middleLine' \| 'bottomLine'` | `'box'` | - |
+| type | 输入框类型 | `'box' \| 'line' \| 'bottom'` | `'box'` | - |
 | isMask | 是否遮罩模式 | `boolean` | `false` | - |
 | gap | 输入框间距（px） | `number` | `10` | - |
 | name | 表单字段名 | `string` | `''` | - |
