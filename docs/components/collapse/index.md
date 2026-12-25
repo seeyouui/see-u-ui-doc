@@ -92,7 +92,7 @@ const activeName = ref('1')
 
 | 属性名 | 说明 | 回调参数 |
 |--------|------|----------|
-| onClick | 点击标题时触发 | - |
+| onClick | 点击标题时触发 | `(name: string \| number)` |
 
 ### SeeCollapseItem Slots
 

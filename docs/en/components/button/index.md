@@ -204,4 +204,4 @@ export default {
 
 | Attribute | Description | Type | Default | Optional | Platform Notes |
 | --- | --- | --- | --- | --- | --- |
-| click | Triggered when the button is clicked | None | - | - | - |
+| click | Triggered when the button is clicked | `event: unknown` | - | - | - |
