@@ -80,6 +80,17 @@ const fetchRemote = (query) =>
 | isReadonly | `boolean` | `false` | 是否只读 |
 | ariaLabel | `string` | `''` | 无障碍标签 |
 
+## AutoCompleteOption
+
+字符串候选项会转成 `{ value, label }`，且 `label` 与该字符串相同。
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| value | `string` | 选中后回填的值 |
+| label | `string` | 展示文案。未传时使用 `value`。本地筛选会同时匹配 `label` 和 `value` |
+| description | `string` | 辅助说明文字 |
+| isDisabled | `boolean` | 是否禁用该项。为 true 时点击不会选中，也不会回填 |
+
 ## Events
 
 | 事件名 | 参数 | 说明 |
