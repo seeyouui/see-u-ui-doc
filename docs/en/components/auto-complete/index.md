@@ -105,3 +105,7 @@ const fetchRemote = (query) =>
 | open | `() => void` | Open suggestion panel |
 | close | `() => void` | Close suggestion panel |
 | clear | `() => void` | Clear input value |
+
+## Keyboard
+
+Keyboard navigation works only on H5. ArrowDown / ArrowUp open the suggestion panel if it is closed, then move to the next or previous enabled option, wrapping at either end. When the panel is open and an option is highlighted, Enter selects that option. Escape closes the suggestion panel.
