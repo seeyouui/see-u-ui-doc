@@ -83,13 +83,13 @@ const hotCities = [
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | modelValue | CityInfo \| null | `null` | 当前选中的城市 |
-| hotCities | CityInfo[] | 内置热门城市 | 热门城市列表 |
-| cities | CityInfo[] | 内置城市数据 | 城市数据列表 |
+| hotCities | CityInfo[] | 内置热门城市 | 热门城市列表。不是数组时视为空；会去掉 `null`、非对象、缺少 `id`，或 `name` 既不是字符串也不是数字的条目。过滤后为空时使用内置热门城市 |
+| cities | CityInfo[] | 内置城市数据 | 城市数据列表。不是数组时视为空；会去掉 `null`、非对象、缺少 `id`，或 `name` 既不是字符串也不是数字的条目。过滤后为空时使用内置城市数据 |
 | isShowSearch | boolean | `true` | 是否显示搜索框 |
 | isShowLocation | boolean | `true` | 是否显示定位功能 |
 | isShowHistory | boolean | `true` | 是否显示最近访问 |
 | isInternational | boolean | `false` | 是否支持国际城市。当前实现不会读取该属性，开启后不会改变城市列表 |
-| maxHistory | number | `10` | 最近访问最大数量 |
+| maxHistory | number | `10` | 最近访问最大数量。无效或负数回退为 `10`，小数向下取整。`0` 会保留 0 条历史 |
 | searchPlaceholder | string | `''` | 搜索框占位文字；为空时使用语言包：中文「搜索城市」，英文「Search City」 |
 | locateText | string | `''` | 定位按钮文字；为空时使用语言包：中文「定位中...」，英文「Locating...」 |
 
@@ -101,6 +101,16 @@ const hotCities = [
 | onSelect | city | 选择城市 |
 | onLocate | city | 定位成功 |
 | onLocateError | error | 定位失败 |
+
+## 键盘与定位
+
+定位按钮、热门城市、最近访问、城市列表项和右侧索引字母带有 `role="button"` 和 `tabindex="0"`。热门城市和城市列表项还会按是否选中设置 `aria-pressed`。定位按钮的 `aria-label` 是已定位城市名，否则是定位文案；索引字母的 `aria-label` 是该字母。
+
+H5 下，在这些元素上按 Enter 或 Space 会触发与点击相同的操作，并阻止 Space 滚动页面。按键重复（`repeat`）会被忽略。
+
+定位进行中再次点击定位按钮不会发起新的定位。组件卸载后返回的定位结果，以及权限引导弹窗的确认回调，都会被忽略。
+
+最近访问缓存可以是 JSON 字符串，也可以是数组。缓存中的无效条目会被跳过。
 
 ## 平台差异说明
 
