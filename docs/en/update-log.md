@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> Tour: guard stale async measurement/scroll callbacks with a sequence counter and unmount check, clear scroll timers on completion/close/unmount, and allow upward pageScrollTo for targets above the viewport (see-u-ui #208)
+
 > > - <Badge type="tip" text="Added" /> Add PickupCode pickup code card with grouped code, copy, status and pickup point info (see-u-ui #207)
 
 > > - <Badge type="tip" text="Added" /> Add PayMethod payment method selector with icon, description, tag and disabled options (see-u-ui #206)
