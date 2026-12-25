@@ -52,13 +52,19 @@ Default 4-column grid.
 </see-grid>
 ```
 
+## Keyboard and columns
+
+- When `is-clickable` is true, a grid item has `role="button"` and `tabindex` `0`, so it can receive focus. Items without click feedback do not get these attributes.
+- H5 only: pressing Enter or Space on a clickable grid item emits the same `onClick` as a click, and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Keyboard activation does nothing when click feedback is off.
+- When `columns` is `NaN`, infinite, less than 1, or cannot be converted to a number, it falls back to 4. A fractional value is floored.
+
 ## API
 
 ### Grid Props
 
 | Property | Description | Type | Default | Options |
 |----------|-------------|------|---------|---------|
-| columns | Number of columns | `number` | `4` | - |
+| columns | Number of columns. When it is `NaN`, infinite, less than 1, or cannot be converted to a number, it falls back to 4. A fractional value is floored | `number` | `4` | - |
 | gap | Gap between items. A number is suffixed with `rpx`; a string is used as-is; an empty string sets no gap | `number \| string` | `0` | - |
 | border | Whether to show border | `boolean` | `false` | true / false |
 | border-color | Border color | `string` | `var(--see-border-color)` | CSS color value |
