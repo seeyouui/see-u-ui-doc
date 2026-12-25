@@ -21,7 +21,7 @@ SeeYouUI 已经内置了这个能力，npm 包通过 `"web-types": "./web-types.
 
 `web-types.json` 由生成器从 SSOT `registry.json` 自动产出，覆盖：
 
-- **195 个组件标签**（`<see-button>` 等）
+- **196 个组件标签**（`<see-button>` 等）
 - 上面的数量对应当前源码注册表。已发布的 npm `see-u-ui@1.3.3` 内的 `web-types.json` 列出 **84** 个标签。
 - **2068 个属性**（含类型、默认值、是否必填）
 - **152 个事件**
