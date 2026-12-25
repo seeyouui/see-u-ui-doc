@@ -70,10 +70,10 @@ const data = [
 | childrenField | string | `'children'` | Children field name |
 | labelField | string | `'label'` | Label field name |
 | keyField | string | `'id'` | Key field name |
-| isAccordion | boolean | `false` | Whether accordion mode |
-| isShowConnector | boolean | `false` | Whether to show connector lines |
+| isAccordion | boolean | `false` | Whether accordion mode. The current implementation does not read this prop, so expanding a node does not collapse its siblings |
+| isShowConnector | boolean | `false` | Whether to show connector lines. The current implementation does not read this prop, so connector lines are not drawn |
 | isCheckable | boolean | `false` | Whether to show checkboxes |
-| isExpandAll | boolean | `false` | Whether to expand all by default |
+| isExpandAll | boolean | `false` | Whether to expand all by default. The current implementation does not read this prop; call the exposed `expandAll` to expand every node |
 | isFilterable | boolean | `false` | Whether searchable |
 | isLazy | boolean | `false` | Whether lazy loading |
 | isVirtual | boolean | `false` | Enable virtual window (default off; windows visible nodes by nodeHeight/virtualHeight) |

@@ -70,10 +70,10 @@ const data = [
 | childrenField | string | `'children'` | 子节点字段名 |
 | labelField | string | `'label'` | 标签字段名 |
 | keyField | string | `'id'` | 主键字段名 |
-| isAccordion | boolean | `false` | 是否启用手风琴模式 |
-| isShowConnector | boolean | `false` | 是否显示连接线 |
+| isAccordion | boolean | `false` | 是否启用手风琴模式。当前实现不会读取该属性，展开一个节点不会收起同级节点 |
+| isShowConnector | boolean | `false` | 是否显示连接线。当前实现不会读取该属性，不会绘制连接线 |
 | isCheckable | boolean | `false` | 是否显示复选框 |
-| isExpandAll | boolean | `false` | 是否默认展开所有节点 |
+| isExpandAll | boolean | `false` | 是否默认展开所有节点。当前实现不会读取该属性；需要展开全部时调用暴露的 `expandAll` |
 | isFilterable | boolean | `false` | 是否可搜索 |
 | isLazy | boolean | `false` | 是否启用懒加载 |
 | isVirtual | boolean | `false` | 是否启用虚拟滚动（默认关闭；开启后按 nodeHeight/virtualHeight 窗口渲染可见节点） |
