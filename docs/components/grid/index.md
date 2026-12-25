@@ -52,13 +52,19 @@ iframeSrc: /pages/seeGrid/index
 </see-grid>
 ```
 
+## 键盘与列数
+
+- `is-clickable` 为 true 时，宫格项为 `role="button"`，`tabindex` 为 `0`，可以获得焦点。未开启点击反馈的宫格项不设置这些属性。
+- 仅 H5：在可点击的宫格项上按 Enter 或空格会触发与点击相同的 `onClick`，并阻止空格的默认滚动。长按产生的重复 keydown 不会再次触发。未开启点击反馈时，键盘不会触发。
+- `columns` 为 `NaN`、无穷大、小于 1 或无法转成数字时回退为 4；小数向下取整。
+
 ## API
 
 ### Grid Props
 
 | 参数 | 说明 | 类型 | 默认值 | 可选值 |
 |------|------|------|--------|--------|
-| columns | 列数 | `number` | `4` | - |
+| columns | 列数。为 `NaN`、无穷大、小于 1 或无法转成数字时回退为 4；小数向下取整 | `number` | `4` | - |
 | gap | 间距。数字会拼上 `rpx`；字符串原样使用；空字符串不设置间距 | `number \| string` | `0` | - |
 | border | 是否显示边框 | `boolean` | `false` | true / false |
 | border-color | 边框颜色 | `string` | `var(--see-border-color)` | CSS 颜色值 |
