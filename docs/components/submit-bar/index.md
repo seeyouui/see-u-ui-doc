@@ -37,8 +37,8 @@ iframeSrc: /pages/seeSubmitBar/index
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| price | 金额 | `number` | `0` |
-| decimal-length | 小数位数 | `number` | `2` |
+| price | 金额。会转成数字；为 0、空值或无法转成数字时按 0 显示 | `number` | `0` |
+| decimal-length | 小数位数。小于 0 时按 0 处理；不大于 0 时不显示小数部分 | `number` | `2` |
 | currency | 货币符号 | `string` | `¥` |
 | label | 价格左侧文案 | `string` | `合计：` |
 | suffix-label | 价格右侧文案 | `string` | `''` |
