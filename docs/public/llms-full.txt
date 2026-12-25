@@ -225,7 +225,7 @@
 ### Config config `<see-config>`
 
 全局配置注入组件，作为应用根容器提供主题（明暗）、主题色 CSS 变量与全局骨架屏能力，内容通过默认插槽渲染
-文档: https://www.seeuui.cn/components/config/
+文档: https://www.seeuui.cn/config/
 
 **Slots**: `skeleton`, `default`
 
