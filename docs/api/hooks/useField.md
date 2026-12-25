@@ -84,6 +84,6 @@ const {
 
 ## 说明
 
-- `useField` 在挂载时通过 `inject` 注册到父级 `SeeForm`，并在卸载前注销。`field` 为空时跳过注册。
+- `useField` 在挂载时通过 `inject` 注册到父级 `SeeForm`，并在卸载前注销。`field` 为空时跳过注册，并返回空壳：`validate` 直接得到 `{ valid: true, errors: [] }`，`resetField`、`clearValidate`、`handleChange` 和 `handleBlur` 不执行任何操作。
 - 字段级 `rules` 优先于表单级规则。
 - `resetField` 只清除校验状态和错误信息，不会把字段值恢复为初始值。
