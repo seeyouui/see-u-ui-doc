@@ -97,6 +97,7 @@ const hotCities = [
 
 | 事件名 | 参数 | 说明 |
 |--------|------|------|
+| update:modelValue | `(city: CityInfo)` | 选择城市时更新 `v-model`。点击定位按钮不会触发该事件 |
 | onSelect | city | 选择城市 |
 | onLocate | city | 定位成功 |
 | onLocateError | error | 定位失败 |

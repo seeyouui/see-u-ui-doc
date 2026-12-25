@@ -52,6 +52,7 @@ iframeSrc: /pages/seeContactList/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|------|
+| update:modelValue | `v-model` 更新。点击不是当前选中项的联系人时触发，参数为该联系人 `id` | `(value: string \| number)` |
 | on-select | 选中联系人 | `(item: ContactListItem, index: number)` |
 | on-add | 点击新增 | - |
 | on-edit | 点击编辑 | `(item: ContactListItem, index: number)` |

@@ -62,6 +62,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Event | Description | Callback args |
 |------|------|------|
+| update:modelValue | `v-model` update. Selecting an available coupon emits its `id`; clicking the selected coupon again emits `''` | `(value: string \| number)` |
 | on-change | Selection changed (tap again to clear) | `(item: CouponListItem \| null, index: number)` |
 | on-click-coupon | Available coupon clicked | `(item: CouponListItem, index: number)` |
 | on-click-disabled | Unavailable coupon clicked | `(item: CouponListItem, index: number)` |

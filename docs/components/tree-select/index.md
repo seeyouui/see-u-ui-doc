@@ -85,6 +85,8 @@ const items = [
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|--------|
+| update:modelValue | `v-model` 更新。多选时参数为选中 id 数组，单选时参数为该项 `id` | `(value: string \| number \| Array<string \| number>)` |
+| update:mainActiveIndex | `v-model:main-active-index` 更新。左侧导航切换时触发 | `(index: number)` |
 | on-click-nav | 点击导航 | `(index, item)` |
 | on-click-item | 点击选项 | `(child, activeIds)` |
 | on-change | 选中变化 | `(value)` |

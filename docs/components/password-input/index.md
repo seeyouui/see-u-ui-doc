@@ -53,6 +53,7 @@ iframeSrc: /pages/seePasswordInput/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|------|
+| update:modelValue | `v-model` 更新。内部输入值变化时触发 | `(value: string)` |
 | on-change | 值变化 | `(value: string)` |
 | on-complete | 输入完成 | `(value: string)` |
 | on-focus / on-blur | 聚焦 / 失焦 | - |

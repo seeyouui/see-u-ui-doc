@@ -97,6 +97,7 @@ const hotCities = [
 
 | Event | Parameters | Description |
 |-------|-----------|-------------|
+| update:modelValue | `(city: CityInfo)` | Updates `v-model` when a city is selected. The locate button does not emit this event |
 | onSelect | city | City selected |
 | onLocate | city | Location success |
 | onLocateError | error | Location failed |

@@ -57,6 +57,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Event | Description | Callback args |
 |------|------|------|
+| update:modelValue | `v-model` update. Emitted when a contact that is not already selected is clicked. The value is that contact `id` | `(value: string \| number)` |
 | on-select | Selection changed | `(item: ContactListItem, index: number)` |
 | on-add | Add clicked | - |
 | on-edit | Edit clicked | `(item: ContactListItem, index: number)` |

@@ -59,6 +59,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Event | Description | Callback args |
 |-------|-------------|------|
+| update:modelValue | `v-model` update. Emitted on confirm with the selected code path | `((string \| number)[])` |
+| update:show | `v-model:show` update. Emitted as `false` on confirm or cancel, and forwarded when the inner popup syncs visibility | `(value: boolean)` |
 | on-confirm | Triggered on confirm with `AreaResult` | `(result: AreaResult)` |
 | on-cancel | Triggered on cancel | - |
 | on-change | Triggered when any column selection changes | `(result: AreaResult)` |

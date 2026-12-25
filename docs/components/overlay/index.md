@@ -70,6 +70,7 @@ iframeSrc: /pages/seeOverlay/index
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
+| update:show | `v-model:show` 更新。`clickable` 为 `true` 时点击遮罩会触发 `false` | `(value: boolean)` |
 | onClick | 点击遮罩层时触发 | - |
 | onClose | 遮罩层关闭时触发 | - |
 | onOpen | 遮罩层打开时触发 | - |

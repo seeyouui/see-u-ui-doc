@@ -85,6 +85,8 @@ const items = [
 
 | Event | Description | Params |
 |------|------|--------|
+| update:modelValue | `v-model` update. Multiple mode emits the selected id array; single mode emits the item `id` | `(value: string \| number \| Array<string \| number>)` |
+| update:mainActiveIndex | `v-model:main-active-index` update. Emitted when the left navigation changes | `(index: number)` |
 | on-click-nav | Nav clicked | `(index, item)` |
 | on-click-item | Option clicked | `(child, activeIds)` |
 | on-change | Selection changed | `(value)` |

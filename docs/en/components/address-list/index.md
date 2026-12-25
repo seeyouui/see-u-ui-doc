@@ -73,6 +73,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 | Event | Description | Callback args |
 |------|------|------|
+| update:modelValue | `v-model` update. Emitted when a switchable, enabled address that is not already selected is clicked. The value is that address `id` | `(value: string \| number)` |
 | on-select | Triggered when selected address changes | `(item: AddressListItem, index: number)` |
 | on-add | Triggered when add button is clicked | - |
 | on-edit | Triggered when edit icon is clicked | `(item: AddressListItem, index: number)` |

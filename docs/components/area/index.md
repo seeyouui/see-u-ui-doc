@@ -54,6 +54,8 @@ iframeSrc: /pages/seeArea/index
 
 | 事件名 | 说明 | 回调参数 |
 |------|------|------|
+| update:modelValue | `v-model` 更新。点击确认时触发，参数为选中码路径 | `((string \| number)[])` |
+| update:show | `v-model:show` 更新。确认或取消时触发 `false`；内部弹层同步显示状态时也会转发 | `(value: boolean)` |
 | on-confirm | 确认，参数为 `AreaResult` | `(result: AreaResult)` |
 | on-cancel | 取消 | - |
 | on-change | 列变化 | `(result: AreaResult)` |
