@@ -132,10 +132,11 @@ setLocale('en')  // equivalent to locale.value = 'en'
 
 **Returns:** `I18nInstance`
 
-**Auto-detection rule:** When `locale` is not provided, detects in the following order:
-1. uni-app system language (`uni.getSystemInfoSync().locale`)
-2. Chinese system → `'zh-CN'`
+**Auto-detection rule:** When `locale` is not provided:
+1. H5 reads `navigator.language` (or `navigator.userLanguage`); App and Mini Programs read `locale` (or `language`) from `uni.getSystemInfoSync()`
+2. Language starts with `zh` → `'zh-CN'`
 3. Others → `'en'`
+4. Detection throws → `'zh-CN'`
 
 ---
 

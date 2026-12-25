@@ -133,10 +133,11 @@ setLocale('en')  // 等价于 locale.value = 'en'
 
 **返回：** `I18nInstance`
 
-**自动检测规则：** 当不传 `locale` 时，按以下优先级检测：
-1. uni-app 系统语言（`uni.getSystemInfoSync().locale`）
-2. 中文系统 → `'zh-CN'`
+**自动检测规则：** 当不传 `locale` 时：
+1. H5 读取 `navigator.language`（或 `navigator.userLanguage`）；App 与小程序读取 `uni.getSystemInfoSync()` 的 `locale`（或 `language`）
+2. 语言以 `zh` 开头 → `'zh-CN'`
 3. 其他 → `'en'`
+4. 检测过程出错 → `'zh-CN'`
 
 ---
 
