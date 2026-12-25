@@ -181,19 +181,26 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 />
 ```
 
+## 键盘与日期规则
+
+- 每个月份是 `grid`，每个日期格子是 `gridcell`，带有 `aria-selected`、`aria-disabled` 和 `aria-label`。只有第一个选中且可用的日期，或没有选中项时的第一个可用日期，进入 Tab 顺序；禁用日期不进入 Tab 顺序。
+- 仅 H5：在日期上按 Enter 或空格会选择该日期。长按产生的重复 keydown 不会再次选择。
+- 仅 H5：ArrowLeft 和 ArrowRight 在可用日期之间前后移动焦点，ArrowUp 和 ArrowDown 按 7 天移动，Home 和 End 移到第一个或最后一个可用日期。到达两端时停住，不会循环。方向键只移动焦点，不改变选中日期。
+- 确认按钮是按钮，带有 `aria-disabled`。仅 H5：按 Enter 或空格会确认。
+
 ## API
 
 ### Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| modelValue | 绑定值（v-model）。单选时为单个日期，多选/范围为数组。无法解析为有效日期的值会被忽略 | `Date \| string \| number \| Array` | `''` |
+| modelValue | 绑定值（v-model）。单选时为单个日期，多选/范围为数组。无法解析为有效日期的值会被忽略。范围模式只使用前两个日期，并按时间升序排列，因此起止颠倒时中间日期仍会高亮 | `Date \| string \| number \| Array` | `''` |
 | mode | 选择模式 | `'single' \| 'multiple' \| 'range'` | `'single'` |
-| minDate | 最小可选日期。无法解析为有效日期时视为未设置，不限制下限 | `Date \| string \| number` | `''` |
+| minDate | 最小可选日期。无法解析为有效日期时视为未设置，不限制下限。`minDate` 晚于 `maxDate` 时会交换两者，而不是禁用所有日期 | `Date \| string \| number` | `''` |
 | maxDate | 最大可选日期。无法解析为有效日期时视为未设置，不限制上限 | `Date \| string \| number` | `''` |
 | defaultDate | 默认展示月份（无 modelValue 时）。无法解析为有效日期时按今天 | `Date \| string \| number` | 今日 |
-| firstDayOfWeek | 一周起始日（0=日，1=一，...，6=六） | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
-| formatter | 自定义日期格子 | `(day: CalendarDay) => CalendarDay` | - |
+| firstDayOfWeek | 一周起始日（0=日，1=一，...，6=六）。不在 0 到 6 之间的值会按 7 取模，负数也一样；无法转成有限数字时按 0 处理 | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` |
+| formatter | 自定义日期格子。返回 `null` 或非对象时保留默认日期格子 | `(day: CalendarDay) => CalendarDay` | - |
 | maxRange | 范围模式最大可选天数（0=不限） | `number` | `0` |
 | start-text | 范围起点底部文案；为空时使用语言包：中文「开始」，英文「Start」 | `string` | `''` |
 | end-text | 范围终点底部文案；为空时使用语言包：中文「结束」，英文「End」 | `string` | `''` |
@@ -211,7 +218,7 @@ const dayFormatter = (day: CalendarDay): CalendarDay => {
 | confirmText | 确认按钮文字；为空时使用语言包：中文「确定」，英文「Confirm」 | `string` | `''` |
 | confirmDisabledText | 范围未选完时按钮文字；为空时使用语言包：中文「请选择起止日期」，英文「Please select start and end dates」 | `string` | `''` |
 | isShowConfirm | 是否显示底部确认按钮 | `boolean` | `true` |
-| monthsCount | 渲染月份数量（向后） | `number` | `6` |
+| monthsCount | 渲染月份数量（向后）。`NaN`、无穷大、0 或负数时回退为默认 6；小数向下取整；最多 120 | `number` | `6` |
 
 ### Events
 
