@@ -58,7 +58,7 @@ iframeSrc: /pages/seeStatistic/index
 | decimal-separator | 小数点 | string | . |
 | is-animate | 数字滚动动画 | boolean | false |
 | start-value | 动画起始值 | number | 0 |
-| duration | 动画时长（ms） | number | 2000 |
+| duration | 动画时长（ms）。小于等于 0 时，动画按至少 1 毫秒计算 | number | 2000 |
 | trend | 趋势 | up / down / none | none |
 | trend-text | 趋势文案 | string | empty |
 | description | 描述 | string | empty |

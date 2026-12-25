@@ -103,7 +103,7 @@ type EasingFunction = (t: number, b: number, c: number, d: number) => number
 | ---------------- | ----------------------------------- | --------------- | ------------------------------ |
 | options.startVal | `number`                            | `0`             | Start value                    |
 | options.endVal   | `number`                            | `0`             | Target value                   |
-| options.duration | `number`                            | `2000`          | Animation duration (ms)        |
+| options.duration | `number`                            | `2000`          | Animation duration (ms). A value of 0 or less is treated as at least 1 ms while animating |
 | options.decimals | `number`                            | `0`             | Decimal places                 |
 | options.decimal  | `string`                            | `'.'`           | Decimal point character        |
 | options.separator | `string`                           | `','`           | Thousand separator             |
