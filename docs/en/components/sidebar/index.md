@@ -39,6 +39,15 @@ iframeSrc: /pages/seeSidebar/index
 ]" />
 ```
 
+## Keyboard and Selection
+
+- A roving tabindex is used: only the selected enabled item is focusable. If the selected item is missing or disabled, the first enabled item is focusable. The other items, including disabled items, have `tabindex` `-1`.
+- H5 only: Enter or Space activates the current item and prevents the default behavior. Repeated keydown events from a held key do not activate it again.
+- H5 only: arrow keys move and activate among enabled items, skipping disabled items and wrapping around. Home moves to the first enabled item, and End moves to the last enabled item. Focus moves to the reached item.
+- The selected item prefers an item whose `name` matches `modelValue`. Only when no `name` matches, and `modelValue` is an integer within range, is it treated as an index. A `name` that equals another item's index therefore does not mark two items as selected.
+- When `items` is `null` or not an array, it is treated as an empty list. A `null` or non-object entry is hidden, but later items keep their original indexes.
+- A tap or keyboard action after unmount has no effect.
+
 ## API
 
 ### Props
