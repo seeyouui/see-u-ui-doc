@@ -98,6 +98,12 @@ const groups = [
 | close | 关闭 |
 | reset | 重置草稿 |
 
+### Slots
+
+| 插槽名 | 说明 |
+|--------|------|
+| default | 面板内选项列表之后的自定义内容 |
+
 ## 无障碍
 
 根节点 `role=dialog`；选项 `role=button` + `aria-pressed`。

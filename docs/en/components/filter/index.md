@@ -98,6 +98,12 @@ const groups = [
 | close | Close |
 | reset | Reset draft |
 
+### Slots
+
+| Slot | Description |
+|------|-------------|
+| default | Custom content after the option list inside the panel |
+
 ## Accessibility
 
 Root `role=dialog`; options use `role=button` and `aria-pressed`.

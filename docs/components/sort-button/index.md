@@ -53,6 +53,12 @@ iframeSrc: /pages/seeSortButton/index
 | on-change | 排序变化 | (value) |
 | on-click | 点击 | - |
 
+### Slots
+
+| 插槽名 | 说明 |
+|--------|------|
+| default | 自定义按钮文字；不传时显示 title |
+
 ## 无障碍
 
 role=button，aria-sort 随状态为 none / ascending / descending。
