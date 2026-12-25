@@ -83,7 +83,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | mode | Image mode | `string` | `'aspectFit'` |
 | is-zoomable | Enable double-tap / pinch zoom | `boolean` | `true` |
 | max-zoom | Max scale. A value of 1 or less is treated as 3; the scale is clamped between 1 and that maximum | `number` | `3` |
-| double-tap-zoom | Double-tap target scale | `number` | `2` |
+| double-tap-zoom | Double-tap target scale. A value not greater than 1 is treated as 2. The result is then limited between 1 and the maximum zoom | `number` | `2` |
 | aria-label | A11y label (EN gloss: Image preview) | `string` | `(zh-CN)` |
 
 ### Events
