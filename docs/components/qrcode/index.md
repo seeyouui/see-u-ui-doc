@@ -50,7 +50,7 @@ iframeSrc: /pages/seeQrcode/index
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | value | 内容 | string | '' |
-| size | 尺寸 | number \| string | 160 |
+| size | 尺寸。字符串原样作为 CSS 尺寸；生成二维码时字符串按 parseInt 取像素，解析结果为 0 或无法解析时按 160 | number \| string | 160 |
 | color | 前景色 | string | #000000 |
 | background-color | 背景色 | string | #ffffff |
 | error-level | 纠错级别 | L \| M \| Q \| H | M |
