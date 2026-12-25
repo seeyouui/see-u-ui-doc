@@ -52,9 +52,9 @@ const onToggleHidden = (hidden) => console.log(hidden)
 | `title` | `string` | `''` | Title; uses the built-in text when empty |
 | `balance` | `number` | `0` | Balance |
 | `frozen` | `number` | - | Frozen amount; hidden when not passed |
-| `points` | `number` | - | Points; hidden when not passed |
+| `points` | `number` | - | Points; hidden when not passed. Displayed value is floored, and a negative value is shown as 0 |
 | `currency` | `string` | `'¥'` | Currency symbol |
-| `decimals` | `number` | `2` | Decimal places |
+| `decimals` | `number` | `2` | Decimal places. Floored, then clamped to 0 through 4; a value that is not a finite number is treated as 0 |
 | `isHidden` | `boolean` | `false` | Whether amounts are hidden (initial value, synced when changed) |
 | `isHideable` | `boolean` | `true` | Whether to show the hide/show amount button |
 | `isRechargeable` | `boolean` | `true` | Whether to show the recharge button |
