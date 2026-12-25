@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="tip" text="Added" /> Add CourseCard with course title, course code and copy, instructor, category/tag, schedule/next class, completed/total lessons and progress percentage bar, notStarted/learning/completed/expired statuses, a start button while not started, a continue button while learning, review and certificate buttons while completed, and view details and renew buttons while expired (see-u-ui #294)
+
 > > - <Badge type="tip" text="Added" /> Add DeviceCard with device name, device ID / SN and copy, room/location, model and firmware, battery and signal levels, last active time, online/offline/fault/upgrading/standby statuses, toggle and control buttons while online or standby, diagnose and reconnect buttons while offline or fault, and a view details button while upgrading (see-u-ui #293)
 
 > > - <Badge type="warning" text="Fixed" /> PasswordInput: the container can be focused with Tab, moves focus to the inner input when it receives focus, is removed from the tab order when disabled, and exposes aria-disabled and aria-readonly; on H5, when the container has focus, Backspace deletes the last digit and Escape or Delete clears the value, these keys are ignored when disabled or readonly, and repeated Escape or Delete from a held key does not trigger again; the container state inherits disabled and readonly from a parent Form; length falls back to 6 when it is NaN, Infinity, 0, negative or null, and a fractional length is floored, instead of throwing Invalid array length; a numeric modelValue is displayed, null or undefined is treated as empty, array values are joined, and a value longer than length is truncated; gap falls back to 16 when it is NaN, Infinity or negative (see-u-ui #292)

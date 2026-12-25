@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 CourseCard 课程卡片，支持课程标题、课程编号与复制、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条、未开始/学习中/已完成/已过期状态，未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮（see-u-ui #294）
+
 > > - <Badge type="tip" text="新增" /> 新增 DeviceCard 设备卡片，支持设备名称、设备 ID / SN 与复制、房间/位置、型号与固件版本、电量与信号强度、最近活跃时间、在线/离线/故障/升级中/待机状态，在线与待机显示开关与控制按钮，离线与故障显示诊断与重新连接按钮，升级中显示查看详情按钮（see-u-ui #293）
 
 > > - <Badge type="warning" text="修复" /> PasswordInput：容器可通过 Tab 聚焦，获得焦点时将焦点交给内部输入框，禁用时移出 Tab 顺序，并带有 aria-disabled 与 aria-readonly；H5 下容器获得焦点时按 Backspace 删除最后一位，按 Escape 或 Delete 清空，禁用或只读时忽略这些按键，长按产生的重复 Escape / Delete 不会重复触发；容器状态会继承父级 Form 的禁用与只读；length 为 NaN、Infinity、0、负数或 null 时回退为 6，小数向下取整，不再抛出 Invalid array length；数字 modelValue 可以正常显示，null 或 undefined 按空值处理，数组按元素拼接，超过 length 的值会被截断；gap 为 NaN、Infinity 或负数时回退为 16（see-u-ui #292）
