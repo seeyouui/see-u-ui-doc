@@ -62,7 +62,9 @@ Dependency-free QR code: byte mode, L/M/Q/H ECC, SVG cross-platform render; size
 
 ### Events
 
-on-click ()
+| Event | Description | Callback |
+|--------|------|------|
+| on-click | Click | () |
 
 ## Accessibility
 

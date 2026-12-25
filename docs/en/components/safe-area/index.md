@@ -45,7 +45,9 @@ Safe-area insets via env(safe-area-inset-*); optional offset.
 
 ### Events
 
-on-click
+| Event | Description |
+|--------|------|
+| on-click | Click |
 
 ### Slots
 
