@@ -25,6 +25,14 @@ iframeSrc: /pages/seeImagePreview/index
 <see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />
 ```
 
+```ts:line-numbers {}
+const show = ref(false)
+const images = [
+  'https://www.seeuui.cn/logo.png',
+  'https://cdn.jsdelivr.net/gh/seeyouui/see-u-ui@main/static/logo.png'
+]
+```
+
 ### Keep open on image tap
 
 ```html:line-numbers {}

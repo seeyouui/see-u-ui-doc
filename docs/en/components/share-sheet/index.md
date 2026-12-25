@@ -25,6 +25,14 @@ iframeSrc: /pages/seeShareSheet/index
 <see-share-sheet v-model:show="show" title="Share" :options="options" @on-select="onSelect" />
 ```
 
+```ts:line-numbers {}
+const options = [
+  { name: 'WeChat', icon: '💬', value: 'wechat' },
+  { name: 'Moments', icon: '🌐', value: 'moments' },
+  { name: 'Copy link', icon: '🔗', value: 'link' }
+]
+```
+
 ### Multi-row Options
 
 ```html:line-numbers {}
