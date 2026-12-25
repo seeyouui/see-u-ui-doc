@@ -38,7 +38,7 @@ await close()
 
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
-| options.show | `Ref<boolean>` | — | External show control |
+| options.show | `Ref<boolean>` | — | External show control. Changing it to `false` still runs `beforeClose`. If the guard returns `false` or throws, closing is blocked, `show` stays `false`, and `isVisible` stays `true` |
 | options.beforeClose | `Ref<(() => boolean \| Promise<boolean>) \| null>` | - | Close guard. Returning `false` prevents closing. If it throws, closing is also prevented |
 | options.duration | `number` | `300` | Duration (ms) |
 | options.onOpen | `() => void` | - | Open callback |
@@ -53,7 +53,7 @@ await close()
 |----------|------|-------------|
 | isVisible | `Ref<boolean>` | Internal visibility. It becomes `true` immediately when opening, and stays `true` until the close animation ends after `duration` |
 | isAnimating | `Ref<boolean>` | Animating state |
-| open | `() => Promise<void>` | Open popup |
+| open | `() => Promise<void>` | Open the popup. It returns immediately when `isVisible` is already `true`. During the close animation `isVisible` is still `true`, so calling `open()`, or setting `show` back to `true`, does not reopen it, and it is not opened later when the close animation ends |
 | close | `() => Promise<void>` | Close the popup, subject to the beforeClose guard |
 | toggle | `() => Promise<void>` | Toggle state |
 | cleanup | `() => void` | Cleanup timers |
