@@ -104,14 +104,16 @@ const handleReset = () => {
 | -------- | ----------- | ---- |
 | required | Whether the field is required | `boolean` |
 | message | Error message | `string` |
-| trigger | Validation trigger | `'blur' \| 'change'` |
+| trigger | Validation trigger | `'blur' \| 'change' \| ('blur' \| 'change')[]` |
 | min | Minimum value / length | `number` |
 | max | Maximum value / length | `number` |
 | len | Exact length | `number` |
 | pattern | Regex pattern | `RegExp` |
+| enum | Allowed values; the value must be one of them | `unknown[]` |
 | type | Value type | `'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email'` |
 | validator | Custom sync validator | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | Custom async validator | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
+| whitespace | When `false`, a whitespace-only string is treated as empty | `boolean` |
 
 ## ValidateResult Type
 

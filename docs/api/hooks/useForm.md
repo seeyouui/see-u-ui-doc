@@ -53,11 +53,11 @@ const { validate, resetFields, clearValidate } = useForm({
 });
 
 const handleSubmit = async () => {
-  try {
-    await validate();
+  const result = await validate();
+  if (result.valid) {
     console.log('校验通过', formData);
-  } catch (error) {
-    console.log('校验失败', error);
+  } else {
+    console.log('校验失败', result.errors);
   }
 };
 
@@ -97,3 +97,30 @@ const handleReset = () => {
 | scrollToField | 滚动到指定表单字段 | `prop: string` | `void` |
 | getFieldsValue | 获取表单所有字段值 | - | `Record<string, unknown>` |
 | setFieldsValue | 设置表单字段值 | `values: Record<string, unknown>` | `void` |
+
+## FormRule 类型
+
+| 属性 | 说明 | 类型 |
+| ---- | ---- | ---- |
+| required | 是否必填 | `boolean` |
+| message | 错误提示 | `string` |
+| trigger | 校验触发方式 | `'blur' \| 'change' \| ('blur' \| 'change')[]` |
+| min | 最小值 / 最小长度 | `number` |
+| max | 最大值 / 最大长度 | `number` |
+| len | 精确长度 | `number` |
+| pattern | 正则 | `RegExp` |
+| enum | 枚举值，值必须是其中之一 | `unknown[]` |
+| type | 值类型 | `'string' \| 'number' \| 'boolean' \| 'array' \| 'object' \| 'date' \| 'url' \| 'email'` |
+| validator | 自定义同步校验 | `(value: unknown, rule: FormRule) => boolean \| string` |
+| asyncValidator | 自定义异步校验 | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
+| whitespace | 为 `false` 时，纯空白字符串视为空 | `boolean` |
+
+## ValidateResult 类型
+
+`validate` 和 `validateField` 返回 `Promise<ValidateResult>`，校验失败时不会抛出异常。
+
+| 属性 | 说明 | 类型 |
+| ---- | ---- | ---- |
+| valid | 是否通过 | `boolean` |
+| errors | 校验错误列表 | `ValidateError[]` |
+| errorFields | 按字段名分组的错误 | `Record<string, ValidateError[]>` |
