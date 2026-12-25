@@ -45,7 +45,7 @@ iframeSrc: /pages/seeBreadcrumb/index
 |------|------|------|--------|
 | items | 面包屑项 | BreadcrumbItem[] | [] |
 | separator | 分隔符 | string | / |
-| max-count | 超过后中间折叠（0 不折叠，建议 ≥3） | number | 0 |
+| max-count | 超过后中间折叠（0 不折叠）。小于 3 时不折叠中间项；折叠时保留第一项和末尾 `maxCount - 2` 项，末尾至少保留 1 项 | number | 0 |
 | size | 尺寸 | small / default / large | default |
 | is-replace | 全局 redirectTo | boolean | false |
 | aria-label | 无障碍标签 | string | 面包屑导航 |

@@ -45,7 +45,7 @@ Path trail with in-app `to` / external `href`, custom separator, middle collapse
 |------|-------------|------|---------|
 | items | Items | BreadcrumbItem[] | [] |
 | separator | Separator | string | / |
-| max-count | Collapse middle when exceeded (0 off) | number | 0 |
+| max-count | Collapse middle when exceeded (0 off). A value below 3 does not collapse the middle items. When collapsed, the first item and the last `maxCount - 2` items are kept, and at least 1 trailing item is kept | number | 0 |
 | size | Size | small / default / large | default |
 | is-replace | Use redirectTo globally | boolean | false |
 | aria-label | A11y label (zh-CN: 面包屑导航) | string | (zh-CN) |
