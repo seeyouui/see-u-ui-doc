@@ -145,6 +145,8 @@ export default {
 }
 ```
 
+`SeeYouUIResolver` accepts `packageName` and `uniModules`. When `packageName` is omitted, the import root defaults to `see-u-ui/src`, or to `@/uni_modules/see-u-ui` when `uniModules` is `true`. An explicit `packageName` is used as the root, and `uniModules` is ignored. A normal component resolves to `<root>/components/see-<kebab>/see-<kebab>.vue`. `SeeLayoutItem`, `SeeGridItem`, `SeeCollapseItem`, `SeeGoodsActionIcon`, and `SeeGoodsActionButton` resolve to files under their parent component directories.
+
 - **npm install**: keep preferring pages.json `easycom`, or use named / deep-path imports as documented above.
 
 ::: tip

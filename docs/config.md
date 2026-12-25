@@ -143,6 +143,8 @@ export default {
 }
 ```
 
+`SeeYouUIResolver` 接受 `packageName` 和 `uniModules`。未传入 `packageName` 时，导入根路径默认为 `see-u-ui/src`；`uniModules` 为 `true` 时默认为 `@/uni_modules/see-u-ui`。显式传入 `packageName` 时使用该路径，并忽略 `uniModules`。普通组件解析为 `<根路径>/components/see-<kebab>/see-<kebab>.vue`。`SeeLayoutItem`、`SeeGridItem`、`SeeCollapseItem`、`SeeGoodsActionIcon` 和 `SeeGoodsActionButton` 解析到各自父组件目录下的文件。
+
 - **npm 安装**：请继续优先使用 pages.json `easycom`，或按上文「具名导出 / 深度路径」手动引入组件。
 
 ::: tip
