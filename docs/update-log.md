@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> CheckIn：签到按钮与日期项可聚焦，日期项带有按钮语义与无障碍标签；今日已签到或禁用时签到按钮移出 Tab 顺序，禁用时日期项移出 Tab 顺序；H5 下按 Enter 或 Space 可签到或点击日期项，Space 不会滚动页面，长按重复按键会被忽略；days 中的 null 或非对象条目会被忽略（see-u-ui #311)
+
 > > - <Badge type="warning" text="修复" /> ContactEdit：保存与删除按钮可聚焦，保存按钮禁用时移出 Tab 顺序；H5 下按 Enter 或 Space 可保存或删除，Space 不会滚动页面，长按重复按键会被忽略；modelValue 为 null 或非对象时按空联系人处理；姓名或电话为数字时校验不再抛错；电话中的空格在校验时会被忽略（see-u-ui #310)
 
 > > - <Badge type="warning" text="修复" /> AddressEdit：地区行与保存、删除按钮可聚焦，保存按钮禁用时移出 Tab 顺序；H5 下按 Enter 或 Space 可打开地区选择、保存或删除，Space 不会滚动页面，长按重复按键会被忽略；地区行的无障碍标签改为已选地区；modelValue 为 null 或非对象时按空地址处理；姓名、电话、详细地址或邮编为数字时校验不再抛错；地区为纯空白时校验失败；电话中的空格在校验时会被忽略；显示邮编且填写的邮编不是 6 位数字时提示邮编格式不正确（see-u-ui #308)

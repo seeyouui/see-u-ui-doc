@@ -13,6 +13,8 @@ iframeSrc: /pages/index/index
 
 ## Unreleased
 
+> > - <Badge type="warning" text="Fixed" /> CheckIn: the check-in button and day items are focusable, and day items have button semantics and an accessible label; the check-in button is removed from the tab order when checked today or disabled, and day items are removed from the tab order when disabled; on H5, Enter or Space checks in or clicks a day item, Space no longer scrolls the page and repeated key presses are ignored; null or non-object entries in days are skipped (see-u-ui #311)
+
 > > - <Badge type="warning" text="Fixed" /> ContactEdit: the save and delete buttons are focusable, and a disabled save button is removed from the tab order; on H5, Enter or Space saves or deletes, Space no longer scrolls the page and repeated key presses are ignored; a null or non-object modelValue is treated as an empty contact; validation no longer throws when name or tel is a number; spaces in the tel are ignored during validation (see-u-ui #310)
 
 > > - <Badge type="warning" text="Fixed" /> AddressEdit: the area row and the save and delete buttons are focusable, and a disabled save button is removed from the tab order; on H5, Enter or Space opens the area picker, saves or deletes, Space no longer scrolls the page and repeated key presses are ignored; the accessible label of the area row now uses the selected area; a null or non-object modelValue is treated as an empty address; validation no longer throws when name, tel, detail or postal code is a number; a whitespace-only area fails validation; spaces in the tel are ignored during validation; an invalid postal code is reported when the postal field is shown and filled with something other than 6 digits (see-u-ui #308)
