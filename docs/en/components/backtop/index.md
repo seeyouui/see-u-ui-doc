@@ -13,6 +13,8 @@ A floating "back to top" button for long pages. Automatically shows when scroll 
 
 > Cross-platform: On H5, listens to `window` scroll events; on mini-program / App, uses the `onPageScroll` page-level lifecycle from `@dcloudio/uni-app`. H5 uses `requestAnimationFrame` throttling to avoid high-frequency updates.
 
+Use `<see-backtop />` in templates. The named export in the source and packages that include this component is `SeeBackTop`, with a capital `T`. For Vite auto-imports, see [resolver configuration](/en/config).
+
 ## Basic Usage
 
 ```vue

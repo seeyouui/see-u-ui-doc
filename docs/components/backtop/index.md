@@ -13,6 +13,8 @@ iframeSrc: /pages/seeBackTop/index
 
 > 跨端支持：H5 监听 `window` 的 scroll 事件；小程序 / App 端使用 `@dcloudio/uni-app` 的 `onPageScroll` 页面级生命周期。H5 端使用 `requestAnimationFrame` 节流，避免高频触发。
 
+模板标签为 `<see-backtop />`。从源码或支持该组件的包具名导入时，使用 `SeeBackTop`，注意大写的 `T`。使用 Vite 自动导入时，请参阅[解析器配置](/config)。
+
 ## 基础用法
 
 ```vue
