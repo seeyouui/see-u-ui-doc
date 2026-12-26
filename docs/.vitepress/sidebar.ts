@@ -29,6 +29,7 @@ export const commonSidebar = [
         text: "基础组件",
         items: [
           { text: "Color 色彩", link: "/components/color/index.md" },
+          { text: "Config 页面配置", link: "/components/config/index.md" },
           { text: "Button 按钮", link: "/components/button/index.md" },
           { text: "Text 文本", link: "/components/text/index.md" },
           { text: "TextEllipsis 文本省略", link: "/components/text-ellipsis/index.md" },

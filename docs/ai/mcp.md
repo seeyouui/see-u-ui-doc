@@ -9,34 +9,25 @@ iframeSrc: /pages/index/index
 
 # MCP 接入
 
-> 让 [Cursor](https://www.cursor.com/) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) 等 AI 助手实时查询 SeeYouUI 组件的 props / events / slots / 示例，**按需查询、不占上下文**。
+> 用 [Cursor](https://www.cursor.com/)、[Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) 等 MCP 客户端按需查询组件 API 和示例。
 
 ## 为什么用 MCP
 
-给 AI 组件文档，传统有两种方式，各有短板：
-
-| 方式 | 问题 |
-| --- | --- |
-| 把文档全塞进上下文 | 256KB 的全量 API 占满上下文窗口，昂贵又低效 |
-| 让 AI 自己猜 | 容易写错属性名、类型、事件名 |
-
-[MCP](https://modelcontextprotocol.io/)（Model Context Protocol，模型上下文协议）解决了这个矛盾：AI 按需查询单个组件，只返回该组件的 API，精准供给、不浪费上下文。
-
-SeeYouUI 的 MCP 服务 [`see-u-ui-mcp`](https://www.npmjs.com/package/see-u-ui-mcp) 已发布到 [npm](https://www.npmjs.com/)，数据来自组件库的单一数据源 `registry.json`，开箱即用。
+写表单时，可能只需要核对 `see-input` 的属性和事件参数。[MCP](https://modelcontextprotocol.io/) 服务从本地注册表中读取对应组件，只返回这次查询需要的内容。浏览全库时可以使用 [LLMs.txt](./llms)。
 
 ## 提供的工具
 
 | 工具 | 入参 | 作用 |
 | --- | --- | --- |
 | `list_components` | `category?` | 列出全部组件（可按分组过滤），返回 tag / 标题 / 描述 |
-| `get_component_api` | `tag` | 返回完整 API：props（类型/必填/默认值）、events（模板绑定名）、slots |
-| `get_component_examples` | `tag` | 返回代码示例 |
+| `get_component_api` | `tag` | 查询属性、事件（含模板绑定名和参数类型）及插槽 |
+| `get_component_examples` | `tag` | 查询用法示例 |
 
-::: tip 事件绑定名
-`get_component_api` 返回的 `events[].bind` 是模板可直接使用的绑定名（kebab-case）：内部 emit `onChange` 对应模板 `@on-change`；原生语义事件如 `click` 保留原名 `@click`。
-:::
+`events[].bind` 是模板绑定名。比如 `onChange` 对应 `@on-change`，按钮组件的 `click` 对应 `@click`。`emit` 保留原始事件名，`payload` 描述事件参数。
 
 ## 接入方式
+
+以下示例使用[已发布的 npm 包](https://www.npmjs.com/package/see-u-ui-mcp)，固定版本为 `1.3.3`。使用开发中的注册表时，请参考下方的 Git 源码接入方式。
 
 ### Cursor
 
@@ -47,7 +38,7 @@ SeeYouUI 的 MCP 服务 [`see-u-ui-mcp`](https://www.npmjs.com/package/see-u-ui-
   "mcpServers": {
     "see-u-ui": {
       "command": "npx",
-      "args": ["-y", "see-u-ui-mcp"]
+      "args": ["-y", "see-u-ui-mcp@1.3.3"]
     }
   }
 }
@@ -56,45 +47,51 @@ SeeYouUI 的 MCP 服务 [`see-u-ui-mcp`](https://www.npmjs.com/package/see-u-ui-
 ### Claude Code
 
 ```bash
-claude mcp add see-u-ui -- npx -y see-u-ui-mcp
+claude mcp add see-u-ui -- npx -y see-u-ui-mcp@1.3.3
 ```
 
 或手动写入项目级 `.mcp.json` / 用户级 `~/.claude.json`，结构同上 Cursor 的 `mcpServers`。
 
-### 任意支持 MCP 的客户端
+### Git 源码接入
 
-传输方式 **stdio**，启动命令 `npx -y see-u-ui-mcp`。已发布的 npm `see-u-ui-mcp@1.3.3` 启动后会在 stderr 打印 `[see-u-ui-mcp] ready · v1.3.3 · 84 components`，因为该包内 `data/registry.json` 有 **84** 个组件。stdout 仅走 JSON-RPC。GitHub `seeyouui/see-u-ui-mcp` 主分支的 registry 当前是 **213** 个组件。
+如需使用开发中的注册表，请克隆 [see-u-ui-mcp](https://github.com/seeyouui/see-u-ui-mcp) 并按锁文件安装依赖。
 
-## 真实调用示例
-
-接入后，让 AI 查 `see-button`，`get_component_api` 会返回：
-
-```json
-{
-  "tag": "see-button",
-  "props": [
-    { "name": "type", "type": "'info' | 'primary' | 'error' | 'warning' | 'success'", "description": "按钮预置样式类型" },
-    { "name": "size", "type": "'default' | 'large' | 'small' | 'mini'", "description": "按钮尺寸" },
-    { "name": "isHollow", "type": "boolean", "description": "是否为镂空按钮（反色按钮）" }
-    // ... 共 18 个 props
-  ],
-  "events": [{ "bind": "@click", "emit": "click" }],
-  "slots": ["default"]
-}
+```sh
+git clone https://github.com/seeyouui/see-u-ui-mcp.git
+cd see-u-ui-mcp
+pnpm install --frozen-lockfile
 ```
 
-AI 拿到这个，就能直接生成正确的 `<see-button type="primary" @click="onClick" />`，不会瞎编属性。
-
-未找到组件时，工具会返回就近建议，例如查 `see-btn` 会提示「你是否想找：see-button」。
+在 MCP 客户端中将 `command` 设为 `node`，将仓库内 `index.mjs` 的绝对路径作为唯一参数传给 `args`。两种方式均使用 stdio，需要 Node.js 18 或以上版本。启动信息输出到 stderr，stdout 仅用于 JSON-RPC。
 
 ## 数据与版本
 
-- **数据来源**：组件库 SSOT `registry.json`，构建期同步进 MCP 包 `data/`，运行时读本地副本，无跨包依赖
-- **当前覆盖**：已发布的 npm `see-u-ui-mcp@1.3.3` 为 **84** 个组件；GitHub 主分支 registry 为 **213** 个组件。这与 npm see-u-ui@1.3.3 的 84 个组件目录、源码 uni_modules/see-u-ui 的 213 个组件目录分别对应（npm 包尚未发到与源码同数）。
-- **传输**：stdio（JSON-RPC）
-- **Node 要求**：>= 18
-- **依赖**：仅 `@modelcontextprotocol/sdk` + `zod`
+调用 `list_components` 时不传分组，查看返回的 `total` 即可核对组件数。以下两个快照的版本号都显示为 `1.3.3`，覆盖范围不同。
+
+| 服务来源 | 组件数 | 事件条目数 |
+| --- | ---: | ---: |
+| 已发布的 `see-u-ui-mcp@1.3.3` | 84 | 148 |
+| 当前 Git 源码 | 213 | 720 |
+
+表中数据来自 MCP 注册表。使用示例前，请确认[项目安装的组件库](/install)包含所需组件。
+
+## 真实调用示例
+
+使用 `{"tag":"see-copy"}` 调用 `get_component_api`。以下是 Git 版响应中的事件字段。已发布的 `1.3.3` 服务查询该组件时返回空的 `events` 数组。
+
+```json
+{
+  "tag": "see-copy",
+  "events": [
+    { "bind": "@on-success", "emit": "onSuccess", "payload": "text: string", "description": "复制成功时触发" },
+    { "bind": "@on-error", "emit": "onError", "payload": "error: Error", "description": "复制失败时触发" },
+    { "bind": "@on-click", "emit": "onClick", "payload": "text: string", "description": "点击时触发（复制前）" }
+  ]
+}
+```
+
+例如，`@on-success` 的参数是已复制的文本，具体用法见[复制组件](/components/copy/index)。标签没有完全匹配时，输入 `see-but` 会得到 `see-button` 等建议。也可通过 `list_components` 查看全部可用标签。
 
 ## 维护流程
 
-库组件有更新时，在 `see-u-ui` 库执行 `pnpm ai:gen` 重建 registry，再在 MCP 包执行 `npm run sync` 同步，最后发版即可。详见 [AI 总览](./)。
+将 `see-u-ui` 与 `see-u-ui-mcp` 放在同级目录。在 `see-u-ui` 中执行 `pnpm ai:gen`，再到 `see-u-ui-mcp` 中依次执行 `pnpm sync` 和 `pnpm test`。重启本地服务后加载新快照。发布到 npm 需单独操作。

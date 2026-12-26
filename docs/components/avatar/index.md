@@ -25,7 +25,10 @@ iframeSrc: /pages/seeAvatar/index
 <see-avatar src="https://www.seeuui.cn/logo.png" />
 <see-avatar text="AB" bg-color="#07c160" />
 <see-avatar />
+<see-avatar icon="★" />
 ```
+
+在当前 Git 版中，单独导入 `SeeAvatar` 即可显示占位图标。未设置图片和文字时，头像显示 `icon`。
 
 ### 尺寸
 

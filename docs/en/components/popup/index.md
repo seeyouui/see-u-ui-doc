@@ -126,4 +126,6 @@ const onBeforeClose = () => {
 
 ### Cross-Platform Notes
 
-- When `isCloseOnPressBack` is `true`, the component listens for `keydown` on `document` only on H5, and Escape closes the popup. App and mini programs do not register this listener.
+- On H5, pressing Escape can close a popup. In the current Git version only the topmost Popup handles the key. If its `isCloseOnPressBack` is `false`, the popups below it stay open too. App and mini programs do not listen for this key.
+- The current Git version shares the H5 scroll lock with [useLockScroll](/en/api/hooks/useLockScroll). You can change `isLockScroll` while the popup is visible. The original inline styles and scroll position return when the last component releases its lock.
+- If you close and reopen the popup while an overlay check is pending, the earlier result cannot close the new popup.

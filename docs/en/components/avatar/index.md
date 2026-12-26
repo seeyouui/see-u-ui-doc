@@ -25,7 +25,10 @@ iframeSrc: /pages/seeAvatar/index
 <see-avatar src="https://www.seeuui.cn/logo.png" />
 <see-avatar text="AB" bg-color="#07c160" />
 <see-avatar />
+<see-avatar icon="★" />
 ```
+
+In the current Git version, importing `SeeAvatar` alone also loads the fallback icon. If you omit both the image and text, the avatar displays `icon`.
 
 ### Size
 

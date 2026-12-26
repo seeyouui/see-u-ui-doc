@@ -15,8 +15,19 @@ iframeSrc: /pages/index/index
 
 ## Usage
 
-```ts
-import { ref } from 'vue'
+On H5, refs can point to native elements or uni-app views with a DOM root. Measure after both elements are mounted and visible. After a visibility change, wait for `nextTick()` before calling `updatePosition()`.
+
+```vue
+<template>
+  <view ref="triggerRef">Trigger</view>
+  <view ref="popoverRef" :style="popoverStyle">
+    <view class="arrow" :style="arrowStyle" />
+    Popover content
+  </view>
+</template>
+
+<script setup>
+import { onMounted, ref } from 'vue'
 import { usePopoverPosition } from 'see-u-ui'
 
 const triggerRef = ref(null)
@@ -28,6 +39,9 @@ const { popoverStyle, arrowStyle, updatePosition } = usePopoverPosition({
   position: ref('top'),
   offset: ref(12)
 })
+
+onMounted(updatePosition)
+</script>
 ```
 
 ## Supported Positions

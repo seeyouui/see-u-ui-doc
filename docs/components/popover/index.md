@@ -19,6 +19,8 @@ iframeSrc: /pages/seePopover/index
 
 - `trigger="hover"` 仅在 H5 生效：`mouseenter` / `mouseleave` 的处理包在 `#ifdef H5` 中。App 与小程序端悬停不会打开或关闭气泡。
 
+- 打开时会测量触发元素和内容尺寸。靠近屏幕边缘时，气泡会向视口内侧移动，空间足够时保留 16 px 边距。H5 默认点击气泡内容会保持打开，点击外部则关闭。
+
 ## 基本使用
 
 - 通过 `v-model:show` 控制弹出框的显示与隐藏。

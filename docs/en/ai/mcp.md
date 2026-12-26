@@ -9,34 +9,25 @@ iframeSrc: /pages/index/index
 
 # MCP Integration
 
-> Let AI assistants like [Cursor](https://www.cursor.com/) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) query SeeYouUI's props / events / slots / examples in real time - **query on demand, no context bloat**.
+> Use [Cursor](https://www.cursor.com/), [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) or another MCP client to look up component APIs and examples.
 
 ## Why MCP
 
-Giving AI a component doc traditionally has two approaches, each with a drawback:
-
-| Approach | Problem |
-| --- | --- |
-| Stuff the whole doc into context | A 256KB full API fills the context window - expensive and inefficient |
-| Let AI guess | Easy to get prop names, types, event names wrong |
-
-[MCP](https://modelcontextprotocol.io/) (Model Context Protocol) resolves this: AI queries a single component on demand and gets only that component's API - precise supply, no wasted context.
-
-SeeYouUI's MCP service [`see-u-ui-mcp`](https://www.npmjs.com/package/see-u-ui-mcp) is published on [npm](https://www.npmjs.com/), backed by the library's SSOT `registry.json` - works out of the box.
+When building a form, you may only need the props and event arguments for `see-input`. The [MCP](https://modelcontextprotocol.io/) server reads a local copy of the component registry and returns the requested component. For a library overview, use [LLMs.txt](./llms).
 
 ## Provided Tools
 
 | Tool | Input | Purpose |
 | --- | --- | --- |
 | `list_components` | `category?` | List all components (filterable by group), returns tag / title / description |
-| `get_component_api` | `tag` | Full API: props (type/required/default), events (template binding name), slots |
-| `get_component_examples` | `tag` | Code examples |
+| `get_component_api` | `tag` | Props, events with template bindings and argument types, and slots |
+| `get_component_examples` | `tag` | Usage examples |
 
-::: tip Event binding name
-`events[].bind` returned by `get_component_api` is the kebab-case binding name usable directly in templates: internal emit `onChange` maps to `@on-change`; native semantic events like `click` keep their name `@click`.
-:::
+The `events[].bind` field gives the binding to use in a template. For example, `onChange` maps to `@on-change` and the Button component’s `click` maps to `@click`. The `emit` field preserves the original event name and `payload` describes the arguments.
 
 ## Integration
+
+The examples below pin the [published npm package](https://www.npmjs.com/package/see-u-ui-mcp) to `1.3.3`. To use the development registry, follow the Git instructions below.
 
 ### Cursor
 
@@ -47,7 +38,7 @@ Edit `~/.cursor/mcp.json` (or project-level `.cursor/mcp.json`):
   "mcpServers": {
     "see-u-ui": {
       "command": "npx",
-      "args": ["-y", "see-u-ui-mcp"]
+      "args": ["-y", "see-u-ui-mcp@1.3.3"]
     }
   }
 }
@@ -56,45 +47,51 @@ Edit `~/.cursor/mcp.json` (or project-level `.cursor/mcp.json`):
 ### Claude Code
 
 ```bash
-claude mcp add see-u-ui -- npx -y see-u-ui-mcp
+claude mcp add see-u-ui -- npx -y see-u-ui-mcp@1.3.3
 ```
 
 Or manually write to project-level `.mcp.json` / user-level `~/.claude.json`, same structure as Cursor's `mcpServers` above.
 
-### Any MCP-capable Client
+### Git source
 
-Transport: **stdio**, start command `npx -y see-u-ui-mcp`. The published npm `see-u-ui-mcp@1.3.3` prints `[see-u-ui-mcp] ready · v1.3.3 · 84 components` to stderr, because its `data/registry.json` contains **84** components. stdout carries JSON-RPC only. The registry on the GitHub `seeyouui/see-u-ui-mcp` main branch currently has **213** components.
+To use the development registry, clone [see-u-ui-mcp](https://github.com/seeyouui/see-u-ui-mcp) and install its locked dependencies.
 
-## Real Example
-
-After integration, ask AI to look up `see-button` - `get_component_api` returns:
-
-```json
-{
-  "tag": "see-button",
-  "props": [
-    { "name": "type", "type": "'info' | 'primary' | 'error' | 'warning' | 'success'", "description": "Preset style type" },
-    { "name": "size", "type": "'default' | 'large' | 'small' | 'mini'", "description": "Button size" },
-    { "name": "isHollow", "type": "boolean", "description": "Hollow button (inverted)" }
-    // ... 18 props in total
-  ],
-  "events": [{ "bind": "@click", "emit": "click" }],
-  "slots": ["default"]
-}
+```sh
+git clone https://github.com/seeyouui/see-u-ui-mcp.git
+cd see-u-ui-mcp
+pnpm install --frozen-lockfile
 ```
 
-With this, AI generates correct `<see-button type="primary" @click="onClick" />` directly - no fabricated props.
-
-When a component is not found, the tool returns nearby suggestions, e.g. querying `see-btn` prompts "did you mean: see-button".
+In the MCP client, set `command` to `node` and pass the absolute path to the cloned `index.mjs` as the only argument. Both versions use stdio and require Node.js 18 or later. The service writes startup information to stderr and reserves stdout for JSON-RPC.
 
 ## Data & Version
 
-- **Source**: library SSOT `registry.json`, synced into the MCP package `data/` at build time, read from local copy at runtime - no cross-package dependency
-- **Coverage**: published npm `see-u-ui-mcp@1.3.3` has **84** components; the GitHub main-branch registry has **213**. These match npm see-u-ui@1.3.3 (84 component directories) and source uni_modules/see-u-ui (213 component directories); the npm packages are not yet at source parity.
-- **Transport**: stdio (JSON-RPC)
-- **Node**: >= 18
-- **Dependencies**: only `@modelcontextprotocol/sdk` + `zod`
+Run `list_components` without a category and check `total`. Both snapshots report `1.3.3`, even though their coverage differs.
+
+| Server | Components | Event entries |
+| --- | ---: | ---: |
+| Published `see-u-ui-mcp@1.3.3` | 84 | 148 |
+| Current Git source | 213 | 720 |
+
+Counts refer to the MCP registry. Check that your [installed component library](/en/install) contains the component you want to use.
+
+## Real Example
+
+Call `get_component_api` with `{"tag":"see-copy"}`. The Git registry returns the following event entries. The published `1.3.3` server returns an empty `events` array for this component.
+
+```json
+{
+  "tag": "see-copy",
+  "events": [
+    { "bind": "@on-success", "emit": "onSuccess", "payload": "text: string", "description": "复制成功时触发" },
+    { "bind": "@on-error", "emit": "onError", "payload": "error: Error", "description": "复制失败时触发" },
+    { "bind": "@on-click", "emit": "onClick", "payload": "text: string", "description": "点击时触发（复制前）" }
+  ]
+}
+```
+
+For example, `@on-success` receives the copied text. See [Copy](/en/components/copy/index) for usage. If a tag is missing, a partial match such as `see-but` suggests `see-button`. Use `list_components` to see all available tags.
 
 ## Maintenance
 
-When library components update, run `pnpm ai:gen` in the `see-u-ui` repo to rebuild the registry, then `npm run sync` in the MCP package, then publish. See [AI Overview](./).
+Check out `see-u-ui` and `see-u-ui-mcp` as sibling directories. Run `pnpm ai:gen` in `see-u-ui`, then `pnpm sync` and `pnpm test` in `see-u-ui-mcp`. Restart the local service to load the new snapshot. Publishing to npm is a separate step.

@@ -27,8 +27,10 @@ iframeSrc: /pages/seeAvatarGroup/index
 
 ### 限制数量
 
+当前 Git 版中，徽标占用一个展示位置，数字等于未显示的头像总数。4 人且 `max=3` 时显示 A、B 和 `+2`。设为 `max=1` 时只显示 `+4`。点击徽标触发 `onClick(-1, null)`。
+
 ```html:line-numbers {}
-<see-avatar-group :max="3" :avatars="list" />
+<see-avatar-group :max="3" :avatars="[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }]" />
 ```
 
 ## API

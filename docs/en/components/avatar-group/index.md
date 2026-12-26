@@ -27,8 +27,10 @@ iframeSrc: /pages/seeAvatarGroup/index
 
 ### Limit count
 
+In the current Git version, the badge takes one of the `max` places and counts all hidden avatars. Four members with `max=3` show A, B and `+2`. With `max=1`, only `+4` appears. Clicking the badge emits `onClick(-1, null)`.
+
 ```html:line-numbers {}
-<see-avatar-group :max="3" :avatars="list" />
+<see-avatar-group :max="3" :avatars="[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }]" />
 ```
 
 ## API

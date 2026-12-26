@@ -58,9 +58,9 @@ resetLockScroll()
 ```
 
 ::: tip 注意
-多个组件同时锁定时，引用计数确保只有全部解锁后才会恢复 body 滚动。组件卸载时自动解锁。
+多个组件同时锁定时，只有全部解锁后才会恢复 body 滚动。组件卸载时自动解锁。当前 Git 版的 Popup 也参与这组锁。H5 会保留页面原有的行内样式和优先级。重置后，即使旧组件延迟卸载，也不会释放新页面的锁。
 :::
 
 ::: info 跨端说明
-仅 H5 端会修改 `body` 样式来锁定滚动；小程序 / App 端没有 DOM，`useLockScroll` / `resetLockScroll` 只维护锁定状态与计数，可安全调用（阻止滚动穿透请使用遮罩层 `@touchmove.stop.prevent` 或 `page-meta`）。
+仅 H5 端会修改 `body` 样式来锁定滚动。没有 DOM 的小程序和 App 端可安全调用，`useLockScroll` 只维护实例状态。阻止滚动穿透请使用遮罩层 `@touchmove.stop.prevent` 或 `page-meta`。
 :::

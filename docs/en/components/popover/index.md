@@ -19,6 +19,8 @@ iframeSrc: /pages/seePopover/index
 
 - `trigger="hover"` works only on H5: the `mouseenter` / `mouseleave` handlers are wrapped in `#ifdef H5`. On App and mini programs, hovering does not open or close the popover.
 
+- On opening, the component measures its trigger and content. Near an edge, it shifts the bubble toward the viewport interior, allowing a 16 px margin when space permits. On H5, a click inside the content keeps the popover open by default. Click outside to close it.
+
 ## Basic Usage
 
 - Control visibility with `v-model:show`.

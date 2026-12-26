@@ -21,6 +21,8 @@ iframeSrc: /pages/seeSku/index
 
 ### Basic
 
+Each option is available if an in-stock SKU matches it and the selections in all other groups. The current Git version reuses this result when only the quantity changes. Reactive updates to stock or selections refresh the options.
+
 ```html:line-numbers {}
 <see-sku
   v-model:show="show"
@@ -73,12 +75,19 @@ const skuList = [
 ]
 ```
 
-### Quota / buy-only / hide sold-out
+### Limit purchases and hide the cart button
 
 ```html:line-numbers {}
-<see-sku v-model:show="show" :quota="3" ... />
-<see-sku v-model:show="show" :is-show-add-cart="false" ... />
-<see-sku v-model:show="show" :is-hide-soldout="true" ... />
+<see-sku
+  v-model:show="show"
+  v-model:num="num"
+  :goods="goods"
+  :sku-tree="skuTree"
+  :sku-list="skuList"
+  :quota="3"
+  :is-show-add-cart="false"
+  @on-buy="onBuy"
+/>
 ```
 
 
@@ -105,7 +114,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 | buy-text | Buy-now button label (EN gloss: Buy now) | `string` | `(zh-CN)` |
 | is-show-add-cart | Whether to show add-to-cart button | `boolean` | `true` |
 | is-show-buy | Whether to show buy-now button | `boolean` | `true` |
-| is-hide-soldout | Hide spec values with zero stock | `boolean` | `false` |
+| is-hide-soldout | Compatibility prop. In the current implementation, unavailable options stay visible and disabled for either value. | `boolean` | `false` |
 | is-round | Rounded popup top corners | `boolean` | `true` |
 | is-safe-area | Adapt bottom safe area | `boolean` | `true` |
 | z-index | z-index stacking level | `number` | `1000` |

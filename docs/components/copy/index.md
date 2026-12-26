@@ -49,11 +49,21 @@ iframeSrc: /pages/seeCopy/index
 
 ## 命令式调用
 
-```ts
-import { seeCopy } from 'see-u-ui'
+在同一页使用两种方式时，请在 `<script setup>` 中给命令式方法取别名。局部变量 `seeCopy` 可能遮住模板中的 `<see-copy>`，导致插槽内容无法显示。
 
-// 直接调用复制函数
-const success = await seeCopy.copy('要复制的文字')
+下例使用 Git 源码。在使用 `see-u-ui@1.3.3` 的 JavaScript 模板里，可改为 `import { copy as clipboard } from 'see-u-ui/src/components/see-copy/index.ts'`，避免[在微信小程序中加载整个包](/config#npm-133)。
+
+```vue
+<script setup>
+import { seeCopy as clipboard } from '@/uni_modules/see-u-ui'
+
+const copyCode = () => clipboard.copy('A123')
+</script>
+
+<template>
+  <see-copy text="A123"><text>A123</text></see-copy>
+  <see-button title="复制编号" @click="copyCode" />
+</template>
 ```
 
 ## API
@@ -86,7 +96,7 @@ const success = await seeCopy.copy('要复制的文字')
 ### 命令式 API
 
 ```ts
-import { seeCopy } from 'see-u-ui'
+import { seeCopy as clipboard } from '@/uni_modules/see-u-ui'
 
 /**
  * 复制文字到剪贴板
@@ -94,7 +104,7 @@ import { seeCopy } from 'see-u-ui'
  * @param options 可选：showToast、toastMessage
  * @returns Promise<boolean> 是否复制成功
  */
-const success = await seeCopy.copy('要复制的文字')
+const success = await clipboard.copy('要复制的文字')
 ```
 
 ### 平台差异
@@ -107,4 +117,6 @@ const success = await seeCopy.copy('要复制的文字')
 | isHighlight | 支持 | 支持 | 支持 |
 | seeCopy.copy() 命令式 | 支持 | 支持 | 支持 |
 
-H5 优先使用 navigator.clipboard.writeText()（需要安全上下文），失败后回退 document.execCommand('copy')。非 H5（小程序 / App）使用 uni.setClipboardData。
+在 Git 源码中，`<see-copy>`、`clipboard.copy()` 和 `useCopy` 共用 H5 回退逻辑。安全上下文中优先调用 `navigator.clipboard.writeText()`。若接口不可用或调用失败，会尝试 `document.execCommand('copy')`，并在操作结束后移除临时文本框。`see-u-ui@1.3.3` 的组件在缺少 `navigator.clipboard` 时不会尝试回退。
+
+小程序和 App 使用 `uni.setClipboardData`。自定义提示时，可先关闭内置提示，再根据方法返回的布尔值或 `@on-success`、`@on-error` 事件显示结果。

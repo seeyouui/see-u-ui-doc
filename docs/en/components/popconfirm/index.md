@@ -19,17 +19,23 @@ iframeSrc: /pages/seePopconfirm/index
 
 ## Basic Usage
 
-- Default slot is the trigger; control visibility with `v-model:show`.
-- Set message via `content`; listen to `@on-confirm` / `@on-cancel`.
+The published `see-u-ui@1.3.3` package does not include Popconfirm. Use the [Git source](/en/install). In WeChat Mini Programs, `see-popconfirm` imports `see-popover` directly. If the bubble is missing, check for `see-popover` under `usingComponents` in the compiled `see-popconfirm.json`.
 
-```html:line-numbers {}
-<see-popconfirm
-  v-model:show="show"
-  content="Delete this item?"
-  @on-confirm="onDelete"
->
-  <see-button title="Delete" type="error" />
-</see-popconfirm>
+Place the trigger in the default slot and bind `v-model:show` to a boolean. Set the message with `content` and listen for `@on-confirm` or `@on-cancel`.
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const show = ref(false)
+const onDelete = () => console.log('Deletion confirmed')
+</script>
+
+<template>
+  <see-popconfirm v-model:show="show" content="Delete this item?" @on-confirm="onDelete">
+    <see-button title="Delete" type="error" />
+  </see-popconfirm>
+</template>
 ```
 
 ## Danger Confirm
@@ -62,7 +68,7 @@ iframeSrc: /pages/seePopconfirm/index
 
 ## Custom Content
 
-- Use the `#content` slot; set `is-show-icon` to hide the warning icon.
+Use the `#content` slot for a custom message. Set `:is-show-icon="false"` to hide the warning icon.
 
 ```html:line-numbers {}
 <see-popconfirm v-model:show="show" :is-show-icon="false" confirm-type="warning" @on-confirm="onOk">
@@ -79,7 +85,7 @@ iframeSrc: /pages/seePopconfirm/index
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| show | Visibility (v-model) | `boolean` | `false` |
+| show | Visibility (`v-model:show`) | `boolean` | `false` |
 | title | Title | `string` | `''` |
 | content | Confirmation message | `string` | `''` |
 | position | Placement | `PopoverPosition` | `'top'` |
@@ -96,7 +102,7 @@ iframeSrc: /pages/seePopconfirm/index
 | zIndex | z-index | `number` | `2000` |
 | width | Width | `string` | `'auto'` |
 | maxWidth | Max width | `string` | `'560rpx'` |
-| beforeClose | Hook before close; return `false` to prevent | `(action) => boolean \| Promise<boolean>` | `null` |
+| beforeClose | Runs on Confirm or Cancel. Return `false` to keep the bubble open. Outside clicks bypass this hook | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### Events
 

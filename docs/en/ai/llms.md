@@ -20,9 +20,9 @@ SeeYouUI provides two files:
 | File | URL | Content |
 | --- | --- | --- |
 | `llms.txt` | [/llms.txt](https://www.seeuui.cn/llms.txt) | Compact index: tag + one-line description + doc link for all 213 components, grouped by category |
-| `llms-full.txt` | [/llms-full.txt](https://www.seeuui.cn/llms-full.txt) | Full API: complete Props / Events / Slots / examples tables for every component |
+| `llms-full.txt` | [/llms-full.txt](https://www.seeuui.cn/llms-full.txt) | Property signatures, emitted events, slots and code examples. A trailing `?` marks an optional prop and `=` introduces its default. |
 
-The file header records the version, component count, tag prefix `see-`, event kebab-case convention, etc. - AI understands at a glance.
+Both files describe the Git source. The `llms.txt` header includes the version, component count, tag prefix and event binding conventions. Check the count alongside the version. The current Git index has 213 components, while the published `see-u-ui@1.3.3` package has 84 component directories. See [Installation](/en/install) for details.
 
 ## How to Use
 
@@ -46,6 +46,6 @@ You can also download `llms-full.txt` into your project as AI reference material
 | Form | Static text file | Runtime service |
 | Granularity | Full (all at once) | On demand (per query) |
 | Best for | One-shot context loading, global awareness | Precise lookup across turns |
-| Context cost | Large (256KB) | Small (one component) |
+| Context usage | Load the index or the full API text | Request one component’s API or examples |
 
-They complement each other: llms.txt gives AI a quick global picture, MCP gives precise verification while coding. Best used together with [Agent Rules](./agents).
+Use `llms.txt` to find a component by category. For a question about one event, [query MCP](./mcp) for the relevant component. For offline work, keep a copy of `llms-full.txt` alongside your [agent rules](./agents).

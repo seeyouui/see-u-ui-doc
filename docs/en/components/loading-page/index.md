@@ -38,8 +38,10 @@ Set the loading message via the `message` prop.
 Set `isShowMessage` to `false` to show only the loading icon without message text.
 
 ```vue
-<see-loading-page :loading="true" :is-show-message="false" />
+<see-loading-page :loading="true" :is-show-message="false" icon-type="dots" />
 ```
+
+In the current Git version, `SeeLoadingPage` imports its loading icon directly. It works with a local component import.
 
 ## Custom Icon Type
 

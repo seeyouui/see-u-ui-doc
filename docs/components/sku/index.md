@@ -21,6 +21,8 @@ iframeSrc: /pages/seeSku/index
 
 ### 基础用法
 
+选项能否点击取决于是否存在符合该选项及其他已选规格的有货 SKU。当前 Git 版在仅修改购买数量时复用可选结果，库存或已选规格发生响应式变化后重新计算。
+
 ```html:line-numbers {}
 <see-sku
   v-model:show="show"
@@ -74,12 +76,19 @@ const skuList = [
 ```
 
 
-### 限购 / 仅购买 / 隐藏售罄
+### 设置限购并隐藏购物车按钮
 
 ```html:line-numbers {}
-<see-sku v-model:show="show" :quota="3" ... />
-<see-sku v-model:show="show" :is-show-add-cart="false" ... />
-<see-sku v-model:show="show" :is-hide-soldout="true" ... />
+<see-sku
+  v-model:show="show"
+  v-model:num="num"
+  :goods="goods"
+  :sku-tree="skuTree"
+  :sku-list="skuList"
+  :quota="3"
+  :is-show-add-cart="false"
+  @on-buy="onBuy"
+/>
 ```
 
 ## API
@@ -101,7 +110,7 @@ const skuList = [
 | buy-text | 立即购买文案 | `string` | `'立即购买'` |
 | is-show-add-cart | 是否显示加入购物车 | `boolean` | `true` |
 | is-show-buy | 是否显示立即购买 | `boolean` | `true` |
-| is-hide-soldout | 隐藏无库存规格值 | `boolean` | `false` |
+| is-hide-soldout | 兼容选项。当前实现下，此项取两个值时都保留无库存的规格值并禁用它们。 | `boolean` | `false` |
 | is-round | 弹层圆角 | `boolean` | `true` |
 | is-safe-area | 底部安全区 | `boolean` | `true` |
 | z-index | 层级 | `number` | `1000` |

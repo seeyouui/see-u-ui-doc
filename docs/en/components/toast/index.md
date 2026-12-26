@@ -92,33 +92,44 @@ const show = ref(false)
 
 ## Imperative API
 
-Toast can be called imperatively, without declaring the component in the template.
+Mount one `<see-toast />` on each page that calls `toast.success()` or other imperative methods. Call them after the component mounts. Import `toast` from the same installation as the component.
 
-```ts
-import { toast } from 'see-u-ui'
+```vue
+<template>
+  <see-toast />
+  <see-button title="Show success" @click="showSuccess" />
+  <see-button title="Show at top" @click="showTop" />
+</template>
 
-// Success
-toast.success('Saved')
+<script setup>
+import { toast } from '@/uni_modules/see-u-ui'
 
-// Error
-toast.error('Failed')
-
-// Warning
-toast.warning('Attention')
-
-// Info
-toast.info('Tips')
-
-// Loading
-toast.loading('Loading...')
-
-// Custom options
-toast.show({
-  message: 'Custom toast',
+const showSuccess = () => toast.success('Saved')
+const showTop = () => toast.show({
+  message: 'New message',
   type: 'info',
+  position: 'top',
   duration: 3000
 })
+</script>
 ```
+
+In the Git source, `toast.show({ position: 'top' })` overrides the component’s position for one message. Omit `position` to use the component’s setting. In the JavaScript starter with `see-u-ui@1.3.3`, use `import { toast } from 'see-u-ui/src/components/see-toast/index.ts'` and set the position on `<see-toast position="top" />`. That version ignores the method’s `position` option.
+
+Use `toast.error()`, `toast.warning()` or `toast.info()` for other messages. `toast.loading()` stays open until dismissed. Use `finally` to close it even if the task fails.
+
+```ts
+async function withLoading(task: () => Promise<void>) {
+  toast.loading('Loading...')
+  try {
+    await task()
+  } finally {
+    toast.hide()
+  }
+}
+```
+
+In the Git source, the most recently mounted `<see-toast>` handles imperative calls. When the active component changes or unmounts, the old message and its pending callback are discarded. For normal dismissal, `toast.show` calls its `onClose` option once. The component emits `@on-close` after the exit animation.
 
 ## API
 
@@ -126,7 +137,7 @@ toast.show({
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| show | Visible (v-model) | `boolean` | `false` |
+| show | Visibility (`v-model:show`) | `boolean` | `false` |
 | message | Message text | `string` | `''` |
 | type | Toast type | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | `'default'` |
 | icon | Custom icon | `string` | `''` |

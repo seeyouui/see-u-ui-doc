@@ -41,8 +41,10 @@ const isLoading = ref(true)
 设置 `isShowMessage` 为 `false`，仅展示加载图标，不显示提示文案。
 
 ```vue
-<see-loading-page :loading="true" :is-show-message="false" />
+<see-loading-page :loading="true" :is-show-message="false" icon-type="dots" />
 ```
+
+当前 Git 版的 `SeeLoadingPage` 已直接引入加载图标，按需导入加载页时无须单独注册图标。
 
 ## 自定义图标类型
 

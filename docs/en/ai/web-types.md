@@ -9,33 +9,26 @@ iframeSrc: /pages/index/index
 
 # IDE Completion
 
-> After installing SeeYouUI, [JetBrains](https://www.jetbrains.com/) IDEs ([WebStorm](https://www.jetbrains.com/webstorm/) / [IntelliJ](https://www.jetbrains.com/idea/) etc.) autocomplete component tags, props, and events - zero config.
+> [JetBrains](https://www.jetbrains.com/) IDEs such as WebStorm and IntelliJ IDEA can use `web-types.json` to suggest component tags, props and events.
 
 ## What is web-types
 
-[`web-types.json`](https://github.com/JetBrains/web-types) is an autocomplete spec [JetBrains](https://www.jetbrains.com/) defines for Vue / web components. As long as an npm package declares a `"web-types"` field in `package.json` pointing to this file, the IDE auto-recognizes its components and offers completion once installed.
-
-SeeYouUI ships this capability built-in - the npm package registers it via `"web-types": "./web-types.json"`.
+[Web Types](https://github.com/JetBrains/web-types) describes component APIs for IDEs. SeeYouUI generates `web-types.json` from `registry.json`. A package can point to this file with the `web-types` field in its `package.json`.
 
 ## Coverage
 
-`web-types.json` is auto-generated from the SSOT `registry.json`, covering:
+| Source | Tags | Props | Events | Slots |
+| --- | ---: | ---: | ---: | ---: |
+| Current Git source | 213 | 2,636 | 720 | 220 |
+| Published `see-u-ui@1.3.3` | 84 | 959 | 149 | 124 |
 
-- **213 component tags** (`<see-button>` etc.)
-- The count above is the current source registry. The `web-types.json` inside published npm `see-u-ui@1.3.3` lists **84** tags.
-- **2068 props** (with type, default, required)
-- **152 events**
-- **220 slots**
+These counts come from each version’s `web-types.json`. The [MCP server](./mcp) ships a separate registry.
 
 ## How to Use
 
-1. Install SeeYouUI in your project (see [Installation](/en/install))
-2. Open the project in [WebStorm](https://www.jetbrains.com/webstorm/) / [IntelliJ](https://www.jetbrains.com/idea/)
-3. Type `<see-` in a template - IDE suggests all components
-4. Select a component and type a prop - IDE suggests that component's legal props and values
+Check the installation path before troubleshooting IDE completion.
 
-No extra config - effective on install.
+- **Git source**. The package in `uni_modules/see-u-ui` declares `"web-types": "./web-types.json"`. The current [npm build project](https://github.com/seeyouui/see-u-ui-npm) declares `"web-types": "./src/web-types.json"` at the package root.
+- **Published `see-u-ui@1.3.3`**. The file is at `node_modules/see-u-ui/src/web-types.json`. Only the nested `src/package.json` declares it. The root package manifest has no `web-types` field, so installing this version alone may leave completion unavailable.
 
-::: tip Union types autocomplete too
-For a prop like `type`, the legal values `'info' | 'primary' | 'error' | 'warning' | 'success'` are structured in web-types, so the IDE suggests these enum values directly - no doc lookup needed.
-:::
+To check completion, type `<see-` in a Vue template. Select `<see-button>` and inspect the suggested values for `type`, such as `primary` or `warning`. For the supported values in your installation, see [Button](/en/components/button/index) and the installed metadata.
