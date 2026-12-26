@@ -19,6 +19,8 @@ iframeSrc: /pages/seeTooltip/index
 
 - `trigger="hover"` works only on H5: the `mouseenter` / `mouseleave` handlers are wrapped in `#ifdef H5`. On App and mini programs, hovering does not open or close the tooltip.
 
+- On opening, the component measures its trigger and content. Near an edge, it shifts the bubble toward the viewport interior, allowing a 16 px margin when space permits. With `trigger="click"`, click the trigger again to hide the tooltip after `hideDelay`.
+
 ## Basic Usage
 
 - Set tip text with `content`.

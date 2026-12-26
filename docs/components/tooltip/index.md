@@ -19,6 +19,8 @@ iframeSrc: /pages/seeTooltip/index
 
 - `trigger="hover"` 仅在 H5 生效：`mouseenter` / `mouseleave` 的处理包在 `#ifdef H5` 中。App 与小程序端悬停不会打开或关闭提示。
 
+- 打开时会测量触发元素和内容尺寸。靠近屏幕边缘时，气泡会向视口内侧移动，空间足够时保留 16 px 边距。设置 `trigger="click"` 后，再次点击触发元素会在 `hideDelay` 指定的延迟后关闭提示。
+
 ## 基本使用
 
 - 通过 `content` 设置提示文字内容。

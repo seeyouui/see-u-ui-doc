@@ -15,6 +15,8 @@ iframeSrc: /pages/index/index
 
 ## 使用方式
 
+在 H5 上，引用可以指向原生元素或以 DOM 元素为根的 uni-app 视图。请在触发元素和气泡都已挂载且可见后测量。动态显示气泡时，先等待 `nextTick()`，再调用 `updatePosition()`。
+
 ```vue
 <template>
   <view ref="triggerRef">触发元素</view>
@@ -25,7 +27,7 @@ iframeSrc: /pages/index/index
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { usePopoverPosition } from 'see-u-ui'
 
 const triggerRef = ref(null)
@@ -37,6 +39,8 @@ const { popoverStyle, arrowStyle, updatePosition } = usePopoverPosition({
   position: ref('top'),
   offset: ref(12)
 })
+
+onMounted(updatePosition)
 </script>
 ```
 

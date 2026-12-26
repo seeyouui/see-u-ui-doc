@@ -9,30 +9,26 @@ iframeSrc: /pages/index/index
 
 # AI Overview
 
-> SeeYouUI is not just a component library for humans - it's built for AI, too.
+> Look up a single component through MCP, browse the library with `llms.txt` or use the same metadata for IDE completion.
 
-## Core Philosophy
+## How it works
 
-We believe AI will be deeply involved in future software development. So from day one, SeeYouUI has been designed to be **AI-native**: instead of bolting on a doc for AI as an afterthought, the library itself is machine-readable and machine-writable.
+The generator reads props, events and slots from component code, and descriptions and examples from `meta.ts`. It stores them in `registry.json`. MCP, agent rules, the two text files and IDE completion all use this registry.
 
-Concretely, we did three things:
-
-- **A Single Source of Truth (SSOT)**: every component's props / events / slots / examples are auto-extracted from source code into one `registry.json`. Maintain once, generate everywhere - it never drifts from the code.
-- **Multiple AI-consumable artifacts**: from that one SSOT, we auto-derive an MCP service, LLMs.txt, agent rule files, IDE completion - covering the integration entry points of mainstream AI tools.
-- **Query on demand, save context**: AI doesn't have to stuff the entire API doc into context. It queries the component it needs, precisely.
+Each distribution includes its own snapshot. A project using the [published npm package](/en/install) may have fewer components or events than the current Git source.
 
 ## Capabilities
 
 | Capability | For whom | How | Link |
 | --- | --- | --- | --- |
-| 🤖 MCP Service | [Cursor](https://www.cursor.com/) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) etc. | Query component API on demand, no context bloat | [MCP Integration](./mcp) |
+| 🤖 MCP Service | [Cursor](https://www.cursor.com/) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) etc. | Look up one component at a time | [MCP Integration](./mcp) |
 | 📄 LLMs.txt | Any LLM | Crawl the whole component API overview | [LLMs.txt](./llms) |
 | 📝 Agent Rules | [Cursor](https://www.cursor.com/) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) etc. | Root rule files, auto-read by AI | [Agent Rules](./agents) |
 | 💡 IDE Completion | [JetBrains](https://www.jetbrains.com/) IDEs | Autocomplete tags / props / events | [IDE Completion](./web-types) |
 
 ## Data Flow
 
-One SSOT, seven artifacts, covering almost every AI tool entry point:
+The registry feeds these tools and files.
 
 ```mermaid
 flowchart TD
@@ -43,14 +39,13 @@ flowchart TD
     A --> E["web-types.json<br/>IDE completion"]
 ```
 
-Change one source (component source + `meta.ts`), run `pnpm ai:gen`, and every AI entry point refreshes together - no separate maintenance.
+After editing the source or `meta.ts`, run `pnpm ai:gen` in `see-u-ui`. In `see-u-ui-mcp`, run `pnpm sync` and `pnpm test`, then restart the local service to load the new data. See [MCP Integration](./mcp) for setup.
 
 ## Coverage
 
-- **213 components** 100% covered, each with full metadata (`withMeta = 213 / 213`)
-- **2068 props** / **152 events** / **220 slots**, all structured and exposed
-- **Union literals inlined**: legal values like `'primary' | 'error' | 'warning'` are directly visible to AI - no guessing
-- **Consistency checks**: `missingMeta` / `metaError` / `noProps` / `noVue` validated at generation time, data you can trust
+The current Git registry contains **213 components**, **2,636 props**, **720 events** and **220 slots**. Counts include repeated names across components. All 213 components have a `meta.ts` file.
+
+The generator expands union types such as `'primary' | 'error' | 'warning'`. Its `report.json` lists missing metadata, parsing errors and components without detected props or Vue files.
 
 ## Where to Start
 

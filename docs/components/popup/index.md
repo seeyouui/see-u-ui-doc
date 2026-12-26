@@ -127,4 +127,6 @@ const onBeforeClose = () => {
 
 ### 跨平台说明
 
-- `isCloseOnPressBack` 为 `true` 时，组件只在 H5 端监听 `document` 的 `keydown`，按 Escape 会关闭弹层。App 与小程序端没有注册这个监听。
+- H5 上按 Escape 可以关闭弹层。当前 Git 版只让最上层的 Popup 处理按键。如果它的 `isCloseOnPressBack` 为 `false`，下层弹窗也不会关闭。App 和小程序不监听这个按键。
+- 当前 Git 版在 H5 与 [useLockScroll](/api/hooks/useLockScroll) 共享滚动锁。打开后仍可切换 `isLockScroll`。所有持锁组件都释放后，页面才恢复原来的行内样式和滚动位置。
+- 遮罩触发的异步校验只对本次打开有效。等待期间关闭并重新打开弹层，之前的校验结果不会关闭新弹层。

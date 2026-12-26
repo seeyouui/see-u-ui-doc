@@ -19,19 +19,25 @@ A modal dialog that displays content in a layer above the page. Supports confirm
 
 ## Basic Usage
 
-- Use `show` to control whether the modal is visible. It supports `v-model` two-way binding.
+The [Git source](/en/install) imports `see-popup` directly inside `see-modal`. WeChat Mini Programs need no extra registration on the page. If the modal is missing with `see-u-ui@1.3.3`, check for `see-popup` under `usingComponents` in the compiled `see-modal.json`. If the entry is missing, use the Git source.
+
+Control visibility with `v-model:show`. For a single confirmation button, set `:is-show-cancel-btn="false"`.
 
 ```vue
 <script setup>
 import { ref } from 'vue'
+
 const show = ref(false)
+const onConfirm = () => console.log('Confirmed')
+const onCancel = () => console.log('Cancelled')
 </script>
 
 <template>
+  <see-button title="Delete" @click="show = true" />
   <see-modal
     v-model:show="show"
     title="Confirm"
-    content="Are you sure you want to proceed?"
+    content="Are you sure you want to delete this item?"
     @on-confirm="onConfirm"
     @on-cancel="onCancel"
   />
@@ -48,49 +54,47 @@ const show = ref(false)
 
 ## Before Close Hook
 
-- Use `beforeClose` to run async validation before confirm/cancel closes the modal. Return `false` to prevent closing.
-- The hook receives `'confirm'` or `'cancel'` indicating which action triggered it.
+`beforeClose` receives `'confirm'` or `'cancel'` when a button is tapped. Return `false` or resolve a promise to `false` to keep the dialog open. In this example, Cancel is always available and Confirm requires a non-empty name.
 
-```html
-<see-modal v-model:show="show" title="Submit" content="Confirm submission?" :beforeClose="onBeforeClose" />
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
 
-<script setup>
-const onBeforeClose = (action) => {
-  if (action === 'confirm') {
-    // Return false to keep the modal open
-    return submitForm().then(() => true).catch(() => false)
-  }
-  return true
-}
+const show = ref(false)
+const name = ref('')
+const onBeforeClose = (action: 'confirm' | 'cancel') =>
+  action === 'cancel' || name.value.trim().length > 0
 </script>
+
+<template>
+  <see-button title="Edit name" @click="show = true" />
+  <see-modal v-model:show="show" title="Name" :before-close="onBeforeClose">
+    <input v-model="name" placeholder="Enter a name" />
+  </see-modal>
+</template>
 ```
 
 ## Imperative Usage
 
-- Call `modal.confirm()` or `modal.alert()`. On H5, the real component instance is mounted automatically.
+`modal.confirm()` shows both buttons. `modal.alert()` shows only the confirmation button. Both return a promise that resolves to `{ confirm, cancel }`. Check `result.confirm` before continuing. On H5, dismissing the dialog with Escape or by tapping the overlay when enabled also sets `cancel` to `true`.
+
+This example uses the Git source. On H5 with `see-u-ui@1.3.3`, the promise can remain pending after a click. Use the component above and listen for `@on-confirm` and `@on-cancel`.
 
 ```ts
-import { modal } from 'see-u-ui'
+import { modal } from '@/uni_modules/see-u-ui'
 
-// Confirmation dialog (confirm and cancel buttons)
 const result = await modal.confirm({
   title: 'Confirm',
-  content: 'Are you sure you want to delete?',
-  confirmType: 'danger'
+  content: 'Submit this order?',
+  confirmType: 'primary'
 })
 if (result.confirm) {
-  // User clicked confirm
+  await modal.alert('Submission confirmed')
 }
-
-// Alert dialog (confirm button only)
-await modal.alert({
-  title: 'Notice',
-  content: 'Operation successful.'
-})
 ```
 
-::: tip Note
-On H5, the imperative API mounts the real SeeModal component with `createApp`, so all props are supported, including `confirmType` and `beforeClose`. On Mini Program / App it falls back to `uni.showModal`, and some custom props are unavailable.
+::: tip Platform differences
+On H5, the helper mounts `SeeModal` and accepts `ModalOptions`, including `confirmType`, `beforeClose` and `isCloseOnClickOverlay`. Use the component for slots or custom width. On Mini Programs and App, the helper calls `uni.showModal` with the title, content, button labels and cancel button visibility.
 :::
 
 ## API
@@ -115,7 +119,7 @@ On H5, the imperative API mounts the real SeeModal component with `createApp`, s
 | duration | Transition duration (ms) | `number` | `300` |
 | isCloseOnClickOverlay | Whether clicking the overlay closes the modal | `boolean` | `false` |
 | isLockScroll | Whether to lock background scrolling while open | `boolean` | `true` |
-| beforeClose | Hook called before closing; return `false` to prevent | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | `null` |
+| beforeClose | Runs when Confirm or Cancel is tapped. Return `false` to keep the dialog open | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### Events
 

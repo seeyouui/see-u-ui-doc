@@ -93,33 +93,44 @@ const show = ref(false)
 
 ## 命令式调用
 
-Toast 支持命令式调用，无需在模板中声明组件。
+使用 `toast.success()` 等命令式方法时，请在当前页面放置一个 `<see-toast />`，等组件挂载后再调用。组件和 `toast` 要从同一份组件库引入。
 
-```ts
-import { toast } from 'see-u-ui'
+```vue
+<template>
+  <see-toast />
+  <see-button title="显示成功提示" @click="showSuccess" />
+  <see-button title="顶部提示" @click="showTop" />
+</template>
 
-// 成功提示
-toast.success('保存成功')
+<script setup>
+import { toast } from '@/uni_modules/see-u-ui'
 
-// 错误提示
-toast.error('操作失败')
-
-// 警告提示
-toast.warning('请注意')
-
-// 信息提示
-toast.info('提示信息')
-
-// 加载中
-toast.loading('加载中...')
-
-// 自定义配置
-toast.show({
-  message: '自定义提示',
+const showSuccess = () => toast.success('保存成功')
+const showTop = () => toast.show({
+  message: '收到新消息',
   type: 'info',
+  position: 'top',
   duration: 3000
 })
+</script>
 ```
+
+在 Git 源码中，`toast.show({ position: 'top' })` 只改变本次提示的位置。省略 `position` 时沿用组件设置。使用 `see-u-ui@1.3.3` 的 JavaScript 模板时，请改用 `import { toast } from 'see-u-ui/src/components/see-toast/index.ts'`。该版本忽略命令式调用中的 `position`，请直接在组件上设置 `<see-toast position="top" />`。
+
+其他提示可用 `toast.error()`、`toast.warning()` 或 `toast.info()`。`toast.loading()` 不会自动关闭，建议在 `finally` 中调用 `toast.hide()`，确保任务失败时也能关闭。
+
+```ts
+async function withLoading(task: () => Promise<void>) {
+  toast.loading('加载中...')
+  try {
+    await task()
+  } finally {
+    toast.hide()
+  }
+}
+```
+
+在 Git 源码中，最后挂载的 `<see-toast>` 响应命令式调用。切换或卸载当前组件时，旧提示和待执行的回调会被清除。正常关闭时，`toast.show` 的 `onClose` 回调只执行一次。组件的 `@on-close` 事件在退出动画结束后触发。
 
 ## API
 
@@ -127,7 +138,7 @@ toast.show({
 
 | 参数名 | 说明 | 类型 | 默认值 | 可选值 |
 | --- | --- | --- | --- | --- |
-| show | 是否显示（v-model） | `boolean` | `false` | `true`、`false` |
+| show | 是否显示（`v-model:show`） | `boolean` | `false` | `true`、`false` |
 | message | 提示文字 | `string` | `''` | 任意字符串 |
 | type | 提示类型 | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | `'default'` | - |
 | icon | 自定义图标 | `string` | `''` | 图标名称 |

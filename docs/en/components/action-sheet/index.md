@@ -13,6 +13,8 @@ A bottom-sheet menu that displays a list of actions for the user to choose from.
 
 ## Basic Usage
 
+In the [Git source](/en/install), `see-action-sheet` imports `see-popup` directly. WeChat Mini Programs need no extra registration on the page. If the sheet is missing with `see-u-ui@1.3.3`, check for `see-popup` under `usingComponents` in the compiled `see-action-sheet.json`. If the entry is missing, use the Git source.
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -20,13 +22,12 @@ import { ref } from 'vue'
 const show = ref(false)
 const actions = [
   { name: 'Option 1', value: 1 },
-  { name: 'Option 2', value: 2 },
+  { name: 'Option 2', value: 2, isDisabled: true },
   { name: 'Option 3', value: 3, color: '#ee0a24' },
 ]
 
-const onSelect = (action, index) => {
-  console.log('selected:', action, index)
-  show.value = false
+const onSelect = (action: { name: string }, index: number) => {
+  console.log('Selected', action.name, index)
 }
 </script>
 
@@ -66,7 +67,7 @@ const onSelect = (action, index) => {
 | isCloseOnClickOverlay | Whether clicking the overlay closes the sheet | `boolean` | `true` |
 | isRound | Whether to apply rounded top corners | `boolean` | `true` |
 | isSafeArea | Whether to adapt bottom safe area | `boolean` | `true` |
-| beforeClose | Hook called before closing; return `false` to cancel | `(() => boolean \| Promise<boolean>) \| null` | `null` |
+| beforeClose | Runs on overlay dismissal. Return `false` to keep the sheet open. Selecting an action or tapping Cancel bypasses this hook | `(() => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### ActionSheetAction
 
@@ -78,7 +79,7 @@ const onSelect = (action, index) => {
 | color | Text color | `string` | `-` |
 | isDisabled | Whether disabled | `boolean` | `false` |
 | loading | Whether showing loading indicator | `boolean` | `false` |
-| value | Custom payload value | `any` | `-` |
+| value | Custom payload value | `string \| number` | `-` |
 
 ### Events
 

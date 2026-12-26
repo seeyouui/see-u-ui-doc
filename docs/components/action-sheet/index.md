@@ -13,6 +13,8 @@ iframeSrc: /pages/seeActionSheet/index
 
 ## 基本使用
 
+[Git 源码](/install)中的 `see-action-sheet` 直接引入 `see-popup`，微信小程序页面无需单独注册。使用 `see-u-ui@1.3.3` 时若面板未显示，请检查编译产物 `see-action-sheet.json` 的 `usingComponents`。若缺少 `see-popup`，可改用 Git 源码。
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -20,13 +22,12 @@ import { ref } from 'vue'
 const show = ref(false)
 const actions = [
   { name: '选项一', value: 1 },
-  { name: '选项二', value: 2 },
+  { name: '选项二', value: 2, isDisabled: true },
   { name: '选项三', value: 3, color: '#ee0a24' },
 ]
 
-const onSelect = (action, index) => {
-  console.log('选中:', action, index)
-  show.value = false
+const onSelect = (action: { name: string }, index: number) => {
+  console.log('已选中', action.name, index)
 }
 </script>
 
@@ -55,7 +56,7 @@ const onSelect = (action, index) => {
 
 | 参数名 | 说明 | 类型 | 默认值 |
 |--------|------|------|--------|
-| show | 是否显示（v-model） | `Boolean` | `false` |
+| show | 是否显示（`v-model:show`） | `Boolean` | `false` |
 | title | 标题 | `String` | `''` |
 | description | 描述文字 | `String` | `''` |
 | actions | 选项列表。`null` 或不是数组时不渲染选项；`null` 或非对象的选项会被隐藏，后续选项的原始索引保持不变 | `ActionSheetAction[]` | `[]` |
@@ -66,7 +67,7 @@ const onSelect = (action, index) => {
 | isCloseOnClickOverlay | 点击遮罩是否关闭 | `Boolean` | `true` |
 | isRound | 是否圆角 | `Boolean` | `true` |
 | isSafeArea | 是否适配安全区 | `Boolean` | `true` |
-| beforeClose | 关闭前钩子 | `(() => boolean \| Promise<boolean>) \| null` | `null` |
+| beforeClose | 点击遮罩关闭时调用，返回 `false` 可阻止关闭。选择选项或点击取消时不会调用 | `(() => boolean \| Promise<boolean>) \| null` | `null` |
 
 ### ActionSheetAction
 
@@ -78,7 +79,7 @@ const onSelect = (action, index) => {
 | color | 选项文字颜色 | `String` | - |
 | isDisabled | 是否禁用 | `Boolean` | `false` |
 | loading | 是否加载中 | `Boolean` | `false` |
-| value | 选项值 | `any` | - |
+| value | 选项值 | `string \| number` | - |
 
 ### Events
 

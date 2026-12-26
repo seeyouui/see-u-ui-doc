@@ -29,6 +29,7 @@ export const commonSidebarEn = [
         text: "Basic Components",
         items: [
           { text: "Color", link: "/en/components/color/index.md" },
+          { text: "Config", link: "/en/components/config/index.md" },
           { text: "Button", link: "/en/components/button/index.md" },
           { text: "Text", link: "/en/components/text/index.md" },
           { text: "TextEllipsis", link: "/en/components/text-ellipsis/index.md" },

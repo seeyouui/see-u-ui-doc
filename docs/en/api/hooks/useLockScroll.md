@@ -46,9 +46,9 @@ Force-reset the global lock state: set the lock count to 0 and restore the body 
 On H5, the first lock saves `document.documentElement.scrollTop` or `document.body.scrollTop`, and sets `body` to `overflow: hidden`, `position: fixed`, `top` to the negative scroll position, and `width: 100%`. The last unlock restores those styles and writes the saved scroll position back. `resetLockScroll()` restores the `body` styles only and does not write the saved scroll position back.
 
 ::: info Cross-platform
-Only H5 modifies `body` styles to lock scrolling. Mini-program / App have no DOM, so `useLockScroll` / `resetLockScroll` only track lock state and counts and are safe to call (use `@touchmove.stop.prevent` on the overlay or `page-meta` to prevent scroll-through).
+Only H5 modifies `body` styles to lock scrolling. On mini programs and App without a DOM, the hook tracks local state and both functions are safe to call. Use `@touchmove.stop.prevent` on the overlay or `page-meta` to prevent scroll-through.
 :::
 
 ::: tip Note
-When multiple components lock scrolling simultaneously, reference counting ensures `body` scroll is restored only after every lock is released. Locks are automatically released on unmount.
+Scrolling resumes after the last component releases its lock. Each component releases its lock on unmount. In the current Git version, Popup shares this lock on H5. The hook preserves the original inline styles and their priorities. After a reset, an old component that unmounts later cannot release a new page's lock.
 :::
