@@ -53,7 +53,7 @@ const onImgTap = (src, urls) => console.log('img', src, urls)
 
 ## Custom Tag Styles
 
-Use `tagStyle` to inject inline styles for specific tags. They merge with any existing `style` attribute.
+Use `tagStyle` to inject inline styles for specific tags. They merge with any existing `style` attribute. The default HTML selectors only load on H5. Mini programs use native `rich-text`. For consistent paragraph spacing, pass `:tag-style="{ p: 'margin: 8px 0' }"`.
 
 - Useful when you want to restyle rich text without changing the source HTML.
 

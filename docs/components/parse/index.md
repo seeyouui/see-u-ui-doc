@@ -54,6 +54,7 @@ const onImgTap = (src, urls) => console.log('img', src, urls)
 ## 自定义标签样式（tagStyle）
 
 - 通过 `tagStyle` 给指定标签注入额外内联样式，会与标签原有 `style` 合并。
+- H5 的 HTML 标签样式只在浏览器端加载。小程序使用原生 `rich-text`，需要固定段落间距时可传入 `:tag-style="{ p: 'margin: 8px 0' }"`。
 - 适合在不修改源 HTML 的情况下统一调整富文本外观。
 
 ```html:line-numbers {}

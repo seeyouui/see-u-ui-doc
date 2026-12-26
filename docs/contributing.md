@@ -29,7 +29,7 @@ iframeSrc: /pages/index/index
 
 ## 我们的开发流程
 
-组件源码统一维护在 [see-u-ui](https://github.com/seeyouui/see-u-ui) 的 `uni_modules/see-u-ui` 中。CLI 仓库的 `src` 和 npm 打包仓库的 `upstream` 都是 Git 子模块，各自通过 gitlink 固定主库提交。拉取包含新指针的更新后，请在对应仓库执行 `git submodule update --init --recursive`。
+组件源码统一维护在 [see-u-ui](https://github.com/seeyouui/see-u-ui) 的 `uni_modules/see-u-ui` 中。CLI 仓库的 `src` 和 npm 打包仓库的 `upstream` 都是 Git 子模块，各自通过 gitlink 固定主库提交。拉取更新后，请在对应仓库执行 `pnpm run prepare`，脚本会核对本地改动和固定的主库版本。
 
 首次检出时，在计划存放这些仓库的父目录中执行以下命令。
 

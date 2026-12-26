@@ -29,7 +29,7 @@ If you are not yet sure how to submit a Pull Request on GitHub, you can read the
 
 ## Our Development Workflow
 
-Edit components in [see-u-ui](https://github.com/seeyouui/see-u-ui) under `uni_modules/see-u-ui`. The CLI’s `src` and the npm builder’s `upstream` are Git submodules. Each gitlink records a specific source commit. After pulling an updated pointer, run `git submodule update --init --recursive` in that repository.
+Edit components in [see-u-ui](https://github.com/seeyouui/see-u-ui) under `uni_modules/see-u-ui`. The CLI’s `src` and the npm builder’s `upstream` are Git submodules. Each gitlink records a specific source commit. After pulling an update, run `pnpm run prepare` in that repository to check for local changes and verify the pinned revision.
 
 For a fresh checkout, run these commands from the parent directory.
 
