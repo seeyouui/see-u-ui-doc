@@ -38,7 +38,8 @@ Cell-style selectable list built on [Cell](/en/components/cell/) + [CellGroup](/
 ## Keyboard, disabled state and invalid values
 
 - Options can receive focus and use a roving tabindex: only the first selected enabled option, or the first enabled option when none is selected, has `tabindex` `0`, and the others have `-1`. A disabled option has `tabindex` `-1`.
-- H5 only: pressing Enter or Space on an option toggles it and prevents Space from scrolling the page. Repeated keydown events from holding a key do not fire again. Arrow keys move focus between enabled options, skipping disabled ones, and Home / End move to the first / last enabled option. Arrow keys only move focus and do not change the selection.
+- On H5, Down and Right move focus to the next enabled option. Up and Left move to the previous one. Navigation wraps at both ends. Home and End focus the first and last enabled options. These keys leave the selection unchanged.
+- On H5, Enter or Space selects the focused option in single mode and toggles it in multiple mode. Space prevents page scrolling. Holding either key does not repeat the action.
 - When `isDisabled` or `isReadonly` is `true`, or a parent Form is disabled or readonly, clicks and key presses do not change the selection, and all options are removed from the tab order.
 - When `options` is not an array, no options are rendered. A `null` or non-object option is ignored.
 - In single mode, if `modelValue` is an array, only the first value is shown as selected. In multiple mode, if `modelValue` is a scalar, it is treated as one selected value.

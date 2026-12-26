@@ -27,8 +27,22 @@ iframeSrc: /pages/seeArea/index
 
 ### Vant areaList
 
+用地区码的前两位关联省和市，前四位关联市和区县。大型地区表可以直接传入，组件在转换时按前缀分组。下面用一组示例编码预选区县，确认后 `codes` 会更新为新的编码路径。
+
+```js
+import { ref } from 'vue'
+
+const show = ref(true)
+const codes = ref(['100000', '100100', '100101'])
+const areaList = {
+  province_list: { '100000': '示例省' },
+  city_list: { '100100': '示例市' },
+  county_list: { '100101': '东区', '100102': '西区' }
+}
+```
+
 ```html:line-numbers {}
-<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+<see-area v-model:show="show" v-model="codes" :area-list="areaList" :columns-num="3" />
 ```
 
 ## 键盘与无效数据
