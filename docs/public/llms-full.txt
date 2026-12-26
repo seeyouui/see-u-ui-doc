@@ -225,7 +225,7 @@
 ### Config config `<see-config>`
 
 全局配置注入组件，作为应用根容器提供主题（明暗）、主题色 CSS 变量与全局骨架屏能力，内容通过默认插槽渲染
-文档: https://www.seeuui.cn/config/
+文档: https://www.seeuui.cn/components/config/
 
 **Slots**: `skeleton`, `default`
 
@@ -512,6 +512,9 @@
 <see-text :text="1299.99" mode="price" :isCountUp="true"></see-text>
 <see-text text="13800138000" mode="phone" type="primary"></see-text>
 ```
+```html
+<see-text :text="1234.567" mode="price" />
+```
 
 ### TextEllipsis 文本省略 `<see-text-ellipsis>`
 
@@ -669,6 +672,9 @@
 ```html
 <see-auto-complete v-model="keyword" :fetch-suggestions="fetchRemote" :debounce="200" />
 ```
+```html
+<see-auto-complete v-model="keyword" :options="options" :max-suggestions="10" />
+```
 
 ### Calendar 日历 `<see-calendar>`
 
@@ -811,34 +817,6 @@
 <see-check-button v-model="values" :options="options" is-multiple :max="3" is-round />
 ```
 
-### CheckIn 签到 `<see-check-in>`
-
-每日签到卡片：展示连续签到天数、每日签到状态与奖励，支持签到按钮、今日已签到状态、日期点击与底部提示，常用于会员中心与积分任务。
-文档: https://www.seeuui.cn/components/check-in/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 标题（空则使用内置文案） |
-| streak | `number` | 否 | 0 | 连续签到天数 |
-| days | `CheckInDay[]` | 否 | [] | 每日签到列表 |
-| isCheckedToday | `boolean` | 否 | false | 今天是否已签到 |
-| buttonText | `string` | 否 | '' | 签到按钮文案（空则使用内置文案） |
-| checkedText | `string` | 否 | '' | 已签到按钮文案（空则使用内置文案） |
-| tip | `string` | 否 | '' | 底部提示文案 |
-| isDisabled | `boolean` | 否 | false | 是否禁用 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-check-in :streak="2" :days="days" tip="连续签到 7 天可领取额外奖励" @onCheckIn="onCheckIn" />
-```
-```html
-<see-check-in :streak="3" :days="days" is-checked-today />
-```
-
 ### CheckList 可勾选列表 `<see-check-list>`
 
 基于单元格的可勾选列表：单选/多选、最大数量、禁用项、inset 分组；适合设置项与筛选条件。
@@ -855,6 +833,8 @@
 | isInset | `boolean` | 否 | false | 是否圆角卡片分组 |
 | title | `string` | 否 | '' | 分组标题 |
 | checkedColor | `string` | 否 | 'var(--see-primary)' | 选中图标颜色 |
+| isDisabled | `boolean` | 否 | false | 是否禁用（父级 Form 禁用时同样生效） |
+| isReadonly | `boolean` | 否 | false | 是否只读（父级 Form 只读时同样生效） |
 | ariaLabel | `string` | 否 | '' | 无障碍标签 |
 
 **示例**
@@ -1957,6 +1937,7 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 | placeholder | `string` | 否 | '' | 占位文案 |
 | title | `string` | 否 | '' | 弹层标题 |
 | isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读（父级 Form 的 isReadonly 也会生效） |
 | isClearable | `boolean` | 否 | false | 是否可清空 |
 | maxHeight | `string` | 否 | '50vh' | 列表最大高度 |
 | ariaLabel | `string` | 否 | '' | 无障碍标签 |
@@ -2866,6 +2847,13 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```html
 <see-count-down :time="90061000" :showDays="true" format="DD 天 HH:mm:ss" @on-change="onChange" />
 ```
+```html
+<see-count-down :time="60000">
+  <template #default="{ total, formatted }">
+    <text>{{ total > 0 ? formatted : '已结束' }}</text>
+  </template>
+</see-count-down>
+```
 
 ### CountTo 数字滚动 `<see-count-to>`
 
@@ -3290,6 +3278,9 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
   @on-row-click="onRowClick"
 />
 ```
+```html
+<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :row-height="40" @on-selection-change="onSelectionChange" />
+```
 
 ### Timeline 时间轴 `<see-timeline>`
 
@@ -3453,7 +3444,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| modelValue | `(string \| number)[]` | 否 | [] | 当前展开项 name 数组（v-model） |
+| modelValue | `(string \| number)[] \| string \| number` | 否 | [] | 当前展开项 name 数组（v-model）；手风琴模式下也可传入单个 name |
 | isAccordion | `boolean` | 否 | false | 是否手风琴模式 |
 | isShowBorder | `boolean` | 否 | true | 是否显示边框 |
 
@@ -3582,39 +3573,6 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 <see-drawer v-model:show="show" placement="right" size="60%" title="详情">
   <view style="padding: 24rpx;">右侧抽屉</view>
 </see-drawer>
-```
-
-### FlashSale 秒杀 `<see-flash-sale>`
-
-秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。
-文档: https://www.seeuui.cn/components/flash-sale/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 商品标题 |
-| image | `string` | 否 | '' | 商品图片地址 |
-| price | `number` | 否 | 0 | 秒杀价 |
-| originPrice | `number` | 否 | 0 | 原价（不传或为 0 则不显示） |
-| currency | `string` | 否 | '¥' | 货币符号 |
-| decimals | `number` | 否 | 2 | 小数位数 |
-| sold | `number` | 否 | 0 | 已抢数量 |
-| total | `number` | 否 | 0 | 总库存 |
-| timeText | `string` | 否 | '' | 倒计时或时间提示文案（如 距结束 01:23:45） |
-| status | `'upcoming' \| 'ongoing' \| 'soldout' \| 'ended'` | 否 | 'ongoing' | 状态 |
-| buttonText | `string` | 否 | '' | 按钮文案（空则按状态使用内置文案） |
-| isShowProgress | `boolean` | 否 | true | 是否显示抢购进度 |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />
-```
-```html
-<see-flash-sale title="保温杯" status="soldout" :price="19.9" :origin-price="59" :sold="100" :total="100" />
 ```
 
 ### FloatingBubble 浮动气泡 `<see-floating-bubble>`
@@ -4259,6 +4217,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | duration | `number` | 否 | - | 滚动动画时长（ms） |
 | target | `string` | 否 | - | 指定滚动容器选择器 |
 | isCustom | `boolean` | 否 | - | 是否使用自定义插槽 |
+| ariaLabel | `string` | 否 | '回到顶部' | 无障碍标签 |
 
 **Slots**: `default`
 
@@ -4426,6 +4385,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 ```html
 <template>
   <see-dropdown>
+    <template #menu>
+      <see-dropdown-item name="sort" title="排序" />
+    </template>
     <template #panels>
       <see-dropdown-panel name="sort">
         <view>排序面板内容</view>
@@ -5073,6 +5035,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
   />
 </template>
 ```
+```html
+<see-tree :data="data" key-field="id" label-field="label" is-filterable is-virtual :virtual-height="400" :node-height="40" />
+```
 
 ### TreeSelect 分类选择 `<see-tree-select>`
 
@@ -5322,81 +5287,6 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-approval-card title="采购申请" approval-no="SP202612250002" applicant="李四" :amount="5600" status="approved" @onDetail="onDetail" />
 ```
 
-### ExpenseCard 报销卡片 `<see-expense-card>`
-
-报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。
-文档: https://www.seeuui.cn/components/expense-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 报销标题 |
-| expenseNo | `string` | 否 | '' | 报销单号（为空时不显示） |
-| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
-| category | `string` | 否 | '' | 费用类别（为空时不显示） |
-| date | `string` | 否 | '' | 费用日期文案（为空时不显示） |
-| amount | `number \| string` | 否 | 0 | 报销金额（保留 decimals 位小数并添加千分位；负数按 0 处理，非有限数字按 0 处理） |
-| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
-| currency | `string` | 否 | '¥' | 货币符号 |
-| itemCount | `number \| string` | 否 | 0 | 明细条数（向下取整，负数与非有限数字按 0 处理；为 0 时不显示） |
-| note | `string` | 否 | '' | 备注（为空时不显示；最多显示 2 行，超出省略） |
-| status | `'draft' \| 'pending' \| 'approved' \| 'rejected' \| 'paid'` | 否 | 'draft' | 状态（非法值回退为 draft） |
-| submitText | `string` | 否 | '' | 自定义提交按钮文案（空则使用内置文案） |
-| editText | `string` | 否 | '' | 自定义编辑按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制报销单号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（草稿为编辑与提交，已驳回为查看详情与编辑，其他状态为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“报销”、报销标题、报销单号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-expense-card title="上海出差报销" expense-no="BX202612250001" applicant="张三" category="差旅费" date="2026-12-25" :amount="3280.5" :item-count="4" note="往返高铁与两晚住宿" status="draft" @onSubmit="onSubmit" @onEdit="onEdit" />
-```
-```html
-<see-expense-card title="办公用品采购" expense-no="BX202612250002" applicant="李四" :amount="560" status="paid" @onDetail="onDetail" />
-```
-
-### LeaveCard 请假卡片 `<see-leave-card>`
-
-请假卡片：展示请假类型/标题、请假单号（可复制）、申请人、开始/结束时间与请假时长、请假事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 HR 请假申请、考勤审批与 OA 流程列表。
-文档: https://www.seeuui.cn/components/leave-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 请假类型/标题 |
-| leaveNo | `string` | 否 | '' | 请假单号（为空时不显示） |
-| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
-| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
-| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
-| duration | `string` | 否 | '' | 请假时长文案（如 2 天、4 小时） |
-| reason | `string` | 否 | '' | 请假事由（为空时不显示；最多显示 2 行，超出省略） |
-| status | `'pending' \| 'approved' \| 'rejected' \| 'canceled'` | 否 | 'pending' | 状态（非法值回退为 pending） |
-| isApprover | `boolean` | 否 | false | 是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮） |
-| withdrawText | `string` | 否 | '' | 自定义撤销按钮文案（空则使用内置文案） |
-| approveText | `string` | 否 | '' | 自定义同意按钮文案（空则使用内置文案） |
-| rejectText | `string` | 否 | '' | 自定义驳回按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制请假单号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“请假”、请假标题、请假单号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-leave-card title="年假" leave-no="QJ202612250001" applicant="张三" start-time="2026-12-28 09:00" end-time="2026-12-29 18:00" duration="2 天" reason="回老家探亲" status="pending" @onWithdraw="onWithdraw" />
-```
-```html
-<see-leave-card title="病假" leave-no="QJ202612250002" applicant="李四" start-time="2026-12-25 09:00" end-time="2026-12-25 13:00" duration="4 小时" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
-```
-
 ### Area 省市区选择 `<see-area>`
 
 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。
@@ -5426,6 +5316,46 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+```
+
+### AssetCard 资产卡片 `<see-asset-card>`
+
+资产卡片：展示资产名称、资产编码（可复制）、分类、型号、保管人、部门、存放位置、购置日期与资产价值，支持使用中/闲置/维修中/已借出/已报废状态；闲置时显示借用与领用按钮，使用中/已借出显示报修与归还按钮，维修中/已报废显示查看详情按钮，常用于企业固定资产、IT 设备台账与设备借用管理。
+文档: https://www.seeuui.cn/components/asset-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 资产名称 |
+| assetCode | `string` | 否 | '' | 资产编码（为空时不显示） |
+| category | `string` | 否 | '' | 资产分类（为空时不显示） |
+| model | `string` | 否 | '' | 型号/规格（为空时不显示） |
+| custodian | `string` | 否 | '' | 保管人（为空时不显示） |
+| department | `string` | 否 | '' | 所属部门（为空时不显示） |
+| location | `string` | 否 | '' | 存放位置（为空时不显示） |
+| purchaseDate | `string` | 否 | '' | 购置日期文案（为空时不显示） |
+| value | `string \| number` | 否 | '' | 资产价值（数字或数字字符串按千分位与两位小数格式化并加货币符号；其他字符串原样显示；为空时不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（仅在资产价值为数字或数字字符串时显示在前面） |
+| status | `'inUse' \| 'idle' \| 'maintenance' \| 'lentOut' \| 'scrapped'` | 否 | 'inUse' | 状态（非法值回退为 inUse） |
+| claimText | `string` | 否 | '' | 自定义领用按钮文案（空则使用内置文案） |
+| borrowText | `string` | 否 | '' | 自定义借用按钮文案（空则使用内置文案） |
+| returnText | `string` | 否 | '' | 自定义归还按钮文案（空则使用内置文案） |
+| repairText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制资产编码按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（闲置为借用与领用，使用中/已借出为报修与归还，维修中/已报废为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“资产”、资产名称、资产编码与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-asset-card name="MacBook Pro 14" asset-code="ZC202612250001" category="电子设备" model="M4 Pro / 24GB" custodian="张三" department="研发部" location="总部大楼 3F-A12" purchase-date="2026-03-18" :value="16999" status="inUse" @onReturn="onReturn" @onRepair="onRepair" />
+```
+```html
+<see-asset-card name="便携投影仪" asset-code="ZC202612250002" category="会议设备" model="XGIMI H6" location="仓库 B-02" :value="3999" status="idle" @onBorrow="onBorrow" @onClaim="onClaim" />
 ```
 
 ### AttendanceCard 考勤卡片 `<see-attendance-card>`
@@ -5524,7 +5454,6 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-bill-card title="11 月水费账单" bill-no="BILL202611250002" :amount="58" due-date="2026-12-10" :overdue-days="15" status="overdue" @onAction="onAction" />
 ```
 
-
 ### BookingCard 预约卡片 `<see-booking-card>`
 
 预约卡片：展示预约项目、副标题、日期、时段、地点、联系人、人数、预约编号与状态，支持待确认/已确认/已完成/已取消状态，以及取消预约与查看详情按钮，常用于服务预约、场地预订与到店预约记录。
@@ -5589,6 +5518,117 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-cart-bar is-edit :checked-count="1" @onDelete="onDelete" />
+```
+
+### ChargingCard 充电卡片 `<see-charging-card>`
+
+充电卡片：展示充电站名称、充电枪编号（可复制）、接口类型（直流/交流）、功率（kW）、电池 SOC 百分比与进度条、已充电量（kWh）、已充时长与费用，支持空闲/充电中/已完成/故障/已预约状态；空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮，常用于新能源汽车充电、充电站运营与充电订单列表。
+文档: https://www.seeuui.cn/components/charging-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| stationName | `string` | 否 | '' | 充电站名称 |
+| chargerCode | `string` | 否 | '' | 充电枪 / 充电桩编号（为空时不显示） |
+| connectorType | `string` | 否 | '' | 接口类型，如直流快充 / 交流慢充（为空时不显示） |
+| power | `number \| string` | 否 | '' | 充电功率（非负有限数字或数字字符串显示为 kW，非数字字符串原样显示，负数或非有限数字不显示） |
+| soc | `number \| string` | 否 | '' | 电池 SOC（数字或数字字符串按百分比显示并带进度条，限制在 0-100，非数字字符串原样显示且不带进度条，为空或非有限数字不显示） |
+| energy | `number \| string` | 否 | '' | 已充电量（非负有限数字或数字字符串显示为 kWh，非数字字符串原样显示，负数或非有限数字不显示） |
+| duration | `string` | 否 | '' | 已充时长文案（为空时不显示） |
+| amount | `number \| string` | 否 | '' | 充电费用（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（费用为数字时使用） |
+| status | `'idle' \| 'charging' \| 'completed' \| 'fault' \| 'reserved'` | 否 | 'idle' | 状态（非法值回退为 idle） |
+| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| startText | `string` | 否 | '' | 自定义开始充电按钮文案（空则使用内置文案） |
+| stopText | `string` | 否 | '' | 自定义停止充电按钮文案（空则使用内置文案） |
+| payText | `string` | 否 | '' | 自定义支付按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制充电枪编号按钮 |
+| isShowSoc | `boolean` | 否 | true | 是否显示电池 SOC |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（空闲为预约与开始充电，充电中为停止充电，已完成为查看详情与支付，故障为查看详情与报修，已预约为取消预约与开始充电） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“充电”、充电站名称、充电枪编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-charging-card station-name="科技园超级充电站" charger-code="GUN-A03" connector-type="直流快充" :power="120" :soc="62" :energy="18.6" duration="00:25:40" :amount="27.9" status="charging" @onStop="onStop" />
+```
+```html
+<see-charging-card station-name="市民中心充电站" charger-code="GUN-B12" connector-type="交流慢充" :power="7" :soc="100" :energy="32.4" duration="04:12:08" amount="35.64" status="completed" @onPay="onPay" @onDetail="onDetail" />
+```
+
+### CheckIn 签到 `<see-check-in>`
+
+每日签到卡片：展示连续签到天数、每日签到状态与奖励，支持签到按钮、今日已签到状态、日期点击与底部提示，常用于会员中心与积分任务。
+文档: https://www.seeuui.cn/components/check-in/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| streak | `number` | 否 | 0 | 连续签到天数 |
+| days | `CheckInDay[]` | 否 | [] | 每日签到列表 |
+| isCheckedToday | `boolean` | 否 | false | 今天是否已签到 |
+| buttonText | `string` | 否 | '' | 签到按钮文案（空则使用内置文案） |
+| checkedText | `string` | 否 | '' | 已签到按钮文案（空则使用内置文案） |
+| tip | `string` | 否 | '' | 底部提示文案 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-check-in :streak="2" :days="days" tip="连续签到 7 天可领取额外奖励" @onCheckIn="onCheckIn" />
+```
+```html
+<see-check-in :streak="3" :days="days" is-checked-today />
+```
+
+### ClinicCard 就诊卡片 `<see-clinic-card>`
+
+就诊卡片：展示医院与科室、医生姓名与职称、就诊号/排队号（可复制）、就诊人、就诊时间与诊室/楼层、挂号费，支持已预约/候诊中/就诊中/已完成/已取消/已过号状态；已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示重新预约与查看报告按钮，已取消与已过号显示查看详情与重新预约按钮，常用于互联网医院、门诊挂号与就诊记录列表。
+文档: https://www.seeuui.cn/components/clinic-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| hospital | `string` | 否 | '' | 医院名称 |
+| department | `string` | 否 | '' | 科室（为空时不显示） |
+| doctorName | `string` | 否 | '' | 医生姓名（与职称为空时不显示医生行） |
+| doctorTitle | `string` | 否 | '' | 医生职称（与姓名为空时不显示医生行） |
+| queueNo | `string` | 否 | '' | 就诊号 / 排队号（为空时不显示） |
+| patientName | `string` | 否 | '' | 就诊人姓名（为空时不显示） |
+| appointmentTime | `string` | 否 | '' | 就诊时间文案（与诊室为空时不显示该行） |
+| room | `string` | 否 | '' | 诊室 / 楼层（与就诊时间为空时不显示该行） |
+| fee | `number \| string` | 否 | '' | 挂号费（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（挂号费为数字时使用） |
+| status | `'booked' \| 'waiting' \| 'inProgress' \| 'completed' \| 'canceled' \| 'missed'` | 否 | 'booked' | 状态（非法值回退为 booked） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
+| viewQueueText | `string` | 否 | '' | 自定义查看排队按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
+| rebookText | `string` | 否 | '' | 自定义重新预约按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制就诊号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，候诊中为查看排队，就诊中为查看详情，已完成为重新预约与查看报告，已取消与已过号为查看详情与重新预约） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“就诊”、医院、科室、就诊号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-clinic-card hospital="市第一人民医院" department="心血管内科" doctor-name="王医生" doctor-title="主任医师" queue-no="A012" patient-name="张三" appointment-time="2026-12-26 09:30" room="门诊楼 3F 305" :fee="25" status="booked" @onCheckIn="onCheckIn" @onCancel="onCancel" />
+```
+```html
+<see-clinic-card hospital="市第一人民医院" department="呼吸内科" doctor-name="李医生" doctor-title="副主任医师" queue-no="B007" patient-name="张三" room="门诊楼 2F 210" status="waiting" @onViewQueue="onViewQueue" />
 ```
 
 ### ContactCard 联系人卡片 `<see-contact-card>`
@@ -5704,7 +5744,6 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-contract-card name="房屋租赁合同" contract-no="HT202612250002" party="张三" :amount="36000" :sign-progress="50" status="pending" @onAction="onAction" />
 ```
 
-
 ### Coupon 优惠券 `<see-coupon>`
 
 优惠券卡片组件，支持满减/折扣两种券面、四种主题色、可用/已领/已用/过期状态与领取按钮
@@ -5805,6 +5844,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
 ```
 
+### CourseCard 课程卡片 `<see-course-card>`
+
+课程卡片：展示课程标题、课程编号（可复制）、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条，支持未开始/学习中/已完成/已过期状态；未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮，常用于在线教育、企业培训与学习中心的我的课程列表。
+文档: https://www.seeuui.cn/components/course-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 课程标题 |
+| courseCode | `string` | 否 | '' | 课程编号（为空时不显示） |
+| instructor | `string` | 否 | '' | 讲师（为空时不显示） |
+| category | `string` | 否 | '' | 分类 / 标签（为空时不显示） |
+| schedule | `string` | 否 | '' | 课程安排 / 下次上课时间文案（为空时不显示） |
+| completedLessons | `number \| string` | 否 | 0 | 已完成课时数（非负有限数字；非法或为空时按 0 显示） |
+| totalLessons | `number \| string` | 否 | '' | 总课时数（正有限数字；非法、为空或不大于 0 时不显示课时与进度） |
+| status | `'notStarted' \| 'learning' \| 'completed' \| 'expired'` | 否 | 'notStarted' | 状态（非法值回退为 notStarted） |
+| startText | `string` | 否 | '' | 自定义开始学习按钮文案（空则使用内置文案） |
+| continueText | `string` | 否 | '' | 自定义继续学习按钮文案（空则使用内置文案） |
+| reviewText | `string` | 否 | '' | 自定义复习按钮文案（空则使用内置文案） |
+| certificateText | `string` | 否 | '' | 自定义查看证书按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制课程编号按钮 |
+| isShowProgress | `boolean` | 否 | true | 是否显示学习进度（已完成/总课时与进度百分比条） |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（未开始为开始学习，学习中为继续学习，已完成为复习与查看证书，已过期为查看详情与续费） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“课程”、课程标题、课程编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-course-card title="Vue 3 从入门到实战" course-code="CRS-2026-001" instructor="张老师" category="前端开发" schedule="下次上课 12-28 19:30" :completed-lessons="6" :total-lessons="24" status="learning" @onContinue="onContinue" />
+```
+```html
+<see-course-card title="TypeScript 进阶" course-code="CRS-2026-002" instructor="李老师" category="前端开发" :completed-lessons="18" :total-lessons="18" status="completed" @onReview="onReview" @onCertificate="onCertificate" />
+```
+
 ### Delivery 配送方式 `<see-delivery>`
 
 配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。
@@ -5826,6 +5904,121 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-delivery v-model="delivery" :options="options" @onChange="onChange" />
+```
+
+### DeviceCard 设备卡片 `<see-device-card>`
+
+设备卡片：展示设备名称、设备 ID / SN（可复制）、房间/位置、型号与固件版本、电量与信号强度（进度条）、最近活跃时间，支持在线/离线/故障/升级中/待机状态；在线与待机显示开关与控制按钮，离线与故障显示重新连接与诊断按钮，升级中显示查看详情按钮，常用于智能家居、IoT 设备管理与设备运维列表。
+文档: https://www.seeuui.cn/components/device-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 设备名称 |
+| deviceId | `string` | 否 | '' | 设备 ID / SN（为空时不显示） |
+| location | `string` | 否 | '' | 房间 / 位置（为空时不显示） |
+| model | `string` | 否 | '' | 设备型号（为空时不显示） |
+| firmware | `string` | 否 | '' | 固件版本（为空时不显示） |
+| battery | `number \| string` | 否 | '' | 电量（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示） |
+| signal | `number \| string` | 否 | '' | 信号强度（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示） |
+| lastActive | `string` | 否 | '' | 最近活跃时间文案（为空时不显示） |
+| status | `'online' \| 'offline' \| 'fault' \| 'upgrading' \| 'standby'` | 否 | 'online' | 状态（非法值回退为 online） |
+| toggleText | `string` | 否 | '' | 自定义开关按钮文案（空则使用内置文案） |
+| controlText | `string` | 否 | '' | 自定义控制按钮文案（空则使用内置文案） |
+| reconnectText | `string` | 否 | '' | 自定义重新连接按钮文案（空则使用内置文案） |
+| diagnoseText | `string` | 否 | '' | 自定义诊断按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制设备 ID 按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（在线/待机为开关与控制，离线/故障为重新连接与诊断，升级中为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“设备”、设备名称、设备 ID 与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-device-card name="客厅空调" device-id="AC-20261225001" location="客厅" model="KFR-35GW" firmware="v2.3.1" :battery="86" :signal="72" last-active="2026-12-25 20:30" status="online" @onToggle="onToggle" @onControl="onControl" />
+```
+```html
+<see-device-card name="卧室门锁" device-id="LK-20261225002" location="卧室" :battery="12" signal="弱" last-active="2026-12-24 08:10" status="offline" @onReconnect="onReconnect" @onDiagnose="onDiagnose" />
+```
+
+### ExamCard 考试卡片 `<see-exam-card>`
+
+考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。
+文档: https://www.seeuui.cn/components/exam-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 考试标题 |
+| subject | `string` | 否 | '' | 科目 / 分类（为空时不显示） |
+| examCode | `string` | 否 | '' | 考试编号（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（与结束时间为空时不显示该行） |
+| endTime | `string` | 否 | '' | 结束时间文案（与开始时间为空时不显示该行） |
+| duration | `number \| string` | 否 | '' | 考试时长（非负有限数字或数字字符串向下取整并显示为“N 分钟”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| questionCount | `number \| string` | 否 | '' | 题目数量（非负有限数字或数字字符串向下取整并显示为“N 题”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| score | `number \| string` | 否 | '' | 得分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| passScore | `number \| string` | 否 | '' | 及格分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| status | `'upcoming' \| 'ongoing' \| 'grading' \| 'passed' \| 'failed' \| 'missed'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
+| enterText | `string` | 否 | '' | 自定义进入考试按钮文案（空则使用内置文案） |
+| remindText | `string` | 否 | '' | 自定义提醒按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
+| retakeText | `string` | 否 | '' | 自定义重新考试按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制考试编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（进行中为进入考试，未开始为查看详情与提醒，已通过为查看报告，未通过为查看报告与重新考试，缺考为查看详情与重新考试，阅卷中为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“考试”、标题、考试编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-exam-card title="前端开发工程师认证" subject="前端开发" exam-code="EX20261226001" start-time="2026-12-26 09:00" end-time="2026-12-26 11:00" :duration="120" :question-count="100" :pass-score="60" status="upcoming" @onRemind="onRemind" @onDetail="onDetail" />
+```
+```html
+<see-exam-card title="Java 程序设计期末考试" subject="计算机" exam-code="EX20261225003" start-time="2026-12-25 14:00" end-time="2026-12-25 16:00" :duration="120" :question-count="50" status="ongoing" @onEnter="onEnter" />
+```
+
+### ExpenseCard 报销卡片 `<see-expense-card>`
+
+报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。
+文档: https://www.seeuui.cn/components/expense-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 报销标题 |
+| expenseNo | `string` | 否 | '' | 报销单号（为空时不显示） |
+| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
+| category | `string` | 否 | '' | 费用类别（为空时不显示） |
+| date | `string` | 否 | '' | 费用日期文案（为空时不显示） |
+| amount | `number \| string` | 否 | 0 | 报销金额（保留 decimals 位小数并添加千分位；负数按 0 处理，非有限数字按 0 处理） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| itemCount | `number \| string` | 否 | 0 | 明细条数（向下取整，负数与非有限数字按 0 处理；为 0 时不显示） |
+| note | `string` | 否 | '' | 备注（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'draft' \| 'pending' \| 'approved' \| 'rejected' \| 'paid'` | 否 | 'draft' | 状态（非法值回退为 draft） |
+| submitText | `string` | 否 | '' | 自定义提交按钮文案（空则使用内置文案） |
+| editText | `string` | 否 | '' | 自定义编辑按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制报销单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（草稿为编辑与提交，已驳回为查看详情与编辑，其他状态为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“报销”、报销标题、报销单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-expense-card title="上海出差报销" expense-no="BX202612250001" applicant="张三" category="差旅费" date="2026-12-25" :amount="3280.5" :item-count="4" note="往返高铁与两晚住宿" status="draft" @onSubmit="onSubmit" @onEdit="onEdit" />
+```
+```html
+<see-expense-card title="办公用品采购" expense-no="BX202612250002" applicant="李四" :amount="560" status="paid" @onDetail="onDetail" />
 ```
 
 ### Filter 筛选 `<see-filter>`
@@ -5859,6 +6052,39 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-filter :show="true" :groups="multiGroups" />
+```
+
+### FlashSale 秒杀 `<see-flash-sale>`
+
+秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。
+文档: https://www.seeuui.cn/components/flash-sale/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 商品标题 |
+| image | `string` | 否 | '' | 商品图片地址 |
+| price | `number` | 否 | 0 | 秒杀价 |
+| originPrice | `number` | 否 | 0 | 原价（不传或为 0 则不显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| sold | `number` | 否 | 0 | 已抢数量 |
+| total | `number` | 否 | 0 | 总库存 |
+| timeText | `string` | 否 | '' | 倒计时或时间提示文案（如 距结束 01:23:45） |
+| status | `'upcoming' \| 'ongoing' \| 'soldout' \| 'ended'` | 否 | 'ongoing' | 状态 |
+| buttonText | `string` | 否 | '' | 按钮文案（空则按状态使用内置文案） |
+| isShowProgress | `boolean` | 否 | true | 是否显示抢购进度 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />
+```
+```html
+<see-flash-sale title="保温杯" status="soldout" :price="19.9" :origin-price="59" :sold="100" :total="100" />
 ```
 
 ### FlightCard 航班卡片 `<see-flight-card>`
@@ -5934,6 +6160,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-gift-card theme="dark" card-no="6228000087654321" :balance="0" status="expired" />
 ```
 
+### GoodsAction 商品导航 `<see-goods-action>`
+
+用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。
+文档: https://www.seeuui.cn/components/goods-action/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| isFixed | `boolean` | 否 | true | 是否固定在底部 |
+| isSafeArea | `boolean` | 否 | true | 是否开启底部安全区适配 |
+| zIndex | `number` | 否 | 100 | 层级 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-goods-action>
+  <see-goods-action-icon icon="💬" text="客服" @on-click="onChat" />
+  <see-goods-action-icon icon="🛒" text="购物车" :badge="5" @on-click="onCart" />
+  <see-goods-action-button type="warning" text="加入购物车" @on-click="onAdd" />
+  <see-goods-action-button type="error" text="立即购买" @on-click="onBuy" />
+</see-goods-action>
+```
+```html
+<see-goods-action>
+  <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
+  <see-goods-action-button text="立即购买" @on-click="onBuy" />
+</see-goods-action>
+```
+```json
+{
+  "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue"
+}
+```
+
 ### GroupBuy 拼团 `<see-group-buy>`
 
 拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。
@@ -5968,37 +6233,44 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-group-buy title="保温杯" status="success" :price="19.9" :group-size="2" :joined="2" />
 ```
 
-### GoodsAction 商品导航 `<see-goods-action>`
+### GymCard 健身卡 `<see-gym-card>`
 
-用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。
-文档: https://www.seeuui.cn/components/goods-action/
+健身卡：展示场馆名称、卡号/预约码（可复制）、课程/套餐名称、教练、时间/有效期、剩余次数/天数与位置，支持生效中/已预约/已签到/已完成/已过期/已冻结状态；已预约显示取消预约与签到按钮，生效中显示查看详情与预约按钮，已过期显示查看详情与续费按钮，已冻结显示查看详情与解冻按钮，已签到与已完成显示查看详情与评价按钮，常用于健身房、运动场馆预约与会员卡列表。
+文档: https://www.seeuui.cn/components/gym-card/
 
 **Props**
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| isFixed | `boolean` | 否 | true | 是否固定在底部 |
-| isSafeArea | `boolean` | 否 | true | 是否开启底部安全区适配 |
-| zIndex | `number` | 否 | 100 | 层级 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**Slots**: `default`
+| venue | `string` | 否 | '' | 场馆名称 |
+| plan | `string` | 否 | '' | 课程 / 套餐名称（为空时不显示） |
+| cardCode | `string` | 否 | '' | 卡号 / 预约码（为空时不显示） |
+| coach | `string` | 否 | '' | 教练（为空时不显示） |
+| period | `string` | 否 | '' | 时间 / 有效期文案（为空时不显示） |
+| remaining | `number \| string` | 否 | '' | 剩余次数 / 天数（非负有限数字或数字字符串向下取整并按 remainingUnit 显示为“N 次”或“N 天”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| remainingUnit | `'sessions' \| 'days'` | 否 | 'sessions' | 剩余量单位（sessions 为次数，days 为天数；非法值按 sessions 处理） |
+| location | `string` | 否 | '' | 位置（为空时不显示） |
+| status | `'active' \| 'booked' \| 'checkedIn' \| 'completed' \| 'expired' \| 'frozen'` | 否 | 'active' | 状态（非法值回退为 active） |
+| bookText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
+| unfreezeText | `string` | 否 | '' | 自定义解冻按钮文案（空则使用内置文案） |
+| reviewText | `string` | 否 | '' | 自定义评价按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制卡号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，生效中为查看详情与预约，已过期为查看详情与续费，已冻结为查看详情与解冻，已签到与已完成为查看详情与评价） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“健身卡”、场馆名称、卡号与状态文案以空格拼接） |
 
 **示例**
 
 ```html
-<see-goods-action>
-  <see-goods-action-icon icon="💬" text="客服" @on-click="onChat" />
-  <see-goods-action-icon icon="🛒" text="购物车" :badge="5" @on-click="onCart" />
-  <see-goods-action-button type="warning" text="加入购物车" @on-click="onAdd" />
-  <see-goods-action-button type="error" text="立即购买" @on-click="onBuy" />
-</see-goods-action>
+<see-gym-card venue="星动健身（科技园店）" plan="年卡会员" card-code="GYM2026120001" coach="李教练" period="2026-01-01 至 2026-12-31" :remaining="365" remaining-unit="days" location="3F 力量区" status="active" @onBook="onBook" @onDetail="onDetail" />
 ```
 ```html
-<see-goods-action>
-  <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
-  <see-goods-action-button text="立即购买" @on-click="onBuy" />
-</see-goods-action>
+<see-gym-card venue="星动健身（科技园店）" plan="动感单车课" card-code="BK20261226008" coach="王教练" period="2026-12-26 19:00-20:00" :remaining="8" location="2F 单车房" status="booked" @onCancel="onCancel" @onCheckIn="onCheckIn" />
 ```
 
 ### HotelCard 酒店卡片 `<see-hotel-card>`
@@ -6038,82 +6310,35 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-hotel-card name="See 民宿" check-in="12-30 周三" check-out="12-31 周四" :price="399" status="pending" @onAction="onAction" />
 ```
 
-### TrainCard 火车票卡片 `<see-train-card>`
+### Installment 分期付款 `<see-installment>`
 
-火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。
-文档: https://www.seeuui.cn/components/train-card/
+分期付款选择：展示分期金额与多个分期方案，自动计算每期应还金额与手续费，支持免息标记、选中状态（v-model）与确认按钮，常用于收银台、商品详情与账单分期。
+文档: https://www.seeuui.cn/components/installment/
 
 **Props**
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| trainNo | `string` | 否 | '' | 车次号 |
-| trainType | `string` | 否 | '' | 车次类型文案（如 高铁、动车；为空时不显示） |
-| dateText | `string` | 否 | '' | 出发日期文案 |
-| departTime | `string` | 否 | '' | 出发时间 |
-| arriveTime | `string` | 否 | '' | 到达时间 |
-| fromStation | `string` | 否 | '' | 出发站 |
-| toStation | `string` | 否 | '' | 到达站 |
-| durationText | `string` | 否 | '' | 历时文案（为空时不显示） |
-| dayOffset | `string` | 否 | '' | 跨天文案（如 +1；为空时不显示） |
-| gate | `string` | 否 | '' | 检票口（为空时不显示） |
-| carriage | `string` | 否 | '' | 车厢号（为空时不显示） |
-| seat | `string` | 否 | '' | 座位号（为空时不显示） |
-| seatClass | `string` | 否 | '' | 席别（为空时不显示） |
-| passenger | `string` | 否 | '' | 乘车人（为空时不显示） |
-| price | `number \| string` | 否 | 0 | 票价（限制为不小于 0，非有限数字按 0 处理） |
-| decimals | `number` | 否 | 2 | 价格小数位数（向下取整并限制在 0-4 之间，非有限数字按 2 处理） |
+| amount | `number` | 否 | 0 | 分期金额 |
+| plans | `InstallmentPlan[]` | 否 | [{ | 分期方案列表 periods: 3 }, { periods: 6 }, { periods: 12 }] |
+| feeRate | `number` | 否 | 0 | 默认手续费率（方案未单独设置 feeRate 时使用） |
+| modelValue | `number` | 否 | 0 | 当前选中的期数（v-model） |
 | currency | `string` | 否 | '¥' | 货币符号 |
-| status | `'pending' \| 'ticketed' \| 'departed' \| 'arrived' \| 'refunded'` | 否 | 'ticketed' | 状态（非法值回退为 ticketed） |
-| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
-| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“火车票”、车次、出发站、到达站与状态文案以空格拼接） |
+| decimals | `number` | 否 | 2 | 金额小数位数 |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| confirmText | `string` | 否 | '' | 确认按钮文案（空则使用内置文案） |
+| isShowConfirm | `boolean` | 否 | true | 是否显示确认按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用选择与确认 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
 
 **示例**
 
 ```html
-<see-train-card train-no="G1234" train-type="高铁" date-text="12-25 周五" depart-time="08:00" arrive-time="12:28" from-station="上海虹桥" to-station="北京南" duration-text="4时28分" gate="A12" carriage="05" seat="12A" seat-class="二等座" passenger="张三" :price="553" @onAction="onAction" />
+<see-installment v-model="periods" :amount="1200" :plans="[{ periods: 3 }, { periods: 6, feeRate: 0.045 }, { periods: 12, feeRate: 0.075 }]" @onConfirm="onConfirm" />
 ```
 ```html
-<see-train-card train-no="D2286" depart-time="18:10" arrive-time="20:05" from-station="杭州东" to-station="南京南" :price="117.5" status="pending" @onAction="onAction" />
+<see-installment :amount="999" :fee-rate="0.02" :decimals="2" />
 ```
-
-
-### WarrantyCard 保修卡 `<see-warranty-card>`
-
-保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。
-文档: https://www.seeuui.cn/components/warranty-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| name | `string` | 否 | '' | 商品名称 |
-| image | `string` | 否 | '' | 商品图片地址（为空时不显示） |
-| warrantyNo | `string` | 否 | '' | 保修单号（为空时不显示） |
-| startDate | `string` | 否 | '' | 保修开始日期文案 |
-| endDate | `string` | 否 | '' | 保修结束日期文案 |
-| remainingDays | `number \| string` | 否 | 0 | 剩余天数（向下取整且不小于 0，非有限数字按 0 处理；大于总天数时按总天数处理） |
-| totalDays | `number \| string` | 否 | 0 | 保修总天数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示进度条） |
-| coverage | `string` | 否 | '' | 保障范围说明（为空时不显示） |
-| status | `'active' \| 'expiring' \| 'expired' \| 'claimed'` | 否 | 'active' | 状态（非法值回退为 active） |
-| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制保修单号按钮 |
-| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“保修卡”、商品名称、保修单号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-warranty-card name="See 智能手表 S2" warranty-no="WR202612250001" start-date="2026-01-01" end-date="2027-12-31" :remaining-days="371" :total-days="730" coverage="整机保修，非人为损坏免费维修" @onAction="onAction" @onCopy="onCopy" />
-```
-```html
-<see-warranty-card name="See 蓝牙耳机" warranty-no="WR202612250002" end-date="2027-01-10" :remaining-days="16" :total-days="365" status="expiring" @onAction="onAction" />
-```
-
 
 ### InsuranceCard 保单卡片 `<see-insurance-card>`
 
@@ -6149,36 +6374,6 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-insurance-card policy-name="百万医疗险" policy-no="P202612250002" insured="李四" start-date="2027-01-01" end-date="2027-12-31" :coverage="1000000" :premium="368" status="pending" @onAction="onAction" />
-```
-
-### Installment 分期付款 `<see-installment>`
-
-分期付款选择：展示分期金额与多个分期方案，自动计算每期应还金额与手续费，支持免息标记、选中状态（v-model）与确认按钮，常用于收银台、商品详情与账单分期。
-文档: https://www.seeuui.cn/components/installment/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| amount | `number` | 否 | 0 | 分期金额 |
-| plans | `InstallmentPlan[]` | 否 | [{ | 分期方案列表 periods: 3 }, { periods: 6 }, { periods: 12 }] |
-| feeRate | `number` | 否 | 0 | 默认手续费率（方案未单独设置 feeRate 时使用） |
-| modelValue | `number` | 否 | 0 | 当前选中的期数（v-model） |
-| currency | `string` | 否 | '¥' | 货币符号 |
-| decimals | `number` | 否 | 2 | 金额小数位数 |
-| title | `string` | 否 | '' | 标题（空则使用内置文案） |
-| confirmText | `string` | 否 | '' | 确认按钮文案（空则使用内置文案） |
-| isShowConfirm | `boolean` | 否 | true | 是否显示确认按钮 |
-| isDisabled | `boolean` | 否 | false | 是否禁用选择与确认 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-installment v-model="periods" :amount="1200" :plans="[{ periods: 3 }, { periods: 6, feeRate: 0.045 }, { periods: 12, feeRate: 0.075 }]" @onConfirm="onConfirm" />
-```
-```html
-<see-installment :amount="999" :fee-rate="0.02" :decimals="2" />
 ```
 
 ### InviteCard 邀请卡片 `<see-invite-card>`
@@ -6242,6 +6437,43 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-invoice invoice-type="company" title="示例科技有限公司" tax-no="91310000MA1XXXXX0X" is-default />
+```
+
+### LeaveCard 请假卡片 `<see-leave-card>`
+
+请假卡片：展示请假类型/标题、请假单号（可复制）、申请人、开始/结束时间与请假时长、请假事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 HR 请假申请、考勤审批与 OA 流程列表。
+文档: https://www.seeuui.cn/components/leave-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 请假类型/标题 |
+| leaveNo | `string` | 否 | '' | 请假单号（为空时不显示） |
+| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
+| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
+| duration | `string` | 否 | '' | 请假时长文案（如 2 天、4 小时） |
+| reason | `string` | 否 | '' | 请假事由（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'pending' \| 'approved' \| 'rejected' \| 'canceled'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| isApprover | `boolean` | 否 | false | 是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮） |
+| withdrawText | `string` | 否 | '' | 自定义撤销按钮文案（空则使用内置文案） |
+| approveText | `string` | 否 | '' | 自定义同意按钮文案（空则使用内置文案） |
+| rejectText | `string` | 否 | '' | 自定义驳回按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制请假单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“请假”、请假标题、请假单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-leave-card title="年假" leave-no="QJ202612250001" applicant="张三" start-time="2026-12-28 09:00" end-time="2026-12-29 18:00" duration="2 天" reason="回老家探亲" status="pending" @onWithdraw="onWithdraw" />
+```
+```html
+<see-leave-card title="病假" leave-no="QJ202612250002" applicant="李四" start-time="2026-12-25 09:00" end-time="2026-12-25 13:00" duration="4 小时" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
 ```
 
 ### Logistics 物流信息 `<see-logistics>`
@@ -6318,13 +6550,13 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| level | `string` | 否 | '' | 会员等级名称（空则使用内置文案） |
+| level | `string` | 否 | '' | 会员等级名称（如 黄金会员） |
 | name | `string` | 否 | '' | 会员昵称或卡号 |
 | points | `number` | 否 | 0 | 当前积分 |
 | pointsLabel | `string` | 否 | '' | 积分标签文案（空则使用内置文案） |
 | growth | `number` | 否 | 0 | 当前成长值 |
 | nextGrowth | `number` | 否 | 0 | 升级所需成长值（小于等于 0 时不显示进度） |
-| growthText | `string` | 否 | '' | 成长值说明 |
+| growthText | `string` | 否 | '' | 成长值说明（空且 nextGrowth 大于 0 时显示「成长值 growth/nextGrowth」） |
 | expireText | `string` | 否 | '' | 有效期说明 |
 | isAction | `boolean` | 否 | true | 是否显示操作按钮 |
 | actionText | `string` | 否 | '' | 操作按钮文案（空则使用内置文案） |
@@ -6370,6 +6602,80 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-order-card shop-name="See 官方旗舰店" status="completed" :items="items" total-price="199.00" />
+```
+
+### OvertimeCard 加班卡片 `<see-overtime-card>`
+
+加班卡片：展示加班标题、加班单号（可复制）、申请人、开始/结束时间与加班时长、补偿方式（加班费/调休）与加班事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 加班申请、人事审批与考勤统计列表。
+文档: https://www.seeuui.cn/components/overtime-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 加班标题 |
+| overtimeNo | `string` | 否 | '' | 加班单号（为空时不显示） |
+| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
+| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
+| hours | `number \| string` | 否 | '' | 加班时长（数字按“小时”单位显示，字符串原样显示；为空、负数或非有限数字时不显示） |
+| compensation | `OvertimeCardCompensation \| ''` | 否 | '' | 补偿方式（pay 加班费 / compOff 调休；为空或非法值时不显示） |
+| reason | `string` | 否 | '' | 加班事由（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'pending' \| 'approved' \| 'rejected' \| 'canceled'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| isApprover | `boolean` | 否 | false | 是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮） |
+| withdrawText | `string` | 否 | '' | 自定义撤销按钮文案（空则使用内置文案） |
+| approveText | `string` | 否 | '' | 自定义同意按钮文案（空则使用内置文案） |
+| rejectText | `string` | 否 | '' | 自定义驳回按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制加班单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“加班”、加班标题、加班单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-overtime-card title="周末加班" overtime-no="JB202612250001" applicant="张三" start-time="2026-12-26 09:00" end-time="2026-12-26 18:00" :hours="8" compensation="compOff" reason="版本上线支持" status="pending" @onWithdraw="onWithdraw" />
+```
+```html
+<see-overtime-card title="工作日加班" overtime-no="JB202612250002" applicant="李四" start-time="2026-12-25 19:00" end-time="2026-12-25 22:00" hours="3 小时" compensation="pay" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
+```
+
+### ParcelCard 包裹卡片 `<see-parcel-card>`
+
+包裹卡片：展示快递公司、运单号（可复制）、取件码、快递柜/驿站位置、收件人、到达时间与逾期时间，支持运输中/待取件/已取件/已逾期/已退回状态；运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮，常用于快递柜取件、驿站代收与包裹物流列表。
+文档: https://www.seeuui.cn/components/parcel-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| courier | `string` | 否 | '' | 快递公司名称 |
+| trackingNo | `string` | 否 | '' | 运单号（为空时不显示） |
+| pickupCode | `string` | 否 | '' | 取件码（为空时不显示） |
+| location | `string` | 否 | '' | 快递柜/驿站位置（为空时不显示） |
+| recipient | `string` | 否 | '' | 收件人（为空时不显示） |
+| arrivalTime | `string` | 否 | '' | 到达时间文案（为空时不显示） |
+| overdueTime | `string` | 否 | '' | 逾期/截止时间文案（为空时不显示） |
+| status | `'inTransit' \| 'arrived' \| 'pickedUp' \| 'overdue' \| 'returned'` | 否 | 'inTransit' | 状态（非法值回退为 inTransit） |
+| trackText | `string` | 否 | '' | 自定义查看物流按钮文案（空则使用内置文案） |
+| pickupText | `string` | 否 | '' | 自定义取件按钮文案（空则使用内置文案） |
+| showCodeText | `string` | 否 | '' | 自定义出示取件码按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制运单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（运输中为查看物流，已到站/已逾期为出示取件码与取件，已取件/已退回为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“包裹”、快递公司、运单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-parcel-card courier="顺丰速运" tracking-no="SF1234567890123" pickup-code="8-2-1605" location="1 号楼大厅 A 柜 12 格" recipient="张三" arrival-time="2026-12-25 10:20" overdue-time="2026-12-27 10:20" status="arrived" @onShowCode="onShowCode" @onPickup="onPickup" />
+```
+```html
+<see-parcel-card courier="中通快递" tracking-no="ZT9876543210987" recipient="李四" status="inTransit" @onTrack="onTrack" />
 ```
 
 ### ParkingCard 停车卡片 `<see-parking-card>`
@@ -6516,6 +6822,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-points-card :points="5600" status="frozen" @onDetail="onDetail" />
 ```
 
+### PrescriptionCard 处方卡片 `<see-prescription-card>`
+
+处方卡片：展示处方标题/诊断、处方编号（可复制）、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额，支持待审核/已审核/已配药/已过期/已驳回状态；已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮，常用于互联网医院、电子处方与在线购药列表。
+文档: https://www.seeuui.cn/components/prescription-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 处方标题 / 诊断 |
+| department | `string` | 否 | '' | 科室（为空时不显示） |
+| prescriptionNo | `string` | 否 | '' | 处方编号（为空时不显示） |
+| patientName | `string` | 否 | '' | 患者姓名（为空时不显示） |
+| doctorName | `string` | 否 | '' | 医生姓名（为空时不显示） |
+| issueDate | `string` | 否 | '' | 开具日期文案（与有效期为空时不显示该行） |
+| expiryDate | `string` | 否 | '' | 有效期日期文案（与开具日期为空时不显示该行） |
+| medicationSummary | `string` | 否 | '' | 用药摘要（与药品数量为空时不显示用药行） |
+| itemCount | `number \| string` | 否 | '' | 药品数量（非负有限数字或数字字符串向下取整并显示为“共 N 种”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| amount | `number \| string` | 否 | '' | 费用金额（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（费用金额为数字时使用） |
+| status | `'pending' \| 'approved' \| 'dispensed' \| 'expired' \| 'rejected'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| dispenseText | `string` | 否 | '' | 自定义购药/配药按钮文案（空则使用内置文案） |
+| reorderText | `string` | 否 | '' | 自定义再次开方按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制处方编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已审核为购药/配药，已配药与已过期为查看详情与再次开方，待审核与已驳回为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“处方”、标题、处方编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-prescription-card title="上呼吸道感染" department="呼吸内科" prescription-no="RX20261225001" patient-name="张三" doctor-name="李医生" issue-date="2026-12-25" expiry-date="2026-12-28" medication-summary="阿莫西林胶囊 等" :item-count="3" :amount="86.5" status="approved" @onDispense="onDispense" />
+```
+```html
+<see-prescription-card title="高血压复诊" department="心血管内科" prescription-no="RX20261220008" patient-name="张三" doctor-name="王医生" medication-summary="硝苯地平缓释片" :item-count="1" :amount="32" status="dispensed" @onReorder="onReorder" @onDetail="onDetail" />
+```
+
 ### Price 价格 `<see-price>`
 
 电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。
@@ -6615,36 +6960,6 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-queue-card store-name="市民服务中心" queue-no="B036" status="called" tip-text="请前往 3 号窗口" />
 ```
 
-### Refund 退款进度 `<see-refund>`
-
-退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。
-文档: https://www.seeuui.cn/components/refund/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| status | `'applied' \| 'processing' \| 'returning' \| 'refunded' \| 'rejected'` | 否 | 'applied' | 退款状态 |
-| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
-| description | `string` | 否 | '' | 状态说明 |
-| amount | `number \| string` | 否 | '' | 退款金额 |
-| currency | `string` | 否 | '¥' | 货币符号 |
-| reason | `string` | 否 | '' | 退款原因 |
-| refundNo | `string` | 否 | '' | 退款单号 |
-| isCopyable | `boolean` | 否 | true | 是否显示复制退款单号 |
-| steps | `RefundStep[]` | 否 | [] | 退款进度节点（按时间顺序） |
-| current | `number` | 否 | -1 | 当前进度节点下标（0 起，-1 表示最后一个节点） |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-refund status="processing" :amount="99" reason="不想要了" refund-no="R20261218001" />
-```
-```html
-<see-refund status="refunded" :amount="49.5" :steps="steps" />
-```
-
 ### ReceiptCard 小票卡片 `<see-receipt-card>`
 
 小票卡片：展示商户名称、小票编号、交易时间、明细列表与合计金额，支持待开票/已开票/已作废状态与操作按钮，常用于消费小票、电子凭证与开票记录。
@@ -6704,6 +7019,73 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-red-packet status="opened" :amount="8.88" theme="gold" />
+```
+
+### Refund 退款进度 `<see-refund>`
+
+退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。
+文档: https://www.seeuui.cn/components/refund/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| status | `'applied' \| 'processing' \| 'returning' \| 'refunded' \| 'rejected'` | 否 | 'applied' | 退款状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
+| description | `string` | 否 | '' | 状态说明 |
+| amount | `number \| string` | 否 | '' | 退款金额 |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| reason | `string` | 否 | '' | 退款原因 |
+| refundNo | `string` | 否 | '' | 退款单号 |
+| isCopyable | `boolean` | 否 | true | 是否显示复制退款单号 |
+| steps | `RefundStep[]` | 否 | [] | 退款进度节点（按时间顺序） |
+| current | `number` | 否 | -1 | 当前进度节点下标（0 起，-1 表示最后一个节点） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-refund status="processing" :amount="99" reason="不想要了" refund-no="R20261218001" />
+```
+```html
+<see-refund status="refunded" :amount="49.5" :steps="steps" />
+```
+
+### RentCard 租赁卡片 `<see-rent-card>`
+
+租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。
+文档: https://www.seeuui.cn/components/rent-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 房源 / 单元标题 |
+| contractNo | `string` | 否 | '' | 合同编号（为空时不显示） |
+| landlord | `string` | 否 | '' | 房东 / 经纪人（为空时不显示） |
+| rent | `number \| string` | 否 | 0 | 月租金（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号（为空时不显示） |
+| period | `string` | 否 | '' | 租期文案（为空时不显示） |
+| dueDate | `string` | 否 | '' | 下次应付日文案（为空时不显示） |
+| address | `string` | 否 | '' | 地址（为空时不显示） |
+| status | `'active' \| 'dueSoon' \| 'overdue' \| 'renewing' \| 'ended'` | 否 | 'active' | 状态（非法值回退为 active） |
+| payText | `string` | 否 | '' | 自定义缴纳租金按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续租按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制合同编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（即将到期与已逾期为查看详情与缴纳租金，履约中与续租中为查看详情与续租，已结束为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“租赁卡片”、标题、合同编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="王先生" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2027-01-01" address="科技园南路 88 号" status="active" @onRenew="onRenew" @onDetail="onDetail" />
+```
+```html
+<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="李经纪" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2026-12-28" address="科技园南路 88 号" status="dueSoon" @onPay="onPay" @onDetail="onDetail" />
 ```
 
 ### Review 商品评价 `<see-review>`
@@ -6784,6 +7166,46 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 </see-scratch-card>
 ```
 
+### ShiftCard 排班卡片 `<see-shift-card>`
+
+排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。
+文档: https://www.seeuui.cn/components/shift-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 班次名称/标题 |
+| shiftCode | `string` | 否 | '' | 班次编号（为空时不显示） |
+| date | `string` | 否 | '' | 日期文案（与 weekday 都为空时不显示日期行） |
+| weekday | `string` | 否 | '' | 星期文案（与 date 以空格拼接显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
+| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
+| duration | `string` | 否 | '' | 班次时长文案（如 8 小时） |
+| location | `string` | 否 | '' | 地点/岗位（为空时不显示） |
+| assignee | `string` | 否 | '' | 值班人（为空时不显示） |
+| note | `string` | 否 | '' | 交接备注（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'upcoming' \| 'onDuty' \| 'completed' \| 'swapped' \| 'off'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
+| swapText | `string` | 否 | '' | 自定义换班按钮文案（空则使用内置文案） |
+| requestChangeText | `string` | 否 | '' | 自定义申请调整按钮文案（空则使用内置文案） |
+| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
+| handoffText | `string` | 否 | '' | 自定义交接按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制班次编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待上班为申请调整与换班，值班中为交接与签到，已完成/已换班/休息为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“排班”、班次名称、班次编号、日期与星期、状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-shift-card title="早班" shift-code="SH20261228001" date="2026-12-28" weekday="周一" start-time="08:00" end-time="16:00" duration="8 小时" location="1F 前台" assignee="张三" status="upcoming" @onSwap="onSwap" @onRequestChange="onRequestChange" />
+```
+```html
+<see-shift-card title="夜班" shift-code="SH20261225003" date="2026-12-25" weekday="周五" start-time="22:00" end-time="06:00" duration="8 小时" location="急诊科 护士站" assignee="李四" note="交接：3 床患者需每小时巡视" status="onDuty" @onCheckIn="onCheckIn" @onHandoff="onHandoff" />
+```
+
 ### Sku 商品规格 `<see-sku>`
 
 商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。
@@ -6850,7 +7272,7 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-store-card name="See 门店（人民广场店）" address="上海市黄浦区人民大道 1 号" distance="1.2km" hours="10:00-22:00" phone="021-12345678" @onNavigate="onNavigate" />
 ```
 ```html
-<see-store-card name="See 门店（静安店）" status="rest" address="上海市静安区南京西路 1 号" />
+<see-store-card name="See 门店（静安店）" status="rest" address="上海市静安区南京西路 1 号" :tags="['可自提']" />
 ```
 
 ### SubmitBar 提交订单栏 `<see-submit-bar>`
@@ -6917,6 +7339,79 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-task-card title="完成首单" reward-text="+50 积分" :current="1" :target="1" status="claimable" @onAction="onAction" />
 ```
 
+### TicketCard 票券卡片 `<see-ticket-card>`
+
+票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。
+文档: https://www.seeuui.cn/components/ticket-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 票券标题 |
+| subtitle | `string` | 否 | '' | 副标题（如场次、票种） |
+| time | `string` | 否 | '' | 使用时间 |
+| venue | `string` | 否 | '' | 地点 |
+| seat | `string` | 否 | '' | 座位 |
+| code | `string` | 否 | '' | 票券码（按 4 位分组展示） |
+| status | `'unused' \| 'used' \| 'expired' \| 'refunded'` | 否 | 'unused' | 状态 |
+| isActionable | `boolean` | 否 | true | 是否显示操作按钮（仅未使用状态显示） |
+| actionText | `string` | 否 | '' | 操作按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制票券码按钮 |
+| theme | `'primary' \| 'orange' \| 'dark'` | 否 | 'primary' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-ticket-card title="星际穿越 重映" subtitle="IMAX 3D" time="2026-12-31 19:30" venue="万达影城 3 号厅" seat="6 排 8 座" code="TK20261231001" @onAction="onAction" />
+```
+```html
+<see-ticket-card title="城市音乐节" status="used" code="MF88001234" theme="orange" />
+```
+
+### TrainCard 火车票卡片 `<see-train-card>`
+
+火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。
+文档: https://www.seeuui.cn/components/train-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| trainNo | `string` | 否 | '' | 车次号 |
+| trainType | `string` | 否 | '' | 车次类型文案（如 高铁、动车；为空时不显示） |
+| dateText | `string` | 否 | '' | 出发日期文案 |
+| departTime | `string` | 否 | '' | 出发时间 |
+| arriveTime | `string` | 否 | '' | 到达时间 |
+| fromStation | `string` | 否 | '' | 出发站 |
+| toStation | `string` | 否 | '' | 到达站 |
+| durationText | `string` | 否 | '' | 历时文案（为空时不显示） |
+| dayOffset | `string` | 否 | '' | 跨天文案（如 +1；为空时不显示） |
+| gate | `string` | 否 | '' | 检票口（为空时不显示） |
+| carriage | `string` | 否 | '' | 车厢号（为空时不显示） |
+| seat | `string` | 否 | '' | 座位号（为空时不显示） |
+| seatClass | `string` | 否 | '' | 席别（为空时不显示） |
+| passenger | `string` | 否 | '' | 乘车人（为空时不显示） |
+| price | `number \| string` | 否 | 0 | 票价（限制为不小于 0，非有限数字按 0 处理） |
+| decimals | `number` | 否 | 2 | 价格小数位数（向下取整并限制在 0-4 之间，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| status | `'pending' \| 'ticketed' \| 'departed' \| 'arrived' \| 'refunded'` | 否 | 'ticketed' | 状态（非法值回退为 ticketed） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“火车票”、车次、出发站、到达站与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-train-card train-no="G1234" train-type="高铁" date-text="12-25 周五" depart-time="08:00" arrive-time="12:28" from-station="上海虹桥" to-station="北京南" duration-text="4时28分" gate="A12" carriage="05" seat="12A" seat-class="二等座" passenger="张三" :price="553" @onAction="onAction" />
+```
+```html
+<see-train-card train-no="D2286" depart-time="18:10" arrive-time="20:05" from-station="杭州东" to-station="南京南" :price="117.5" status="pending" @onAction="onAction" />
+```
+
 ### TripCard 出差卡片 `<see-trip-card>`
 
 出差卡片：展示出差标题、出差单号（可复制）、申请人、出发/目的城市、开始/结束日期与出差天数、交通方式、预算与出差事由，支持待审批/已通过/已驳回/出差中/已完成/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 出差申请、差旅审批与行程列表。
@@ -6956,6 +7451,44 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-trip-card title="深圳技术交流" trip-no="CC202612250002" applicant="李四" departure="广州" destination="深圳" start-date="2026-12-26" end-date="2026-12-26" duration="1 天" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
+```
+
+### VehicleCard 车辆卡片 `<see-vehicle-card>`
+
+车辆卡片：展示车辆品牌/型号、车牌号（可复制）、驾驶员/车主、行驶里程、油量/电量、年检与保险到期日，支持可预约/使用中/已预约/维修中/离线状态；可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮，常用于企业车队管理、公务用车预约与车辆调度。
+文档: https://www.seeuui.cn/components/vehicle-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 车辆品牌/型号 |
+| plateNo | `string` | 否 | '' | 车牌号（为空时不显示） |
+| driver | `string` | 否 | '' | 驾驶员/车主（为空时不显示） |
+| mileage | `string \| number` | 否 | '' | 里程（数字或数字字符串按千分位格式化并加 km；其他字符串原样显示；为空时不显示） |
+| energyLevel | `string \| number` | 否 | '' | 油量/电量（数字或数字字符串限制在 0-100 并显示为百分比；其他字符串原样显示；为空时不显示） |
+| energyType | `'fuel' \| 'battery'` | 否 | 'fuel' | 能源类型（fuel 显示油量，battery 显示电量；非法值回退为 fuel） |
+| inspectionExpiry | `string` | 否 | '' | 年检到期日文案（为空时不显示） |
+| insuranceExpiry | `string` | 否 | '' | 保险到期日文案（为空时不显示） |
+| status | `'available' \| 'inUse' \| 'reserved' \| 'maintenance' \| 'offline'` | 否 | 'available' | 状态（非法值回退为 available） |
+| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| returnText | `string` | 否 | '' | 自定义还车按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义上报按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制车牌号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（可预约为预约，使用中为上报与还车，已预约为取消预约，维修中/离线为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“车辆”、品牌/型号、车牌号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-vehicle-card name="丰田 凯美瑞 2.5G" plate-no="沪A·D12345" driver="张三" :mileage="32580" :energy-level="68" inspection-expiry="2027-03-18" insurance-expiry="2027-01-05" status="available" @onReserve="onReserve" />
+```
+```html
+<see-vehicle-card name="比亚迪 汉 EV" plate-no="沪A·E67890" driver="李四" :mileage="18200" :energy-level="42" energy-type="battery" status="inUse" @onReport="onReport" @onReturn="onReturn" />
 ```
 
 ### VisitorCard 访客卡片 `<see-visitor-card>`
@@ -6998,6 +7531,110 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-visitor-card visitor-name="王五" company="园区合作伙伴" visit-no="FK202612250002" host="赵六" visit-time="2026-12-25 14:00" location="研发中心 · 南门" status="approved" @onShowPass="onShowPass" @onCheckIn="onCheckIn" />
 ```
 
+### Wallet 钱包 `<see-wallet>`
+
+钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。
+文档: https://www.seeuui.cn/components/wallet/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| balance | `number` | 否 | 0 | 余额 |
+| frozen | `number` | 否 | - | 冻结金额（不传则不显示） |
+| points | `number` | 否 | - | 积分（不传则不显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| isHidden | `boolean` | 否 | false | 是否隐藏金额（初始值） |
+| isHideable | `boolean` | 否 | true | 是否显示隐藏/显示金额按钮 |
+| isRechargeable | `boolean` | 否 | true | 是否显示充值按钮 |
+| isWithdrawable | `boolean` | 否 | true | 是否显示提现按钮 |
+| rechargeText | `string` | 否 | '' | 充值按钮文案（空则使用内置文案） |
+| withdrawText | `string` | 否 | '' | 提现按钮文案（空则使用内置文案） |
+| theme | `'primary' \| 'dark'` | 否 | 'primary' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />
+```
+```html
+<see-wallet theme="dark" :balance="520" is-hidden />
+```
+
+### WarrantyCard 保修卡 `<see-warranty-card>`
+
+保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。
+文档: https://www.seeuui.cn/components/warranty-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 商品名称 |
+| image | `string` | 否 | '' | 商品图片地址（为空时不显示） |
+| warrantyNo | `string` | 否 | '' | 保修单号（为空时不显示） |
+| startDate | `string` | 否 | '' | 保修开始日期文案 |
+| endDate | `string` | 否 | '' | 保修结束日期文案 |
+| remainingDays | `number \| string` | 否 | 0 | 剩余天数（向下取整且不小于 0，非有限数字按 0 处理；大于总天数时按总天数处理） |
+| totalDays | `number \| string` | 否 | 0 | 保修总天数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示进度条） |
+| coverage | `string` | 否 | '' | 保障范围说明（为空时不显示） |
+| status | `'active' \| 'expiring' \| 'expired' \| 'claimed'` | 否 | 'active' | 状态（非法值回退为 active） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制保修单号按钮 |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“保修卡”、商品名称、保修单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-warranty-card name="See 智能手表 S2" warranty-no="WR202612250001" start-date="2026-01-01" end-date="2027-12-31" :remaining-days="371" :total-days="730" coverage="整机保修，非人为损坏免费维修" @onAction="onAction" @onCopy="onCopy" />
+```
+```html
+<see-warranty-card name="See 蓝牙耳机" warranty-no="WR202612250002" end-date="2027-01-10" :remaining-days="16" :total-days="365" status="expiring" @onAction="onAction" />
+```
+
+### Watermark 水印 `<see-watermark>`
+
+水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖
+文档: https://www.seeuui.cn/components/watermark/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| content | `string \| string[]` | 否 | - | 水印内容，单行字符串或多行数组 |
+| gap | `[number, number]` | 否 | - | 水印间距 [x, y]（rpx） |
+| offset | `[number, number]` | 否 | - | 起始偏移 [x, y]（rpx） |
+| rotate | `number \| string` | 否 | - | 旋转角度（deg） |
+| fontSize | `number \| string` | 否 | - | 字号（数值默认拼 rpx，字符串原样） |
+| fontColor | `string` | 否 | - | 字色 |
+| fontWeight | `string \| number` | 否 | - | 字重 |
+| fontFamily | `string` | 否 | - | 字体 |
+| zIndex | `number` | 否 | - | 层级 |
+| fullScreen | `boolean` | 否 | - | 是否全屏覆盖（fixed 定位） |
+| width | `number \| string` | 否 | - | 容器宽度（数值拼 rpx） |
+| height | `number \| string` | 否 | - | 容器高度（数值拼 rpx） |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-watermark content="SeeYouUI">
+  <view class="your-content">敏感信息区域</view>
+</see-watermark>
+```
+```html
+<see-watermark :content="['SeeYouUI', '机密文件']" :rotate="-30" :gap="[40, 40]" fontColor="rgba(0,0,0,0.1)">
+  <view style="height: 600rpx;">页面内容</view>
+</see-watermark>
+```
 
 ### WorkOrderCard 工单卡片 `<see-work-order-card>`
 
@@ -7038,617 +7675,3 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```html
 <see-work-order-card title="会议室投影仪故障" order-no="WO202612250002" priority="urgent" category="会议设备" reporter="王五" assignee="赵六" status="processing" @onResolve="onResolve" @onComplete="onComplete" />
 ```
-
-### AssetCard 资产卡片 `<see-asset-card>`
-
-资产卡片：展示资产名称、资产编码（可复制）、分类、型号、保管人、部门、存放位置、购置日期与资产价值，支持使用中/闲置/维修中/已借出/已报废状态；闲置时显示借用与领用按钮，使用中/已借出显示报修与归还按钮，维修中/已报废显示查看详情按钮，常用于企业固定资产、IT 设备台账与设备借用管理。
-文档: https://www.seeuui.cn/components/asset-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| name | `string` | 否 | '' | 资产名称 |
-| assetCode | `string` | 否 | '' | 资产编码（为空时不显示） |
-| category | `string` | 否 | '' | 资产分类（为空时不显示） |
-| model | `string` | 否 | '' | 型号/规格（为空时不显示） |
-| custodian | `string` | 否 | '' | 保管人（为空时不显示） |
-| department | `string` | 否 | '' | 所属部门（为空时不显示） |
-| location | `string` | 否 | '' | 存放位置（为空时不显示） |
-| purchaseDate | `string` | 否 | '' | 购置日期文案（为空时不显示） |
-| value | `string \| number` | 否 | '' | 资产价值（数字或数字字符串按千分位与两位小数格式化并加货币符号；其他字符串原样显示；为空时不显示） |
-| currency | `string` | 否 | '¥' | 货币符号（仅在资产价值为数字或数字字符串时显示在前面） |
-| status | `'inUse' \| 'idle' \| 'maintenance' \| 'lentOut' \| 'scrapped'` | 否 | 'inUse' | 状态（非法值回退为 inUse） |
-| claimText | `string` | 否 | '' | 自定义领用按钮文案（空则使用内置文案） |
-| borrowText | `string` | 否 | '' | 自定义借用按钮文案（空则使用内置文案） |
-| returnText | `string` | 否 | '' | 自定义归还按钮文案（空则使用内置文案） |
-| repairText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制资产编码按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（闲置为借用与领用，使用中/已借出为报修与归还，维修中/已报废为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“资产”、资产名称、资产编码与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-asset-card name="MacBook Pro 14" asset-code="ZC202612250001" category="电子设备" model="M4 Pro / 24GB" custodian="张三" department="研发部" location="总部大楼 3F-A12" purchase-date="2026-03-18" :value="16999" status="inUse" @onReturn="onReturn" @onRepair="onRepair" />
-```
-```html
-<see-asset-card name="便携投影仪" asset-code="ZC202612250002" category="会议设备" model="XGIMI H6" location="仓库 B-02" :value="3999" status="idle" @onBorrow="onBorrow" @onClaim="onClaim" />
-```
-
-
-### VehicleCard 车辆卡片 `<see-vehicle-card>`
-
-车辆卡片：展示车辆品牌/型号、车牌号（可复制）、驾驶员/车主、行驶里程、油量/电量、年检与保险到期日，支持可预约/使用中/已预约/维修中/离线状态；可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮，常用于企业车队管理、公务用车预约与车辆调度。
-文档: https://www.seeuui.cn/components/vehicle-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| name | `string` | 否 | '' | 车辆品牌/型号 |
-| plateNo | `string` | 否 | '' | 车牌号（为空时不显示） |
-| driver | `string` | 否 | '' | 驾驶员/车主（为空时不显示） |
-| mileage | `string \| number` | 否 | '' | 里程（数字或数字字符串按千分位格式化并加 km；其他字符串原样显示；为空时不显示） |
-| energyLevel | `string \| number` | 否 | '' | 油量/电量（数字或数字字符串限制在 0-100 并显示为百分比；其他字符串原样显示；为空时不显示） |
-| energyType | `'fuel' \| 'battery'` | 否 | 'fuel' | 能源类型（fuel 显示油量，battery 显示电量；非法值回退为 fuel） |
-| inspectionExpiry | `string` | 否 | '' | 年检到期日文案（为空时不显示） |
-| insuranceExpiry | `string` | 否 | '' | 保险到期日文案（为空时不显示） |
-| status | `'available' \| 'inUse' \| 'reserved' \| 'maintenance' \| 'offline'` | 否 | 'available' | 状态（非法值回退为 available） |
-| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
-| returnText | `string` | 否 | '' | 自定义还车按钮文案（空则使用内置文案） |
-| reportText | `string` | 否 | '' | 自定义上报按钮文案（空则使用内置文案） |
-| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制车牌号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（可预约为预约，使用中为上报与还车，已预约为取消预约，维修中/离线为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“车辆”、品牌/型号、车牌号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-vehicle-card name="丰田 凯美瑞 2.5G" plate-no="沪A·D12345" driver="张三" :mileage="32580" :energy-level="68" inspection-expiry="2027-03-18" insurance-expiry="2027-01-05" status="available" @onReserve="onReserve" />
-```
-```html
-<see-vehicle-card name="比亚迪 汉 EV" plate-no="沪A·E67890" driver="李四" :mileage="18200" :energy-level="42" energy-type="battery" status="inUse" @onReport="onReport" @onReturn="onReturn" />
-```
-
-
-### ParcelCard 包裹卡片 `<see-parcel-card>`
-
-包裹卡片：展示快递公司、运单号（可复制）、取件码、快递柜/驿站位置、收件人、到达时间与逾期时间，支持运输中/待取件/已取件/已逾期/已退回状态；运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮，常用于快递柜取件、驿站代收与包裹物流列表。
-文档: https://www.seeuui.cn/components/parcel-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| courier | `string` | 否 | '' | 快递公司名称 |
-| trackingNo | `string` | 否 | '' | 运单号（为空时不显示） |
-| pickupCode | `string` | 否 | '' | 取件码（为空时不显示） |
-| location | `string` | 否 | '' | 快递柜/驿站位置（为空时不显示） |
-| recipient | `string` | 否 | '' | 收件人（为空时不显示） |
-| arrivalTime | `string` | 否 | '' | 到达时间文案（为空时不显示） |
-| overdueTime | `string` | 否 | '' | 逾期/截止时间文案（为空时不显示） |
-| status | `'inTransit' \| 'arrived' \| 'pickedUp' \| 'overdue' \| 'returned'` | 否 | 'inTransit' | 状态（非法值回退为 inTransit） |
-| trackText | `string` | 否 | '' | 自定义查看物流按钮文案（空则使用内置文案） |
-| pickupText | `string` | 否 | '' | 自定义取件按钮文案（空则使用内置文案） |
-| showCodeText | `string` | 否 | '' | 自定义出示取件码按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制运单号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（运输中为查看物流，已到站/已逾期为出示取件码与取件，已取件/已退回为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“包裹”、快递公司、运单号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-parcel-card courier="顺丰速运" tracking-no="SF1234567890123" pickup-code="8-2-1605" location="1 号楼大厅 A 柜 12 格" recipient="张三" arrival-time="2026-12-25 10:20" overdue-time="2026-12-27 10:20" status="arrived" @onShowCode="onShowCode" @onPickup="onPickup" />
-```
-```html
-<see-parcel-card courier="中通快递" tracking-no="ZT9876543210987" recipient="李四" status="inTransit" @onTrack="onTrack" />
-```
-
-### ShiftCard 排班卡片 `<see-shift-card>`
-
-排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。
-文档: https://www.seeuui.cn/components/shift-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 班次名称/标题 |
-| shiftCode | `string` | 否 | '' | 班次编号（为空时不显示） |
-| date | `string` | 否 | '' | 日期文案（与 weekday 都为空时不显示日期行） |
-| weekday | `string` | 否 | '' | 星期文案（与 date 以空格拼接显示） |
-| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
-| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
-| duration | `string` | 否 | '' | 班次时长文案（如 8 小时） |
-| location | `string` | 否 | '' | 地点/岗位（为空时不显示） |
-| assignee | `string` | 否 | '' | 值班人（为空时不显示） |
-| note | `string` | 否 | '' | 交接备注（为空时不显示；最多显示 2 行，超出省略） |
-| status | `'upcoming' \| 'onDuty' \| 'completed' \| 'swapped' \| 'off'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
-| swapText | `string` | 否 | '' | 自定义换班按钮文案（空则使用内置文案） |
-| requestChangeText | `string` | 否 | '' | 自定义申请调整按钮文案（空则使用内置文案） |
-| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
-| handoffText | `string` | 否 | '' | 自定义交接按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制班次编号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待上班为申请调整与换班，值班中为交接与签到，已完成/已换班/休息为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“排班”、班次名称、班次编号、日期与星期、状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-shift-card title="早班" shift-code="SH20261228001" date="2026-12-28" weekday="周一" start-time="08:00" end-time="16:00" duration="8 小时" location="1F 前台" assignee="张三" status="upcoming" @onSwap="onSwap" @onRequestChange="onRequestChange" />
-```
-```html
-<see-shift-card title="夜班" shift-code="SH20261225003" date="2026-12-25" weekday="周五" start-time="22:00" end-time="06:00" duration="8 小时" location="急诊科 护士站" assignee="李四" note="交接：3 床患者需每小时巡视" status="onDuty" @onCheckIn="onCheckIn" @onHandoff="onHandoff" />
-```
-
-### OvertimeCard 加班卡片 `<see-overtime-card>`
-
-加班卡片：展示加班标题、加班单号（可复制）、申请人、开始/结束时间与加班时长、补偿方式（加班费/调休）与加班事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 加班申请、人事审批与考勤统计列表。
-文档: https://www.seeuui.cn/components/overtime-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 加班标题 |
-| overtimeNo | `string` | 否 | '' | 加班单号（为空时不显示） |
-| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
-| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
-| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
-| hours | `number \| string` | 否 | '' | 加班时长（数字按“小时”单位显示，字符串原样显示；为空、负数或非有限数字时不显示） |
-| compensation | `OvertimeCardCompensation \| ''` | 否 | '' | 补偿方式（pay 加班费 / compOff 调休；为空或非法值时不显示） |
-| reason | `string` | 否 | '' | 加班事由（为空时不显示；最多显示 2 行，超出省略） |
-| status | `'pending' \| 'approved' \| 'rejected' \| 'canceled'` | 否 | 'pending' | 状态（非法值回退为 pending） |
-| isApprover | `boolean` | 否 | false | 是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮） |
-| withdrawText | `string` | 否 | '' | 自定义撤销按钮文案（空则使用内置文案） |
-| approveText | `string` | 否 | '' | 自定义同意按钮文案（空则使用内置文案） |
-| rejectText | `string` | 否 | '' | 自定义驳回按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制加班单号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“加班”、加班标题、加班单号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-overtime-card title="周末加班" overtime-no="JB202612250001" applicant="张三" start-time="2026-12-26 09:00" end-time="2026-12-26 18:00" :hours="8" compensation="compOff" reason="版本上线支持" status="pending" @onWithdraw="onWithdraw" />
-```
-```html
-<see-overtime-card title="工作日加班" overtime-no="JB202612250002" applicant="李四" start-time="2026-12-25 19:00" end-time="2026-12-25 22:00" hours="3 小时" compensation="pay" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
-```
-
-### DeviceCard 设备卡片 `<see-device-card>`
-
-设备卡片：展示设备名称、设备 ID / SN（可复制）、房间/位置、型号与固件版本、电量与信号强度（进度条）、最近活跃时间，支持在线/离线/故障/升级中/待机状态；在线与待机显示开关与控制按钮，离线与故障显示重新连接与诊断按钮，升级中显示查看详情按钮，常用于智能家居、IoT 设备管理与设备运维列表。
-文档: https://www.seeuui.cn/components/device-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| name | `string` | 否 | '' | 设备名称 |
-| deviceId | `string` | 否 | '' | 设备 ID / SN（为空时不显示） |
-| location | `string` | 否 | '' | 房间 / 位置（为空时不显示） |
-| model | `string` | 否 | '' | 设备型号（为空时不显示） |
-| firmware | `string` | 否 | '' | 固件版本（为空时不显示） |
-| battery | `number \| string` | 否 | '' | 电量（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示） |
-| signal | `number \| string` | 否 | '' | 信号强度（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示） |
-| lastActive | `string` | 否 | '' | 最近活跃时间文案（为空时不显示） |
-| status | `'online' \| 'offline' \| 'fault' \| 'upgrading' \| 'standby'` | 否 | 'online' | 状态（非法值回退为 online） |
-| toggleText | `string` | 否 | '' | 自定义开关按钮文案（空则使用内置文案） |
-| controlText | `string` | 否 | '' | 自定义控制按钮文案（空则使用内置文案） |
-| reconnectText | `string` | 否 | '' | 自定义重新连接按钮文案（空则使用内置文案） |
-| diagnoseText | `string` | 否 | '' | 自定义诊断按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制设备 ID 按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（在线/待机为开关与控制，离线/故障为重新连接与诊断，升级中为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“设备”、设备名称、设备 ID 与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-device-card name="客厅空调" device-id="AC-20261225001" location="客厅" model="KFR-35GW" firmware="v2.3.1" :battery="86" :signal="72" last-active="2026-12-25 20:30" status="online" @onToggle="onToggle" @onControl="onControl" />
-```
-```html
-<see-device-card name="卧室门锁" device-id="LK-20261225002" location="卧室" :battery="12" signal="弱" last-active="2026-12-24 08:10" status="offline" @onReconnect="onReconnect" @onDiagnose="onDiagnose" />
-```
-
-### CourseCard 课程卡片 `<see-course-card>`
-
-课程卡片：展示课程标题、课程编号（可复制）、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条，支持未开始/学习中/已完成/已过期状态；未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮，常用于在线教育、企业培训与学习中心的我的课程列表。
-文档: https://www.seeuui.cn/components/course-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 课程标题 |
-| courseCode | `string` | 否 | '' | 课程编号（为空时不显示） |
-| instructor | `string` | 否 | '' | 讲师（为空时不显示） |
-| category | `string` | 否 | '' | 分类 / 标签（为空时不显示） |
-| schedule | `string` | 否 | '' | 课程安排 / 下次上课时间文案（为空时不显示） |
-| completedLessons | `number \| string` | 否 | 0 | 已完成课时数（非负有限数字；非法或为空时按 0 显示） |
-| totalLessons | `number \| string` | 否 | '' | 总课时数（正有限数字；非法、为空或不大于 0 时不显示课时与进度） |
-| status | `'notStarted' \| 'learning' \| 'completed' \| 'expired'` | 否 | 'notStarted' | 状态（非法值回退为 notStarted） |
-| startText | `string` | 否 | '' | 自定义开始学习按钮文案（空则使用内置文案） |
-| continueText | `string` | 否 | '' | 自定义继续学习按钮文案（空则使用内置文案） |
-| reviewText | `string` | 否 | '' | 自定义复习按钮文案（空则使用内置文案） |
-| certificateText | `string` | 否 | '' | 自定义查看证书按钮文案（空则使用内置文案） |
-| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制课程编号按钮 |
-| isShowProgress | `boolean` | 否 | true | 是否显示学习进度（已完成/总课时与进度百分比条） |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（未开始为开始学习，学习中为继续学习，已完成为复习与查看证书，已过期为查看详情与续费） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“课程”、课程标题、课程编号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-course-card title="Vue 3 从入门到实战" course-code="CRS-2026-001" instructor="张老师" category="前端开发" schedule="下次上课 12-28 19:30" :completed-lessons="6" :total-lessons="24" status="learning" @onContinue="onContinue" />
-```
-```html
-<see-course-card title="TypeScript 进阶" course-code="CRS-2026-002" instructor="李老师" category="前端开发" :completed-lessons="18" :total-lessons="18" status="completed" @onReview="onReview" @onCertificate="onCertificate" />
-```
-
-### ChargingCard 充电卡片 `<see-charging-card>`
-
-充电卡片：展示充电站名称、充电枪编号（可复制）、接口类型（直流/交流）、功率（kW）、电池 SOC 百分比与进度条、已充电量（kWh）、已充时长与费用，支持空闲/充电中/已完成/故障/已预约状态；空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮，常用于新能源汽车充电、充电站运营与充电订单列表。
-文档: https://www.seeuui.cn/components/charging-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| stationName | `string` | 否 | '' | 充电站名称 |
-| chargerCode | `string` | 否 | '' | 充电枪 / 充电桩编号（为空时不显示） |
-| connectorType | `string` | 否 | '' | 接口类型，如直流快充 / 交流慢充（为空时不显示） |
-| power | `number \| string` | 否 | '' | 充电功率（非负有限数字或数字字符串显示为 kW，非数字字符串原样显示，负数或非有限数字不显示） |
-| soc | `number \| string` | 否 | '' | 电池 SOC（数字或数字字符串按百分比显示并带进度条，限制在 0-100，非数字字符串原样显示且不带进度条，为空或非有限数字不显示） |
-| energy | `number \| string` | 否 | '' | 已充电量（非负有限数字或数字字符串显示为 kWh，非数字字符串原样显示，负数或非有限数字不显示） |
-| duration | `string` | 否 | '' | 已充时长文案（为空时不显示） |
-| amount | `number \| string` | 否 | '' | 充电费用（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，负数或非有限数字不显示） |
-| currency | `string` | 否 | '¥' | 货币符号（费用为数字时使用） |
-| status | `'idle' \| 'charging' \| 'completed' \| 'fault' \| 'reserved'` | 否 | 'idle' | 状态（非法值回退为 idle） |
-| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
-| startText | `string` | 否 | '' | 自定义开始充电按钮文案（空则使用内置文案） |
-| stopText | `string` | 否 | '' | 自定义停止充电按钮文案（空则使用内置文案） |
-| payText | `string` | 否 | '' | 自定义支付按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| reportText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
-| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制充电枪编号按钮 |
-| isShowSoc | `boolean` | 否 | true | 是否显示电池 SOC |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（空闲为预约与开始充电，充电中为停止充电，已完成为查看详情与支付，故障为查看详情与报修，已预约为取消预约与开始充电） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“充电”、充电站名称、充电枪编号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-charging-card station-name="科技园超级充电站" charger-code="GUN-A03" connector-type="直流快充" :power="120" :soc="62" :energy="18.6" duration="00:25:40" :amount="27.9" status="charging" @onStop="onStop" />
-```
-```html
-<see-charging-card station-name="市民中心充电站" charger-code="GUN-B12" connector-type="交流慢充" :power="7" :soc="100" :energy="32.4" duration="04:12:08" amount="35.64" status="completed" @onPay="onPay" @onDetail="onDetail" />
-```
-
-### ClinicCard 就诊卡片 `<see-clinic-card>`
-
-就诊卡片：展示医院与科室、医生姓名与职称、就诊号/排队号（可复制）、就诊人、就诊时间与诊室/楼层、挂号费，支持已预约/候诊中/就诊中/已完成/已取消/已过号状态；已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示重新预约与查看报告按钮，已取消与已过号显示查看详情与重新预约按钮，常用于互联网医院、门诊挂号与就诊记录列表。
-文档: https://www.seeuui.cn/components/clinic-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| hospital | `string` | 否 | '' | 医院名称 |
-| department | `string` | 否 | '' | 科室（为空时不显示） |
-| doctorName | `string` | 否 | '' | 医生姓名（与职称为空时不显示医生行） |
-| doctorTitle | `string` | 否 | '' | 医生职称（与姓名为空时不显示医生行） |
-| queueNo | `string` | 否 | '' | 就诊号 / 排队号（为空时不显示） |
-| patientName | `string` | 否 | '' | 就诊人姓名（为空时不显示） |
-| appointmentTime | `string` | 否 | '' | 就诊时间文案（与诊室为空时不显示该行） |
-| room | `string` | 否 | '' | 诊室 / 楼层（与就诊时间为空时不显示该行） |
-| fee | `number \| string` | 否 | '' | 挂号费（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| currency | `string` | 否 | '¥' | 货币符号（挂号费为数字时使用） |
-| status | `'booked' \| 'waiting' \| 'inProgress' \| 'completed' \| 'canceled' \| 'missed'` | 否 | 'booked' | 状态（非法值回退为 booked） |
-| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
-| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
-| viewQueueText | `string` | 否 | '' | 自定义查看排队按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
-| rebookText | `string` | 否 | '' | 自定义重新预约按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制就诊号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，候诊中为查看排队，就诊中为查看详情，已完成为重新预约与查看报告，已取消与已过号为查看详情与重新预约） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“就诊”、医院、科室、就诊号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-clinic-card hospital="市第一人民医院" department="心血管内科" doctor-name="王医生" doctor-title="主任医师" queue-no="A012" patient-name="张三" appointment-time="2026-12-26 09:30" room="门诊楼 3F 305" :fee="25" status="booked" @onCheckIn="onCheckIn" @onCancel="onCancel" />
-```
-```html
-<see-clinic-card hospital="市第一人民医院" department="呼吸内科" doctor-name="李医生" doctor-title="副主任医师" queue-no="B007" patient-name="张三" room="门诊楼 2F 210" status="waiting" @onViewQueue="onViewQueue" />
-```
-
-### Wallet 钱包 `<see-wallet>`
-
-钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。
-文档: https://www.seeuui.cn/components/wallet/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 标题（空则使用内置文案） |
-| balance | `number` | 否 | 0 | 余额 |
-| frozen | `number` | 否 | - | 冻结金额（不传则不显示） |
-| points | `number` | 否 | - | 积分（不传则不显示） |
-| currency | `string` | 否 | '¥' | 货币符号 |
-| decimals | `number` | 否 | 2 | 小数位数 |
-| isHidden | `boolean` | 否 | false | 是否隐藏金额（初始值） |
-| isHideable | `boolean` | 否 | true | 是否显示隐藏/显示金额按钮 |
-| isRechargeable | `boolean` | 否 | true | 是否显示充值按钮 |
-| isWithdrawable | `boolean` | 否 | true | 是否显示提现按钮 |
-| rechargeText | `string` | 否 | '' | 充值按钮文案（空则使用内置文案） |
-| withdrawText | `string` | 否 | '' | 提现按钮文案（空则使用内置文案） |
-| theme | `'primary' \| 'dark'` | 否 | 'primary' | 主题 |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />
-```
-```html
-<see-wallet theme="dark" :balance="520" is-hidden />
-```
-
-### TicketCard 票券卡片 `<see-ticket-card>`
-
-票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。
-文档: https://www.seeuui.cn/components/ticket-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 票券标题 |
-| subtitle | `string` | 否 | '' | 副标题（如场次、票种） |
-| time | `string` | 否 | '' | 使用时间 |
-| venue | `string` | 否 | '' | 地点 |
-| seat | `string` | 否 | '' | 座位 |
-| code | `string` | 否 | '' | 票券码（按 4 位分组展示） |
-| status | `'unused' \| 'used' \| 'expired' \| 'refunded'` | 否 | 'unused' | 状态 |
-| isActionable | `boolean` | 否 | true | 是否显示操作按钮（仅未使用状态显示） |
-| actionText | `string` | 否 | '' | 操作按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制票券码按钮 |
-| theme | `'primary' \| 'orange' \| 'dark'` | 否 | 'primary' | 主题 |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签 |
-
-**示例**
-
-```html
-<see-ticket-card title="星际穿越 重映" subtitle="IMAX 3D" time="2026-12-31 19:30" venue="万达影城 3 号厅" seat="6 排 8 座" code="TK20261231001" @onAction="onAction" />
-```
-```html
-<see-ticket-card title="城市音乐节" status="used" code="MF88001234" theme="orange" />
-```
-
-### Watermark 水印 `<see-watermark>`
-
-水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖
-文档: https://www.seeuui.cn/components/watermark/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| content | `string \| string[]` | 否 | - | 水印内容，单行字符串或多行数组 |
-| gap | `[number, number]` | 否 | - | 水印间距 [x, y]（rpx） |
-| offset | `[number, number]` | 否 | - | 起始偏移 [x, y]（rpx） |
-| rotate | `number \| string` | 否 | - | 旋转角度（deg） |
-| fontSize | `number \| string` | 否 | - | 字号（数值默认拼 rpx，字符串原样） |
-| fontColor | `string` | 否 | - | 字色 |
-| fontWeight | `string \| number` | 否 | - | 字重 |
-| fontFamily | `string` | 否 | - | 字体 |
-| zIndex | `number` | 否 | - | 层级 |
-| fullScreen | `boolean` | 否 | - | 是否全屏覆盖（fixed 定位） |
-| width | `number \| string` | 否 | - | 容器宽度（数值拼 rpx） |
-| height | `number \| string` | 否 | - | 容器高度（数值拼 rpx） |
-
-**Slots**: `default`
-
-**示例**
-
-```html
-<see-watermark content="SeeYouUI">
-  <view class="your-content">敏感信息区域</view>
-</see-watermark>
-```
-```html
-<see-watermark :content="['SeeYouUI', '机密文件']" :rotate="-30" :gap="[40, 40]" fontColor="rgba(0,0,0,0.1)">
-  <view style="height: 600rpx;">页面内容</view>
-</see-watermark>
-```
-
-### PrescriptionCard 处方卡片 `<see-prescription-card>`
-
-处方卡片：展示处方标题/诊断、处方编号（可复制）、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额，支持待审核/已审核/已配药/已过期/已驳回状态；已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮，常用于互联网医院、电子处方与在线购药列表。
-文档: https://www.seeuui.cn/components/prescription-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 处方标题 / 诊断 |
-| department | `string` | 否 | '' | 科室（为空时不显示） |
-| prescriptionNo | `string` | 否 | '' | 处方编号（为空时不显示） |
-| patientName | `string` | 否 | '' | 患者姓名（为空时不显示） |
-| doctorName | `string` | 否 | '' | 医生姓名（为空时不显示） |
-| issueDate | `string` | 否 | '' | 开具日期文案（与有效期为空时不显示该行） |
-| expiryDate | `string` | 否 | '' | 有效期日期文案（与开具日期为空时不显示该行） |
-| medicationSummary | `string` | 否 | '' | 用药摘要（与药品数量为空时不显示用药行） |
-| itemCount | `number \| string` | 否 | '' | 药品数量（非负有限数字或数字字符串向下取整并显示为“共 N 种”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| amount | `number \| string` | 否 | '' | 费用金额（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| currency | `string` | 否 | '¥' | 货币符号（费用金额为数字时使用） |
-| status | `'pending' \| 'approved' \| 'dispensed' \| 'expired' \| 'rejected'` | 否 | 'pending' | 状态（非法值回退为 pending） |
-| dispenseText | `string` | 否 | '' | 自定义购药/配药按钮文案（空则使用内置文案） |
-| reorderText | `string` | 否 | '' | 自定义再次开方按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制处方编号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已审核为购药/配药，已配药与已过期为查看详情与再次开方，待审核与已驳回为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“处方”、标题、处方编号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-prescription-card title="上呼吸道感染" department="呼吸内科" prescription-no="RX20261225001" patient-name="张三" doctor-name="李医生" issue-date="2026-12-25" expiry-date="2026-12-28" medication-summary="阿莫西林胶囊 等" :item-count="3" :amount="86.5" status="approved" @onDispense="onDispense" />
-```
-```html
-<see-prescription-card title="高血压复诊" department="心血管内科" prescription-no="RX20261220008" patient-name="张三" doctor-name="王医生" medication-summary="硝苯地平缓释片" :item-count="1" :amount="32" status="dispensed" @onReorder="onReorder" @onDetail="onDetail" />
-```
-
-### ExamCard 考试卡片 `<see-exam-card>`
-
-考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。
-文档: https://www.seeuui.cn/components/exam-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 考试标题 |
-| subject | `string` | 否 | '' | 科目 / 分类（为空时不显示） |
-| examCode | `string` | 否 | '' | 考试编号（为空时不显示） |
-| startTime | `string` | 否 | '' | 开始时间文案（与结束时间为空时不显示该行） |
-| endTime | `string` | 否 | '' | 结束时间文案（与开始时间为空时不显示该行） |
-| duration | `number \| string` | 否 | '' | 考试时长（非负有限数字或数字字符串向下取整并显示为“N 分钟”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| questionCount | `number \| string` | 否 | '' | 题目数量（非负有限数字或数字字符串向下取整并显示为“N 题”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| score | `number \| string` | 否 | '' | 得分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| passScore | `number \| string` | 否 | '' | 及格分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| status | `'upcoming' \| 'ongoing' \| 'grading' \| 'passed' \| 'failed' \| 'missed'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
-| enterText | `string` | 否 | '' | 自定义进入考试按钮文案（空则使用内置文案） |
-| remindText | `string` | 否 | '' | 自定义提醒按钮文案（空则使用内置文案） |
-| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
-| retakeText | `string` | 否 | '' | 自定义重新考试按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制考试编号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（进行中为进入考试，未开始为查看详情与提醒，已通过为查看报告，未通过为查看报告与重新考试，缺考为查看详情与重新考试，阅卷中为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“考试”、标题、考试编号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-exam-card title="前端开发工程师认证" subject="前端开发" exam-code="EX20261226001" start-time="2026-12-26 09:00" end-time="2026-12-26 11:00" :duration="120" :question-count="100" :pass-score="60" status="upcoming" @onRemind="onRemind" @onDetail="onDetail" />
-```
-```html
-<see-exam-card title="Java 程序设计期末考试" subject="计算机" exam-code="EX20261225003" start-time="2026-12-25 14:00" end-time="2026-12-25 16:00" :duration="120" :question-count="50" status="ongoing" @onEnter="onEnter" />
-```
-
-### GymCard 健身卡 `<see-gym-card>`
-
-健身卡：展示场馆名称、卡号/预约码（可复制）、课程/套餐名称、教练、时间/有效期、剩余次数/天数与位置，支持生效中/已预约/已签到/已完成/已过期/已冻结状态；已预约显示取消预约与签到按钮，生效中显示查看详情与预约按钮，已过期显示查看详情与续费按钮，已冻结显示查看详情与解冻按钮，已签到与已完成显示查看详情与评价按钮，常用于健身房、运动场馆预约与会员卡列表。
-文档: https://www.seeuui.cn/components/gym-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| venue | `string` | 否 | '' | 场馆名称 |
-| plan | `string` | 否 | '' | 课程 / 套餐名称（为空时不显示） |
-| cardCode | `string` | 否 | '' | 卡号 / 预约码（为空时不显示） |
-| coach | `string` | 否 | '' | 教练（为空时不显示） |
-| period | `string` | 否 | '' | 时间 / 有效期文案（为空时不显示） |
-| remaining | `number \| string` | 否 | '' | 剩余次数 / 天数（非负有限数字或数字字符串向下取整并按 remainingUnit 显示为“N 次”或“N 天”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
-| remainingUnit | `'sessions' \| 'days'` | 否 | 'sessions' | 剩余量单位（sessions 为次数，days 为天数；非法值按 sessions 处理） |
-| location | `string` | 否 | '' | 位置（为空时不显示） |
-| status | `'active' \| 'booked' \| 'checkedIn' \| 'completed' \| 'expired' \| 'frozen'` | 否 | 'active' | 状态（非法值回退为 active） |
-| bookText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
-| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
-| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
-| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
-| unfreezeText | `string` | 否 | '' | 自定义解冻按钮文案（空则使用内置文案） |
-| reviewText | `string` | 否 | '' | 自定义评价按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制卡号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，生效中为查看详情与预约，已过期为查看详情与续费，已冻结为查看详情与解冻，已签到与已完成为查看详情与评价） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“健身卡”、场馆名称、卡号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-gym-card venue="星动健身（科技园店）" plan="年卡会员" card-code="GYM2026120001" coach="李教练" period="2026-01-01 至 2026-12-31" :remaining="365" remaining-unit="days" location="3F 力量区" status="active" @onBook="onBook" @onDetail="onDetail" />
-```
-```html
-<see-gym-card venue="星动健身（科技园店）" plan="动感单车课" card-code="BK20261226008" coach="王教练" period="2026-12-26 19:00-20:00" :remaining="8" location="2F 单车房" status="booked" @onCancel="onCancel" @onCheckIn="onCheckIn" />
-```
-
-
-### RentCard 租赁卡片 `<see-rent-card>`
-
-租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。
-文档: https://www.seeuui.cn/components/rent-card/
-
-**Props**
-
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| title | `string` | 否 | '' | 房源 / 单元标题 |
-| contractNo | `string` | 否 | '' | 合同编号（为空时不显示） |
-| landlord | `string` | 否 | '' | 房东 / 经纪人（为空时不显示） |
-| rent | `number \| string` | 否 | 0 | 月租金（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理） |
-| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
-| currency | `string` | 否 | '¥' | 货币符号（为空时不显示） |
-| period | `string` | 否 | '' | 租期文案（为空时不显示） |
-| dueDate | `string` | 否 | '' | 下次应付日文案（为空时不显示） |
-| address | `string` | 否 | '' | 地址（为空时不显示） |
-| status | `'active' \| 'dueSoon' \| 'overdue' \| 'renewing' \| 'ended'` | 否 | 'active' | 状态（非法值回退为 active） |
-| payText | `string` | 否 | '' | 自定义缴纳租金按钮文案（空则使用内置文案） |
-| renewText | `string` | 否 | '' | 自定义续租按钮文案（空则使用内置文案） |
-| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
-| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
-| isCopyable | `boolean` | 否 | true | 是否显示复制合同编号按钮 |
-| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（即将到期与已逾期为查看详情与缴纳租金，履约中与续租中为查看详情与续租，已结束为查看详情） |
-| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
-| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“租赁卡片”、标题、合同编号与状态文案以空格拼接） |
-
-**示例**
-
-```html
-<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="王先生" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2027-01-01" address="科技园南路 88 号" status="active" @onRenew="onRenew" @onDetail="onDetail" />
-```
-```html
-<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="李经纪" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2026-12-28" address="科技园南路 88 号" status="dueSoon" @onPay="onPay" @onDetail="onDetail" />
-```
-

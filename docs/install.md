@@ -9,12 +9,15 @@ iframeSrc: /pages/index/index
 
 # 安装
 
-> 想要最简单的方式？请 clone [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project) 项目代码，立刻开始使用。
->
-> > :rocket: [我们的开发流程](contributing.md#我们的开发流程)会在每小时，[自动拉取](https://github.com/seeyouui/see-u-ui-project/actions)组件库最新的[npm 包](https://www.npmjs.com/package/see-u-ui)。
+新项目可以直接使用[项目模板](https://github.com/seeyouui/see-u-ui-project)。克隆后按 `package-lock.json` 安装依赖，再用 HBuilderX 打开 `see-u-ui-project`。
 
-<!-- > >
-> > 由于 [GitHub 免费账户限制](https://docs.github.com/zh/get-started/learning-about-github/githubs-plans)，我们只能保证每半个小时更新一次 -->
+```sh
+git clone https://github.com/seeyouui/see-u-ui-project.git
+cd see-u-ui-project
+npm ci
+```
+
+模板锁定已发布的 `see-u-ui@1.3.3`，包内有 **84 个组件目录**。[Git 源码](https://github.com/seeyouui/see-u-ui/tree/main/uni_modules/see-u-ui)有 **213 个组件目录**。如需 `see-goods-action`、`see-auto-complete` 等组件，请将源码中的 `uni_modules/see-u-ui` 整个目录复制到项目的对应位置，并按 [uni_modules 方式配置](/config)。
 
 ## 以 Dcloud 插件方式安装（推荐）
 
@@ -24,64 +27,31 @@ iframeSrc: /pages/index/index
 
 ## 以 NPM 方式安装
 
-当前 npm 包版本为 **1.3.3**。已发布的 `see-u-ui@1.3.3` 包含 **84** 个组件目录，其 `web-types.json` 列出 **84** 个标签。源码 `uni_modules/see-u-ui` 当前有 **213** 个组件目录，与该 npm 包不同步。
-
-在项目根目录执行如下命令即可：
+已有项目如需使用与模板相同的版本，请在项目根目录按包管理器选择一条命令。
 
 ::: code-group
 
-```sh [npm]{4}
-// 如果您的根目录没有package.json文件的话，请先执行如下命令：
-// npm init -y
-
-npm i see-u-ui
-
-// 更新
-// npm update see-u-ui
+```sh [npm]
+npm install --save-exact see-u-ui@1.3.3
 ```
 
-```sh [cnpm]{4}
-// 如果您的根目录没有package.json文件的话，请先执行如下命令：
-// cnpm init -y
-
-cnpm i see-u-ui
-
-// 更新
-// cnpm update see-u-ui
+```sh [cnpm]
+cnpm install --save-exact see-u-ui@1.3.3
 ```
 
-```sh [yarn]{4}
-// 如果您的根目录没有package.json文件的话，请先执行如下命令：
-// yarn init -y
-
-yarn add see-u-ui
-
-// 更新
-// yarn update see-u-ui
+```sh [yarn]
+yarn add --exact see-u-ui@1.3.3
 ```
 
-```sh [pnpm]{4}
-// 如果您的根目录没有package.json文件的话，请先执行如下命令：
-// pnpm init -y
-
-pnpm add see-u-ui
-
-// 更新
-// pnpm update see-u-ui
+```sh [pnpm]
+pnpm add --save-exact see-u-ui@1.3.3
 ```
 
 :::
 
 ### 安装 SCSS
 
-SeeYouUI 依赖 [SCSS](https://www.sass.hk/docs/)，您必须要安装此插件，否则无法正常运行。
-
-- 如果您的项目是由 HBuilder X 创建的，请直接在 [插件市场](https://ext.dcloud.net.cn/plugin?id=2046) 安装 SCSS 插件。
-- 如果您的项目是由 vue-cli 创建的，请通过以下命令安装对 sass(scss)的支持，如果已安装，请略过。
-
-::: warning 注意
-安装 sass-loader，注意需要版本 10，否则可能会导致 vue 与 sass 的兼容问题而报错
-:::
+SeeYouUI 使用 SCSS。HBuilderX 项目请安装 [SCSS 插件](https://ext.dcloud.net.cn/plugin?id=2046)。CLI 项目如已支持 Sass，可跳过这一步。以下命令沿用 `see-u-ui-cli` 的依赖版本，仅在构建工具使用 `sass-loader` 时安装对应的加载器。
 
 ::: code-group
 
@@ -107,63 +77,34 @@ pnpm add sass-loader@10.4.1 -D
 
 :::
 
-> 🔧 组件库已安装成功，进度过半！
->
-> > 接下来，请完成最后一步：进行 [配置](#配置)，即可开始使用组件。
-
 ## 配置
 
-> 此章节为最小配置，详细配置请参看 [配置](/config)
+npm 安装后，在 `App.vue` 的全局样式块中引入一次主题。`uni.scss` 仅保留变量。
 
-### 在 main.js 中引入 SeeYouUI
-
-```js
-// main.js
-import SeeYouUI from "see-u-ui"; // [!code focus]
-
-// #ifdef VUE3
-import { createSSRApp } from "vue";
-export function createApp() {
-  const app = createSSRApp(App);
-  app.use(SeeYouUI); // [!code focus]
-  return {
-    app,
-  };
-}
-// #endif
+```vue
+<style lang="scss">
+@import "see-u-ui/src/theme.scss";
+</style>
 ```
 
-### 在 uni.scss 中引入 SeeYouUI 的全局 SCSS 主题文件
-
-```scss
-/* uni.scss */
-@import "see-u-ui/src/theme.scss"; // [!code focus]
-```
-
-### 在 pages.json 中配置 easycom 组件自动引入
-
-::: tip 提示
-配置 easycom 组件自动引入后，您可以在项目中直接使用 SeeYouUI 组件，无需手动引入。
-
-**_如需要手动引入，请参考 [配置 - 不使用 easycom](/config#不使用-easycom)_**
-:::
+将以下 easycom 配置合并到 `pages.json`，保留已有页面。五条精确规则放在通用规则之前。商品导航的两条规则需要所用版本包含该组件。
 
 ```json
-// pages.json
 {
-  // [!code focus:6]
   "easycom": {
     "autoscan": true,
     "custom": {
+      "^see-layout-item$": "see-u-ui/src/components/see-layout/see-layout-item.vue",
+      "^see-grid-item$": "see-u-ui/src/components/see-grid/see-grid-item.vue",
+      "^see-collapse-item$": "see-u-ui/src/components/see-collapse/see-collapse-item.vue",
+      "^see-goods-action-icon$": "see-u-ui/src/components/see-goods-action/see-goods-action-icon.vue",
+      "^see-goods-action-button$": "see-u-ui/src/components/see-goods-action/see-goods-action-button.vue",
       "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
     }
-  },
-  "pages": [
-    // ...
-  ]
+  }
 }
 ```
 
-> :tada: 大功告成，你已经成功配置好 SeeYouUI 组件库。
->
-> > 接下来，您可以查看 [快速上手](/quick-start) 或尝试写一个 [Button 按钮](/components/button/index)。
+微信小程序请通过 easycom 按需加载，跳过全量注册。使用 npm 1.3.3 时，请查看[倒计时和全局骨架屏兼容配置](/config#npm-133)。模板已提供 `@/utils/hooks/useSkeletonGlobal.ts` 兼容文件。
+
+其他接入方式请参阅[配置](/config)。完成配置后，可继续查看[快速上手](/quick-start)。

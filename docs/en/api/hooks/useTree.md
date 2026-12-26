@@ -96,9 +96,9 @@ These values only apply to the `selectMode` prop of the SeeTree component; `useT
 | selectNode | (key: string \| number) => void | Select node (single) |
 | expandAll | () => void | Expand all nodes |
 | collapseAll | () => void | Collapse all nodes |
-| filterNodes | (query: string) => void | Search filter. Matches the label with a case-insensitive substring check. A node stays visible when it or any descendant matches, so the ancestor path of a match is kept. An empty query does not filter. Children still appear in `flatNodes` only when their parent is expanded |
+| filterNodes | (query: string) => void | Matches a substring of `labelField` case-insensitively and expands the ancestors of matching loaded nodes. An empty query clears the filter and keeps the current expansion state |
 | loadChildren | (key: string \| number, children: TreeNode[]) => void | Lazy load children. It deep-clones the current `data`, replaces the matched node's children with the passed `children` array (that array is stored as-is, not cloned), and then replaces `data` with the clone. The original array is not mutated in place, but `data` now refers to the clone. The key is added to `expandedKeys` whether or not it is found. If the key is missing, `data` is still replaced with the clone, but no children are written |
-| getCheckedNodes | () => TreeNode[] | Get checked nodes |
+| getCheckedNodes | () => TreeNode[] | Returns checked nodes in depth-first order, parent before children and siblings in array order. Includes nodes hidden by a filter or a collapsed branch |
 | getExpandedKeys | () => (string \| number)[] | Get expanded keys |
 | setExpandedKeys | (keys: (string \| number)[]) => void | Set expanded keys |
 | appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | Add node. It deep-clones the current `data`, writes to the clone, and replaces `data` with that clone, so the original array is not mutated in place, but `data` now refers to the clone. A `parentKey` of `null` appends at the root; otherwise the node is appended to the matched parent's children. The passed `node` is stored as-is, not cloned. If the parent is missing, `data` is still replaced with the clone, but no node is added |
@@ -124,34 +124,34 @@ collapseAll()
 
 ### Checking Nodes
 
+For repeated lookups of a few checked nodes in a large tree, use `ref` with unique node keys and edit nodes through `treeData.value`. This lets the hook reuse its index and refresh it when the tree changes.
+
 ```typescript
-const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({
-  data: treeData,
-})
+import { watch } from 'vue'
 
-// Toggle the checked state of this node only (children and parents are not linked)
-toggleCheck(1)
+const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({ data: treeData })
 
-// Get all checked nodes
-const checked = getCheckedNodes()
-console.log(checked)
-
-// Watch checked changes
 watch(checkedKeys, (keys) => {
-  console.log('Checked keys:', Array.from(keys))
+  console.log(Array.from(keys)) // [12, 11]
 })
+
+// Each toggle affects only the specified node.
+toggleCheck(12)
+toggleCheck(11)
+console.log(getCheckedNodes().map(node => node.id)) // [11, 12]
 ```
 
 ### Search Filter
 
+Rows marked `visible` include the matches and their ancestors. Manually collapsing a branch removes its descendants from `flatNodes` until you expand it again.
+
 ```typescript
 const { filterNodes, flatNodes } = useTree({ data: treeData })
 
-// Filter nodes
-filterNodes('keyword')
-
-// Get filtered nodes
-console.log(flatNodes.value.filter(n => n.visible))
+filterNodes('1-2')
+const visibleIds = flatNodes.value.filter(row => row.visible).map(row => row.node.id)
+console.log(visibleIds) // [1, 12]
+filterNodes('')
 ```
 
 ### Dynamic Operations

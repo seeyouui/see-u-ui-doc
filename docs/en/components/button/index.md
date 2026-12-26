@@ -88,6 +88,8 @@ The button's open capabilities remain consistent with the uni-app button compone
 
 ## Ripple Animation
 
+Enabling `isRipple` turns off `hoverClass`. A disabled or loading button skips the ripple and the `click` event.
+
 * When the `isRipple` attribute is enabled, clicking the button will produce a ripple effect spreading from the contact point.
 * `ripple-color`: Custom ripple color.
 * `ripple-time`: Ripple diffusion speed (milliseconds).
@@ -102,9 +104,9 @@ The button's open capabilities remain consistent with the uni-app button compone
   size="large"
   title="Animation Duration (10000ms)"
   isRipple
-  ripple-time="10000"
+  :ripple-time="10000"
   ripple-color="red"
-  mask-time="20000"
+  :mask-time="20000"
 />
 
 ```

@@ -31,7 +31,7 @@ iframeSrc: /pages/index/index
 
 ## Features
 
-- 🧩 213 cross-platform components covering basic, form, feedback, navigation, and e-commerce scenarios.
+- 🧩 The Git source includes 213 component directories covering basic elements, forms, feedback, navigation, and e-commerce. See [Installation](/en/install) for version differences.
 - 🔍 Supports [TypeScript](https://www.typescriptlang.org/), providing complete type definition files.
 - 🔧 Full-link development and design tool system.
 - 🔨 Deep [theme customization](./theme) capabilities in every detail.

@@ -15,6 +15,8 @@ A dropdown menu panel. Composed of three parts: the `see-dropdown` container, `s
 
 ## Basic Usage
 
+The Git source supports `import { SeeDropdown, SeeDropdownItem, SeeDropdownPanel } from '@/uni_modules/see-u-ui'`. With npm `see-u-ui@1.3.3`, use easycom or import the panel directly from `see-u-ui/src/components/see-dropdown-panel/see-dropdown-panel.vue`.
+
 ```vue
 <template>
   <see-dropdown>

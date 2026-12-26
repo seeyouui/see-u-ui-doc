@@ -36,7 +36,7 @@ H5 / App 端的骨架样式**只改纯视觉属性**（背景色、文字透明�
 
 ### 基础用法
 
-通过 `useSkeletonGlobal` 拿到 `show` / `hide`，在请求开始时显示、结束时隐藏。
+请从同一份组件库引入 `<see-skeleton-global>` 和 `useSkeletonGlobal`，让组件和页面共用 `visible` 状态与请求计数。示例使用 `uni_modules`。使用 [npm 1.3.3 项目模板](/config#npm-133) 时，请改用 `import { useSkeletonGlobal } from '@/utils/hooks/useSkeletonGlobal'`。
 
 ```vue
 <template>

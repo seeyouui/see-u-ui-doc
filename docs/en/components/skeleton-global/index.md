@@ -36,7 +36,7 @@ On Mini Program the mask is rendered by `see-config`, so make sure your page roo
 
 ### Basic Usage
 
-Get `show` / `hide` from `useSkeletonGlobal`, show it when the request starts and hide it when it ends.
+Import `useSkeletonGlobal` from the same installation as `<see-skeleton-global>` so they share the same `visible` state and request count. The examples use `uni_modules`. In the [npm 1.3.3 template](/en/config#npm-133), use `import { useSkeletonGlobal } from '@/utils/hooks/useSkeletonGlobal'`.
 
 ```vue
 <template>

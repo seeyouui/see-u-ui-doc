@@ -17,6 +17,30 @@ iframeSrc: /pages/seeGoodsAction/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
+## 注册子组件
+
+已发布的 `see-u-ui@1.3.3` 不含商品导航。请使用 [Git 源码](/install)或从该源码构建的 npm 包。
+
+图标和按钮的文件都位于父组件的 `see-goods-action` 目录中。使用 easycom 时，请按安装方式将下面两条规则合并到 `pages.json` 的 `easycom.custom`，放在通用规则 `^see-(.*)` 之前。
+
+::: code-group
+
+```json [uni_modules]
+{
+  "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue"
+}
+```
+
+```json [npm]
+{
+  "^see-goods-action-icon$": "see-u-ui/src/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "see-u-ui/src/components/see-goods-action/see-goods-action-button.vue"
+}
+```
+
+:::
+
 ## 代码示例
 
 ### 基础用法

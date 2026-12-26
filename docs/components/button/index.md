@@ -83,6 +83,8 @@ iframeSrc: /pages/seeButton/index
 
 ## 水波动画
 
+开启 `isRipple` 后，`hoverClass` 不再生效。按钮处于禁用或加载状态时，不显示水波纹，也不触发 `click` 事件。
+
 - 开启 `isRipple` 属性后，点击按钮将产生从触点扩散的水波纹效果。
   - `ripple-color`: 自定义波纹颜色。
   - `ripple-time`: 波纹扩散速度（毫秒）。
@@ -95,9 +97,9 @@ iframeSrc: /pages/seeButton/index
   size="large"
   title="动画时长(10000ms)"
   isRipple
-  ripple-time="10000"
+  :ripple-time="10000"
   ripple-color="red"
-  mask-time="20000"
+  :mask-time="20000"
 />
 ```
 
