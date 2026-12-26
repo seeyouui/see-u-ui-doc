@@ -137,16 +137,17 @@ import SeeButton from 'see-u-ui/src/components/see-button/see-button.vue'
 
 ### unplugin-vue-components (Vite H5)
 
-Source ships `SeeYouUIResolver` (`uni_modules/see-u-ui/resolver.ts`). **npm `see-u-ui@1.3.3` does not include this file yet**, so:
+If your project uses easycom in `pages.json`, you can skip the resolver for the same tags. For Vite H5 projects that use `unplugin-vue-components`, add `Components(...)` to the existing plugin list. Keep your Vue and uni-app conditional compilation plugins in place.
 
-- **uni_modules / plugin-market install**: import the resolver from the local path:
+**Local source**. This example assumes `vite.config.ts` is in the project root and the library lives in `src/uni_modules/see-u-ui`. Use a relative import in the config because Vite loads it before it applies your app's `@` alias. If `uni_modules` is at the project root, import from `./uni_modules/see-u-ui/resolver`.
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
-import { SeeYouUIResolver } from '@/uni_modules/see-u-ui/resolver'
+import { SeeYouUIResolver } from './src/uni_modules/see-u-ui/resolver'
 
 export default {
   plugins: [
+    // Keep your existing compiler plugins here.
     Components({
       resolvers: [SeeYouUIResolver({ uniModules: true })],
     }),
@@ -154,10 +155,10 @@ export default {
 }
 ```
 
-`SeeYouUIResolver` accepts `packageName` and `uniModules`. When `packageName` is omitted, the import root defaults to `see-u-ui/src`, or to `@/uni_modules/see-u-ui` when `uniModules` is `true`. An explicit `packageName` is used as the root, and `uniModules` is ignored. A normal component resolves to `<root>/components/see-<kebab>/see-<kebab>.vue`. `SeeLayoutItem`, `SeeGridItem`, `SeeCollapseItem`, `SeeGoodsActionIcon`, and `SeeGoodsActionButton` resolve to files under their parent component directories.
+When compiling the app, point `@` at the directory containing `uni_modules`. To use a different library root, pass it as `packageName`. An explicit `packageName` takes precedence over `uniModules`.
 
-- **npm install**: keep preferring pages.json `easycom`, or use named / deep-path imports as documented above.
+**Development package**. The published `see-u-ui@1.3.3` lacks the resolver. Use easycom or manual imports with that release. If you install a package built from current source that exports `./resolver`, import `SeeYouUIResolver` from `see-u-ui/resolver` and call `SeeYouUIResolver()` in the example above. The default component root is `see-u-ui/src`.
 
-::: tip
-For Mini Programs, keep preferring pages.json easycom; the resolver mainly serves Vite H5 / SPA setups.
-:::
+The resolver loads each Vue file's default export. Both `SeeBackTop` and `<see-backtop>` resolve to `components/see-backtop/see-backtop.vue`. The files for `SeeLayoutItem`, `SeeGridItem`, `SeeCollapseItem`, `SeeGoodsActionIcon` and `SeeGoodsActionButton` live in their parent components' directories.
+
+For Mini Programs, prefer easycom in `pages.json`.

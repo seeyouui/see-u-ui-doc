@@ -136,16 +136,17 @@ import SeeButton from 'see-u-ui/src/components/see-button/see-button.vue'
 
 ### unplugin-vue-components（Vite H5）
 
-源码中提供了 `SeeYouUIResolver`（`uni_modules/see-u-ui/resolver.ts`）。**当前 npm `see-u-ui@1.3.3` 尚未打包该文件**，因此：
+已用 `pages.json` 的 easycom 配置组件时，无需为相同标签再添加解析器。以下示例适用于使用 `unplugin-vue-components` 的 Vite H5 项目。保留已有的 Vue 和 uni-app 条件编译配置，把 `Components(...)` 加入插件列表。
 
-- **uni_modules / 插件市场安装**：可从本地路径引入 resolver：
+**从本地源码加载**。假设 `vite.config.ts` 在项目根目录，组件库放在 `src/uni_modules/see-u-ui`。Vite 读取配置文件时还没有应用项目的 `@` 别名，所以这里用相对路径。若 `uni_modules` 位于根目录，则改用 `./uni_modules/see-u-ui/resolver`。
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
-import { SeeYouUIResolver } from '@/uni_modules/see-u-ui/resolver'
+import { SeeYouUIResolver } from './src/uni_modules/see-u-ui/resolver'
 
 export default {
   plugins: [
+    // 保留项目已有的编译插件
     Components({
       resolvers: [SeeYouUIResolver({ uniModules: true })],
     }),
@@ -153,10 +154,10 @@ export default {
 }
 ```
 
-`SeeYouUIResolver` 接受 `packageName` 和 `uniModules`。未传入 `packageName` 时，导入根路径默认为 `see-u-ui/src`；`uniModules` 为 `true` 时默认为 `@/uni_modules/see-u-ui`。显式传入 `packageName` 时使用该路径，并忽略 `uniModules`。普通组件解析为 `<根路径>/components/see-<kebab>/see-<kebab>.vue`。`SeeLayoutItem`、`SeeGridItem`、`SeeCollapseItem`、`SeeGoodsActionIcon` 和 `SeeGoodsActionButton` 解析到各自父组件目录下的文件。
+编译应用时，`@` 应指向放置 `uni_modules` 的源码目录。若使用其他路径，可以通过 `packageName` 直接指定库的导入根路径。显式设置的路径优先于 `uniModules`。
 
-- **npm 安装**：请继续优先使用 pages.json `easycom`，或按上文「具名导出 / 深度路径」手动引入组件。
+**从 npm 开发包加载**。当前发布的 `see-u-ui@1.3.3` 没有解析器，请使用 easycom 或手动导入。使用从最新源码打包、导出 `./resolver` 的开发包时，可以从 `see-u-ui/resolver` 导入 `SeeYouUIResolver`，并用 `SeeYouUIResolver()` 替换上面的参数调用。默认组件根路径为 `see-u-ui/src`。
 
-::: tip
-小程序端请继续优先配置 pages.json easycom；resolver 主要服务 Vite H5 / SPA 生态。
-:::
+解析器通过单文件组件的默认导出加载组件。`SeeBackTop` 和 `<see-backtop>` 对应 `components/see-backtop/see-backtop.vue`。`SeeLayoutItem`、`SeeGridItem`、`SeeCollapseItem`、`SeeGoodsActionIcon` 和 `SeeGoodsActionButton` 位于各自父组件的目录。
+
+小程序端优先使用 `pages.json` 的 easycom 配置。
