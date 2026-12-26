@@ -124,35 +124,29 @@ const selected = ref('')
 
 ## 禁用状态
 
-通过 `isDisabled` 属性设置禁用状态，可在 Radio 或 RadioGroup 上设置。
+在单个选项或整组上设置 `is-disabled` 即可禁用。建议组内每个 `label` 都唯一。组件用 `===` 匹配选中值，`:label="1"` 对应数字 `1`，`label="1"` 对应字符串 `'1'`。
 
 ```html:line-numbers {}
 <template>
-  <!-- 单个禁用 -->
-  <seeRadioGroup v-model="selected">
-    <seeRadio label="option1">选项一</seeRadio>
-    <seeRadio label="option2" is-disabled>禁用选项</seeRadio>
-    <seeRadio label="option3">选项三</seeRadio>
-  </seeRadioGroup>
-
-  <!-- 整组禁用 -->
-  <seeRadioGroup v-model="selected" is-disabled>
-    <seeRadio label="option1">选项一</seeRadio>
-    <seeRadio label="option2">选项二</seeRadio>
-    <seeRadio label="option3">选项三</seeRadio>
-  </seeRadioGroup>
+  <see-radio-group v-model="delivery">
+    <see-radio :label="1">标准配送</see-radio>
+    <see-radio :label="2" is-disabled>加急配送</see-radio>
+    <see-radio :label="3">门店自提</see-radio>
+  </see-radio-group>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
-const selected = ref('option1')
+const delivery = ref(1)
 </script>
 ```
 
+在 H5 上按 Tab 进入这组单选框，焦点落在“标准配送”。按右方向键会跳过已禁用的“加急配送”，选中“门店自提”，`delivery` 变为 `3`。
+
 ## 只读状态
 
-设置 `isReadonly` 属性为 `true`，单选框可选中但不可修改。
+在组上设置 `is-readonly` 可展示当前选中项，用户无法修改选择。
 
 ```html:line-numbers {}
 <template>
@@ -207,7 +201,7 @@ const formData = reactive({
 ## 键盘与可聚焦状态
 
 - 独立使用的单选框可聚焦，`tabindex` 为 `0`。禁用或只读时 `tabindex` 为 `-1`。
-- 在 RadioGroup 中使用 roving tabindex：只有已选中且可用的项可聚焦；该项不可用或尚未选中时，第一个可用项可聚焦。其余项 `tabindex` 为 `-1`。
+- 每组最多有一个选项进入 Tab 顺序。按注册顺序，优先选择与 `v-model` 匹配的首个可用项作为焦点。没有匹配项时，焦点落在首个可用项，绑定值保持不变。全组禁用或只读时，Tab 跳过整组。
 - 只读时（包括来自 RadioGroup 或父级 Form 的只读）会标记 `aria-readonly`。禁用或只读时会标记 `aria-disabled`。
 - 仅 H5：按 Enter 或空格会选中当前项。空格会阻止默认的页面滚动。长按产生的重复 keydown 不会再次选中。在 Group 中，通过键盘再次选择已选中项时不会重复触发 Group 更新。
 - 仅 H5，且在 RadioGroup 中：方向键在可用项之间移动并选中，跳过禁用或只读项，并在首尾循环。Home 跳到第一个可用项，End 跳到最后一个可用项。焦点会移到新选中的项。

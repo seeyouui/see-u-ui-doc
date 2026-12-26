@@ -27,8 +27,22 @@ iframeSrc: /pages/seeArea/index
 
 ### Vant areaList
 
+The picker groups cities by the first two characters of their code and districts by the first four. You can pass a large region table directly. This example preselects a district using sample codes. Confirming a selection updates the code path in `codes`.
+
+```js
+import { ref } from 'vue'
+
+const show = ref(true)
+const codes = ref(['100000', '100100', '100101'])
+const areaList = {
+  province_list: { '100000': 'Example province' },
+  city_list: { '100100': 'Example city' },
+  county_list: { '100101': 'East', '100102': 'West' }
+}
+```
+
 ```html:line-numbers {}
-<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+<see-area v-model:show="show" v-model="codes" :area-list="areaList" :columns-num="3" />
 ```
 
 
