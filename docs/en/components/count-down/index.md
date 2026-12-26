@@ -115,12 +115,18 @@ export default {
 
 ## Slot Usage
 
-- The default slot exposes current time data for custom rendering.
+In the Git source, the default slot exposes the same seven fields on H5 and WeChat Mini Programs. For WeChat builds, see the [npm 1.3.3 compatibility notes](/en/config#npm-133). Use `formatted` for the display text and `total` for the remaining time in milliseconds. The `milliseconds` field is the fraction of the current second, from 0 to 999.
 
 ```html:line-numbers {}
 <see-count-down :time="60000">
   <template #default="{ minutes, seconds }">
     <text>{{ minutes }}m {{ seconds }}s</text>
+  </template>
+</see-count-down>
+
+<see-count-down :time="60000" format="mm:ss">
+  <template #default="{ formatted, total }">
+    <text>{{ total > 0 ? formatted : 'Time’s up' }}</text>
   </template>
 </see-count-down>
 ```

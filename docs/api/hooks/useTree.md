@@ -96,9 +96,9 @@ const { flatNodes, toggleExpand, expandAll, collapseAll } = useTree({
 | selectNode | (key: string \| number) => void | 选择节点（单选） |
 | expandAll | () => void | 展开所有节点 |
 | collapseAll | () => void | 折叠所有节点 |
-| filterNodes | (query: string) => void | 搜索过滤。按标签做不区分大小写的包含匹配。节点自身或其任一后代命中时，该节点可见，因此命中节点的祖先路径会保留。查询为空时不过滤。子节点仍只在父节点展开时出现在 `flatNodes` 中 |
+| filterNodes | (query: string) => void | 按 `labelField` 做不区分大小写的子串匹配，自动展开已加载匹配节点的祖先。传入空字符串清除过滤，保留当前展开状态 |
 | loadChildren | (key: string \| number, children: TreeNode[]) => void | 懒加载子节点。先深拷贝当前 `data`，再把匹配节点的子节点替换为传入的 `children`（直接使用该数组，不再拷贝），然后用副本替换 `data`，因此外部传入的原数组不会被原地修改，但 `data` 的引用会变成这份副本。无论是否找到该 key，都会把这个 key 加入 `expandedKeys`；找不到时仍会替换 `data` 为副本，但不会写入子节点 |
-| getCheckedNodes | () => TreeNode[] | 获取选中的节点 |
+| getCheckedNodes | () => TreeNode[] | 按深度优先顺序返回勾选节点，先父后子，同级按数组顺序排列。包含因过滤或折叠而隐藏的勾选节点 |
 | getExpandedKeys | () => (string \| number)[] | 获取展开的 key 列表 |
 | setExpandedKeys | (keys: (string \| number)[]) => void | 设置展开的 key 列表 |
 | appendNode | (parentKey: string \| number \| null, node: TreeNode) => void | 添加节点。先深拷贝当前 `data`，再写入副本并用副本替换 `data`，因此原数组不会被原地修改，但 `data` 的引用会变成这份副本。`parentKey` 为 `null` 时追加到根级；否则追加到匹配父节点的子节点。传入的 `node` 直接放入，不再拷贝。找不到父节点时仍会替换 `data` 为副本，但不会添加节点 |
@@ -124,34 +124,34 @@ collapseAll()
 
 ### 勾选节点
 
+大树中频繁读取少量勾选节点时，建议用 `ref` 保存树、为每个节点设置唯一的键，并通过 `treeData.value` 更新节点。这样可以复用索引，树结构变化时索引也会更新。
+
 ```typescript
-const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({
-  data: treeData,
-})
+import { watch } from 'vue'
 
-// 切换该节点的勾选状态（仅切换该节点本身，不会联动父子节点）
-toggleCheck(1)
+const { toggleCheck, getCheckedNodes, checkedKeys } = useTree({ data: treeData })
 
-// 获取所有选中节点
-const checked = getCheckedNodes()
-console.log(checked)
-
-// 监听选中变化
 watch(checkedKeys, (keys) => {
-  console.log('选中的 keys:', Array.from(keys))
+  console.log(Array.from(keys)) // [12, 11]
 })
+
+// 每次只切换指定节点，父子节点独立勾选。
+toggleCheck(12)
+toggleCheck(11)
+console.log(getCheckedNodes().map(node => node.id)) // [11, 12]
 ```
 
 ### 搜索过滤
 
+`visible` 为 `true` 的行包含命中节点和它们的祖先。手动折叠某个分支后，它的后代会暂时从 `flatNodes` 中移除，再次展开后恢复。
+
 ```typescript
 const { filterNodes, flatNodes } = useTree({ data: treeData })
 
-// 过滤节点
-filterNodes('关键词')
-
-// 获取过滤后的节点
-console.log(flatNodes.value.filter(n => n.visible))
+filterNodes('1-2')
+const visibleIds = flatNodes.value.filter(row => row.visible).map(row => row.node.id)
+console.log(visibleIds) // [1, 12]
+filterNodes('')
 ```
 
 ### 动态操作

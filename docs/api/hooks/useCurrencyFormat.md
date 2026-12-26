@@ -42,10 +42,9 @@ const display = useCurrencyFormat(amount, {
 <script setup>
 import { formatCurrency } from "see-u-ui";
 
-formatCurrency(1234.567, {
-  decimals: 2,
-  symbol: "¥",
-});
+const options = { decimals: 2, symbol: "¥" };
+const prices = [1234.567, -12.349, 5].map(value => formatCurrency(value, options));
+// ["¥1,234.56", "¥-12.34", "¥5.00"]
 </script>
 ```
 
@@ -53,13 +52,15 @@ formatCurrency(1234.567, {
 
 ## 格式化规则
 
+批量展示价格时，可逐行调用 `formatCurrency`。当 `decimals` 为 0 至 20 的整数、`useGrouping` 为布尔值时，相同精度和分组设置会复用 `Intl.NumberFormat` 实例。每行的金额和符号仍单独处理。
+
 | 功能           | 说明                                    |
 | -------------- | --------------------------------------- |
-| **截断小数**   | 非四舍五入，例如 `12.349 → 12.34`       |
+| **截断小数**   | 普通十进制金额向零截断。保留两位时，`12.349 → 12.34`，`-12.349 → -12.34`       |
 | **自动补零**   | 指定 decimals=2 时，会补齐两位小数      |
 | **千分位**     | 例如：`1,234,567.89`                    |
 | **符号前缀**   | 支持 `¥`、`$`、`€` 或任意自定义字符串   |
-| **占位符处理** | 当值为 `null / undefined / ''` 显示 `-` |
+| **占位符处理** | `useCurrencyFormat` 遇到 `null`、`undefined` 或 `''` 时显示占位符，默认为 `-` |
 
 ## API
 
@@ -69,7 +70,7 @@ formatCurrency(1234.567, {
 
 | 参数                | 类型                                 | 默认值 | 说明                   |
 | ------------------- | ------------------------------------ | ------ | ---------------------- |
-| amount              | `MaybeRefOrGetter<number \| string>` | —      | 输入金额（支持响应式） |
+| amount              | `MaybeRefOrGetter<number \| string \| null \| undefined>` | —      | 输入金额（支持响应式） |
 | options             | `CurrencyOptions`                    | `{}`   | 配置项                 |
 | options.decimals    | `number`                             | `2`    | 保留小数位（截断）     |
 | options.symbol      | `string`                             | `''`   | 金额符号               |

@@ -13,6 +13,8 @@ iframeSrc: /pages/seeTree/index
 
 ## 基础用法
 
+修改已有节点时，请通过 Vue 的响应式代理更新属性。新增、删除或调整根节点顺序时，请给 `<see-tree>` 传入新的 `data` 数组。
+
 ```vue
 <template>
   <see-tree :data="data" />
@@ -35,6 +37,8 @@ const data = [
 
 ## 复选框
 
+请为每个节点设置全树唯一且稳定的 `id`，也可通过 `keyField` 指定其他字段。使用上方数据，先勾选节点 `12` 再勾选 `11`，`getCheckedNodes()` 仍按树中顺序返回 `11`、`12` 两个节点。折叠分支或筛选不会清除勾选状态。
+
 ```vue
 <template>
   <see-tree :data="data" :is-checkable="true" />
@@ -42,6 +46,8 @@ const data = [
 ```
 
 ## 搜索过滤
+
+输入 `1-2` 后，组件会自动展开匹配节点的祖先分支。`onSearch` 返回的 `filteredNodes` 包含 `节点1` 和 `节点1-2`。清空搜索时，分支保持展开。
 
 ```vue
 <template>

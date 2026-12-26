@@ -17,6 +17,30 @@ iframeSrc: /pages/seeGoodsAction/index
 | :-------: | :--------: | :--: | :-----: |
 |     ✅    |     ✅     |  ✅  |   ✅    |
 
+## Registering the child components
+
+The published `see-u-ui@1.3.3` package does not include GoodsAction. Use the [Git source](/en/install) or an npm package built from that source.
+
+The icon and button files share the parent’s `see-goods-action` directory. For easycom, merge the two rules for your installation into `easycom.custom` in `pages.json`, before the general `^see-(.*)` rule.
+
+::: code-group
+
+```json [uni_modules]
+{
+  "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue"
+}
+```
+
+```json [npm]
+{
+  "^see-goods-action-icon$": "see-u-ui/src/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "see-u-ui/src/components/see-goods-action/see-goods-action-button.vue"
+}
+```
+
+:::
+
 ## Examples
 
 ### Basic

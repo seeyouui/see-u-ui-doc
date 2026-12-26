@@ -13,19 +13,15 @@ iframeSrc: /pages/index/index
 
 ## Branch Management
 
-We maintain three long-term branches: `master`, `feature`, and `dev`. If you want to fix a bug, please submit a Pull Request to the `dev` branch. If you want to propose a new feature, please do so based on the `feature` branch. At the end of each month, we merge `feature` into `master` and publish to Dcloud and npm.
+Create a working branch from `main` in each affected repository and open a pull request against `main`. Link related pull requests and include your verification steps.
 
 ## New Features
 
-If you have ideas for improving our existing components or adding new ones, please create a "New Feature" Issue and develop it within the `feature` branch.
+Describe the problem and the proposed API in an issue. For a new component, include a working example, tests, and documentation in both languages.
 
 ## About Bugs
 
-If you want a bug you've discovered to be resolved quickly, the best way is to submit an Issue. We will fix it as soon as possible.
-
-Please ensure your bug is reproducible and provide as much code and as many screenshots as possible so that we can locate the problem faster.
-
-**_If you have the capability, you can also submit a Pull Request directly to the `dev` branch, which can accelerate the fix process._**
+Include the platform, SeeYouUI version or Git commit, reproduction steps, and the expected and actual results. A small reproducible example makes it easier to test a fix.
 
 ## First-time Contribution
 
@@ -33,18 +29,30 @@ If you are not yet sure how to submit a Pull Request on GitHub, you can read the
 
 ## Our Development Workflow
 
-```mermaid
-graph TD
-  see-u-ui:main_commit --> GmhLovEDM_manual_review --> Publish_to_Dcloud
-  see-u-ui:main_commit --> Auto_sync_to_see-u-ui-npm_repo --> GmhLovEDM_manual_review --> Publish_to_NPM --> Auto_update_see-u-ui-project_repo
-  see-u-ui:main_commit --> Auto_sync_to_see-u-ui-cli_repo --> Auto_deploy_demo_project_to_seeuui.cn
-  see-u-ui-doc:main_commit --> Auto_deploy_demo_project_to_seeuui.cn
+Edit components in [see-u-ui](https://github.com/seeyouui/see-u-ui) under `uni_modules/see-u-ui`. The CLI’s `src` and the npm builder’s `upstream` are Git submodules. Each gitlink records a specific source commit. After pulling an update, run `pnpm run prepare` in that repository to check for local changes and verify the pinned revision.
 
-  style Auto_sync_to_see-u-ui-cli_repo white-space:nowrap
-  style Auto_sync_to_see-u-ui-npm_repo white-space:nowrap
-  style Auto_update_see-u-ui-project_repo white-space:nowrap
+For a fresh checkout, run these commands from the parent directory.
 
+```sh
+git clone --recurse-submodules https://github.com/seeyouui/see-u-ui-cli.git
+git clone --recurse-submodules https://github.com/seeyouui/see-u-ui-npm.git
+
+cd see-u-ui-cli
+pnpm install --frozen-lockfile
+pnpm build:h5
+pnpm build:mp-weixin
+
+cd ../see-u-ui-npm
+pnpm install --frozen-lockfile
+pnpm build
+pnpm pack
 ```
+
+The npm build generates `src` from the pinned source and writes bundles and declarations to `dist`. `pnpm pack` creates a local archive. Publishing to npm or the DCloud marketplace is a separate release step.
+
+- In [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project), run `npm ci` to install the published version from the lockfile.
+- In [see-u-ui-doc](https://github.com/seeyouui/see-u-ui-doc), run `pnpm install --frozen-lockfile` and `pnpm docs:build`.
+- Check out [see-u-ui-mcp](https://github.com/seeyouui/see-u-ui-mcp) next to `see-u-ui`. After regenerating the source registry, run `pnpm install --frozen-lockfile`, `pnpm sync` and `pnpm test` in the MCP repository.
 
 ## Local Checks
 
@@ -55,12 +63,13 @@ pnpm install --frozen-lockfile
 pnpm lint:check     # ESLint
 pnpm format:check   # Prettier
 pnpm typecheck      # vue-tsc (uni_modules/see-u-ui library)
+pnpm typecheck:all  # pages and tests
 pnpm test:run       # unit tests (H5 conditional-compilation branch)
 pnpm test:mp        # WeChat mini-program branch tests (tests/mp)
 pnpm ai:check       # after changing component props / meta, make sure registry / web-types / llms artifacts are regenerated
 ```
 
-When you change a component API, please also update its Chinese and English pages on this docs site.
+When changing a component API, update its metadata and both language versions of the docs. Run `pnpm ai:gen` in the source repository before `pnpm ai:check`, inspect the generated changes and sync the MCP registry.
 
 ## Join the Community
 

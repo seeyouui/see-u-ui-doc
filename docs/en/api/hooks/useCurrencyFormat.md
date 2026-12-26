@@ -43,10 +43,9 @@ const display = useCurrencyFormat(amount, {
 <script setup>
 import { formatCurrency } from "see-u-ui";
 
-formatCurrency(1234.567, {
-  decimals: 2,
-  symbol: "¥",
-});
+const options = { decimals: 2, symbol: "¥" };
+const prices = [1234.567, -12.349, 5].map(value => formatCurrency(value, options));
+// ["¥1,234.56", "¥-12.34", "¥5.00"]
 </script>
 
 ```
@@ -55,13 +54,15 @@ formatCurrency(1234.567, {
 
 ## Formatting Rules
 
+For a list of prices, use `formatCurrency` with the same `decimals` and `useGrouping` settings across rows. With an integer precision from 0 to 20 and a boolean grouping option, rows share an `Intl.NumberFormat` instance. Each amount and symbol is formatted separately.
+
 | Feature | Description |
 | --- | --- |
-| **Decimal Truncation** | No rounding, e.g., `12.349 → 12.34` |
+| **Decimal Truncation** | Ordinary decimal amounts are truncated toward zero. With two places, `12.349 → 12.34` and `-12.349 → -12.34` |
 | **Auto Zero-padding** | When decimals=2 is specified, it fills two decimal places. |
 | **Thousand Separator** | e.g., `1,234,567.89` |
 | **Symbol Prefix** | Supports `¥`, `$`, `€`, or any custom string. |
-| **Placeholder Handling** | Displays `-` when the value is `null / undefined / ''`. |
+| **Placeholder Handling** | For `null`, `undefined` or `''`, `useCurrencyFormat` displays the configured placeholder (default `-`). |
 
 ## API
 
@@ -71,7 +72,7 @@ formatCurrency(1234.567, {
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| amount | `MaybeRefOrGetter<number \| string>` | — | Input amount (supports reactivity) |
+| amount | `MaybeRefOrGetter<number \| string \| null \| undefined>` | — | Input amount (supports reactivity) |
 | options | `CurrencyOptions` | `{}` | Configuration options |
 | options.decimals | `number` | `2` | Decimal places to keep (truncation) |
 | options.symbol | `string` | `''` | Currency symbol |

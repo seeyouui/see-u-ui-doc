@@ -19,11 +19,13 @@ iframeSrc: /pages/seeAutoComplete/index
 
 ## 基础用法（静态筛选）
 
-传入 `options` 后，输入时会按忽略大小写规则本地过滤，并高亮匹配片段。
+`see-u-ui@1.3.3` 尚未包含自动补全。请按[安装指南](/install)引入 Git 源码。
+
+本地筛选忽略大小写，同时匹配 `label` 和 `value`。设置 `:max-suggestions="2"` 后，组件按原顺序查找，找到两条匹配项就停止。下面的示例中输入 `v` 会显示 `Vue 3` 和 `Vite`。
 
 ```vue
 <template>
-  <see-auto-complete v-model="keyword" :options="options" is-clearable />
+  <see-auto-complete v-model="keyword" :options="options" :max-suggestions="2" is-clearable />
 </template>
 
 <script setup>
@@ -35,7 +37,7 @@ const options = ['Vue 3', 'TypeScript', 'uni-app', 'Vite']
 
 ## 异步防抖联想
 
-通过 `fetchSuggestions` 提供异步查询，可用 `debounce` 控制请求频率。
+通过 `fetchSuggestions` 提供异步查询，可用 `debounce` 控制请求频率。组件按返回顺序展示结果，`maxSuggestions` 只限制展示条数。要减少网络返回的数据量，请在请求中设置条数上限。
 
 ```vue
 <template>

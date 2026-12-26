@@ -11,7 +11,7 @@ iframeSrc: /pages/index/index
 
 ## How to Use
 
-After configuring via NPM, you can use the components directly in your pages without having to manually import them.
+After [configuring easycom](/en/config), you can use installed components directly in page templates without manual imports.
 
 ::: code-group
 

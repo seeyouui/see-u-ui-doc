@@ -137,17 +137,34 @@ const columns = [
 - 设置 `selectable` 为 `true` 开启行选择。
 - 通过 `selectedKeys` 控制选中行。
 - 或在列配置中设置 `type: 'selection'` 自定义选择列位置。
-- 选择变更时触发 `onSelectionChange` 事件。
 
-```html:line-numbers {}
-<see-table
-  :columns="columns"
-  :data="data"
-  rowKey="id"
-  selectable
-  :selectedKeys="selectedKeys"
-  @onSelectionChange="handleSelectionChange"
-/>
+请使用跨页唯一且稳定的 `rowKey`，例如 `id`。默认使用行下标，排序或翻页后同一下标可能对应另一条记录。
+
+普通表格的表头复选框切换当前页所有已加载的行，包括虚拟视口之外的行。树形表格的选择范围是按展开状态扁平化后的完整列表。`onSelectionChange(selectedKeys, selectedRows)` 中，`selectedKeys` 保留其他页的键，`selectedRows` 按显示顺序返回本次选择范围内已勾选的行。
+
+```vue
+<template>
+  <see-table
+    :columns="columns"
+    :data="data"
+    rowKey="id"
+    selectable
+    :pagination="{ pageSize: 2 }"
+    :selectedKeys="selectedKeys"
+    @on-selection-change="handleSelectionChange"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const columns = [{ key: 'id', title: 'ID' }]
+const data = [{ id: 1 }, { id: 2 }, { id: 3 }]
+const selectedKeys = ref<Array<string | number>>([])
+function handleSelectionChange(keys: Array<string | number>) {
+  selectedKeys.value = keys
+}
+</script>
 ```
 
 ## 展开行
@@ -322,7 +339,7 @@ const columns = [
 | ---------------- | ---------------------------- | ------------------------------------------ | --------- | ------------------------------------ | -------- |
 | data             | 表格数据                     | Array                                      | `[]`      | 任意数组                             | -        |
 | columns          | 列配置                       | `SeeTableColumn[]`                         | `[]`      | 见列配置说明                         | -        |
-| rowKey           | 行唯一标识字段名或函数       | String / Function                          | `''`      | 字符串或 `(row, index) => string`    | -        |
+| rowKey           | 行唯一标识字段名或函数       | String / Function                          | `''`      | 字符串或 `(row, index) => string \| number`    | -        |
 | loading          | 是否加载中                   | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | error            | 是否加载出错                 | Boolean                                    | `false`   | `true`、`false`                      | -        |
 | emptyText        | 空状态文字                   | String                                     | `''`      | 任意字符串                           | 为空时显示当前语言的“暂无数据”/“No Data” |

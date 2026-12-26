@@ -15,6 +15,8 @@ iframeSrc: /pages/seeDropdown/index
 
 ## 基础用法
 
+Git 源码支持 `import { SeeDropdown, SeeDropdownItem, SeeDropdownPanel } from '@/uni_modules/see-u-ui'`。使用 npm `see-u-ui@1.3.3` 时，请用 easycom 或直接从 `see-u-ui/src/components/see-dropdown-panel/see-dropdown-panel.vue` 导入面板。
+
 ```vue
 <template>
   <see-dropdown>

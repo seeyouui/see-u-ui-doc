@@ -9,12 +9,15 @@ iframeSrc: /pages/index/index
 
 # Installation
 
-> Want the easiest way to get started? Simply clone the [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project) repository and start using it right away.
->
-> > :rocket: Our [development workflow]() automatically [pulls](https://github.com/seeyouui/see-u-ui-project/actions) the latest [npm package](https://www.npmjs.com/package/see-u-ui) of the component library every hour.
+For a new project, clone the [starter project](https://github.com/seeyouui/see-u-ui-project) and install the versions recorded in `package-lock.json`. Then open `see-u-ui-project` in HBuilderX.
 
-<!-- > >
-> > Due to [GitHub free account limitations](https://docs.github.com/get-started/learning-about-github/githubs-plans), we can only guarantee updates every half hour -->
+```sh
+git clone https://github.com/seeyouui/see-u-ui-project.git
+cd see-u-ui-project
+npm ci
+```
+
+The starter pins the published `see-u-ui@1.3.3` package, which has **84 component directories**. The [Git source](https://github.com/seeyouui/see-u-ui/tree/main/uni_modules/see-u-ui) has **213**. For components such as `see-goods-action` and `see-auto-complete`, copy the entire `uni_modules/see-u-ui` directory from the source tree into your app and follow the [uni_modules setup](/en/config).
 
 ## Install via Dcloud Plugin (Recommended)
 
@@ -24,64 +27,31 @@ iframeSrc: /pages/index/index
 
 ## Install via NPM
 
-Current npm package version is **1.3.3**. The published `see-u-ui@1.3.3` tarball contains **84** component directories, and its `web-types.json` lists **84** tags. The source tree `uni_modules/see-u-ui` currently has **213** component directories, so it is not in sync with that npm package.
-
-Run the following command in your project root directory:
+To use the same release as the starter in an existing project, run one of these commands in the project root.
 
 ::: code-group
 
-```sh [npm]{4}
-// If there is no package.json file in your root directory, run:
-// npm init -y
-
-npm i see-u-ui
-
-// Update
-// npm update see-u-ui
+```sh [npm]
+npm install --save-exact see-u-ui@1.3.3
 ```
 
-```sh [cnpm]{4}
-// If there is no package.json file in your root directory, run:
-// cnpm init -y
-
-cnpm i see-u-ui
-
-// Update
-// cnpm update see-u-ui
+```sh [cnpm]
+cnpm install --save-exact see-u-ui@1.3.3
 ```
 
-```sh [yarn]{4}
-// If there is no package.json file in your root directory, run:
-// yarn init -y
-
-yarn add see-u-ui
-
-// Update
-// yarn update see-u-ui
+```sh [yarn]
+yarn add --exact see-u-ui@1.3.3
 ```
 
-```sh [pnpm]{4}
-// If there is no package.json file in your root directory, run:
-// pnpm init -y
-
-pnpm add see-u-ui
-
-// Update
-// pnpm update see-u-ui
+```sh [pnpm]
+pnpm add --save-exact see-u-ui@1.3.3
 ```
 
 :::
 
 ### Install SCSS
 
-SeeYouUI depends on [SCSS](https://www.sass.hk/docs/). You must install it, otherwise the library will not work properly.
-
-- If your project was created with HBuilder X, install the SCSS plugin directly from the [Plugin Marketplace](https://ext.dcloud.net.cn/plugin?id=2046).
-- If your project was created with vue-cli, install sass (scss) support using the following commands. Skip this step if it is already installed.
-
-::: warning Note
-When installing `sass-loader`, make sure to use version 10. Otherwise, compatibility issues between Vue and Sass may cause errors.
-:::
+SeeYouUI uses SCSS. In HBuilderX, install the [SCSS plugin](https://ext.dcloud.net.cn/plugin?id=2046). In a CLI project, check your existing Sass setup first. The commands below use the versions in `see-u-ui-cli`. Install `sass-loader` only if your build uses that loader.
 
 ::: code-group
 
@@ -107,63 +77,34 @@ pnpm add sass-loader@10.4.1 -D
 
 :::
 
-> 🔧 The component library has been installed successfully — you're halfway there!
->
-> > Next, complete the final step: [Configuration](#configuration), and then you can start using the components.
-
 ## Configuration
 
-> This section covers the minimum required configuration. For more details, see [Configuration](/en/config).
+With npm, import the theme once in the global `<style>` block of `App.vue`. Keep `uni.scss` for variables.
 
-### Import SeeYouUI in `main.js`
-
-```js
-// main.js
-import SeeYouUI from "see-u-ui"; // [!code focus]
-
-// #ifdef VUE3
-import { createSSRApp } from "vue";
-export function createApp() {
-  const app = createSSRApp(App);
-  app.use(SeeYouUI); // [!code focus]
-  return {
-    app,
-  };
-}
-// #endif
+```vue
+<style lang="scss">
+@import "see-u-ui/src/theme.scss";
+</style>
 ```
 
-### Import the global SCSS theme in `uni.scss`
-
-```scss
-/* uni.scss */
-@import "see-u-ui/src/theme.scss"; // [!code focus]
-```
-
-### Configure easycom for automatic component imports in `pages.json`
-
-::: tip Tip
-After enabling easycom auto-import, you can use SeeYouUI components directly in your project without manual imports.
-
-**_If you prefer manual imports, see [Configuration – Without easycom](/en/config#without-using-easycom)_**
-:::
+Merge the following easycom rules into `pages.json`. Keep the five specific rules above the general rule. The GoodsAction rules require a build that includes this component.
 
 ```json
-// pages.json
 {
-  // [!code focus:6]
   "easycom": {
     "autoscan": true,
     "custom": {
+      "^see-layout-item$": "see-u-ui/src/components/see-layout/see-layout-item.vue",
+      "^see-grid-item$": "see-u-ui/src/components/see-grid/see-grid-item.vue",
+      "^see-collapse-item$": "see-u-ui/src/components/see-collapse/see-collapse-item.vue",
+      "^see-goods-action-icon$": "see-u-ui/src/components/see-goods-action/see-goods-action-icon.vue",
+      "^see-goods-action-button$": "see-u-ui/src/components/see-goods-action/see-goods-action-button.vue",
       "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
     }
-  },
-  "pages": [
-    // ...
-  ]
+  }
 }
 ```
 
-> :tada: All set! You have successfully configured the SeeYouUI component library.
->
-> > Next, check out [Quick Start](/en/quick-start) or try creating a [Button component](/en/components/button/index).
+For WeChat Mini Programs, use easycom for on-demand loading and skip the full registration. If you use npm 1.3.3, check the [CountDown and global skeleton compatibility notes](/en/config#npm-133). The starter already provides the skeleton hook at `@/utils/hooks/useSkeletonGlobal.ts`.
+
+See [Configuration](/en/config) for other installation methods, then try [Quick Start](/en/quick-start).

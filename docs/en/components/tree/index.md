@@ -13,6 +13,8 @@ Tree data display and selection component. Supports single/multiple/cascade sele
 
 ## Basic Usage
 
+Edit existing nodes through Vue’s reactive proxy. When adding, removing or reordering root nodes, pass a new `data` array to `<see-tree>`.
+
 ```vue
 <template>
   <see-tree :data="data" />
@@ -35,6 +37,8 @@ const data = [
 
 ## Checkbox
 
+Give every node a unique, stable `id` or specify a different `keyField`. With the data above, checking node `12` and then node `11` makes `getCheckedNodes()` return nodes `11` and `12` in tree order. Collapsing a branch or filtering the tree preserves the checked nodes.
+
 ```vue
 <template>
   <see-tree :data="data" :is-checkable="true" />
@@ -42,6 +46,8 @@ const data = [
 ```
 
 ## Search Filter
+
+Typing `1-2` expands the matching node’s ancestors. The `onSearch` event includes both `Node 1` and `Node 1-2` in `filteredNodes`. Clearing the search leaves the branch expanded.
 
 ```vue
 <template>

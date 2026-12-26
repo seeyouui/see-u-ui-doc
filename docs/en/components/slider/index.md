@@ -191,4 +191,4 @@ In range mode, the minimum thumb cannot pass the current maximum, and the maximu
 
 ## Quick taps
 
-A click or touch on the track first measures the track. If the pointer is released before that measurement finishes, the value is still updated to the tapped position and `onDragEnd` is emitted, so the slider does not stay in the dragging state.
+The slider measures the track on click or touch. It needs a positive width in horizontal mode or a positive height in vertical mode before it can update the value. If the pointer is released before that measurement finishes, the value is still updated to the tapped position and `onDragEnd` is emitted, so the slider does not stay in the dragging state.

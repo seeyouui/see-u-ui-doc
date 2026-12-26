@@ -137,17 +137,34 @@ const columns = [
 - Set `selectable` to `true` to enable row selection.
 - Control selected rows via `selectedKeys`.
 - Or set `type: 'selection'` in column config for custom selection column position.
-- The `onSelectionChange` event fires on selection changes.
 
-```html:line-numbers {}
-<see-table
-  :columns="columns"
-  :data="data"
-  rowKey="id"
-  selectable
-  :selectedKeys="selectedKeys"
-  @onSelectionChange="handleSelectionChange"
-/>
+Use a stable `rowKey` that is unique across pages, such as `id`. The default row index can refer to a different record after sorting or changing pages.
+
+In a flat table, the header checkbox toggles all loaded rows on the current page, including rows outside the virtual viewport. In tree mode it acts on the entire flattened list of expanded branches. In `onSelectionChange(selectedKeys, selectedRows)`, `selectedKeys` retains keys from other pages and `selectedRows` lists the selected rows in the affected range in display order.
+
+```vue
+<template>
+  <see-table
+    :columns="columns"
+    :data="data"
+    rowKey="id"
+    selectable
+    :pagination="{ pageSize: 2 }"
+    :selectedKeys="selectedKeys"
+    @on-selection-change="handleSelectionChange"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const columns = [{ key: 'id', title: 'ID' }]
+const data = [{ id: 1 }, { id: 2 }, { id: 3 }]
+const selectedKeys = ref<Array<string | number>>([])
+function handleSelectionChange(keys: Array<string | number>) {
+  selectedKeys.value = keys
+}
+</script>
 ```
 
 ## Expandable Rows
@@ -322,7 +339,7 @@ const columns = [
 | ------------------ | ------------------------------------ | ------------------------------------------ | ------------ | ----------------------------------------- | -------------- |
 | data               | Table data                           | Array                                      | `[]`         | Any array                                 | -              |
 | columns            | Column configuration                 | `SeeTableColumn[]`                         | `[]`         | See column config                         | -              |
-| rowKey             | Unique row identifier or function    | String / Function                          | `''`         | String or `(row, index) => string`        | -              |
+| rowKey             | Unique row identifier or function    | String / Function                          | `''`         | String or `(row, index) => string \| number`        | -              |
 | loading            | Whether loading                      | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | error              | Whether error state                  | Boolean                                    | `false`      | `true`, `false`                           | -              |
 | emptyText          | Empty state text                     | String                                     | `''`         | Any string                                | When empty, shows the locale text “暂无数据” / “No Data” |

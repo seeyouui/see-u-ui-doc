@@ -11,7 +11,7 @@ iframeSrc: /pages/index/index
 
 ## 如何使用
 
-通过 NPM 的配置之后，在页面里可以直接使用组件，无需通过 import 引入组件。
+[配置 easycom](/config) 后，可以在页面模板里直接使用已安装的组件，无需手动导入。
 
 ::: code-group
 

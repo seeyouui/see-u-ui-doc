@@ -115,12 +115,18 @@ export default {
 
 ## 插槽用法
 
-- 默认插槽暴露当前时间数据，可用于自定义渲染。
+Git 源码在 H5 和微信小程序上均通过默认插槽提供下表中的七个字段。编译微信小程序时请留意 [npm 1.3.3 的兼容性说明](/config#npm-133)。可直接用 `formatted` 显示格式化后的时间，用 `total` 判断剩余总毫秒数。`milliseconds` 只表示当前秒内的毫秒部分，取值为 0 至 999。
 
 ```html:line-numbers {}
 <see-count-down :time="60000">
   <template #default="{ minutes, seconds }">
     <text>{{ minutes }}分{{ seconds }}秒</text>
+  </template>
+</see-count-down>
+
+<see-count-down :time="60000" format="mm:ss">
+  <template #default="{ formatted, total }">
+    <text>{{ total > 0 ? formatted : '已结束' }}</text>
   </template>
 </see-count-down>
 ```

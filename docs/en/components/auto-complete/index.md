@@ -19,11 +19,13 @@ Autocomplete input supporting local option filtering, async debounced suggestion
 
 ## Basic Usage (Local Filtering)
 
-Pass `options` to enable case-insensitive local filtering with match highlight.
+`see-u-ui@1.3.3` does not include AutoComplete. Follow the [installation guide](/en/install) to use the Git source.
+
+Local filtering checks `label` and `value` case-insensitively. With `:max-suggestions="2"`, the search stops at the second match in the original list. Type `v` below to see `Vue 3` and `Vite`.
 
 ```vue
 <template>
-  <see-auto-complete v-model="keyword" :options="options" is-clearable />
+  <see-auto-complete v-model="keyword" :options="options" :max-suggestions="2" is-clearable />
 </template>
 
 <script setup>
@@ -35,7 +37,7 @@ const options = ['Vue 3', 'TypeScript', 'uni-app', 'Vite']
 
 ## Async Debounced Suggestions
 
-Provide `fetchSuggestions` for remote lookup and tune request frequency with `debounce`.
+Provide `fetchSuggestions` for remote lookup and tune request frequency with `debounce`. The panel shows the returned suggestions in order, up to `maxSuggestions`. Set any network response limit in your fetcher.
 
 ```vue
 <template>
