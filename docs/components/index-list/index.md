@@ -39,6 +39,28 @@ const onSelect = (item) => {
 </template>
 ```
 
+## 虚拟长列表
+
+`is-virtual` 适用于长通讯录。每条记录提供 `name` 和分组字段 `index`。使用拼音首字母时，先计算该字段，再传入 `index-key="firstLetter"`。搜索会按名称筛选全部记录。
+
+请给出明确的视口高度。下例为 400 px，虚拟分组标题高 28 px，每行高 44 px。关闭搜索时，修改一条记录的姓名只需更新可见窗口。点击 `onSelect` 返回对应的记录。
+
+```vue
+<template>
+  <see-index-list :data="contacts" is-virtual :height="400" @on-select="onSelect" />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const contacts = ref(Array.from({ length: 10000 }, (_, id) => {
+  const index = String.fromCharCode(65 + id % 26)
+  return { id, index, name: index + ' ' + id }
+}))
+const onSelect = (item) => console.log(item.id)
+</script>
+```
+
 ## 吸顶偏移
 
 自定义导航栏等场景可用 `stickyOffsetTop`（单位 px）让分组标题吸顶时下移。

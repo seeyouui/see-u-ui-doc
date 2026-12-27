@@ -24,10 +24,10 @@ iframeSrc: /pages/seeForm/index
 ```html:line-numbers {}
 <template>
   <seeForm :model="formData">
-    <seeFormItem label="用户名" prop="username">
+    <seeFormItem label="用户名" field="username">
       <seeInput v-model="formData.username" placeholder="请输入用户名" />
     </seeFormItem>
-    <seeFormItem label="密码" prop="password">
+    <seeFormItem label="密码" field="password">
       <seeInput v-model="formData.password" type="password" placeholder="请输入密码" />
     </seeFormItem>
   </seeForm>
@@ -50,10 +50,10 @@ const formData = reactive({
 ```html:line-numbers {}
 <template>
   <seeForm ref="formRef" :model="formData" :rules="rules">
-    <seeFormItem label="用户名" prop="username">
+    <seeFormItem label="用户名" field="username">
       <seeInput v-model="formData.username" placeholder="请输入用户名" />
     </seeFormItem>
-    <seeFormItem label="邮箱" prop="email">
+    <seeFormItem label="邮箱" field="email">
       <seeInput v-model="formData.email" placeholder="请输入邮箱" />
     </seeFormItem>
     <seeFormItem>
@@ -83,15 +83,17 @@ const rules = {
 }
 
 const handleSubmit = async () => {
-  try {
-    await formRef.value?.validate()
-    console.log('校验通过', formData)
-  } catch (error) {
-    console.log('校验失败', error)
+  const { valid, errors } = await formRef.value.validate()
+  if (!valid) {
+    console.log(errors)
+    return
   }
+  console.log('校验通过', formData)
 }
 </script>
 ```
+
+将 `field` 设为 `model` 的顶层键，例如 `email`。普通校验失败时，`validate()` 返回的 Promise 仍会正常完成。提交前先检查 `valid`，失败详情在 `errors` 中。若只需校验邮箱，调用 `await formRef.value.validateField('email')` 即可。只有整表校验会触发 `validate` 事件。
 
 ## 异步校验
 
@@ -125,7 +127,7 @@ const rules = {
 ```html:line-numbers {}
 <template>
   <seeForm ref="formRef" :model="formData" :rules="rules">
-    <seeFormItem label="用户名" prop="username">
+    <seeFormItem label="用户名" field="username">
       <seeInput v-model="formData.username" />
     </seeFormItem>
     <seeFormItem>
@@ -137,6 +139,12 @@ const rules = {
 </template>
 
 <script setup>
+import { reactive, ref } from 'vue'
+
+const formRef = ref(null)
+const formData = reactive({ username: '' })
+const rules = { username: { required: true } }
+const handleSubmit = () => formRef.value.validate()
 const handleReset = () => {
   formRef.value?.resetFields()
 }
@@ -170,8 +178,9 @@ const handleClear = () => {
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
+const formData = reactive({ username: '', email: '' })
 const labelPosition = ref('right')
 </script>
 ```
@@ -183,23 +192,23 @@ const labelPosition = ref('right')
 ```html:line-numbers {}
 <template>
   <seeForm ref="loginFormRef" :model="loginForm" :rules="loginRules" label-width="0">
-    <seeFormItem prop="username">
+    <seeFormItem field="username">
       <seeInput
         v-model="loginForm.username"
         prefix-icon="user"
         placeholder="请输入用户名"
       />
     </seeFormItem>
-    <seeFormItem prop="password">
+    <seeFormItem field="password">
       <seeInput
         v-model="loginForm.password"
         type="password"
         prefix-icon="lock"
         placeholder="请输入密码"
-        show-password
+        is-show-password
       />
     </seeFormItem>
-    <seeFormItem prop="remember">
+    <seeFormItem field="remember">
       <seeCheckbox v-model="loginForm.remember">记住密码</seeCheckbox>
     </seeFormItem>
     <seeFormItem>
@@ -226,12 +235,9 @@ const loginRules = {
 }
 
 const handleLogin = async () => {
-  try {
-    await loginFormRef.value?.validate()
-    // 执行登录逻辑
-  } catch (error) {
-    console.log('登录校验失败', error)
-  }
+  const { valid } = await loginFormRef.value.validate()
+  if (!valid) return
+  // 在这里提交登录请求
 }
 </script>
 ```
@@ -278,10 +284,10 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | 方法名 | 说明 | 参数 | 返回值 |
 | ------ | ---- | ---- | ------ |
 | validate | 对整个表单进行校验，不接收 callback | - | Promise&lt;ValidateResult&gt; |
-| validateField | 对部分字段进行校验，不接收 callback | props: string \| string[] | Promise&lt;ValidateResult&gt; |
-| resetFields | 重置表单字段值 | props?: string \| string[] | void |
-| clearValidate | 清除表单校验信息 | props?: string \| string[] | void |
-| scrollToField | 滚动到指定表单字段 | prop: string | void |
+| validateField | 对部分字段进行校验，不接收 callback | fields: string \| string[] | Promise&lt;ValidateResult&gt; |
+| resetFields | 重置表单字段值 | fields?: string \| string[] | void |
+| clearValidate | 清除表单校验信息 | fields?: string \| string[] | void |
+| scrollToField | 滚动到指定表单字段 | field: string | void |
 | getFieldsValue | 获取表单所有字段值 | - | Record&lt;string, unknown&gt; |
 | setFieldsValue | 设置表单字段值 | values: Record&lt;string, unknown&gt; | void |
 
@@ -316,7 +322,7 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | max | 最大长度/值 | number |
 | len | 长度 | number |
 | enum | 枚举值 | unknown[] |
-| pattern | 正则表达式 | RegExp |
+| pattern | 正则表达式。带 `g` 或 `y` 标志时，每次校验都从字符串开头开始，保留原正则的 `lastIndex`。多个字段可以共用同一条规则 | RegExp |
 | validator | 自定义同步校验。参数是 `(value, rule)`。返回 `false` 表示失败并使用 `message`；返回字符串表示失败并使用该字符串；返回 `true` 表示通过 | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | 自定义异步校验。参数是 `(value, rule)`，返回 `Promise<boolean \| string>`，结果含义与 `validator` 相同。抛出异常时，优先使用 `message`，否则使用异常信息 | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
 | whitespace | 当前实现不会产生额外效果。纯空白字符串在前面的空值判断中已被视为空：必填时按必填失败处理，非必填时会跳过后续规则，因此不会执行到这条空白检查 | boolean |

@@ -28,7 +28,23 @@ iframeSrc: /pages/seeHighlight/index
 ### 多关键词
 
 ```html:line-numbers {}
-<see-highlight source-string="Vue3 + TypeScript + uni-app" :keywords="[\'Vue3\', \'uni-app\']" />
+<see-highlight source-string="Vue3 + TypeScript + uni-app" :keywords="['Vue3', 'uni-app']" />
+```
+
+如果文本经常更新，搜索词没有变化时可以复用同一个关键词数组。多个词在相同位置命中时，优先采用数组里靠前的词。`onClickHighlight` 返回命中的文本和从零开始的命中序号。
+
+```vue
+<template>
+  <see-highlight :source-string="text" :keywords="keywords" @on-click-highlight="onMatch" />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const keywords = ['Vue 3', 'Vue', 'uni-app']
+const text = ref('Vue 3 + uni-app')
+const onMatch = ({ text, index }) => console.log(index, text)
+</script>
 ```
 
 ### 区分大小写
@@ -52,13 +68,15 @@ iframeSrc: /pages/seeHighlight/index
 | source-string | 源文本 | string | empty |
 | keywords | 关键词 | string / string[] | empty |
 | is-case-sensitive | 区分大小写 | boolean | false |
-| is-auto-escape | 自动转义正则特殊字符 | boolean | true | 为 false 时关键词按正则表达式匹配。正则无效时不高亮，原文原样显示 |
+| is-auto-escape | 自动转义正则特殊字符 | boolean | true |
 | color | 高亮颜色 | string | primary |
 | bg-color | 高亮背景 | string | transparent |
 | text-color | 未高亮文本色 | string | empty |
 | highlight-class | 高亮 class | string | empty |
 | unhighlight-class | 未高亮 class | string | empty |
 | aria-label | 无障碍；为空时使用 sourceString，sourceString 也为空时使用「高亮文本」 | string | empty |
+
+关闭 `is-auto-escape` 后，组件按正则表达式切分文本。只有按当前大小写规则与关键词相等的片段才会高亮。表达式无效时原文照常显示。
 
 ### Events
 

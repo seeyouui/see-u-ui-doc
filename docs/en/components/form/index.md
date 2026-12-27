@@ -24,10 +24,10 @@ Form component needs to be used with `seeFormItem`. Bind the form data object vi
 ```html:line-numbers {}
 <template>
   <seeForm :model="formData">
-    <seeFormItem label="Username" prop="username">
+    <seeFormItem label="Username" field="username">
       <seeInput v-model="formData.username" placeholder="Please enter username" />
     </seeFormItem>
-    <seeFormItem label="Password" prop="password">
+    <seeFormItem label="Password" field="password">
       <seeInput v-model="formData.password" type="password" placeholder="Please enter password" />
     </seeFormItem>
   </seeForm>
@@ -50,10 +50,10 @@ Configure validation rules via the `rules` property. Supports built-in rules lik
 ```html:line-numbers {}
 <template>
   <seeForm ref="formRef" :model="formData" :rules="rules">
-    <seeFormItem label="Username" prop="username">
+    <seeFormItem label="Username" field="username">
       <seeInput v-model="formData.username" placeholder="Please enter username" />
     </seeFormItem>
-    <seeFormItem label="Email" prop="email">
+    <seeFormItem label="Email" field="email">
       <seeInput v-model="formData.email" placeholder="Please enter email" />
     </seeFormItem>
     <seeFormItem>
@@ -83,15 +83,17 @@ const rules = {
 }
 
 const handleSubmit = async () => {
-  try {
-    await formRef.value?.validate()
-    console.log('Validation passed', formData)
-  } catch (error) {
-    console.log('Validation failed', error)
+  const { valid, errors } = await formRef.value.validate()
+  if (!valid) {
+    console.log(errors)
+    return
   }
+  console.log('Validation passed', formData)
 }
 </script>
 ```
+
+Set `field` to a top-level key of `model`, such as `email`. A validation failure still resolves the promise from `validate()`. Check `valid` before submitting and read the details in `errors`. To check just the email address, use `await formRef.value.validateField('email')`. Only full-form validation emits the `validate` event.
 
 ## Async Validation
 
@@ -125,7 +127,7 @@ Reset form field values via `resetFields` method, and clear validation messages 
 ```html:line-numbers {}
 <template>
   <seeForm ref="formRef" :model="formData" :rules="rules">
-    <seeFormItem label="Username" prop="username">
+    <seeFormItem label="Username" field="username">
       <seeInput v-model="formData.username" />
     </seeFormItem>
     <seeFormItem>
@@ -137,6 +139,12 @@ Reset form field values via `resetFields` method, and clear validation messages 
 </template>
 
 <script setup>
+import { reactive, ref } from 'vue'
+
+const formRef = ref(null)
+const formData = reactive({ username: '' })
+const rules = { username: { required: true } }
+const handleSubmit = () => formRef.value.validate()
 const handleReset = () => {
   formRef.value?.resetFields()
 }
@@ -170,8 +178,9 @@ Set label position via `labelPosition` property, supporting `left`, `right` and 
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
+const formData = reactive({ username: '', email: '' })
 const labelPosition = ref('right')
 </script>
 ```
@@ -183,23 +192,23 @@ A complete login form example with validation and submission.
 ```html:line-numbers {}
 <template>
   <seeForm ref="loginFormRef" :model="loginForm" :rules="loginRules" label-width="0">
-    <seeFormItem prop="username">
+    <seeFormItem field="username">
       <seeInput
         v-model="loginForm.username"
         prefix-icon="user"
         placeholder="Please enter username"
       />
     </seeFormItem>
-    <seeFormItem prop="password">
+    <seeFormItem field="password">
       <seeInput
         v-model="loginForm.password"
         type="password"
         prefix-icon="lock"
         placeholder="Please enter password"
-        show-password
+        is-show-password
       />
     </seeFormItem>
-    <seeFormItem prop="remember">
+    <seeFormItem field="remember">
       <seeCheckbox v-model="loginForm.remember">Remember password</seeCheckbox>
     </seeFormItem>
     <seeFormItem>
@@ -226,12 +235,9 @@ const loginRules = {
 }
 
 const handleLogin = async () => {
-  try {
-    await loginFormRef.value?.validate()
-    // Execute login logic
-  } catch (error) {
-    console.log('Login validation failed', error)
-  }
+  const { valid } = await loginFormRef.value.validate()
+  if (!valid) return
+  // Submit the login request here
 }
 </script>
 ```
@@ -278,10 +284,10 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | Method | Description | Parameters | Return Value |
 | ------ | ----------- | ---------- | ------------ |
 | validate | Validate the entire form. Does not accept a callback | - | Promise&lt;ValidateResult&gt; |
-| validateField | Validate specific fields. Does not accept a callback | props: string \| string[] | Promise&lt;ValidateResult&gt; |
-| resetFields | Reset form field values | props?: string \| string[] | void |
-| clearValidate | Clear form validation messages | props?: string \| string[] | void |
-| scrollToField | Scroll to the specified form field | prop: string | void |
+| validateField | Validate specific fields. Does not accept a callback | fields: string \| string[] | Promise&lt;ValidateResult&gt; |
+| resetFields | Reset form field values | fields?: string \| string[] | void |
+| clearValidate | Clear form validation messages | fields?: string \| string[] | void |
+| scrollToField | Scroll to the specified form field | field: string | void |
 | getFieldsValue | Get all form field values | - | Record&lt;string, unknown&gt; |
 | setFieldsValue | Set form field values | values: Record&lt;string, unknown&gt; | void |
 
@@ -316,7 +322,7 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | max | Maximum length/value | number |
 | len | Length | number |
 | enum | Enum values | unknown[] |
-| pattern | Regular expression | RegExp |
+| pattern | Regular expression. With `g` or `y`, each validation starts at the beginning of the string and leaves the original `lastIndex` unchanged. Fields can share the same rule | RegExp |
 | validator | Custom synchronous validator. Called as `(value, rule)`. Returning `false` fails and uses `message`; returning a string fails and uses that string; returning `true` passes | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | Custom asynchronous validator. Called as `(value, rule)` and returns `Promise<boolean \| string>`, with the same result meaning as `validator`. If it throws, `message` is used when set; otherwise the error message is used | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
 | whitespace | Currently has no additional effect. A whitespace-only string is already treated as empty by the earlier empty check: if the field is required it fails as required, and if it is not required later rules are skipped, so this whitespace check is not reached | boolean |

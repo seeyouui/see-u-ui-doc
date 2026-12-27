@@ -39,6 +39,28 @@ const onSelect = (item) => {
 </template>
 ```
 
+## Virtual contact lists
+
+Use `is-virtual` for long lists. Supply `name` and `index` for each record. To group by pinyin initial, compute it in advance and use `index-key="firstLetter"`. Search filters all records by name.
+
+Set an explicit viewport height. This example uses 400 px, with 28 px group headers and 44 px rows. With search inactive, renaming one contact only updates the visible window. The `onSelect` event carries the selected record.
+
+```vue
+<template>
+  <see-index-list :data="contacts" is-virtual :height="400" @on-select="onSelect" />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const contacts = ref(Array.from({ length: 10000 }, (_, id) => {
+  const index = String.fromCharCode(65 + id % 26)
+  return { id, index, name: index + ' ' + id }
+}))
+const onSelect = (item) => console.log(item.id)
+</script>
+```
+
 ## Sticky offset
 
 Use `stickyOffsetTop` (px) when a custom navbar should sit above sticky headers.

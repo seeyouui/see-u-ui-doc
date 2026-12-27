@@ -28,7 +28,23 @@ iframeSrc: /pages/seeHighlight/index
 ### Multiple keywords
 
 ```html:line-numbers {}
-<see-highlight source-string="Vue3 + TypeScript + uni-app" :keywords="[\'Vue3\', \'uni-app\']" />
+<see-highlight source-string="Vue3 + TypeScript + uni-app" :keywords="['Vue3', 'uni-app']" />
+```
+
+When the text changes often, pass the same keyword array until the search terms change. If two keywords match at the same position, the first one in the array wins. The `onClickHighlight` event returns the matched text and its zero-based match index.
+
+```vue
+<template>
+  <see-highlight :source-string="text" :keywords="keywords" @on-click-highlight="onMatch" />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const keywords = ['Vue 3', 'Vue', 'uni-app']
+const text = ref('Vue 3 + uni-app')
+const onMatch = ({ text, index }) => console.log(index, text)
+</script>
 ```
 
 ### Case sensitive
@@ -52,13 +68,15 @@ iframeSrc: /pages/seeHighlight/index
 | source-string | source text | string | empty |
 | keywords | keywords | string / string[] | empty |
 | is-case-sensitive | case sensitive | boolean | false |
-| is-auto-escape | escape regex specials | boolean | true | When false, keywords are matched as regular expressions. If the expression is invalid, nothing is highlighted and the source text is shown as-is |
+| is-auto-escape | escape regex specials | boolean | true |
 | color | highlight color | string | primary |
 | bg-color | highlight background | string | transparent |
 | text-color | plain text color | string | empty |
 | highlight-class | highlight class | string | empty |
 | unhighlight-class | plain class | string | empty |
 | aria-label | a11y. Empty falls back to sourceString, then the fixed Chinese string `高亮文本` when sourceString is also empty | string | empty |
+
+With `is-auto-escape` disabled, expressions split the text. Only pieces equal to a keyword under the configured case rules are highlighted. An invalid expression leaves the text unmarked.
 
 ### Events
 

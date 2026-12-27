@@ -57,46 +57,33 @@ const checkedList = ref(['option1'])
 
 ## 全选和半选
 
-通过 `isIndeterminate` 属性实现半选状态，配合 CheckboxGroup 的 `max` 属性使用。
+从绑定数组计算全选和半选状态。点击全选框时，监听 `onChange`，通过组件引用调用 `checkAll()` 或 `uncheckAll()`。如果设置了 `max`，全选也会遵守上限。
 
-```html:line-numbers {}
+```vue
 <template>
-  <seeCheckbox
-    v-model="isAllChecked"
-    :is-indeterminate="isIndeterminate"
-    @change="handleCheckAll"
-  >
+  <see-checkbox :model-value="isAllChecked" :is-indeterminate="isIndeterminate" @on-change="handleCheckAll">
     全选
-  </seeCheckbox>
-
-  <seeCheckboxGroup v-model="checkedList" @change="handleCheckedChange">
-    <seeCheckbox label="apple">苹果</seeCheckbox>
-    <seeCheckbox label="banana">香蕉</seeCheckbox>
-    <seeCheckbox label="orange">橙子</seeCheckbox>
-  </seeCheckboxGroup>
+  </see-checkbox>
+  <see-checkbox-group ref="groupRef" v-model="checkedList">
+    <see-checkbox v-for="fruit in fruits" :key="fruit.id" :label="fruit.id">{{ fruit.name }}</see-checkbox>
+  </see-checkbox-group>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
+const groupRef = ref(null)
 const checkedList = ref(['apple'])
-const allOptions = ['apple', 'banana', 'orange']
-
-const isAllChecked = computed(() => {
-  return checkedList.value.length === allOptions.length
-})
-
-const isIndeterminate = computed(() => {
-  return checkedList.value.length > 0 && checkedList.value.length < allOptions.length
-})
-
-const handleCheckAll = (val) => {
-  checkedList.value = val ? [...allOptions] : []
-}
-
-const handleCheckedChange = (value) => {
-  const checkedCount = value.length
-  isAllChecked.value = checkedCount === allOptions.length
+const fruits = [
+  { id: 'apple', name: '苹果' },
+  { id: 'banana', name: '香蕉' },
+  { id: 'orange', name: '橙子' }
+]
+const isAllChecked = computed(() => checkedList.value.length === fruits.length)
+const isIndeterminate = computed(() => checkedList.value.length > 0 && !isAllChecked.value)
+function handleCheckAll(checked) {
+  if (checked) groupRef.value.checkAll()
+  else groupRef.value.uncheckAll()
 }
 </script>
 ```
