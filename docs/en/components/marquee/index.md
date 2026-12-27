@@ -39,6 +39,23 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 </see-marquee>
 ```
 
+### Controlled pause
+
+Set `is-force-scroll` to scroll a short message. Use `is-paused` to hold the current position and resume from there. The start delay applies once per play request.
+
+```vue:line-numbers {}
+<template>
+  <see-marquee text="Next stop" direction="down" :height="48" is-force-scroll :is-paused="paused" />
+  <button @click="paused = !paused">{{ paused ? 'Resume' : 'Pause' }}</button>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const paused = ref(false)
+</script>
+```
+
 ## API
 
 ### Props
@@ -49,7 +66,7 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 | direction | Direction | left \| right \| up \| down | left |
 | speed | Speed in px/s. A value below 1 is treated as 1. One scroll cycle lasts at least 0.5 seconds | number | 50 |
 | delay | Start delay ms | number | 0 |
-| gap | Gap between copies. A number is suffixed with `px`. A non-empty string is used as-is; an empty string is treated as `0`. When computing the scroll duration, a string is parsed with parseFloat, and a value that is not a finite number counts as 0 | number \| string | 24 |
+| gap | Space between copies. Numbers use `px`. A non-empty string keeps its CSS unit, and an empty string becomes `0`. The measured distance already includes this gap. | number \| string | 24 |
 | height | Height for vertical mode. A number is suffixed with `px`; a string is used as-is | number \| string | 40 |
 | is-loop | Loop | boolean | true |
 | is-paused | Controlled pause | boolean | false |
