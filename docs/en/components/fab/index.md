@@ -49,11 +49,19 @@ iframeSrc: /pages/seeFab/index
 <see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
 ```
 
+### Save the edge distances
+
+Drag horizontally and release to snap to an edge. The `save` handler receives `{ left, top, right, bottom }` in pixels after snapping.
+
+```html:line-numbers {}
+<see-fab is-draggable drag-axis="x" :is-magnet="true" @on-drag-end="save" />
+```
+
 ### Keyboard and the tap after a drag
 
 The root has `role="button"`. `tabindex` is `0` when enabled and `-1` when disabled. On H5 only, Enter or Space emits `onClick`; it does not emit when disabled.
 
-The tap that immediately follows a drag does not emit `onClick`. That suppression is then cleared, so a later click or keyboard activation emits normally.
+If the touch moves more than 3 px from its start on either axis, the trailing tap is ignored once. Exactly 3 px still allows a click. A later click or H5 keyboard activation works normally.
 
 Snapping to an edge happens only when `is-magnet` is `true` and `drag-axis` is `both` or `x`. When `drag-axis` is `y`, the button does not snap left or right after a drag. The side is chosen from the button center: if the center is in the left half of the screen, the button moves to `magnet-gap` from the left edge; otherwise it moves to `magnet-gap` from the right edge.
 

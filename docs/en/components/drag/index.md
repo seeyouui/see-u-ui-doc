@@ -41,6 +41,15 @@ General-purpose drag container with axis lock, boundary insets, attract-to-edge,
 </see-drag>
 ```
 
+### Save the snapped position
+
+Initialize `offset` with `ref({ x: 24, y: 120 })`. The binding tracks the drag. On release the component updates `offset` with the snapped coordinates, then calls `save` with the same `{ x, y }` in pixels.
+
+```html:line-numbers {}
+<see-drag v-model:offset="offset" :is-attract="true" @on-drag-end="save">
+  <view class="box">Drag me</view>
+</see-drag>
+```
 
 ::: tip Text prop defaults
 SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
@@ -82,8 +91,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ## Accessibility
 
-Uses `role=button` with `aria-disabled`; click is suppressed after a drag move.
+Uses `role=button` with `aria-disabled`.
 
 ## Keyboard
 
-The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled drag container is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. The trailing tap after a drag does not emit `on-click`; that tap resets the lock, so a later click can emit again.
+The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled drag container is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. If the touch moves more than 3 px from its start on either axis, the trailing tap is ignored once. Exactly 3 px still allows a click.

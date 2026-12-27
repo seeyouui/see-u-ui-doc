@@ -41,6 +41,16 @@ iframeSrc: /pages/seeDrag/index
 </see-drag>
 ```
 
+### 保存吸边后的位置
+
+用 `ref({ x: 24, y: 120 })` 初始化 `offset`。拖动时绑定值跟随移动。松手吸边后，组件先更新 `offset`，再把同一组像素坐标 `{ x, y }` 传给 `save`。
+
+```html:line-numbers {}
+<see-drag v-model:offset="offset" :is-attract="true" @on-drag-end="save">
+  <view class="box">拖我</view>
+</see-drag>
+```
+
 ## API
 
 ### Props
@@ -77,8 +87,8 @@ iframeSrc: /pages/seeDrag/index
 
 ## 无障碍
 
-`role=button`，`aria-disabled` 反映禁用态；拖移后不会触发 click。
+`role=button`，`aria-disabled` 反映禁用态。
 
 ## 键盘操作
 
-根节点 `role="button"` 的 `tabindex` 在未禁用时为 `0`，禁用时为 `-1`，不进入 Tab 顺序。H5 下聚焦后按 Enter 或空格会触发 `on-click`，并清除拖拽后的点击锁定。拖拽结束后的尾随 tap 不会触发 `on-click`，该次 tap 会重置锁定，之后的点击可以再次触发。
+根节点 `role="button"` 的 `tabindex` 在未禁用时为 `0`，禁用时为 `-1`，不进入 Tab 顺序。H5 下聚焦后按 Enter 或空格会触发 `on-click`，并清除拖拽后的点击锁定。触点相对起点在任一方向的位移超过 3 px 时，组件会忽略紧跟拖拽的一次 tap。刚好 3 px 仍可点击。
