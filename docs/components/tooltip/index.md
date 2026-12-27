@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tooltip 文字提示
-titleTemplate: SeeYouUI - Tooltip 文字提示
 description: SeeYouUI 组件库 seeTooltip 文字提示组件
 iframeSrc: /pages/seeTooltip/index
 ---

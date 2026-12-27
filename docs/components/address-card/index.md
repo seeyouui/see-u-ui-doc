@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressCard 收货地址卡片
-titleTemplate: SeeYouUI - AddressCard 收货地址卡片
 description: SeeYouUI 组件库 seeAddressCard 收货地址卡片组件
 iframeSrc: /pages/seeAddressCard/index
 ---

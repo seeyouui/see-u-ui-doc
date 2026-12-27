@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Alert 警告提示
-titleTemplate: SeeYouUI - Alert 警告提示
 description: SeeYouUI 组件库 seeAlert 警告提示组件
 iframeSrc: /pages/seeAlert/index
 ---

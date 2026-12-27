@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 导航栏标题国际化
-titleTemplate: SeeYouUI - 导航栏标题国际化
 description: SeeYouUI 组件库 导航栏标题国际化 Hook
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SortButton 排序按钮
-titleTemplate: SeeYouUI - SortButton 排序按钮
 description: SeeYouUI seeSortButton 排序按钮
 iframeSrc: /pages/seeSortButton/index
 ---

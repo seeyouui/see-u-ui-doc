@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InviteCard 邀请卡片
-titleTemplate: SeeYouUI - InviteCard 邀请卡片
 description: SeeYouUI 组件库 seeInviteCard 邀请卡片组件
 iframeSrc: /pages/seeInviteCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 时间距今
-titleTemplate: SeeYouUI - 时间距今
 description: SeeYouUI 组件库 时间距今（多久之前）
 iframeSrc: /pages/index/index
 ---

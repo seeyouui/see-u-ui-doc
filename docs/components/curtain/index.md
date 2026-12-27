@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Curtain 幕帘
-titleTemplate: SeeYouUI - Curtain 幕帘
 description: SeeYouUI 组件库 seeCurtain 幕帘 / 活动弹窗组件
 iframeSrc: /pages/seeCurtain/index
 ---

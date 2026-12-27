@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: OrderCard
-titleTemplate: SeeYouUI - OrderCard
 description: SeeYouUI seeOrderCard order list card
 iframeSrc: /pages/seeOrderCard/index
 ---

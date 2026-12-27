@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ImgCropper 图片裁剪
-titleTemplate: SeeYouUI - ImgCropper 图片裁剪
 description: SeeYouUI seeImgCropper 图片裁剪
 iframeSrc: /pages/seeImgCropper/index
 ---

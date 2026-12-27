@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ReceiptCard 小票卡片
-titleTemplate: SeeYouUI - ReceiptCard 小票卡片
 description: SeeYouUI 组件库 seeReceiptCard 小票卡片组件
 iframeSrc: /pages/seeReceiptCard/index
 ---

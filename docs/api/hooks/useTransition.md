@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 过渡动画
-titleTemplate: SeeYouUI - 过渡动画
 description: SeeYouUI 组件库 过渡动画 Hook
 iframeSrc: /pages/index/index
 ---

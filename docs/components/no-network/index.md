@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NoNetwork 无网络提示
-titleTemplate: SeeYouUI - NoNetwork 无网络提示
 description: SeeYouUI 组件库 SeeNoNetwork 无网络提示组件
 iframeSrc: /pages/seeNoNetwork/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Coupon
-titleTemplate: SeeYouUI - Coupon
 description: SeeYouUI Component Library seeCoupon component
 iframeSrc: /pages/seeCoupon/index
 ---

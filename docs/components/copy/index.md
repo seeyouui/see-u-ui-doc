@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Copy 复制
-titleTemplate: SeeYouUI - Copy 复制
 description: SeeYouUI 组件库 see-copy 复制组件
 iframeSrc: /pages/seeCopy/index
 ---

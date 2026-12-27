@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: HotelCard 酒店卡片
-titleTemplate: SeeYouUI - HotelCard 酒店卡片
 description: SeeYouUI 组件库 seeHotelCard 酒店卡片组件
 iframeSrc: /pages/seeHotelCard/index
 ---

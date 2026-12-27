@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Logistics
-titleTemplate: SeeYouUI - Logistics
 description: SeeYouUI seeLogistics order tracking status card
 iframeSrc: /pages/seeLogistics/index
 ---

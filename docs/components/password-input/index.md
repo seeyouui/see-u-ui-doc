@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PasswordInput 密码输入框
-titleTemplate: SeeYouUI - PasswordInput 密码输入框
 description: SeeYouUI 组件库 SeePasswordInput 密码输入框
 iframeSrc: /pages/seePasswordInput/index
 ---

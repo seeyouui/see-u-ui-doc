@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Drag
-titleTemplate: SeeYouUI - Drag
 description: SeeYouUI seeDrag Drag
 iframeSrc: /pages/seeDrag/index
 ---

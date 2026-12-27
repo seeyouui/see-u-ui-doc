@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 滚动锁定
-titleTemplate: SeeYouUI - 滚动锁定
 description: SeeYouUI 组件库 滚动锁定 Hook
 iframeSrc: /pages/index/index
 ---

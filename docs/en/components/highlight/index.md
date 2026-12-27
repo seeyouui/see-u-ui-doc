@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Highlight
-titleTemplate: SeeYouUI - Highlight
 description: SeeYouUI SeeHighlight
 iframeSrc: /pages/seeHighlight/index
 ---

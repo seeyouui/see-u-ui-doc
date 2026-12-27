@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Badge 徽标
-titleTemplate: SeeYouUI - Badge 徽标
 description: SeeYouUI 组件库 seeBadge 徽标组件
 iframeSrc: /pages/seeBadge/index
 ---

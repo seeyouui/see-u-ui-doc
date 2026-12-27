@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 层级管理
-titleTemplate: SeeYouUI - 层级管理
 description: SeeYouUI 组件库 层级管理 Hook
 iframeSrc: /pages/index/index
 ---

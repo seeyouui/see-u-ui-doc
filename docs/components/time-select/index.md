@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TimeSelect 时间选择
-titleTemplate: SeeYouUI - TimeSelect 时间选择
 description: SeeYouUI 组件库 seeTimeSelect 时间段选择组件
 iframeSrc: /pages/seeTimeSelect/index
 ---

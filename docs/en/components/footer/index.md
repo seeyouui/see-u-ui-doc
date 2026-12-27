@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Footer
-titleTemplate: SeeYouUI - Footer
 description: SeeYouUI SeeFooter page footer component
 iframeSrc: /pages/seeFooter/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Filter 筛选
-titleTemplate: SeeYouUI - Filter 筛选
 description: SeeYouUI seeFilter 筛选
 iframeSrc: /pages/seeFilter/index
 ---
@@ -23,13 +21,18 @@ iframeSrc: /pages/seeFilter/index
 
 ```html:line-numbers {}
 <see-button type="primary" title="打开筛选" @click="show = true" />
-<see-filter v-model:show="show" v-model="values" :groups="groups" @on-confirm="onConfirm" />
+<see-filter v-model:show="show" v-model="values" :groups="groups" @on-reset="onReset" @on-confirm="onConfirm" />
 ```
 
 ```ts:line-numbers {}
+import { ref } from 'vue'
+import type { FilterGroup, FilterValues } from 'see-u-ui'
+
 const show = ref(false)
-const values = ref({})
-const groups = [
+const values = ref<FilterValues>({ brand: null, tag: ['hot'] })
+const onReset = (draft: FilterValues) => console.log(draft)
+const onConfirm = (result: FilterValues) => console.log(result)
+const groups: FilterGroup[] = [
   {
     name: 'brand',
     title: '品牌',
@@ -50,6 +53,12 @@ const groups = [
   }
 ]
 ```
+
+## 草稿与确认
+
+各分组用唯一的 `name` 保存草稿。在上面的示例中，切换多选标签时，当前列表以外的已选值会保留。点击重置只把草稿清空为 `{ brand: null, tag: [] }` 并触发 `onReset`。点击确认后才会更新 `values`、触发 `onConfirm` 并关闭面板。
+
+演示页希望重置后立即生效，因此在 `onReset` 回调中执行 `values.value = draft`。若要等到确认时再应用，请像上面的示例一样只记录草稿。
 
 ## 键盘与无效值
 

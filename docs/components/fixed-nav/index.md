@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FixedNav 悬浮导航
-titleTemplate: SeeYouUI - FixedNav 悬浮导航
 description: SeeYouUI seeFixedNav 悬浮导航
 iframeSrc: /pages/seeFixedNav/index
 ---

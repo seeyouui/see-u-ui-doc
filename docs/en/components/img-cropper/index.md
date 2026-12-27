@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ImgCropper
-titleTemplate: SeeYouUI - ImgCropper
 description: SeeYouUI SeeImgCropper image cropper
 iframeSrc: /pages/seeImgCropper/index
 ---

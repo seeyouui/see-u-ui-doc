@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SafeArea
-titleTemplate: SeeYouUI - SafeArea
 description: SeeYouUI SeeSafeArea
 iframeSrc: /pages/seeSafeArea/index
 ---

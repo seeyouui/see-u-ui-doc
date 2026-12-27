@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LoadMore
-titleTemplate: SeeYouUI - LoadMore
 description: SeeYouUI SeeLoadMore
 iframeSrc: /pages/seeLoadMore/index
 ---

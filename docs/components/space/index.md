@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Space 间距
-titleTemplate: SeeYouUI - Space 间距
 description: SeeYouUI 组件库 SeeSpace 间距组件
 iframeSrc: /pages/seeSpace/index
 ---

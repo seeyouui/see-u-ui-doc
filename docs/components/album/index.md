@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Album 相册
-titleTemplate: SeeYouUI - Album 相册
 description: SeeYouUI SeeAlbum
 iframeSrc: /pages/seeAlbum/index
 ---

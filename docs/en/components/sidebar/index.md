@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sidebar
-titleTemplate: SeeYouUI - Sidebar
 description: SeeYouUI SeeSidebar vertical navigation
 iframeSrc: /pages/seeSidebar/index
 ---

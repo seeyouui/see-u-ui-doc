@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AssetCard 资产卡片
-titleTemplate: SeeYouUI - AssetCard 资产卡片
 description: SeeYouUI 组件库 seeAssetCard 资产卡片组件
 iframeSrc: /pages/seeAssetCard/index
 ---

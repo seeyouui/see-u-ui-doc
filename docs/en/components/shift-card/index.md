@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ShiftCard
-titleTemplate: SeeYouUI - ShiftCard
 description: SeeYouUI component library seeShiftCard shift card component
 iframeSrc: /pages/seeShiftCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InsuranceCard 保单卡片
-titleTemplate: SeeYouUI - InsuranceCard 保单卡片
 description: SeeYouUI 组件库 seeInsuranceCard 保单卡片组件
 iframeSrc: /pages/seeInsuranceCard/index
 ---

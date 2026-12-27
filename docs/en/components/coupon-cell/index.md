@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CouponCell
-titleTemplate: SeeYouUI - CouponCell
 description: SeeYouUI SeeCouponCell coupon entry cell
 iframeSrc: /pages/seeCouponCell/index
 ---

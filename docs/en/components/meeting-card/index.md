@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MeetingCard
-titleTemplate: SeeYouUI - MeetingCard
 description: SeeYouUI component library seeMeetingCard meeting card component
 iframeSrc: /pages/seeMeetingCard/index
 ---

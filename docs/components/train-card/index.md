@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TrainCard 火车票卡片
-titleTemplate: SeeYouUI - TrainCard 火车票卡片
 description: SeeYouUI 组件库 seeTrainCard 火车票卡片组件
 iframeSrc: /pages/seeTrainCard/index
 ---

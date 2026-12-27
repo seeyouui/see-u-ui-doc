@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressList 地址列表
-titleTemplate: SeeYouUI - AddressList 地址列表
 description: SeeYouUI 组件库 SeeAddressList 地址列表
 iframeSrc: /pages/seeAddressList/index
 ---

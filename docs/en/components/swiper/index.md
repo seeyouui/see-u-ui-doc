@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Swiper Carousel
-titleTemplate: SeeYouUI - Swiper Carousel
 description: SeeYouUI component library SeeSwiper carousel component
 iframeSrc: /pages/seeSwiper/index
 ---

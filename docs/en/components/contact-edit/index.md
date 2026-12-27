@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactEdit
-titleTemplate: SeeYouUI - ContactEdit
 description: SeeYouUI ContactEdit component
 iframeSrc: /pages/seeContactEdit/index
 ---

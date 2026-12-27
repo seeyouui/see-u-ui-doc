@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckList 可勾选列表
-titleTemplate: SeeYouUI - CheckList 可勾选列表
 description: SeeYouUI 组件库 seeCheckList 可勾选列表组件
 iframeSrc: /pages/seeCheckList/index
 ---

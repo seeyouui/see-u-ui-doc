@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TaskCard 任务卡片
-titleTemplate: SeeYouUI - TaskCard 任务卡片
 description: SeeYouUI 组件库 seeTaskCard 任务卡片组件
 iframeSrc: /pages/seeTaskCard/index
 ---

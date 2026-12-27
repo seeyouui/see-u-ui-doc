@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Switch Theme
-titleTemplate: SeeYouUI - Switch Theme
 description: SeeYouUI useTheme composable for light, dark, and follow-system theme switching
 iframeSrc: /pages/config/index
 ---

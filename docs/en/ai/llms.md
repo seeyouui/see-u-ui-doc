@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LLMs.txt
-titleTemplate: SeeYouUI - LLMs.txt
 description: SeeYouUI's llms.txt protocol files for LLM crawling
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ImagePreview
-titleTemplate: SeeYouUI - ImagePreview
 description: SeeYouUI SeeImagePreview fullscreen image preview
 iframeSrc: /pages/seeImagePreview/index
 ---

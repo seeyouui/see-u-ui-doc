@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LineProgress
-titleTemplate: SeeYouUI - LineProgress
 description: SeeYouUI Component Library seeLineProgress component
 iframeSrc: /pages/seeLineProgress/index
 ---

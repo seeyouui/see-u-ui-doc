@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Contribution Guide
-titleTemplate: SeeYouUI - Contribution Guide
 description: SeeYouUI Component Library Contribution Guide
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Modal
-titleTemplate: SeeYouUI - Modal
 description: SeeYouUI component see-modal
 iframeSrc: /pages/seeModal/index
 ---

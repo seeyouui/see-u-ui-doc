@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CartBar
-titleTemplate: SeeYouUI - CartBar
 description: SeeYouUI seeCartBar cart bottom bar
 iframeSrc: /pages/seeCartBar/index
 ---

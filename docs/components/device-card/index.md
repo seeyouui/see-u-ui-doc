@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: DeviceCard 设备卡片
-titleTemplate: SeeYouUI - DeviceCard 设备卡片
 description: SeeYouUI 组件库 seeDeviceCard 设备卡片组件
 iframeSrc: /pages/seeDeviceCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BankCard 银行卡
-titleTemplate: SeeYouUI - BankCard 银行卡
 description: SeeYouUI 组件库 seeBankCard 银行卡组件
 iframeSrc: /pages/seeBankCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Filter
-titleTemplate: SeeYouUI - Filter
 description: SeeYouUI seeFilter Filter
 iframeSrc: /pages/seeFilter/index
 ---
@@ -23,13 +21,18 @@ Bottom multi-group filter panel with single/multiple selection, reset and confir
 
 ```html:line-numbers {}
 <see-button type="primary" title="Open filter" @click="show = true" />
-<see-filter v-model:show="show" v-model="values" :groups="groups" @on-confirm="onConfirm" />
+<see-filter v-model:show="show" v-model="values" :groups="groups" @on-reset="onReset" @on-confirm="onConfirm" />
 ```
 
 ```ts:line-numbers {}
+import { ref } from 'vue'
+import type { FilterGroup, FilterValues } from 'see-u-ui'
+
 const show = ref(false)
-const values = ref({})
-const groups = [
+const values = ref<FilterValues>({ brand: null, tag: ['hot'] })
+const onReset = (draft: FilterValues) => console.log(draft)
+const onConfirm = (result: FilterValues) => console.log(result)
+const groups: FilterGroup[] = [
   {
     name: 'brand',
     title: 'Brand',
@@ -50,6 +53,12 @@ const groups = [
   }
 ]
 ```
+
+## Draft and confirmation
+
+Each group stores its draft under its unique `name`. In this example, toggling a tag keeps selected IDs outside the current list. Reset clears the draft to `{ brand: null, tag: [] }` and emits `onReset`. Confirm updates `values`, emits `onConfirm` and closes the panel.
+
+The live demo applies Reset immediately by assigning `values.value = draft` in the `onReset` handler. To wait for Confirm, leave the bound value unchanged as in the example above.
 
 ## Keyboard and invalid values
 

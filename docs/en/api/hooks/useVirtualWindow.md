@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Virtual Window
-titleTemplate: SeeYouUI - Virtual Window
 description: SeeYouUI Component Library Virtual Window Hook
 iframeSrc: /pages/index/index
 ---

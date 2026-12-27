@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Marquee
-titleTemplate: SeeYouUI - Marquee
 description: SeeYouUI seeMarquee marquee
 iframeSrc: /pages/seeMarquee/index
 ---

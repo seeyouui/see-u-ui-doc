@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tour
-titleTemplate: SeeYouUI - Tour
 description: SeeYouUI SeeTour guided tour
 iframeSrc: /pages/seeTour/index
 ---

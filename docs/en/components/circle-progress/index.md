@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CircleProgress
-titleTemplate: SeeYouUI - CircleProgress
 description: SeeYouUI SeeCircleProgress ring progress component
 iframeSrc: /pages/seeCircleProgress/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LeaveCard
-titleTemplate: SeeYouUI - LeaveCard
 description: SeeYouUI component library seeLeaveCard leave card component
 iframeSrc: /pages/seeLeaveCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Divider 分割线
-titleTemplate: SeeYouUI - Divider 分割线
 description: SeeYouUI 组件库 seeDivider 分割线组件
 iframeSrc: /pages/seeDivider/index
 ---

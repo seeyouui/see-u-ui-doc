@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ProductCard
-titleTemplate: SeeYouUI - ProductCard
 description: SeeYouUI SeeProductCard component
 iframeSrc: /pages/seeProductCard/index
 ---

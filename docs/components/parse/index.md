@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Parse 富文本解析器
-titleTemplate: SeeYouUI - Parse 富文本解析器
 description: SeeYouUI 组件库 seeParse 富文本解析器组件
 iframeSrc: /pages/seeParse/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InsuranceCard
-titleTemplate: SeeYouUI - InsuranceCard
 description: SeeYouUI component library seeInsuranceCard insurance policy card component
 iframeSrc: /pages/seeInsuranceCard/index
 ---

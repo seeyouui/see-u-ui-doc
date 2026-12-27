@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Text
-titleTemplate: SeeYouUI - Text
 description: SeeYouUI Component Library seeText component
 iframeSrc: /pages/seeText/index
 ---

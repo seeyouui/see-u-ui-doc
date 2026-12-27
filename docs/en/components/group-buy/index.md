@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GroupBuy
-titleTemplate: SeeYouUI - GroupBuy
 description: SeeYouUI seeGroupBuy group buy card
 iframeSrc: /pages/seeGroupBuy/index
 ---

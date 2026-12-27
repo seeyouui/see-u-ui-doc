@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CountTo
-titleTemplate: SeeYouUI - CountTo
 description: SeeYouUI Component Library seeCountTo component
 iframeSrc: /pages/seeCountTo/index
 ---

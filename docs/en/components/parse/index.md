@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Parse
-titleTemplate: SeeYouUI - Parse
 description: SeeYouUI component see-parse - cross-platform rich-text HTML parser
 iframeSrc: /pages/seeParse/index
 ---

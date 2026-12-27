@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FlashSale
-titleTemplate: SeeYouUI - FlashSale
 description: SeeYouUI seeFlashSale flash sale card
 iframeSrc: /pages/seeFlashSale/index
 ---

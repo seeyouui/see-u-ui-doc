@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Indicator
-titleTemplate: SeeYouUI - Indicator
 description: SeeYouUI SeeIndicator page/carousel indicator
 iframeSrc: /pages/seeIndicator/index
 ---

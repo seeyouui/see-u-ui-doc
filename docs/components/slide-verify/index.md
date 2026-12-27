@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SlideVerify 滑动验证
-titleTemplate: SeeYouUI - SlideVerify 滑动验证
 description: SeeYouUI 组件库 seeSlideVerify 滑动验证组件
 iframeSrc: /pages/seeSlideVerify/index
 ---

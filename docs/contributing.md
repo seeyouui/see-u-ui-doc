@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 贡献指南
-titleTemplate: SeeYouUI - 贡献指南
 description: SeeYouUI 组件库 贡献指南
 iframeSrc: /pages/index/index
 ---

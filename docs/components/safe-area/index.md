@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SafeArea 安全区
-titleTemplate: SeeYouUI - SafeArea 安全区
 description: SeeYouUI seeSafeArea 安全区
 iframeSrc: /pages/seeSafeArea/index
 ---

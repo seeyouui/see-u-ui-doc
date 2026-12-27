@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GymCard 健身卡
-titleTemplate: SeeYouUI - GymCard 健身卡
 description: SeeYouUI 组件库 seeGymCard 健身卡组件
 iframeSrc: /pages/seeGymCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AttendanceCard 考勤卡片
-titleTemplate: SeeYouUI - AttendanceCard 考勤卡片
 description: SeeYouUI 组件库 seeAttendanceCard 考勤卡片组件
 iframeSrc: /pages/seeAttendanceCard/index
 ---

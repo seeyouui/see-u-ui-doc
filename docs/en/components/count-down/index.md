@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CountDown
-titleTemplate: SeeYouUI - CountDown
 description: SeeYouUI Component Library seeCountDown component
 iframeSrc: /pages/seeCountDown/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Changelog
-titleTemplate: SeeYouUI - Changelog
 description: SeeYouUI Component Library Changelog
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useSafeArea
-titleTemplate: SeeYouUI - useSafeArea
 description: SeeYouUI component library useSafeArea Hook
 iframeSrc: /pages/index/index
 ---

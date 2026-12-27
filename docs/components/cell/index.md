@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SeeCell 单元格
-titleTemplate: SeeYouUI - SeeCell 单元格
 description: SeeYouUI 组件库 SeeCell 单元格组件
 iframeSrc: /pages/seeCell/index
 ---

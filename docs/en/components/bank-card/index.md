@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BankCard
-titleTemplate: SeeYouUI - BankCard
 description: SeeYouUI seeBankCard bank card display
 iframeSrc: /pages/seeBankCard/index
 ---

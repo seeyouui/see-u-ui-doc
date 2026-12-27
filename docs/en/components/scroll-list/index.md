@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ScrollList Horizontal Scroll List
-titleTemplate: SeeYouUI - ScrollList Horizontal Scroll List
 description: SeeYouUI component library SeeScrollList horizontal scroll list component
 iframeSrc: /pages/seeScrollList/index
 ---

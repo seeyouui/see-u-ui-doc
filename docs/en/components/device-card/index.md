@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: DeviceCard
-titleTemplate: SeeYouUI - DeviceCard
 description: SeeYouUI component library seeDeviceCard device card component
 iframeSrc: /pages/seeDeviceCard/index
 ---

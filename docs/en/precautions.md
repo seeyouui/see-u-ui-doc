@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Precautions
-titleTemplate: SeeYouUI - Precautions
 description: SeeYouUI Component Library Precautions
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Statistic 统计数值
-titleTemplate: SeeYouUI - Statistic 统计数值
 description: SeeYouUI seeStatistic 统计数值
 iframeSrc: /pages/seeStatistic/index
 ---

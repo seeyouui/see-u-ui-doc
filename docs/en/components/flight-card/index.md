@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FlightCard
-titleTemplate: SeeYouUI - FlightCard
 description: SeeYouUI component library seeFlightCard flight card component
 iframeSrc: /pages/seeFlightCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AmountInput
-titleTemplate: SeeYouUI - AmountInput
 description: SeeYouUI seeAmountInput amount input
 iframeSrc: /pages/seeAmountInput/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Calendar 日历
-titleTemplate: SeeYouUI - Calendar 日历
 description: SeeYouUI 组件库 seeCalendar 日历组件
 iframeSrc: /pages/seeCalendar/index
 ---

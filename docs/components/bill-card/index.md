@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BillCard 账单卡片
-titleTemplate: SeeYouUI - BillCard 账单卡片
 description: SeeYouUI 组件库 seeBillCard 账单卡片组件
 iframeSrc: /pages/seeBillCard/index
 ---

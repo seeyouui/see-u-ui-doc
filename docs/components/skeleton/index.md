@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Skeleton 骨架屏
-titleTemplate: SeeYouUI - Skeleton 骨架屏
 description: SeeYouUI 组件库 SeeSkeleton 骨架屏组件
 iframeSrc: /pages/seeSkeleton/index
 ---

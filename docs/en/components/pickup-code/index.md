@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PickupCode
-titleTemplate: SeeYouUI - PickupCode
 description: SeeYouUI seePickupCode pickup code card
 iframeSrc: /pages/seePickupCode/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CourseCard 课程卡片
-titleTemplate: SeeYouUI - CourseCard 课程卡片
 description: SeeYouUI 组件库 seeCourseCard 课程卡片组件
 iframeSrc: /pages/seeCourseCard/index
 ---

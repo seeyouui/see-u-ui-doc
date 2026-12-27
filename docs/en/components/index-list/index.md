@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: IndexList
-titleTemplate: SeeYouUI - IndexList
 description: SeeYouUI IndexList indexed contact-style list
 iframeSrc: /pages/seeIndexList/index
 ---

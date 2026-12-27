@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Toast
-titleTemplate: SeeYouUI - Toast
 description: SeeYouUI SeeToast lightweight feedback
 iframeSrc: /pages/seeToast/index
 ---

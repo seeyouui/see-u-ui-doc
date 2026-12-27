@@ -1,6 +1,5 @@
 ---
 layout: doc
-outline: deep
 title: Skeleton
 titleTemplate: SeeYouUI - Skeleton Component
 description: SeeYouUI component library SeeSkeleton component

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Icon 图标
-titleTemplate: SeeYouUI - Icon 图标
 description: SeeYouUI 组件库 seeIcon 图标组件
 iframeSrc: /pages/seeIcon/index
 ---

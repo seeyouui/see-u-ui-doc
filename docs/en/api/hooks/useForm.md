@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useForm
-titleTemplate: SeeYouUI - useForm
 description: SeeYouUI Component Library useForm Hook
 iframeSrc: /pages/index/index
 ---

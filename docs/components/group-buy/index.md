@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GroupBuy 拼团
-titleTemplate: SeeYouUI - GroupBuy 拼团
 description: SeeYouUI 组件库 seeGroupBuy 拼团组件
 iframeSrc: /pages/seeGroupBuy/index
 ---

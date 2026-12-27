@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: WarrantyCard 保修卡
-titleTemplate: SeeYouUI - WarrantyCard 保修卡
 description: SeeYouUI 组件库 seeWarrantyCard 保修卡组件
 iframeSrc: /pages/seeWarrantyCard/index
 ---

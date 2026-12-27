@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MeetingCard 会议卡片
-titleTemplate: SeeYouUI - MeetingCard 会议卡片
 description: SeeYouUI 组件库 seeMeetingCard 会议卡片组件
 iframeSrc: /pages/seeMeetingCard/index
 ---

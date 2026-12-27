@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ClinicCard
-titleTemplate: SeeYouUI - ClinicCard
 description: SeeYouUI component library seeClinicCard clinic card component
 iframeSrc: /pages/seeClinicCard/index
 ---

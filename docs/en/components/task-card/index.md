@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TaskCard
-titleTemplate: SeeYouUI - TaskCard
 description: SeeYouUI seeTaskCard task card
 iframeSrc: /pages/seeTaskCard/index
 ---

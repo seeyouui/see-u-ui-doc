@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Markdown 文本解析
-titleTemplate: SeeYouUI - Markdown 文本解析
 description: SeeYouUI 组件库 seeMarkdown 文本解析组件
 iframeSrc: /pages/seeMarkdown/index
 ---

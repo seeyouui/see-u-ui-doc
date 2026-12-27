@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Signature
-titleTemplate: SeeYouUI - Signature
 description: SeeYouUI SeeSignature handwriting pad
 iframeSrc: /pages/seeSignature/index
 ---

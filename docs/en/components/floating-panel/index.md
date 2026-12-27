@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FloatingPanel
-titleTemplate: SeeYouUI - FloatingPanel
 description: SeeYouUI SeeFloatingPanel floating panel
 iframeSrc: /pages/seeFloatingPanel/index
 ---

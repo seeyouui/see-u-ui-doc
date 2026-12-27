@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tag 标签
-titleTemplate: SeeYouUI - Tag 标签
 description: SeeYouUI 组件库 seeTag 标签组件
 iframeSrc: /pages/seeTag/index
 ---

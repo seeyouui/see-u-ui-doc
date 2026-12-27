@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: HotelCard
-titleTemplate: SeeYouUI - HotelCard
 description: SeeYouUI component library seeHotelCard hotel card component
 iframeSrc: /pages/seeHotelCard/index
 ---

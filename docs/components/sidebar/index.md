@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sidebar 侧边导航
-titleTemplate: SeeYouUI - Sidebar 侧边导航
 description: SeeYouUI 组件库 SeeSidebar 侧边导航组件
 iframeSrc: /pages/seeSidebar/index
 ---

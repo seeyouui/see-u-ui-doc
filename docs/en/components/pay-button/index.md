@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PayButton
-titleTemplate: SeeYouUI - PayButton
 description: SeeYouUI seePayButton bottom pay bar
 iframeSrc: /pages/seePayButton/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: OvertimeCard
-titleTemplate: SeeYouUI - OvertimeCard
 description: SeeYouUI component library seeOvertimeCard overtime card component
 iframeSrc: /pages/seeOvertimeCard/index
 ---

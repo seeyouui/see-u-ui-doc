@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Box
-titleTemplate: SeeYouUI - Box
 description: SeeYouUI Box component
 iframeSrc: /pages/seeBox/index
 ---

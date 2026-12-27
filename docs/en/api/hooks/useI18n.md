@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Internationalization
-titleTemplate: SeeYouUI - Internationalization
 description: SeeYouUI Component Library Internationalization i18n Multi-language Hook
 ---
 

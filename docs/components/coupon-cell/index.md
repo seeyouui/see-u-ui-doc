@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CouponCell 优惠券单元格
-titleTemplate: SeeYouUI - CouponCell 优惠券单元格
 description: SeeYouUI 组件库 SeeCouponCell 优惠券单元格
 iframeSrc: /pages/seeCouponCell/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Keyboard 键盘
-titleTemplate: SeeYouUI - Keyboard 键盘
 description: SeeYouUI 组件库 seeKeyboard 组件
 iframeSrc: /pages/seeKeyboard/index
 ---

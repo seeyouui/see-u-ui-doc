@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Installment 分期付款
-titleTemplate: SeeYouUI - Installment 分期付款
 description: SeeYouUI 组件库 seeInstallment 分期付款组件
 iframeSrc: /pages/seeInstallment/index
 ---

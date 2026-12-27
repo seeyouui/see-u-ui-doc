@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CouponList
-titleTemplate: SeeYouUI - CouponList
 description: SeeYouUI SeeCouponList
 iframeSrc: /pages/seeCouponList/index
 ---

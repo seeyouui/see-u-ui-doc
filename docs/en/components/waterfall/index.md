@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Waterfall
-titleTemplate: SeeYouUI - Waterfall
 description: SeeYouUI SeeWaterfall masonry layout
 iframeSrc: /pages/seeWaterfall/index
 ---

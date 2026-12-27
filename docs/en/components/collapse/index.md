@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Collapse
-titleTemplate: SeeYouUI - Collapse
 description: SeeYouUI SeeCollapse accordion panel
 iframeSrc: /pages/seeCollapse/index
 ---

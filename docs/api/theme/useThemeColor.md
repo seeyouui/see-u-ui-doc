@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 自定义主题色
-titleTemplate: SeeYouUI - 自定义主题色
 description: SeeYouUI 组件库 自定义主题色
 iframeSrc: /pages/config/index
 ---

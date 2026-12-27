@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MemberCard
-titleTemplate: SeeYouUI - MemberCard
 description: SeeYouUI seeMemberCard membership card
 iframeSrc: /pages/seeMemberCard/index
 ---

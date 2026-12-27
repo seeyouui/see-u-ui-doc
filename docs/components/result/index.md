@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Result 结果页
-titleTemplate: SeeYouUI - Result 结果页
 description: SeeYouUI seeResult 结果页
 iframeSrc: /pages/seeResult/index
 ---

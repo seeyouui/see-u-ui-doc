@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NumberKeyboard 数字键盘
-titleTemplate: SeeYouUI - NumberKeyboard 数字键盘
 description: SeeYouUI 组件库 seeNumberKeyboard 数字键盘组件
 iframeSrc: /pages/seeNumberKeyboard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CountTo 数字滚动
-titleTemplate: SeeYouUI - CountTo 数字滚动
 description: SeeYouUI 组件库 seeCountTo 数字滚动组件
 iframeSrc: /pages/seeCountTo/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PullRefresh 下拉刷新
-titleTemplate: SeeYouUI - PullRefresh 下拉刷新
 description: SeeYouUI 组件库 SeePullRefresh 下拉刷新组件
 iframeSrc: /pages/seePullRefresh/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GoodsAction
-titleTemplate: SeeYouUI - GoodsAction
 description: SeeYouUI SeeGoodsAction component
 iframeSrc: /pages/seeGoodsAction/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ImagePreview 图片预览
-titleTemplate: SeeYouUI - ImagePreview 图片预览
 description: SeeYouUI 组件库 SeeImagePreview 图片预览组件
 iframeSrc: /pages/seeImagePreview/index
 ---

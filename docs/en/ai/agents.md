@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Agent Rules
-titleTemplate: SeeYouUI - Agent Rules
 description: SeeYouUI's project-root rule files for AI agents
 iframeSrc: /pages/index/index
 ---

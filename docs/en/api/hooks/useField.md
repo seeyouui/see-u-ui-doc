@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useField
-titleTemplate: SeeYouUI - useField
 description: SeeYouUI Component Library useField Hook
 iframeSrc: /pages/index/index
 ---

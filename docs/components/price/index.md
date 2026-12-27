@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Price 价格
-titleTemplate: SeeYouUI - Price 价格
 description: SeeYouUI seePrice 价格
 iframeSrc: /pages/seePrice/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Watermark 水印
-titleTemplate: SeeYouUI - Watermark 水印
 description: SeeYouUI 组件库 seeWatermark 水印组件
 iframeSrc: /pages/seeWatermark/index
 ---

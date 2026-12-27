@@ -26,6 +26,12 @@
 - 🔨 深入每个细节的主题定制能力。
 - 🔑 完善的文档和示例，帮助您快速上手。
 
+## 文档页面默认值
+
+中英文文档页保留 `layout: doc`。VitePress 在 `docs/.vitepress/config.mts` 的 `transformPageData` 中默认启用 `outline: deep`，标题模板为 `SeeYouUI - 页面标题`。省略 `title` 时使用 VitePress 推导的标题。
+
+需要例外时直接在页面头部设置 `outline` 或 `titleTemplate`，例如用 `outline: false` 隐藏目录。保留页面自己的 `iframeSrc`、描述和自定义标题模板。其他布局和没有声明布局的页面不套用这些默认值。
+
 ## 关于 PR
 
 我们 **真诚、迫切、由衷地欢迎** 你提交任何形式的 [Pull Request](https://github.com/seeyouui/see-u-ui/pulls) 来一起完善 SeeYouUI 组件库。

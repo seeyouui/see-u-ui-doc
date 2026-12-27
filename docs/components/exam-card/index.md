@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ExamCard 考试卡片
-titleTemplate: SeeYouUI - ExamCard 考试卡片
 description: SeeYouUI 组件库 seeExamCard 考试卡片组件
 iframeSrc: /pages/seeExamCard/index
 ---

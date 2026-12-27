@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AttendanceCard
-titleTemplate: SeeYouUI - AttendanceCard
 description: SeeYouUI component library seeAttendanceCard attendance card component
 iframeSrc: /pages/seeAttendanceCard/index
 ---

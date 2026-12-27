@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ScratchCard
-titleTemplate: SeeYouUI - ScratchCard
 description: SeeYouUI Component Library seeScratchCard component
 iframeSrc: /pages/seeScratchCard/index
 ---

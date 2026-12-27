@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ActionSheet
-titleTemplate: SeeYouUI - ActionSheet
 description: SeeYouUI component see-action-sheet
 iframeSrc: /pages/seeActionSheet/index
 ---

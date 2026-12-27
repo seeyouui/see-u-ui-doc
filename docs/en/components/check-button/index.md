@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckButton
-titleTemplate: SeeYouUI - CheckButton
 description: SeeYouUI seeCheckButton option chip group component
 iframeSrc: /pages/seeCheckButton/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Form
-titleTemplate: SeeYouUI - Form
 description: SeeYouUI Component Library seeForm component
 iframeSrc: /pages/seeForm/index
 ---

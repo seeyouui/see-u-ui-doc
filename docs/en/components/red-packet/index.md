@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RedPacket
-titleTemplate: SeeYouUI - RedPacket
 description: SeeYouUI seeRedPacket red packet card
 iframeSrc: /pages/seeRedPacket/index
 ---

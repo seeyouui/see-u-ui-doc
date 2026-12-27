@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 快速上手
-titleTemplate: SeeYouUI - 快速上手
 description: SeeYouUI 组件库 快速上手
 iframeSrc: /pages/index/index
 ---

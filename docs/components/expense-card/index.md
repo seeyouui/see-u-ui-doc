@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ExpenseCard 报销卡片
-titleTemplate: SeeYouUI - ExpenseCard 报销卡片
 description: SeeYouUI 组件库 seeExpenseCard 报销卡片组件
 iframeSrc: /pages/seeExpenseCard/index
 ---

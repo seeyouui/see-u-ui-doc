@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Collapse 折叠面板
-titleTemplate: SeeYouUI - Collapse 折叠面板
 description: SeeYouUI 组件库 see-collapse 折叠面板组件
 iframeSrc: /pages/seeCollapse/index
 ---

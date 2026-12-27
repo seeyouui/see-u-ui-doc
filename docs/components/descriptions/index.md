@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Descriptions 描述列表
-titleTemplate: SeeYouUI - Descriptions 描述列表
 description: SeeYouUI 组件库 seeDescriptions 描述列表组件
 iframeSrc: /pages/seeDescriptions/index
 ---

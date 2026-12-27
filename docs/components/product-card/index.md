@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ProductCard 商品卡片
-titleTemplate: SeeYouUI - ProductCard 商品卡片
 description: SeeYouUI 组件库 SeeProductCard 商品卡片组件
 iframeSrc: /pages/seeProductCard/index
 ---

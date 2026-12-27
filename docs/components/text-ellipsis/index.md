@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TextEllipsis 文本省略
-titleTemplate: SeeYouUI - TextEllipsis 文本省略
 description: SeeYouUI 组件库 SeeTextEllipsis 文本省略
 iframeSrc: /pages/seeTextEllipsis/index
 ---

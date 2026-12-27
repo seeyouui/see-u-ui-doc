@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Configuration
-titleTemplate: SeeYouUI - Configuration
 description: SeeYouUI Component Library Configuration
 iframeSrc: /pages/index/index
 ---

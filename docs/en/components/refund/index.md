@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Refund
-titleTemplate: SeeYouUI - Refund
 description: SeeYouUI seeRefund refund progress card
 iframeSrc: /pages/seeRefund/index
 ---

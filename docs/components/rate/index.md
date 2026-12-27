@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Rate 评分
-titleTemplate: SeeYouUI - Rate 评分
 description: SeeYouUI 组件库 seeRate 评分组件
 iframeSrc: /pages/seeRate/index
 ---

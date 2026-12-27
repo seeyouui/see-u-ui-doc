@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Button
-titleTemplate: SeeYouUI - Button
 description: SeeYouUI Component Library seeButton component
 iframeSrc: /pages/seeButton/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Slider
-titleTemplate: SeeYouUI - Slider
 description: SeeYouUI Component Library seeSlider component
 iframeSrc: /pages/seeSlider/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 配置
-titleTemplate: SeeYouUI - 配置
 description: SeeYouUI 组件库 配置
 iframeSrc: /pages/index/index
 ---

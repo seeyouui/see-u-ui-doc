@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PayMethod
-titleTemplate: SeeYouUI - PayMethod
 description: SeeYouUI seePayMethod payment method selector
 iframeSrc: /pages/seePayMethod/index
 ---

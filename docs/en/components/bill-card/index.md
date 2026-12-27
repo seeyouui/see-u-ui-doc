@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BillCard
-titleTemplate: SeeYouUI - BillCard
 description: SeeYouUI component library seeBillCard bill card component
 iframeSrc: /pages/seeBillCard/index
 ---

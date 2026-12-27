@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popconfirm 气泡确认框
-titleTemplate: SeeYouUI - Popconfirm 气泡确认框
 description: SeeYouUI 组件库 seePopconfirm 气泡确认框组件
 iframeSrc: /pages/seePopconfirm/index
 ---

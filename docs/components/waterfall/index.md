@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Waterfall 瀑布流
-titleTemplate: SeeYouUI - Waterfall 瀑布流
 description: SeeYouUI 组件库 SeeWaterfall 瀑布流组件
 iframeSrc: /pages/seeWaterfall/index
 ---

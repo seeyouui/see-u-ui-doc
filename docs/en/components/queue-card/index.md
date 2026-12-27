@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: QueueCard
-titleTemplate: SeeYouUI - QueueCard
 description: SeeYouUI seeQueueCard queue card
 iframeSrc: /pages/seeQueueCard/index
 ---

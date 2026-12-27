@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AutoComplete 自动补全
-titleTemplate: SeeYouUI - AutoComplete 自动补全
 description: SeeYouUI 组件库 seeAutoComplete 自动补全输入框组件
 iframeSrc: /pages/seeAutoComplete/index
 ---

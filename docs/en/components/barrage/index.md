@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Barrage
-titleTemplate: SeeYouUI - Barrage
 description: SeeYouUI SeeBarrage component
 iframeSrc: /pages/seeBarrage/index
 ---

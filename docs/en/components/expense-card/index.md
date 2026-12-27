@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ExpenseCard
-titleTemplate: SeeYouUI - ExpenseCard
 description: SeeYouUI component library seeExpenseCard expense card component
 iframeSrc: /pages/seeExpenseCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FixedNav
-titleTemplate: SeeYouUI - FixedNav
 description: SeeYouUI seeFixedNav FixedNav
 iframeSrc: /pages/seeFixedNav/index
 ---

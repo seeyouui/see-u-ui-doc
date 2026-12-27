@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PointsCard
-titleTemplate: SeeYouUI - PointsCard
 description: SeeYouUI component library seePointsCard points card component
 iframeSrc: /pages/seePointsCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Qrcode 二维码
-titleTemplate: SeeYouUI - Qrcode 二维码
 description: SeeYouUI seeQrcode 二维码
 iframeSrc: /pages/seeQrcode/index
 ---

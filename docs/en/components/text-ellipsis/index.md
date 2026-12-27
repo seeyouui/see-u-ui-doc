@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TextEllipsis
-titleTemplate: SeeYouUI - TextEllipsis
 description: SeeYouUI SeeTextEllipsis text ellipsis
 iframeSrc: /pages/seeTextEllipsis/index
 ---

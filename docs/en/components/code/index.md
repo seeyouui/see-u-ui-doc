@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Code
-titleTemplate: SeeYouUI - Code
 description: SeeYouUI Component Library seeCode component
 iframeSrc: /pages/seeCode/index
 ---

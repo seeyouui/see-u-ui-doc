@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tooltip
-titleTemplate: SeeYouUI - Tooltip
 description: SeeYouUI SeeTooltip text tip
 iframeSrc: /pages/seeTooltip/index
 ---

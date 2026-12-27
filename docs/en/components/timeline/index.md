@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Timeline
-titleTemplate: SeeYouUI - Timeline
 description: SeeYouUI SeeTimeline
 iframeSrc: /pages/seeTimeline/index
 ---

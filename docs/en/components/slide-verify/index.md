@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SlideVerify
-titleTemplate: SeeYouUI - SlideVerify
 description: SeeYouUI seeSlideVerify human verification slider component
 iframeSrc: /pages/seeSlideVerify/index
 ---

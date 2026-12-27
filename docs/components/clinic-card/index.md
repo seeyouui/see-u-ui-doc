@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ClinicCard 就诊卡片
-titleTemplate: SeeYouUI - ClinicCard 就诊卡片
 description: SeeYouUI 组件库 seeClinicCard 就诊卡片组件
 iframeSrc: /pages/seeClinicCard/index
 ---

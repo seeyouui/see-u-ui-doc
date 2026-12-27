@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CellGroup
-titleTemplate: SeeYouUI - CellGroup
 description: SeeYouUI CellGroup component
 iframeSrc: /pages/seeCellGroup/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popover 气泡弹出框
-titleTemplate: SeeYouUI - Popover 气泡弹出框
 description: SeeYouUI 组件库 seePopover 气泡弹出框组件
 iframeSrc: /pages/seePopover/index
 ---

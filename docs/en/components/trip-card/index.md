@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TripCard
-titleTemplate: SeeYouUI - TripCard
 description: SeeYouUI component library seeTripCard business trip card component
 iframeSrc: /pages/seeTripCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useRoute 路由管理
-titleTemplate: SeeYouUI - useRoute 路由管理
 description: SeeYouUI 组件库 useRoute 路由管理 Hook
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VisitorCard 访客卡片
-titleTemplate: SeeYouUI - VisitorCard 访客卡片
 description: SeeYouUI 组件库 seeVisitorCard 访客卡片组件
 iframeSrc: /pages/seeVisitorCard/index
 ---

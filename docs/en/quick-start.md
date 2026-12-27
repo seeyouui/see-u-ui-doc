@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Quick Start
-titleTemplate: SeeYouUI - Quick Start
 description: SeeYouUI Component Library Quick Start
 iframeSrc: /pages/index/index
 ---

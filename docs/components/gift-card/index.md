@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GiftCard 礼品卡
-titleTemplate: SeeYouUI - GiftCard 礼品卡
 description: SeeYouUI 组件库 seeGiftCard 礼品卡组件
 iframeSrc: /pages/seeGiftCard/index
 ---

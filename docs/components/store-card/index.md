@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: StoreCard 门店卡片
-titleTemplate: SeeYouUI - StoreCard 门店卡片
 description: SeeYouUI 组件库 seeStoreCard 门店卡片组件
 iframeSrc: /pages/seeStoreCard/index
 ---

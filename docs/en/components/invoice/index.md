@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Invoice
-titleTemplate: SeeYouUI - Invoice
 description: SeeYouUI seeInvoice order invoice info card
 iframeSrc: /pages/seeInvoice/index
 ---

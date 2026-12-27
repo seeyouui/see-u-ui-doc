@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TrainCard
-titleTemplate: SeeYouUI - TrainCard
 description: SeeYouUI component library seeTrainCard train ticket card component
 iframeSrc: /pages/seeTrainCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Line 线条
-titleTemplate: SeeYouUI - Line 线条
 description: SeeYouUI 组件库 SeeLine 线条组件
 iframeSrc: /pages/seeLine/index
 ---

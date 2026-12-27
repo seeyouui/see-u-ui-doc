@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CircleProgress 环形进度条
-titleTemplate: SeeYouUI - CircleProgress 环形进度条
 description: SeeYouUI 组件库 SeeCircleProgress 环形进度条组件
 iframeSrc: /pages/seeCircleProgress/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Link 链接
-titleTemplate: SeeYouUI - Link 链接
 description: SeeYouUI 是一个基于 uni-app 的高质量组件库，使用 TypeScript 开发，提供丰富组件与工具函数，帮助你快速构建跨平台应用。SeeLink 链接组件
 iframeSrc: /pages/seeLink/index
 ---

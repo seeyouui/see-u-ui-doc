@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Barcode 条形码
-titleTemplate: SeeYouUI - Barcode 条形码
 description: SeeYouUI 组件库 seeBarcode 条形码组件
 iframeSrc: /pages/seeBarcode/index
 ---

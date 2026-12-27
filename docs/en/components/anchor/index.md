@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Anchor
-titleTemplate: SeeYouUI - Anchor
 description: SeeYouUI SeeAnchor
 iframeSrc: /pages/seeAnchor/index
 ---

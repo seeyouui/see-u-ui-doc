@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Picker
-titleTemplate: SeeYouUI - Picker
 description: SeeYouUI Component Library seePicker component
 iframeSrc: /pages/seePicker/index
 ---

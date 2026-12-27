@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CountDown 倒计时
-titleTemplate: SeeYouUI - CountDown 倒计时
 description: SeeYouUI 组件库 seeCountDown 倒计时组件
 iframeSrc: /pages/seeCountDown/index
 ---

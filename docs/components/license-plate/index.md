@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LicensePlate 车牌号输入
-titleTemplate: SeeYouUI - LicensePlate 车牌号输入
 description: SeeYouUI 组件库 seeLicensePlate 车牌号输入组件
 iframeSrc: /pages/seeLicensePlate/index
 ---

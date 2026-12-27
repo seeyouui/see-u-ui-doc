@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: StoreCard
-titleTemplate: SeeYouUI - StoreCard
 description: SeeYouUI seeStoreCard store card
 iframeSrc: /pages/seeStoreCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SubmitBar 提交订单栏
-titleTemplate: SeeYouUI - SubmitBar 提交订单栏
 description: SeeYouUI 组件库 SeeSubmitBar 提交订单栏
 iframeSrc: /pages/seeSubmitBar/index
 ---

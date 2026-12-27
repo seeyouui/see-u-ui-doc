@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ParcelCard
-titleTemplate: SeeYouUI - ParcelCard
 description: SeeYouUI component library seeParcelCard parcel card component
 iframeSrc: /pages/seeParcelCard/index
 ---

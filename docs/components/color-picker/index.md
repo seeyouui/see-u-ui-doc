@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ColorPicker 颜色选择器
-titleTemplate: SeeYouUI - ColorPicker 颜色选择器
 description: SeeYouUI seeColorPicker 颜色选择器
 iframeSrc: /pages/seeColorPicker/index
 ---

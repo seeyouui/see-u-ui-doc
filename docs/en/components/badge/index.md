@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Badge
-titleTemplate: SeeYouUI - Badge
 description: SeeYouUI component library seeBadge component
 iframeSrc: /pages/seeBadge/index
 ---

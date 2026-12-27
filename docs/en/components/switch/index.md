@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Switch
-titleTemplate: SeeYouUI - Switch
 description: SeeYouUI Component Library seeSwitch component
 iframeSrc: /pages/seeSwitch/index
 ---

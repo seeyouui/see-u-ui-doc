@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tour 漫游式引导
-titleTemplate: SeeYouUI - Tour 漫游式引导
 description: SeeYouUI 组件库 SeeTour 漫游式引导
 iframeSrc: /pages/seeTour/index
 ---

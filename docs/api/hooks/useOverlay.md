@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 遮罩管理
-titleTemplate: SeeYouUI - 遮罩管理
 description: SeeYouUI 组件库 遮罩管理 Hook
 iframeSrc: /pages/index/index
 ---

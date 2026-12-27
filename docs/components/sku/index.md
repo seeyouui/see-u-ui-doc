@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sku 商品规格
-titleTemplate: SeeYouUI - Sku 商品规格
 description: SeeYouUI 组件库 SeeSku 商品规格组件
 iframeSrc: /pages/seeSku/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PickupCode 取货码
-titleTemplate: SeeYouUI - PickupCode 取货码
 description: SeeYouUI 组件库 seePickupCode 取货码组件
 iframeSrc: /pages/seePickupCode/index
 ---

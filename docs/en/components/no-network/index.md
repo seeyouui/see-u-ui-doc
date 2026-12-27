@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NoNetwork
-titleTemplate: SeeYouUI - NoNetwork
 description: SeeYouUI NoNetwork component
 iframeSrc: /pages/seeNoNetwork/index
 ---

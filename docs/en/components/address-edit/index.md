@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressEdit
-titleTemplate: SeeYouUI - AddressEdit
 description: SeeYouUI AddressEdit component
 iframeSrc: /pages/seeAddressEdit/index
 ---

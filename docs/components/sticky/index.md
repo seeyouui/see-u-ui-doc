@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sticky 吸顶
-titleTemplate: SeeYouUI - Sticky 吸顶
 description: SeeYouUI 组件库 SeeSticky 吸顶组件
 iframeSrc: /pages/seeSticky/index
 ---

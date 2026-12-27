@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Grid Layout
-titleTemplate: SeeYouUI - Grid Layout
 description: SeeYouUI component library SeeGrid layout component
 iframeSrc: /pages/seeGrid/index
 ---

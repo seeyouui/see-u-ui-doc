@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LoadingPage 加载页
-titleTemplate: SeeYouUI - LoadingPage 加载页
 description: SeeYouUI 组件库 SeeLoadingPage 加载页组件
 iframeSrc: /pages/seeLoadingPage/index
 ---

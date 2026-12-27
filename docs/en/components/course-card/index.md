@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CourseCard
-titleTemplate: SeeYouUI - CourseCard
 description: SeeYouUI component library seeCourseCard course card component
 iframeSrc: /pages/seeCourseCard/index
 ---

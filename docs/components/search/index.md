@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Search 搜索
-titleTemplate: SeeYouUI - Search 搜索
 description: SeeYouUI 组件库 seeSearch 搜索组件
 iframeSrc: /pages/seeSearch/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: DatetimePicker 日期时间选择器
-titleTemplate: SeeYouUI - DatetimePicker 日期时间选择器
 description: SeeYouUI 组件库 seeDatetimePicker 日期时间选择器组件
 iframeSrc: /pages/seeDatetimePicker/index
 ---

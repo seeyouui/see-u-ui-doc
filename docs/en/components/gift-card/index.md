@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GiftCard
-titleTemplate: SeeYouUI - GiftCard
 description: SeeYouUI seeGiftCard gift card
 iframeSrc: /pages/seeGiftCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Time Ago
-titleTemplate: SeeYouUI - Time Ago
 description: SeeYouUI Component Library Time Ago (How long ago)
 iframeSrc: /pages/index/index
 ---

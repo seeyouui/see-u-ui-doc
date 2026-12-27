@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InviteCard
-titleTemplate: SeeYouUI - InviteCard
 description: SeeYouUI seeInviteCard invite card
 iframeSrc: /pages/seeInviteCard/index
 ---

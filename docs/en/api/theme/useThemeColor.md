@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useThemeColor
-titleTemplate: SeeYouUI - useThemeColor
 description: SeeYouUI component library - Custom Theme Color
 iframeSrc: /pages/config/index
 ---

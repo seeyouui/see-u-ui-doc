@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PasswordStrength 密码强度
-titleTemplate: SeeYouUI - PasswordStrength 密码强度
 description: SeeYouUI 组件库 seePasswordStrength 密码强度组件
 iframeSrc: /pages/seePasswordStrength/index
 ---

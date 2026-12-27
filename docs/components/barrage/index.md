@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Barrage 弹幕
-titleTemplate: SeeYouUI - Barrage 弹幕
 description: SeeYouUI 组件库 SeeBarrage 弹幕
 iframeSrc: /pages/seeBarrage/index
 ---

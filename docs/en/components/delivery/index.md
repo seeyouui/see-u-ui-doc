@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Delivery
-titleTemplate: SeeYouUI - Delivery
 description: SeeYouUI seeDelivery delivery method selector
 iframeSrc: /pages/seeDelivery/index
 ---

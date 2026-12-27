@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GoodsAction 商品导航
-titleTemplate: SeeYouUI - GoodsAction 商品导航
 description: SeeYouUI 组件库 SeeGoodsAction 商品导航
 iframeSrc: /pages/seeGoodsAction/index
 ---

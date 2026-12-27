@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Checkbox 复选框
-titleTemplate: SeeYouUI - Checkbox 复选框
 description: SeeYouUI 组件库 seeCheckbox 组件
 iframeSrc: /pages/seeCheckbox/index
 ---

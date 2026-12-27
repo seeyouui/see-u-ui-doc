@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Slider 滑动选择器
-titleTemplate: SeeYouUI - Slider 滑动选择器
 description: SeeYouUI 组件库 seeSlider 滑动选择器组件
 iframeSrc: /pages/seeSlider/index
 ---

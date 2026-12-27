@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SubmitBar
-titleTemplate: SeeYouUI - SubmitBar
 description: SeeYouUI SeeSubmitBar component
 iframeSrc: /pages/seeSubmitBar/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 倒计时
-titleTemplate: SeeYouUI - 倒计时
 description: SeeYouUI 组件库 倒计时 Hook
 iframeSrc: /pages/index/index
 ---

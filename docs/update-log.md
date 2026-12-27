@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 更新日志
-titleTemplate: SeeYouUI - 更新日志
 description: SeeYouUI 组件库 更新日志
 iframeSrc: /pages/index/index
 ---

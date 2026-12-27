@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Keyboard
-titleTemplate: SeeYouUI - Keyboard
 description: SeeYouUI Component Library seeKeyboard component
 iframeSrc: /pages/seeKeyboard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: WarrantyCard
-titleTemplate: SeeYouUI - WarrantyCard
 description: SeeYouUI component library seeWarrantyCard warranty card component
 iframeSrc: /pages/seeWarrantyCard/index
 ---

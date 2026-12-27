@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Transition 过渡动画
-titleTemplate: SeeYouUI - Transition 过渡动画
 description: SeeYouUI SeeTransition
 iframeSrc: /pages/seeTransition/index
 ---

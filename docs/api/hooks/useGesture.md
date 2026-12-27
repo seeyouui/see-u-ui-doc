@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 手势识别
-titleTemplate: SeeYouUI - 手势识别
 description: SeeYouUI 组件库 手势识别 Hook
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AssetCard
-titleTemplate: SeeYouUI - AssetCard
 description: SeeYouUI component library seeAssetCard asset card component
 iframeSrc: /pages/seeAssetCard/index
 ---

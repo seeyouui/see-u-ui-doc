@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NumberBox
-titleTemplate: SeeYouUI - NumberBox
 description: SeeYouUI Component Library seeNumberBox component
 iframeSrc: /pages/seeNumberBox/index
 ---

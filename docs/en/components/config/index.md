@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Config
-titleTemplate: SeeYouUI - Config
 description: Apply themes, custom colors and a global skeleton to Mini Program pages with see-config.
 iframeSrc: /pages/seeSkeleton/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SwipeAction
-titleTemplate: SeeYouUI - SwipeAction
 description: SeeYouUI component see-swipe-action
 iframeSrc: /pages/seeSwipeAction/index
 ---

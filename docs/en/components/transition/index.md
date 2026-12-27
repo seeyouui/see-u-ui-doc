@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Transition
-titleTemplate: SeeYouUI - Transition
 description: SeeYouUI SeeTransition
 iframeSrc: /pages/seeTransition/index
 ---
