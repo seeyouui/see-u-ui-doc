@@ -140,6 +140,8 @@ const columns = [
 
 Use a stable `rowKey` that is unique across pages, such as `id`. The default row index can refer to a different record after sorting or changing pages.
 
+For large tables, store the row key in a plain string or number property. If you compute the key with a getter, return the same value for a given record each time so the table can identify selected rows.
+
 In a flat table, the header checkbox toggles all loaded rows on the current page, including rows outside the virtual viewport. In tree mode it acts on the entire flattened list of expanded branches. In `onSelectionChange(selectedKeys, selectedRows)`, `selectedKeys` retains keys from other pages and `selectedRows` lists the selected rows in the affected range in display order.
 
 ```vue

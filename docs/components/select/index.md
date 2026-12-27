@@ -120,15 +120,18 @@ function onSearch(query: string) {
 
 ## 分组选项
 
-- 通过在 `options` 中使用 `children` 字段嵌套子选项实现分组展示。
+- 用 `children` 存放组内选项。多选时，`v-model` 数组保存子选项的 `value`，分组标题不可选。
+- 扁平列表超过 50 项时启用虚拟滚动。分组列表会渲染全部匹配项，数据量大时可用搜索缩小范围。`max-tag-count` 只折叠已选标签。
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" />
+<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
 const value = ref('')
+const ids = ref(['shanghai', 'guangzhou', 'shenzhen'])
 const options = [
   {
     label: '华东地区',

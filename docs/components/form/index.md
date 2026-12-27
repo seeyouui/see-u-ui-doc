@@ -43,6 +43,27 @@ const formData = reactive({
 </script>
 ```
 
+## 批量渲染表单项
+
+为每个表单项指定唯一的 `field`，并在 `model` 和 `rules` 中使用相同的属性名。把字段名也用作 `key`，这样调整顺序后，输入框和校验提示仍对应原来的字段。
+
+```html:line-numbers {}
+<template>
+  <see-form :model="formData">
+    <see-form-item v-for="name in names" :key="name" :field="name" :label="name">
+      <see-input v-model="formData[name]" />
+    </see-form-item>
+  </see-form>
+</template>
+
+<script setup>
+import { reactive } from 'vue'
+
+const names = ['联系人', '电话', '邮箱']
+const formData = reactive({ 联系人: '', 电话: '', 邮箱: '' })
+</script>
+```
+
 ## 表单校验
 
 通过 `rules` 属性配置校验规则，支持 `required`、`pattern`、`min`、`max`、`len`、`enum`、`type` 等内置规则，也支持自定义 `validator`。

@@ -43,6 +43,27 @@ const formData = reactive({
 </script>
 ```
 
+## Rendering a list of fields
+
+Give each item a unique `field` that matches a property in `model` and any corresponding rule in `rules`. Use the field name as the Vue `key` so that inputs and validation messages stay with their fields when you reorder them.
+
+```html:line-numbers {}
+<template>
+  <see-form :model="formData">
+    <see-form-item v-for="name in names" :key="name" :field="name" :label="name">
+      <see-input v-model="formData[name]" />
+    </see-form-item>
+  </see-form>
+</template>
+
+<script setup>
+import { reactive } from 'vue'
+
+const names = ['contact', 'phone', 'email']
+const formData = reactive({ contact: '', phone: '', email: '' })
+</script>
+```
+
 ## Form Validation
 
 Configure validation rules via the `rules` property. Supports built-in rules like `required`, `pattern`, `min`, `max`, `len`, `enum`, `type`, as well as custom `validator`.

@@ -120,15 +120,18 @@ function onSearch(query: string) {
 
 ## Grouped Options
 
-- Use the `children` field in `options` to nest sub-options for grouped display.
+- Put each group's options in `children`. In multiple mode, `v-model` stores the child values. Group headings cannot be selected.
+- Flat lists with more than 50 options use virtual scrolling. Grouped lists render all matching options, so use search to narrow large result sets. `max-tag-count` only limits the visible tags.
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" />
+<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
 const value = ref('')
+const ids = ref(['shanghai', 'guangzhou', 'shenzhen'])
 const options = [
   {
     label: 'East China',
