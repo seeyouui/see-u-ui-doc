@@ -39,10 +39,11 @@ const options = [
 Set `:max-tag-count="0"` to show just the count, such as `+3`. Collapsing tags keeps every value in the bound array.
 
 - Set `isMultiple` to `true` to enable multiple selection mode. `modelValue` should be bound to an array type.
-- Control the maximum number of displayed tags via `maxTagCount`; overflow will be shown as `+N`.
+- Control the maximum number of displayed tags via `maxTagCount` and show overflow as `+N`.
+- Click **×** on an editable tag to remove its value. The bound array updates first, then `onRemoveTag` receives the removed value. Read-only and disabled controls hide **×**.
 
 ```html:line-numbers {}
-<see-select v-model="value" :options="options" isMultiple />
+<see-select v-model="value" :options="options" is-multiple @on-remove-tag="onRemove" />
 <see-select v-model="value" :options="options" is-multiple :max-tag-count="2" />
 <see-select v-model="value" :options="options" is-multiple :max-tag-count="0" />
 
@@ -50,6 +51,7 @@ Set `:max-tag-count="0"` to show just the count, such as `+3`. Collapsing tags k
 import { ref } from 'vue'
 
 const value = ref<string[]>([])
+const onRemove = (removed: string | number) => console.log(removed)
 const options = [
   { label: 'Option One', value: '1' },
   { label: 'Option Two', value: '2' },

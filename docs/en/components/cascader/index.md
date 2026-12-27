@@ -19,6 +19,7 @@ iframeSrc: /pages/seeCascader/index
 
 - Pass tree-structured data via `options`, and bind the selected value path array using `v-model`.
 - The panel automatically confirms and closes after selecting a leaf node.
+- Assign a new path array to change the selection from outside the panel. For example, `value.value = ['zhejiang', 'hangzhou']` displays **Zhejiang / Hangzhou** and opens the district list on the next visit. To let the user review the whole path, set `:is-close-on-select-leaf="false"` and leave the toolbar visible.
 
 ```html:line-numbers {}
 <see-cascader v-model="value" :options="options" />

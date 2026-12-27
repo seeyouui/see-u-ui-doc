@@ -19,6 +19,7 @@ iframeSrc: /pages/seeCascader/index
 
 - 通过 `options` 传入树形结构数据，通过 `v-model` 绑定选中值路径数组。
 - 选中叶子节点后自动确认并关闭面板。
+- 在外部替换路径数组即可切换回显。例如，执行 `value.value = ['zhejiang', 'hangzhou']` 后显示 **浙江 / 杭州**，下次打开会列出杭州的区县。如需核对完整路径后再提交，保留工具栏并设置 `:is-close-on-select-leaf="false"`。
 
 ```html:line-numbers {}
 <see-cascader v-model="value" :options="options" />

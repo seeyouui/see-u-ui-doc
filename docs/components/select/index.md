@@ -40,9 +40,10 @@ const options = [
 
 - 设置 `isMultiple` 为 `true` 开启多选模式，`modelValue` 需绑定数组类型。
 - 通过 `maxTagCount` 控制最多显示的标签数量，超出部分以 `+N` 形式展示。
+- 点击可编辑标签上的 **×** 会移除对应值。绑定数组先更新，随后 `onRemoveTag` 收到移除的值。只读或禁用时隐藏 **×**。
 
 ```html:line-numbers {}
-<see-select v-model="value" :options="options" isMultiple />
+<see-select v-model="value" :options="options" is-multiple @on-remove-tag="onRemove" />
 <see-select v-model="value" :options="options" is-multiple :max-tag-count="2" />
 <see-select v-model="value" :options="options" is-multiple :max-tag-count="0" />
 
@@ -50,6 +51,7 @@ const options = [
 import { ref } from 'vue'
 
 const value = ref<string[]>([])
+const onRemove = (removed: string | number) => console.log(removed)
 const options = [
   { label: '选项一', value: '1' },
   { label: '选项二', value: '2' },
