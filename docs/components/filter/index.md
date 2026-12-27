@@ -58,6 +58,8 @@ const groups: FilterGroup[] = [
 
 各分组用唯一的 `name` 保存草稿。在上面的示例中，切换多选标签时，当前列表以外的已选值会保留。点击重置只把草稿清空为 `{ brand: null, tag: [] }` 并触发 `onReset`。点击确认后才会更新 `values`、触发 `onConfirm` 并关闭面板。
 
+演示页希望重置后立即生效，因此在 `onReset` 回调中执行 `values.value = draft`。若要等到确认时再应用，请像上面的示例一样只记录草稿。
+
 ## 键盘与无效值
 
 - 关闭按钮、可用选项、重置和确认可以获得焦点。禁用选项的 `tabindex` 为 `-1`，不进入 Tab 顺序。
