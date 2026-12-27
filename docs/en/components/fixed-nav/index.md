@@ -77,7 +77,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |-------|-------------|---------|
 | update:show | Sync expanded state | boolean |
 | on-change | Expand/collapse change | show |
-| on-select | Item selected | { item, index } |
+| on-select | Item selected | `{ item, index }` |
 | on-click-overlay | Overlay tapped | - |
 
 ### Slots

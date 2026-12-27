@@ -72,7 +72,7 @@ iframeSrc: /pages/seeFixedNav/index
 |--------|------|----------|
 | update:show | 展开状态同步 | boolean |
 | on-change | 展开/收起变化 | show |
-| on-select | 选中导航项 | { item, index } |
+| on-select | 选中导航项 | `{ item, index }` |
 | on-click-overlay | 点击遮罩 | - |
 
 ### Slots
