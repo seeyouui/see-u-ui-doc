@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CellGroup 单元格分组
-titleTemplate: SeeYouUI - CellGroup 单元格分组
 description: SeeYouUI 组件库 seeCellGroup 单元格分组组件
 iframeSrc: /pages/seeCellGroup/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Upload 上传
-titleTemplate: SeeYouUI - Upload 上传
 description: SeeYouUI 组件库 seeUpload 组件
 iframeSrc: /pages/seeUpload/index
 ---

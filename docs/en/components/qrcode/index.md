@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Qrcode
-titleTemplate: SeeYouUI - Qrcode
 description: SeeYouUI SeeQrcode
 iframeSrc: /pages/seeQrcode/index
 ---

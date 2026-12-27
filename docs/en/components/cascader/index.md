@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Cascader
-titleTemplate: SeeYouUI - Cascader
 description: SeeYouUI Component Library seeCascader component
 iframeSrc: /pages/seeCascader/index
 ---

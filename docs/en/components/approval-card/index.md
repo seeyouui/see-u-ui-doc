@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ApprovalCard
-titleTemplate: SeeYouUI - ApprovalCard
 description: SeeYouUI component library seeApprovalCard approval card component
 iframeSrc: /pages/seeApprovalCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ExamCard
-titleTemplate: SeeYouUI - ExamCard
 description: SeeYouUI component library seeExamCard exam card component
 iframeSrc: /pages/seeExamCard/index
 ---

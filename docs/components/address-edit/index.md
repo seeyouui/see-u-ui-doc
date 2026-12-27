@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressEdit 地址编辑
-titleTemplate: SeeYouUI - AddressEdit 地址编辑
 description: SeeYouUI 组件库 seeAddressEdit 地址编辑组件
 iframeSrc: /pages/seeAddressEdit/index
 ---

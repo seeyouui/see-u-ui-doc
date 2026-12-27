@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Area 省市区选择
-titleTemplate: SeeYouUI - Area 省市区选择
 description: SeeYouUI 组件库 SeeArea 省市区选择
 iframeSrc: /pages/seeArea/index
 ---

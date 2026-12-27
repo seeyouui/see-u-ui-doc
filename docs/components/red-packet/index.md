@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RedPacket 红包
-titleTemplate: SeeYouUI - RedPacket 红包
 description: SeeYouUI 组件库 seeRedPacket 红包组件
 iframeSrc: /pages/seeRedPacket/index
 ---

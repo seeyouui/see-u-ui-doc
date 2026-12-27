@@ -9,6 +9,21 @@ export default defineConfig({
   description:
     "SeeYouUI 是一个基于 uni-app 的高质量组件库，使用 TypeScript 开发，提供丰富组件与工具函数，帮助你快速构建跨平台应用。",
   lastUpdated: true,
+  // VitePress reads titleTemplate from page data and outline from frontmatter.
+  transformPageData(page) {
+    if (page.frontmatter.layout !== "doc") return;
+    const {
+      layout,
+      outline = "deep",
+      title = page.title,
+      titleTemplate = title ? "SeeYouUI - " + title : undefined,
+      ...rest
+    } = page.frontmatter;
+    return {
+      titleTemplate,
+      frontmatter: { layout, outline, title, titleTemplate, ...rest },
+    };
+  },
   cleanUrls: true,
   sitemap: {
     hostname: "https://www.seeuui.cn",

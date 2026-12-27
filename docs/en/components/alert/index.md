@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Alert
-titleTemplate: SeeYouUI - Alert
 description: SeeYouUI SeeAlert inline warning
 iframeSrc: /pages/seeAlert/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Delivery 配送方式
-titleTemplate: SeeYouUI - Delivery 配送方式
 description: SeeYouUI 组件库 seeDelivery 配送方式组件
 iframeSrc: /pages/seeDelivery/index
 ---

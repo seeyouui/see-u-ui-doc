@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Highlight 文本高亮
-titleTemplate: SeeYouUI - Highlight 文本高亮
 description: SeeYouUI SeeHighlight
 iframeSrc: /pages/seeHighlight/index
 ---

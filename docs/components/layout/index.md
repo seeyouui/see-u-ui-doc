@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Layout 布局
-titleTemplate: SeeYouUI - Layout 布局
 description: SeeYouUI 组件库 SeeLayout 布局组件
 iframeSrc: /pages/seeLayout/index
 ---

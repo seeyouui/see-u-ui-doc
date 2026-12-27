@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MCP Integration
-titleTemplate: SeeYouUI - MCP Integration
 description: Let AI assistants query SeeYouUI component APIs in real time via MCP
 iframeSrc: /pages/index/index
 ---

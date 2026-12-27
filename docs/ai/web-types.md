@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: IDE 补全
-titleTemplate: SeeYouUI - IDE 补全
 description: SeeYouUI 内置 web-types.json，支持 JetBrains 系 IDE 自动补全
 iframeSrc: /pages/index/index
 ---

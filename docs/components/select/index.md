@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Select 选择器
-titleTemplate: SeeYouUI - Select 选择器
 description: SeeYouUI 组件库 seeSelect 选择器组件
 iframeSrc: /pages/seeSelect/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Tag
-titleTemplate: SeeYouUI - Tag
 description: SeeYouUI component library seeTag component
 iframeSrc: /pages/seeTag/index
 ---

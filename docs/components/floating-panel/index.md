@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FloatingPanel 浮动面板
-titleTemplate: SeeYouUI - FloatingPanel 浮动面板
 description: SeeYouUI 组件库 SeeFloatingPanel 浮动面板
 iframeSrc: /pages/seeFloatingPanel/index
 ---

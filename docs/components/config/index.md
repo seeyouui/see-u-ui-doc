@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Config 页面配置
-titleTemplate: SeeYouUI - Config 页面配置
 description: 使用 see-config 为小程序页面应用主题、主题色和全局骨架屏。
 iframeSrc: /pages/seeSkeleton/index
 ---

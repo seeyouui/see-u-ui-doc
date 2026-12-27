@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Logistics 物流信息
-titleTemplate: SeeYouUI - Logistics 物流信息
 description: SeeYouUI 组件库 seeLogistics 物流信息组件
 iframeSrc: /pages/seeLogistics/index
 ---

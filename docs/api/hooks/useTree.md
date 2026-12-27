@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useTree 树形数据
-titleTemplate: SeeYouUI - useTree 树形数据
 description: SeeYouUI 组件库 useTree 树形数据 Hook
 iframeSrc: /pages/index/index
 ---

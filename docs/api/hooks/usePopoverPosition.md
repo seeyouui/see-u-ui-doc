@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 气泡定位
-titleTemplate: SeeYouUI - 气泡定位
 description: SeeYouUI 组件库 气泡定位 Hook
 iframeSrc: /pages/index/index
 ---

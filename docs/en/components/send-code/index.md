@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SendCode
-titleTemplate: SeeYouUI - SendCode
 description: SeeYouUI seeSendCode countdown send button component
 iframeSrc: /pages/seeSendCode/index
 ---

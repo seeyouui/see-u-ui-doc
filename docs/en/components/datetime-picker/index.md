@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: DatetimePicker
-titleTemplate: SeeYouUI - DatetimePicker
 description: SeeYouUI Component Library seeDatetimePicker component
 iframeSrc: /pages/seeDatetimePicker/index
 ---

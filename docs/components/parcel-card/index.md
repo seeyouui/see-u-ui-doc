@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ParcelCard 包裹卡片
-titleTemplate: SeeYouUI - ParcelCard 包裹卡片
 description: SeeYouUI 组件库 seeParcelCard 包裹卡片组件
 iframeSrc: /pages/seeParcelCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Upload
-titleTemplate: SeeYouUI - Upload
 description: SeeYouUI Component Library seeUpload component
 iframeSrc: /pages/seeUpload/index
 ---

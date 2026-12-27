@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RollingText 翻滚文本
-titleTemplate: SeeYouUI - RollingText 翻滚文本
 description: SeeYouUI 组件库 SeeRollingText 翻滚文本
 iframeSrc: /pages/seeRollingText/index
 ---

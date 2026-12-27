@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Area
-titleTemplate: SeeYouUI - Area
 description: SeeYouUI SeeArea component
 iframeSrc: /pages/seeArea/index
 ---

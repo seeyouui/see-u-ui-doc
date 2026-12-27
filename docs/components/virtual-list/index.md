@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VirtualList 虚拟列表
-titleTemplate: SeeYouUI - VirtualList 虚拟列表
 description: SeeYouUI 组件库 seeVirtualList 虚拟列表组件
 iframeSrc: /pages/seeVirtualList/index
 ---

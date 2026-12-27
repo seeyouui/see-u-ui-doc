@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Toast 轻提示
-titleTemplate: SeeYouUI - Toast 轻提示
 description: SeeYouUI 组件库 see-toast 轻提示组件
 iframeSrc: /pages/seeToast/index
 ---

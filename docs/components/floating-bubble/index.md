@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FloatingBubble 浮动气泡
-titleTemplate: SeeYouUI - FloatingBubble 浮动气泡
 description: SeeYouUI SeeFloatingBubble
 iframeSrc: /pages/seeFloatingBubble/index
 ---

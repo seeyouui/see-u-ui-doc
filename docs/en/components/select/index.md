@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Select
-titleTemplate: SeeYouUI - Select
 description: SeeYouUI Component Library seeSelect component
 iframeSrc: /pages/seeSelect/index
 ---

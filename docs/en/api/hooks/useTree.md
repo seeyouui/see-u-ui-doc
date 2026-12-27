@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useTree
-titleTemplate: SeeYouUI - useTree
 description: SeeYouUI component library useTree Hook
 iframeSrc: /pages/index/index
 ---

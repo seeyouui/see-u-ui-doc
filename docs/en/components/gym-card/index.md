@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: GymCard
-titleTemplate: SeeYouUI - GymCard
 description: SeeYouUI component library seeGymCard gym card component
 iframeSrc: /pages/seeGymCard/index
 ---

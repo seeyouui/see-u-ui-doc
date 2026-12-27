@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TimeSelect
-titleTemplate: SeeYouUI - TimeSelect
 description: SeeYouUI SeeTimeSelect discrete time slot picker
 iframeSrc: /pages/seeTimeSelect/index
 ---

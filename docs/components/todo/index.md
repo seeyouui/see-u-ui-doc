@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TODO
-titleTemplate: SeeYouUI - TODO
 description: SeeYouUI 组件库 正在施工
 iframeSrc: /pages/index/index
 ---

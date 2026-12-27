@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NoticeBar
-titleTemplate: SeeYouUI - NoticeBar
 description: SeeYouUI SeeNoticeBar notice ticker
 iframeSrc: /pages/seeNoticeBar/index
 ---

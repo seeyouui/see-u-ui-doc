@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ApprovalCard 审批卡片
-titleTemplate: SeeYouUI - ApprovalCard 审批卡片
 description: SeeYouUI 组件库 seeApprovalCard 审批卡片组件
 iframeSrc: /pages/seeApprovalCard/index
 ---

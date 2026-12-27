@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Watermark
-titleTemplate: SeeYouUI - Watermark
 description: SeeYouUI Component Library seeWatermark component
 iframeSrc: /pages/seeWatermark/index
 ---

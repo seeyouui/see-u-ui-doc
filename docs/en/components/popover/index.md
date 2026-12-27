@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popover
-titleTemplate: SeeYouUI - Popover
 description: SeeYouUI SeePopover bubble card
 iframeSrc: /pages/seePopover/index
 ---

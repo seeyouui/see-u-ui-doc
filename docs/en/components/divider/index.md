@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Divider
-titleTemplate: SeeYouUI - Divider
 description: SeeYouUI Divider with optional content
 iframeSrc: /pages/seeDivider/index
 ---

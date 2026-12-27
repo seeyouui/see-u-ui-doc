@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: OvertimeCard 加班卡片
-titleTemplate: SeeYouUI - OvertimeCard 加班卡片
 description: SeeYouUI 组件库 seeOvertimeCard 加班卡片组件
 iframeSrc: /pages/seeOvertimeCard/index
 ---

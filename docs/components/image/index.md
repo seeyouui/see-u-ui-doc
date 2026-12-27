@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Image 图片
-titleTemplate: SeeYouUI - Image 图片
 description: SeeYouUI 是一个基于 uni-app 的高质量组件库，使用 TypeScript 开发，提供丰富组件与工具函数，帮助你快速构建跨平台应用。SeeImage 图片组件
 iframeSrc: /pages/seeImage/index
 ---

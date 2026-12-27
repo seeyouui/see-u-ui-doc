@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 虚拟窗口
-titleTemplate: SeeYouUI - 虚拟窗口
 description: SeeYouUI 组件库 虚拟窗口 Hook
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Footer 页脚
-titleTemplate: SeeYouUI - Footer 页脚
 description: SeeYouUI 组件库 seeFooter 页脚组件
 iframeSrc: /pages/seeFooter/index
 ---

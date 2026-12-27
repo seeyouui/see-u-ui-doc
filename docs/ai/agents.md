@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Agent 规则
-titleTemplate: SeeYouUI - Agent 规则
 description: SeeYouUI 为 AI Agent 提供的项目根规则文件
 iframeSrc: /pages/index/index
 ---

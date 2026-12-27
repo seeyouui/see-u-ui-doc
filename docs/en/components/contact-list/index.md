@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactList
-titleTemplate: SeeYouUI - ContactList
 description: SeeYouUI SeeContactList
 iframeSrc: /pages/seeContactList/index
 ---

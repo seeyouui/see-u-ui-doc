@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Checkbox
-titleTemplate: SeeYouUI - Checkbox
 description: SeeYouUI Component Library seeCheckbox component
 iframeSrc: /pages/seeCheckbox/index
 ---

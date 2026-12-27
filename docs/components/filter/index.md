@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Filter 筛选
-titleTemplate: SeeYouUI - Filter 筛选
 description: SeeYouUI seeFilter 筛选
 iframeSrc: /pages/seeFilter/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Calendar
-titleTemplate: SeeYouUI - Calendar
 description: SeeYouUI Component Library seeCalendar component
 iframeSrc: /pages/seeCalendar/index
 ---

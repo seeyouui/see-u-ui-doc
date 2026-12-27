@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LeaveCard 请假卡片
-titleTemplate: SeeYouUI - LeaveCard 请假卡片
 description: SeeYouUI 组件库 seeLeaveCard 请假卡片组件
 iframeSrc: /pages/seeLeaveCard/index
 ---

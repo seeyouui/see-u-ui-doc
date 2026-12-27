@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: OrderCard 订单卡片
-titleTemplate: SeeYouUI - OrderCard 订单卡片
 description: SeeYouUI 组件库 seeOrderCard 订单卡片组件
 iframeSrc: /pages/seeOrderCard/index
 ---

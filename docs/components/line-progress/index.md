@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LineProgress 线形进度条
-titleTemplate: SeeYouUI - LineProgress 线形进度条
 description: SeeYouUI 组件库 seeLineProgress 线形进度条组件
 iframeSrc: /pages/seeLineProgress/index
 ---

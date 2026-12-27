@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: API Introduction
-titleTemplate: SeeYouUI - API Introduction
 description: SeeYouUI Component Library API Introduction
 iframeSrc: /pages/index/index
 ---

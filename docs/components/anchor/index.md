@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Anchor 锚点导航
-titleTemplate: SeeYouUI - Anchor 锚点导航
 description: SeeYouUI seeAnchor 锚点导航
 iframeSrc: /pages/seeAnchor/index
 ---

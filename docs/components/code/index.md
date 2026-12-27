@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Code 验证码输入框
-titleTemplate: SeeYouUI - Code 验证码输入框
 description: SeeYouUI 组件库 seeCode 组件
 iframeSrc: /pages/seeCode/index
 ---

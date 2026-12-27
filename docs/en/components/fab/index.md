@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Fab
-titleTemplate: SeeYouUI - Fab
 description: SeeYouUI SeeFab floating action button
 iframeSrc: /pages/seeFab/index
 ---

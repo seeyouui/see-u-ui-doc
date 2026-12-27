@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AI Overview
-titleTemplate: SeeYouUI - AI Overview
 description: Overview of SeeYouUI's AI-friendly capabilities
 iframeSrc: /pages/index/index
 ---

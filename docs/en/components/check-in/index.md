@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckIn
-titleTemplate: SeeYouUI - CheckIn
 description: SeeYouUI seeCheckIn daily check-in
 iframeSrc: /pages/seeCheckIn/index
 ---

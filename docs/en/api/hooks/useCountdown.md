@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Countdown
-titleTemplate: SeeYouUI - Countdown
 description: SeeYouUI Component Library Countdown Hook
 iframeSrc: /pages/index/index
 ---

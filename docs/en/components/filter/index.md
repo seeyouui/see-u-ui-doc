@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Filter
-titleTemplate: SeeYouUI - Filter
 description: SeeYouUI seeFilter Filter
 iframeSrc: /pages/seeFilter/index
 ---

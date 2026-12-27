@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ActionSheet 动作面板
-titleTemplate: SeeYouUI - ActionSheet 动作面板
 description: SeeYouUI 组件库 see-action-sheet 动作面板组件
 iframeSrc: /pages/seeActionSheet/index
 ---

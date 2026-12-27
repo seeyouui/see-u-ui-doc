@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Barcode
-titleTemplate: SeeYouUI - Barcode
 description: SeeYouUI SeeBarcode Code128 component
 iframeSrc: /pages/seeBarcode/index
 ---

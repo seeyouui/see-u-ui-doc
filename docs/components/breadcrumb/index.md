@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Breadcrumb 面包屑
-titleTemplate: SeeYouUI - Breadcrumb 面包屑
 description: SeeYouUI seeBreadcrumb 面包屑
 iframeSrc: /pages/seeBreadcrumb/index
 ---

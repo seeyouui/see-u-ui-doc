@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Marquee 跑马灯
-titleTemplate: SeeYouUI - Marquee 跑马灯
 description: SeeYouUI seeMarquee 跑马灯
 iframeSrc: /pages/seeMarquee/index
 ---

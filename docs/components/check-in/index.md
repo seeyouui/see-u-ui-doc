@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckIn 签到
-titleTemplate: SeeYouUI - CheckIn 签到
 description: SeeYouUI 组件库 seeCheckIn 签到组件
 iframeSrc: /pages/seeCheckIn/index
 ---

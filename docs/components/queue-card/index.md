@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: QueueCard 排队卡片
-titleTemplate: SeeYouUI - QueueCard 排队卡片
 description: SeeYouUI 组件库 seeQueueCard 排队卡片组件
 iframeSrc: /pages/seeQueueCard/index
 ---

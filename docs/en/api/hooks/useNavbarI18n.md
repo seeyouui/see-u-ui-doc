@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useNavbarI18n
-titleTemplate: SeeYouUI - useNavbarI18n
 description: SeeYouUI navigation bar title i18n Hook
 iframeSrc: /pages/index/index
 ---

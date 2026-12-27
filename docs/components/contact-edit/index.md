@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactEdit 联系人编辑
-titleTemplate: SeeYouUI - ContactEdit 联系人编辑
 description: SeeYouUI 组件库 seeContactEdit 联系人编辑组件
 iframeSrc: /pages/seeContactEdit/index
 ---

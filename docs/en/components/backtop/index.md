@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BackTop Back to Top
-titleTemplate: SeeYouUI - BackTop Back to Top
 description: SeeYouUI component library seeBackTop back to top component
 iframeSrc: /pages/seeBackTop/index
 ---

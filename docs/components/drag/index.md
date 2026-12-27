@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Drag 拖拽
-titleTemplate: SeeYouUI - Drag 拖拽
 description: SeeYouUI seeDrag 拖拽
 iframeSrc: /pages/seeDrag/index
 ---

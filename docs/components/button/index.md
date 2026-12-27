@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Button 按钮
-titleTemplate: SeeYouUI - Button 按钮
 description: SeeYouUI 组件库 seeButton 按钮组件
 iframeSrc: /pages/seeButton/index
 ---

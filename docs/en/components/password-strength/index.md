@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PasswordStrength
-titleTemplate: SeeYouUI - PasswordStrength
 description: SeeYouUI seePasswordStrength password strength meter
 iframeSrc: /pages/seePasswordStrength/index
 ---

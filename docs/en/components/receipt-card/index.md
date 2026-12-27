@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ReceiptCard
-titleTemplate: SeeYouUI - ReceiptCard
 description: SeeYouUI component library seeReceiptCard receipt card component
 iframeSrc: /pages/seeReceiptCard/index
 ---

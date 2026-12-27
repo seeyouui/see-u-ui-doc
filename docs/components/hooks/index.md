@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Hooks 工具函数
-titleTemplate: SeeYouUI - Hooks 工具函数
 description: SeeYouUI 组件库 hooks 工具函数
 ---
 

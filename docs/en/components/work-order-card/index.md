@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: WorkOrderCard
-titleTemplate: SeeYouUI - WorkOrderCard
 description: SeeYouUI component library seeWorkOrderCard work order card component
 iframeSrc: /pages/seeWorkOrderCard/index
 ---

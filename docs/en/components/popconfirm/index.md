@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popconfirm
-titleTemplate: SeeYouUI - Popconfirm
 description: SeeYouUI SeePopconfirm bubble confirm component
 iframeSrc: /pages/seePopconfirm/index
 ---

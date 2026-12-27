@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Picker 选择器
-titleTemplate: SeeYouUI - Picker 选择器
 description: SeeYouUI 组件库 seePicker 选择器组件
 iframeSrc: /pages/seePicker/index
 ---

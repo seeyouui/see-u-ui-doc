@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ParkingCard
-titleTemplate: SeeYouUI - ParkingCard
 description: SeeYouUI component library seeParkingCard parking card component
 iframeSrc: /pages/seeParkingCard/index
 ---

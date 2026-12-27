@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AutoComplete
-titleTemplate: SeeYouUI - AutoComplete
 description: SeeYouUI seeAutoComplete autocomplete input component
 iframeSrc: /pages/seeAutoComplete/index
 ---

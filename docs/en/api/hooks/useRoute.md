@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useRoute
-titleTemplate: SeeYouUI - useRoute
 description: SeeYouUI component library useRoute Hook
 iframeSrc: /pages/index/index
 ---

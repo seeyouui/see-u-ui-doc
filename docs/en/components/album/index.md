@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Album
-titleTemplate: SeeYouUI - Album
 description: SeeYouUI SeeAlbum
 iframeSrc: /pages/seeAlbum/index
 ---

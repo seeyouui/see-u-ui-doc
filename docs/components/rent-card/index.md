@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RentCard 租赁卡片
-titleTemplate: SeeYouUI - RentCard 租赁卡片
 description: SeeYouUI 组件库 seeRentCard 租赁卡片组件
 iframeSrc: /pages/seeRentCard/index
 ---

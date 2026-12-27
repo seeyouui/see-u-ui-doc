@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: List
-titleTemplate: SeeYouUI - List
 description: SeeYouUI Component Library seeList component
 iframeSrc: /pages/seeList/index
 ---

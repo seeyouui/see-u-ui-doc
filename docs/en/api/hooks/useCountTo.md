@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Count To
-titleTemplate: SeeYouUI - Count To
 description: SeeYouUI Component Library Count To Hook
 iframeSrc: /pages/index/index
 ---

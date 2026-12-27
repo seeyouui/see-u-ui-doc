@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressCard
-titleTemplate: SeeYouUI - AddressCard
 description: SeeYouUI seeAddressCard shipping address card
 iframeSrc: /pages/seeAddressCard/index
 ---

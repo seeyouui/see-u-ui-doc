@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Avatar 头像
-titleTemplate: SeeYouUI - Avatar 头像
 description: SeeYouUI SeeAvatar
 iframeSrc: /pages/seeAvatar/index
 ---

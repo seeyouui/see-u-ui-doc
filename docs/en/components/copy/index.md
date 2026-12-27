@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Copy
-titleTemplate: SeeYouUI - Copy
 description: SeeYouUI SeeCopy clipboard helper
 iframeSrc: /pages/seeCopy/index
 ---

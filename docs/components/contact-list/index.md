@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactList 联系人列表
-titleTemplate: SeeYouUI - ContactList 联系人列表
 description: SeeYouUI 组件库 SeeContactList 联系人列表
 iframeSrc: /pages/seeContactList/index
 ---

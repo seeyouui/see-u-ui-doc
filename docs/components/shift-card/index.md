@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ShiftCard 排班卡片
-titleTemplate: SeeYouUI - ShiftCard 排班卡片
 description: SeeYouUI 组件库 seeShiftCard 排班卡片组件
 iframeSrc: /pages/seeShiftCard/index
 ---

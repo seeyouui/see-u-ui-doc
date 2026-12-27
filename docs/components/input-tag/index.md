@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InputTag 标签输入框
-titleTemplate: SeeYouUI - InputTag 标签输入框
 description: SeeYouUI 组件库 seeInputTag 多标签输入框组件
 iframeSrc: /pages/seeInputTag/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 注意事项
-titleTemplate: SeeYouUI - 注意事项
 description: SeeYouUI 组件库 注意事项
 iframeSrc: /pages/index/index
 ---

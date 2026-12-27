@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ShareSheet
-titleTemplate: SeeYouUI - ShareSheet
 description: SeeYouUI SeeShareSheet share panel
 iframeSrc: /pages/seeShareSheet/index
 ---

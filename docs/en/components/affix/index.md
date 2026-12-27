@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Affix
-titleTemplate: SeeYouUI - Affix
 description: SeeYouUI SeeAffix component
 iframeSrc: /pages/seeAffix/index
 ---

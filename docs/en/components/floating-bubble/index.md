@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FloatingBubble
-titleTemplate: SeeYouUI - FloatingBubble
 description: SeeYouUI SeeFloatingBubble
 iframeSrc: /pages/seeFloatingBubble/index
 ---

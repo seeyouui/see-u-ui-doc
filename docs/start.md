@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 介绍
-titleTemplate: SeeYouUI - 介绍
 description: SeeYouUI 组件库 介绍组件
 iframeSrc: /pages/index/index
 ---

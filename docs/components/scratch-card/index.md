@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ScratchCard 刮刮卡
-titleTemplate: SeeYouUI - ScratchCard 刮刮卡
 description: SeeYouUI 组件库 seeScratchCard 刮刮卡组件
 iframeSrc: /pages/seeScratchCard/index
 ---

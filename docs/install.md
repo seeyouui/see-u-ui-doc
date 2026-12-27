@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 安装
-titleTemplate: SeeYouUI - 安装
 description: SeeYouUI 组件库 安装
 iframeSrc: /pages/index/index
 ---

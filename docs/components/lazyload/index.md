@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Lazyload 懒加载
-titleTemplate: SeeYouUI - Lazyload 懒加载
 description: SeeYouUI seeLazyload 懒加载
 iframeSrc: /pages/seeLazyload/index
 ---

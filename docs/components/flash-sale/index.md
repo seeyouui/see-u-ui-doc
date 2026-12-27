@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FlashSale 秒杀
-titleTemplate: SeeYouUI - FlashSale 秒杀
 description: SeeYouUI 组件库 seeFlashSale 秒杀组件
 iframeSrc: /pages/seeFlashSale/index
 ---

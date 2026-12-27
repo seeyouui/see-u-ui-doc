@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popup 弹出层
-titleTemplate: SeeYouUI - Popup 弹出层
 description: SeeYouUI 组件库 see-popup 弹出层组件
 iframeSrc: /pages/seePopup/index
 ---

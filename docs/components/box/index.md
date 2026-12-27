@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Box 盒子
-titleTemplate: SeeYouUI - Box 盒子
 description: SeeYouUI 组件库 SeeBox 盒子组件
 iframeSrc: /pages/seeBox/index
 ---

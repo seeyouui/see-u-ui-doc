@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Popup
-titleTemplate: SeeYouUI - Popup
 description: SeeYouUI SeePopup overlay container
 iframeSrc: /pages/seePopup/index
 ---

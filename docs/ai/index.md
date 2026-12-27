@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AI 总览
-titleTemplate: SeeYouUI - AI 总览
 description: SeeYouUI 组件库的 AI 友好能力总览
 iframeSrc: /pages/index/index
 ---

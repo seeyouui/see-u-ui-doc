@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Fab 悬浮按钮
-titleTemplate: SeeYouUI - Fab 悬浮按钮
 description: SeeYouUI 组件库 SeeFab 悬浮按钮组件
 iframeSrc: /pages/seeFab/index
 ---

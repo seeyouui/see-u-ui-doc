@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Statistic
-titleTemplate: SeeYouUI - Statistic
 description: SeeYouUI SeeStatistic
 iframeSrc: /pages/seeStatistic/index
 ---

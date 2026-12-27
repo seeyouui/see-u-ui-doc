@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: List 列表
-titleTemplate: SeeYouUI - List 列表
 description: SeeYouUI 组件库 seeList 列表组件
 iframeSrc: /pages/seeList/index
 ---

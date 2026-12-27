@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TreeSelect
-titleTemplate: SeeYouUI - TreeSelect
 description: SeeYouUI SeeTreeSelect component
 iframeSrc: /pages/seeTreeSelect/index
 ---

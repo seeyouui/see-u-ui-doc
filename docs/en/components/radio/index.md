@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Radio
-titleTemplate: SeeYouUI - Radio
 description: SeeYouUI Component Library seeRadio component
 iframeSrc: /pages/seeRadio/index
 ---

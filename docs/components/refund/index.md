@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Refund 退款进度
-titleTemplate: SeeYouUI - Refund 退款进度
 description: SeeYouUI 组件库 seeRefund 退款进度组件
 iframeSrc: /pages/seeRefund/index
 ---

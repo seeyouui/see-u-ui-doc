@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Card
-titleTemplate: SeeYouUI - Card
 description: SeeYouUI component library SeeCard component
 iframeSrc: /pages/seeCard/index
 ---

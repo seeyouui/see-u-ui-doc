@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Breadcrumb
-titleTemplate: SeeYouUI - Breadcrumb
 description: SeeYouUI SeeBreadcrumb
 iframeSrc: /pages/seeBreadcrumb/index
 ---

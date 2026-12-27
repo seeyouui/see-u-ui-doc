@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 弹出层管理
-titleTemplate: SeeYouUI - 弹出层管理
 description: SeeYouUI 组件库 弹出层管理 Hook
 iframeSrc: /pages/index/index
 ---

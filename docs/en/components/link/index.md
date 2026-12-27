@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Link
-titleTemplate: SeeYouUI - Link
 description: SeeYouUI is a high-quality component library based on uni-app, developed with TypeScript, providing rich components and utility functions to help you quickly build cross-platform applications. SeeLink Link Component
 iframeSrc: /pages/seeLink/index
 ---

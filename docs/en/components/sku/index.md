@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sku
-titleTemplate: SeeYouUI - Sku
 description: SeeYouUI SeeSku product SKU picker
 iframeSrc: /pages/seeSku/index
 ---

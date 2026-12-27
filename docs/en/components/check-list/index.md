@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckList
-titleTemplate: SeeYouUI - CheckList
 description: SeeYouUI CheckList component
 iframeSrc: /pages/seeCheckList/index
 ---

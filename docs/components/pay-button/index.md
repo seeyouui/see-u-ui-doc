@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PayButton 支付栏
-titleTemplate: SeeYouUI - PayButton 支付栏
 description: SeeYouUI 组件库 seePayButton 支付栏组件
 iframeSrc: /pages/seePayButton/index
 ---

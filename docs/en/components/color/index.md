@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Color
-titleTemplate: SeeYouUI - Color
 description: SeeYouUI Component Library seeColor Component
 iframeSrc: /pages/seeColor/index
 ---

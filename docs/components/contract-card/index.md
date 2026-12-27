@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContractCard 合同卡片
-titleTemplate: SeeYouUI - ContractCard 合同卡片
 description: SeeYouUI 组件库 seeContractCard 合同卡片组件
 iframeSrc: /pages/seeContractCard/index
 ---

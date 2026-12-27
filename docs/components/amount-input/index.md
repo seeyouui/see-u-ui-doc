@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AmountInput 金额输入
-titleTemplate: SeeYouUI - AmountInput 金额输入
 description: SeeYouUI 组件库 seeAmountInput 金额输入组件
 iframeSrc: /pages/seeAmountInput/index
 ---

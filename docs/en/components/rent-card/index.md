@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RentCard
-titleTemplate: SeeYouUI - RentCard
 description: SeeYouUI component library seeRentCard rent card component
 iframeSrc: /pages/seeRentCard/index
 ---

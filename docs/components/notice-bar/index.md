@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NoticeBar 通知栏
-titleTemplate: SeeYouUI - NoticeBar 通知栏
 description: SeeYouUI 组件库 seeNoticeBar 通知栏组件
 iframeSrc: /pages/seeNoticeBar/index
 ---

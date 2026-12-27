@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ParkingCard 停车卡片
-titleTemplate: SeeYouUI - ParkingCard 停车卡片
 description: SeeYouUI 组件库 seeParkingCard 停车卡片组件
 iframeSrc: /pages/seeParkingCard/index
 ---

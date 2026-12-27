@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Drawer 抽屉
-titleTemplate: SeeYouUI - Drawer 抽屉
 description: SeeYouUI 组件库 seeDrawer 抽屉组件
 iframeSrc: /pages/seeDrawer/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 传送门
-titleTemplate: SeeYouUI - 传送门
 description: SeeYouUI 组件库 传送门 Hook
 iframeSrc: /pages/index/index
 ---

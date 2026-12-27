@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Image
-titleTemplate: SeeYouUI - Image
 description: SeeYouUI is a high-quality component library based on uni-app, developed using TypeScript, providing rich components and utility functions to help you quickly build cross-platform applications. SeeImage component.
 iframeSrc: /pages/seeImage/index
 ---

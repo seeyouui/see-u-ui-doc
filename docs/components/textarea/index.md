@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Textarea 文本域
-titleTemplate: SeeYouUI - Textarea 文本域
 description: SeeYouUI 组件库 seeTextarea 组件
 iframeSrc: /pages/seeTextarea/index
 ---

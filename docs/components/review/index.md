@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Review 商品评价
-titleTemplate: SeeYouUI - Review 商品评价
 description: SeeYouUI 组件库 seeReview 商品评价组件
 iframeSrc: /pages/seeReview/index
 ---

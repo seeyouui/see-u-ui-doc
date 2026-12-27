@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Form 表单
-titleTemplate: SeeYouUI - Form 表单
 description: SeeYouUI 组件库 seeForm 组件
 iframeSrc: /pages/seeForm/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Cascader 级联选择器
-titleTemplate: SeeYouUI - Cascader 级联选择器
 description: SeeYouUI 组件库 seeCascader 级联选择器组件
 iframeSrc: /pages/seeCascader/index
 ---

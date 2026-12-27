@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Table
-titleTemplate: SeeYouUI - Table
 description: SeeYouUI Component Library seeTable component
 iframeSrc: /pages/seeTable/index
 ---

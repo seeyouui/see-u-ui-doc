@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CheckButton 可选按钮组
-titleTemplate: SeeYouUI - CheckButton 可选按钮组
 description: SeeYouUI 组件库 seeCheckButton 可选按钮组组件
 iframeSrc: /pages/seeCheckButton/index
 ---

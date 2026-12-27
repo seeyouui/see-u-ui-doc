@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ShareSheet 分享面板
-titleTemplate: SeeYouUI - ShareSheet 分享面板
 description: SeeYouUI 组件库 SeeShareSheet 分享面板组件
 iframeSrc: /pages/seeShareSheet/index
 ---

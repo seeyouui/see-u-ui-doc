@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PrescriptionCard 处方卡片
-titleTemplate: SeeYouUI - PrescriptionCard 处方卡片
 description: SeeYouUI 组件库 seePrescriptionCard 处方卡片组件
 iframeSrc: /pages/seePrescriptionCard/index
 ---

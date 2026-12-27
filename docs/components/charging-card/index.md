@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ChargingCard 充电卡片
-titleTemplate: SeeYouUI - ChargingCard 充电卡片
 description: SeeYouUI 组件库 seeChargingCard 充电卡片组件
 iframeSrc: /pages/seeChargingCard/index
 ---

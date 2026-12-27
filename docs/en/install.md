@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Installation
-titleTemplate: SeeYouUI - Installation
 description: SeeYouUI Component Library Installation
 iframeSrc: /pages/index/index
 ---

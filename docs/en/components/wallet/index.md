@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Wallet
-titleTemplate: SeeYouUI - Wallet
 description: SeeYouUI seeWallet wallet card
 iframeSrc: /pages/seeWallet/index
 ---

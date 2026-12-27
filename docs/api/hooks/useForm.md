@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useForm
-titleTemplate: SeeYouUI - useForm
 description: SeeYouUI 组件库 useForm Hook
 iframeSrc: /pages/index/index
 ---

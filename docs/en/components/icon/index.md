@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Icon
-titleTemplate: SeeYouUI - Icon
 description: SeeYouUI component library seeIcon component
 iframeSrc: /pages/seeIcon/index
 ---

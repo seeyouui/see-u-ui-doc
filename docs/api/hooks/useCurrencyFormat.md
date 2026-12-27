@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 余额格式化
-titleTemplate: SeeYouUI - 余额格式化
 description: SeeYouUI 组件库 余额格式化
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ChargingCard
-titleTemplate: SeeYouUI - ChargingCard
 description: SeeYouUI component library seeChargingCard charging card component
 iframeSrc: /pages/seeChargingCard/index
 ---

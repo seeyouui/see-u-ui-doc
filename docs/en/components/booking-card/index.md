@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BookingCard
-titleTemplate: SeeYouUI - BookingCard
 description: SeeYouUI seeBookingCard booking card
 iframeSrc: /pages/seeBookingCard/index
 ---

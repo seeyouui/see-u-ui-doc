@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TripCard 出差卡片
-titleTemplate: SeeYouUI - TripCard 出差卡片
 description: SeeYouUI 组件库 seeTripCard 出差卡片组件
 iframeSrc: /pages/seeTripCard/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TreeSelect 分类选择
-titleTemplate: SeeYouUI - TreeSelect 分类选择
 description: SeeYouUI 组件库 SeeTreeSelect 分类选择组件
 iframeSrc: /pages/seeTreeSelect/index
 ---

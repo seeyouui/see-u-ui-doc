@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useScrollSpy
-titleTemplate: SeeYouUI - useScrollSpy
 description: SeeYouUI component library useScrollSpy Hook
 iframeSrc: /pages/index/index
 ---

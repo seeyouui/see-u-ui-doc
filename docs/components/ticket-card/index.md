@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TicketCard 票券卡片
-titleTemplate: SeeYouUI - TicketCard 票券卡片
 description: SeeYouUI 组件库 seeTicketCard 票券卡片组件
 iframeSrc: /pages/seeTicketCard/index
 ---

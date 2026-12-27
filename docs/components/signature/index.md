@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Signature 签名板
-titleTemplate: SeeYouUI - Signature 签名板
 description: SeeYouUI 组件库 SeeSignature 签名板组件
 iframeSrc: /pages/seeSignature/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Sticky
-titleTemplate: SeeYouUI - Sticky
 description: SeeYouUI component library SeeSticky component
 iframeSrc: /pages/seeSticky/index
 ---

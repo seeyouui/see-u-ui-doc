@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SwipeAction 滑动操作
-titleTemplate: SeeYouUI - SwipeAction 滑动操作
 description: SeeYouUI 组件库 see-swipe-action 滑动操作组件
 iframeSrc: /pages/seeSwipeAction/index
 ---

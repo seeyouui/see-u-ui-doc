@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: RollingText
-titleTemplate: SeeYouUI - RollingText
 description: SeeYouUI SeeRollingText component
 iframeSrc: /pages/seeRollingText/index
 ---

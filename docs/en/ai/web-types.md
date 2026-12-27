@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: IDE Completion
-titleTemplate: SeeYouUI - IDE Completion
 description: SeeYouUI ships web-types.json for JetBrains IDE autocomplete
 iframeSrc: /pages/index/index
 ---

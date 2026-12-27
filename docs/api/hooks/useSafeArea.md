@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useSafeArea 安全区
-titleTemplate: SeeYouUI - useSafeArea 安全区
 description: SeeYouUI 组件库 useSafeArea 安全区 Hook
 iframeSrc: /pages/index/index
 ---

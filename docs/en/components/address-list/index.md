@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AddressList
-titleTemplate: SeeYouUI - AddressList
 description: SeeYouUI SeeAddressList component
 iframeSrc: /pages/seeAddressList/index
 ---

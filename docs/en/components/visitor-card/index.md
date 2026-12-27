@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VisitorCard
-titleTemplate: SeeYouUI - VisitorCard
 description: SeeYouUI component library seeVisitorCard visitor card component
 iframeSrc: /pages/seeVisitorCard/index
 ---

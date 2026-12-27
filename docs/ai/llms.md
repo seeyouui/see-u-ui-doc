@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LLMs.txt
-titleTemplate: SeeYouUI - LLMs.txt
 description: SeeYouUI 提供的 llms.txt 协议文件，让大语言模型抓取整站组件 API
 iframeSrc: /pages/index/index
 ---

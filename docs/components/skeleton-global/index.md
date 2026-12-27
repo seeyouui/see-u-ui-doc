@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SkeletonGlobal 全局骨架屏
-titleTemplate: SeeYouUI - SkeletonGlobal 全局骨架屏
 description: SeeYouUI 组件库 全局骨架屏 useSkeletonGlobal / SeeSkeletonGlobal
 iframeSrc: /pages/seeSkeleton/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Date Formatting
-titleTemplate: SeeYouUI - Date Formatting
 description: SeeYouUI Component Library Date Formatting
 iframeSrc: /pages/index/index
 ---

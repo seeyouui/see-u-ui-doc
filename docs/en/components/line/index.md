@@ -1,6 +1,5 @@
 ---
 layout: doc
-outline: deep
 title: Line
 titleTemplate: SeeYouUI - Line Component
 description: SeeYouUI component library SeeLine component

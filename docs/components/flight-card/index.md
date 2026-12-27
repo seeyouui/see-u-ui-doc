@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: FlightCard 航班卡片
-titleTemplate: SeeYouUI - FlightCard 航班卡片
 description: SeeYouUI 组件库 seeFlightCard 航班卡片组件
 iframeSrc: /pages/seeFlightCard/index
 ---

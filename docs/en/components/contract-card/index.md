@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContractCard
-titleTemplate: SeeYouUI - ContractCard
 description: SeeYouUI component library seeContractCard contract card component
 iframeSrc: /pages/seeContractCard/index
 ---

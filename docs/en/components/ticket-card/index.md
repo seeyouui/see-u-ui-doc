@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: TicketCard
-titleTemplate: SeeYouUI - TicketCard
 description: SeeYouUI seeTicketCard ticket card
 iframeSrc: /pages/seeTicketCard/index
 ---

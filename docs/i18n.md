@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 国际化
-titleTemplate: SeeYouUI - 国际化
 description: SeeYouUI 组件库 国际化 多语言 i18n
 iframeSrc: /pages/index/index
 ---

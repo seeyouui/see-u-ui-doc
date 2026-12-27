@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PointsCard 积分卡片
-titleTemplate: SeeYouUI - PointsCard 积分卡片
 description: SeeYouUI 组件库 seePointsCard 积分卡片组件
 iframeSrc: /pages/seePointsCard/index
 ---

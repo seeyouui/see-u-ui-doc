@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Curtain
-titleTemplate: SeeYouUI - Curtain
 description: SeeYouUI SeeCurtain announcement curtain
 iframeSrc: /pages/seeCurtain/index
 ---

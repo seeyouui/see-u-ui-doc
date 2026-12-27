@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SeeCell
-titleTemplate: SeeYouUI - SeeCell
 description: SeeYouUI component library SeeCell component
 iframeSrc: /pages/seeCell/index
 ---

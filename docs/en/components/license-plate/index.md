@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LicensePlate
-titleTemplate: SeeYouUI - LicensePlate
 description: SeeYouUI seeLicensePlate license plate input
 iframeSrc: /pages/seeLicensePlate/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: InputTag
-titleTemplate: SeeYouUI - InputTag
 description: SeeYouUI seeInputTag multi-tag input component
 iframeSrc: /pages/seeInputTag/index
 ---

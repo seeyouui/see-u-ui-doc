@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Swiper 轮播图
-titleTemplate: SeeYouUI - Swiper 轮播图
 description: SeeYouUI 组件库 SeeSwiper 轮播图组件
 iframeSrc: /pages/seeSwiper/index
 ---

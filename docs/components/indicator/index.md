@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Indicator 指示器
-titleTemplate: SeeYouUI - Indicator 指示器
 description: SeeYouUI 组件库 seeIndicator 指示器组件
 iframeSrc: /pages/seeIndicator/index
 ---

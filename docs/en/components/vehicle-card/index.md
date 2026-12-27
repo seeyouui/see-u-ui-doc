@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VehicleCard
-titleTemplate: SeeYouUI - VehicleCard
 description: SeeYouUI component library seeVehicleCard vehicle card component
 iframeSrc: /pages/seeVehicleCard/index
 ---

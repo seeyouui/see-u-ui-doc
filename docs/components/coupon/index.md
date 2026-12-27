@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Coupon 优惠券
-titleTemplate: SeeYouUI - Coupon 优惠券
 description: SeeYouUI 组件库 seeCoupon 优惠券组件
 iframeSrc: /pages/seeCoupon/index
 ---

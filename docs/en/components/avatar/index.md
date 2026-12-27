@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Avatar
-titleTemplate: SeeYouUI - Avatar
 description: SeeYouUI SeeAvatar
 iframeSrc: /pages/seeAvatar/index
 ---

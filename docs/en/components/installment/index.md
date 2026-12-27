@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Installment
-titleTemplate: SeeYouUI - Installment
 description: SeeYouUI seeInstallment installment selector
 iframeSrc: /pages/seeInstallment/index
 ---

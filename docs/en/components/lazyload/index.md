@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Lazyload
-titleTemplate: SeeYouUI - Lazyload
 description: SeeYouUI seeLazyload Lazyload
 iframeSrc: /pages/seeLazyload/index
 ---

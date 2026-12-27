@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MemberCard 会员卡
-titleTemplate: SeeYouUI - MemberCard 会员卡
 description: SeeYouUI 组件库 seeMemberCard 会员卡组件
 iframeSrc: /pages/seeMemberCard/index
 ---

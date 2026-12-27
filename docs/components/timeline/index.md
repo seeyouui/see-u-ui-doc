@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Timeline 时间轴
-titleTemplate: SeeYouUI - Timeline 时间轴
 description: SeeYouUI seeTimeline 时间轴
 iframeSrc: /pages/seeTimeline/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Notify 消息通知
-titleTemplate: SeeYouUI - Notify 消息通知
 description: SeeYouUI 组件库 see-notify 消息通知组件
 iframeSrc: /pages/seeNotify/index
 ---

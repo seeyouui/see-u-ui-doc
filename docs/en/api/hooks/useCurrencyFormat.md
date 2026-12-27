@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Currency Formatting
-titleTemplate: SeeYouUI - Currency Formatting
 description: SeeYouUI Component Library Currency Formatting
 iframeSrc: /pages/index/index
 ---

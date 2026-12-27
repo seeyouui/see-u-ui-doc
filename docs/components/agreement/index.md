@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Agreement 协议勾选
-titleTemplate: SeeYouUI - Agreement 协议勾选
 description: SeeYouUI 组件库 seeAgreement 协议勾选组件
 iframeSrc: /pages/seeAgreement/index
 ---

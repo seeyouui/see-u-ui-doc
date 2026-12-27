@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Input
-titleTemplate: SeeYouUI - Input
 description: SeeYouUI Component Library seeInput component
 iframeSrc: /pages/seeInput/index
 ---

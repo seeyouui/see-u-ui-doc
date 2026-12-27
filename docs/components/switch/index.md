@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Switch 开关
-titleTemplate: SeeYouUI - Switch 开关
 description: SeeYouUI 组件库 seeSwitch 开关组件
 iframeSrc: /pages/seeSwitch/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NumberBox 步进器
-titleTemplate: SeeYouUI - NumberBox 步进器
 description: SeeYouUI 组件库 seeNumberBox 步进器组件
 iframeSrc: /pages/seeNumberBox/index
 ---

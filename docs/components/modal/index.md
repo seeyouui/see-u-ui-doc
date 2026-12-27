@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Modal 模态框
-titleTemplate: SeeYouUI - Modal 模态框
 description: SeeYouUI 组件库 see-modal 模态框组件
 iframeSrc: /pages/seeModal/index
 ---

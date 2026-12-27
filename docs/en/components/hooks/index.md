@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Hooks Utilities
-titleTemplate: SeeYouUI - Hooks Utilities
 description: SeeYouUI component library hooks utilities
 ---
 

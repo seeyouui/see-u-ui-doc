@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Drawer
-titleTemplate: SeeYouUI - Drawer
 description: SeeYouUI SeeDrawer side panel component
 iframeSrc: /pages/seeDrawer/index
 ---

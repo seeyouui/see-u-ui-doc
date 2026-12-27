@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Wallet 钱包
-titleTemplate: SeeYouUI - Wallet 钱包
 description: SeeYouUI 组件库 seeWallet 钱包组件
 iframeSrc: /pages/seeWallet/index
 ---

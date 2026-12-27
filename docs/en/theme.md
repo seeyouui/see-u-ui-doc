@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Customize Theme
-titleTemplate: SeeYouUI - Customize Theme
 description: SeeYouUI is a high-quality component library based on uni-app, developed using TypeScript, providing rich components and utility functions to help you quickly build cross-platform applications. SeeYouUI Customize Theme
 iframeSrc: /pages/config/index
 ---

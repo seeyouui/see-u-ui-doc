@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ScrollList 横向滚动列表
-titleTemplate: SeeYouUI - ScrollList 横向滚动列表
 description: SeeYouUI 组件库 SeeScrollList 横向滚动列表组件
 iframeSrc: /pages/seeScrollList/index
 ---

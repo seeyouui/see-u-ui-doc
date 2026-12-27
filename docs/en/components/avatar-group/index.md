@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: AvatarGroup
-titleTemplate: SeeYouUI - AvatarGroup
 description: SeeYouUI SeeAvatarGroup
 iframeSrc: /pages/seeAvatarGroup/index
 ---

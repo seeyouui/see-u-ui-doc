@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: useScrollSpy 滚动监听
-titleTemplate: SeeYouUI - useScrollSpy 滚动监听
 description: SeeYouUI 组件库 useScrollSpy 滚动监听 Hook
 iframeSrc: /pages/index/index
 ---

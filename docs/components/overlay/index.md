@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Overlay 遮罩层
-titleTemplate: SeeYouUI - Overlay 遮罩层
 description: SeeYouUI 组件库 SeeOverlay 遮罩层组件
 iframeSrc: /pages/seeOverlay/index
 ---

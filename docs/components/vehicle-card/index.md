@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VehicleCard 车辆卡片
-titleTemplate: SeeYouUI - VehicleCard 车辆卡片
 description: SeeYouUI 组件库 seeVehicleCard 车辆卡片组件
 iframeSrc: /pages/seeVehicleCard/index
 ---

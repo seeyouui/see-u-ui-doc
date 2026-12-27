@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: VirtualList
-titleTemplate: SeeYouUI - VirtualList
 description: SeeYouUI Component Library seeVirtualList component
 iframeSrc: /pages/seeVirtualList/index
 ---

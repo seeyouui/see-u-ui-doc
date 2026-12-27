@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Affix 固钉
-titleTemplate: SeeYouUI - Affix 固钉
 description: SeeYouUI 组件库 seeAffix 固钉组件
 iframeSrc: /pages/seeAffix/index
 ---

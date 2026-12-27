@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Textarea
-titleTemplate: SeeYouUI - Textarea
 description: SeeYouUI Component Library seeTextarea component
 iframeSrc: /pages/seeTextarea/index
 ---

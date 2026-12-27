@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: WorkOrderCard 工单卡片
-titleTemplate: SeeYouUI - WorkOrderCard 工单卡片
 description: SeeYouUI 组件库 seeWorkOrderCard 工单卡片组件
 iframeSrc: /pages/seeWorkOrderCard/index
 ---

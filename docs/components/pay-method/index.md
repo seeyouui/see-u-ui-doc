@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PayMethod 支付方式
-titleTemplate: SeeYouUI - PayMethod 支付方式
 description: SeeYouUI 组件库 seePayMethod 支付方式组件
 iframeSrc: /pages/seePayMethod/index
 ---

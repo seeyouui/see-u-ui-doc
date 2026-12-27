@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: NumberKeyboard
-titleTemplate: SeeYouUI - NumberKeyboard
 description: SeeYouUI seeNumberKeyboard number keyboard component
 iframeSrc: /pages/seeNumberKeyboard/index
 ---

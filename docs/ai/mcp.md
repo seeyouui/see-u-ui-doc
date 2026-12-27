@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: MCP 接入
-titleTemplate: SeeYouUI - MCP 接入
 description: 通过 MCP 服务让 AI 助手实时查询 SeeYouUI 组件 API
 iframeSrc: /pages/index/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Introduction
-titleTemplate: SeeYouUI - Introduction
 description: SeeYouUI Component Library Introduction
 iframeSrc: /pages/index/index
 ---

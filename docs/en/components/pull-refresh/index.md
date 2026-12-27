@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PullRefresh
-titleTemplate: SeeYouUI - PullRefresh
 description: SeeYouUI SeePullRefresh component
 iframeSrc: /pages/seePullRefresh/index
 ---

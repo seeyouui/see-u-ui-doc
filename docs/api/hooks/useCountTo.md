@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 数字滚动
-titleTemplate: SeeYouUI - 数字滚动
 description: SeeYouUI 组件库 数字滚动 Hook
 iframeSrc: /pages/index/index
 ---

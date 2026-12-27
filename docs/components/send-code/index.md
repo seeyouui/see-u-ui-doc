@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: SendCode 发送验证码
-titleTemplate: SeeYouUI - SendCode 发送验证码
 description: SeeYouUI 组件库 seeSendCode 发送验证码按钮组件
 iframeSrc: /pages/seeSendCode/index
 ---

@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Grid 宫格布局
-titleTemplate: SeeYouUI - Grid 宫格布局
 description: SeeYouUI 组件库 SeeGrid 宫格布局组件
 iframeSrc: /pages/seeGrid/index
 ---

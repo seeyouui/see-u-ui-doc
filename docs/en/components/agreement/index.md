@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Agreement
-titleTemplate: SeeYouUI - Agreement
 description: SeeYouUI seeAgreement consent checkbox row
 iframeSrc: /pages/seeAgreement/index
 ---

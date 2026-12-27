@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Descriptions
-titleTemplate: SeeYouUI - Descriptions
 description: SeeYouUI SeeDescriptions component
 iframeSrc: /pages/seeDescriptions/index
 ---

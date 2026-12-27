@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 剪贴板复制
-titleTemplate: SeeYouUI - 剪贴板复制
 description: SeeYouUI 组件库 剪贴板复制 Hook
 iframeSrc: /pages/index/index
 ---

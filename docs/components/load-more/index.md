@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LoadMore 加载更多
-titleTemplate: SeeYouUI - LoadMore 加载更多
 description: SeeYouUI SeeLoadMore
 iframeSrc: /pages/seeLoadMore/index
 ---

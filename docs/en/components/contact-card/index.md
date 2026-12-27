@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactCard
-titleTemplate: SeeYouUI - ContactCard
 description: SeeYouUI SeeContactCard contact card
 iframeSrc: /pages/seeContactCard/index
 ---

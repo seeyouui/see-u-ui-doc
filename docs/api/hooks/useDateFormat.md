@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: 日期格式化
-titleTemplate: SeeYouUI - 日期格式化
 description: SeeYouUI 组件库 日期格式化
 iframeSrc: /pages/index/index
 ---

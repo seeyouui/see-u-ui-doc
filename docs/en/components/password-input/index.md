@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PasswordInput
-titleTemplate: SeeYouUI - PasswordInput
 description: SeeYouUI SeePasswordInput
 iframeSrc: /pages/seePasswordInput/index
 ---

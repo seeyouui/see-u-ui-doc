@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Result
-titleTemplate: SeeYouUI - Result
 description: SeeYouUI SeeResult status page
 iframeSrc: /pages/seeResult/index
 ---

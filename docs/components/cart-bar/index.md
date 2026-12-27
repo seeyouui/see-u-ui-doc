@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: CartBar 购物车栏
-titleTemplate: SeeYouUI - CartBar 购物车栏
 description: SeeYouUI 组件库 seeCartBar 购物车栏组件
 iframeSrc: /pages/seeCartBar/index
 ---

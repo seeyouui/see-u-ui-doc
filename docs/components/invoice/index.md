@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Invoice 发票信息
-titleTemplate: SeeYouUI - Invoice 发票信息
 description: SeeYouUI 组件库 seeInvoice 发票信息组件
 iframeSrc: /pages/seeInvoice/index
 ---

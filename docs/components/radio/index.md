@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Radio 单选框
-titleTemplate: SeeYouUI - Radio 单选框
 description: SeeYouUI 组件库 seeRadio 组件
 iframeSrc: /pages/seeRadio/index
 ---

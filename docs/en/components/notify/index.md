@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Notify
-titleTemplate: SeeYouUI - Notify
 description: SeeYouUI SeeNotify top notification
 iframeSrc: /pages/seeNotify/index
 ---

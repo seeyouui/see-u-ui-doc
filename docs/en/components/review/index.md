@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Review
-titleTemplate: SeeYouUI - Review
 description: SeeYouUI seeReview product review card
 iframeSrc: /pages/seeReview/index
 ---

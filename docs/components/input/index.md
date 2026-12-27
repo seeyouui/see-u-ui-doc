@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Input 输入框
-titleTemplate: SeeYouUI - Input 输入框
 description: SeeYouUI 组件库 seeInput 组件
 iframeSrc: /pages/seeInput/index
 ---

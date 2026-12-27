@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Color 色彩
-titleTemplate: SeeYouUI - Color 色彩
 description: SeeYouUI 组件库 seeColor 色彩组件
 iframeSrc: /pages/seeColor/index
 ---

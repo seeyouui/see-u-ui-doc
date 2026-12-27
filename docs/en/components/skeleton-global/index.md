@@ -1,6 +1,5 @@
 ---
 layout: doc
-outline: deep
 title: SkeletonGlobal
 titleTemplate: SeeYouUI - SkeletonGlobal Component
 description: SeeYouUI component library global skeleton useSkeletonGlobal / SeeSkeletonGlobal

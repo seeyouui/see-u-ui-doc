@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Space
-titleTemplate: SeeYouUI - Space
 description: SeeYouUI Space component
 iframeSrc: /pages/seeSpace/index
 ---

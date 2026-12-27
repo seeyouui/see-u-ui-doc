@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Markdown
-titleTemplate: SeeYouUI - Markdown
 description: SeeYouUI component see-markdown - cross-platform Markdown parser & renderer
 iframeSrc: /pages/seeMarkdown/index
 ---

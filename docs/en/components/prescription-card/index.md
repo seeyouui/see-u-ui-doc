@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: PrescriptionCard
-titleTemplate: SeeYouUI - PrescriptionCard
 description: SeeYouUI component library seePrescriptionCard prescription card component
 iframeSrc: /pages/seePrescriptionCard/index
 ---

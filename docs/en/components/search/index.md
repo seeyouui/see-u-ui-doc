@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Search
-titleTemplate: SeeYouUI - Search
 description: SeeYouUI Component Library seeSearch component
 iframeSrc: /pages/seeSearch/index
 ---

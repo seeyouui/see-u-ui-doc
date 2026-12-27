@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Overlay
-titleTemplate: SeeYouUI - Overlay
 description: SeeYouUI component library SeeOverlay component
 iframeSrc: /pages/seeOverlay/index
 ---

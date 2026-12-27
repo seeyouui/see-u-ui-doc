@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: ContactCard 联系人卡片
-titleTemplate: SeeYouUI - ContactCard 联系人卡片
 description: SeeYouUI 组件库 SeeContactCard 联系人卡片
 iframeSrc: /pages/seeContactCard/index
 ---

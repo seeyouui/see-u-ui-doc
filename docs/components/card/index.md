@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Card 卡片
-titleTemplate: SeeYouUI - Card 卡片
 description: SeeYouUI 组件库 SeeCard 卡片组件
 iframeSrc: /pages/seeCard/index
 ---

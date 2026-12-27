@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Rate
-titleTemplate: SeeYouUI - Rate
 description: SeeYouUI Component Library seeRate component
 iframeSrc: /pages/seeRate/index
 ---

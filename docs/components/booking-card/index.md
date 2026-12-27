@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: BookingCard 预约卡片
-titleTemplate: SeeYouUI - BookingCard 预约卡片
 description: SeeYouUI 组件库 seeBookingCard 预约卡片组件
 iframeSrc: /pages/seeBookingCard/index
 ---

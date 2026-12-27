@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: LoadingIcon 加载动画
-titleTemplate: SeeYouUI - LoadingIcon 加载动画
 description: SeeYouUI 组件库 SeeLoadingIcon 加载动画组件
 iframeSrc: /pages/seeLoadingIcon/index
 ---

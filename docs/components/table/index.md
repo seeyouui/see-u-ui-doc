@@ -1,8 +1,6 @@
 ---
 layout: doc
-outline: deep
 title: Table 表格
-titleTemplate: SeeYouUI - Table 表格
 description: SeeYouUI 组件库 seeTable 表格组件
 iframeSrc: /pages/seeTable/index
 ---
