@@ -322,7 +322,7 @@ FormItem does not provide context to child controls. FormItem `isDisabled` only 
 | max | Maximum length/value | number |
 | len | Length | number |
 | enum | Enum values | unknown[] |
-| pattern | Regular expression | RegExp |
+| pattern | Regular expression. With `g` or `y`, each validation starts at the beginning of the string and leaves the original `lastIndex` unchanged. Fields can share the same rule | RegExp |
 | validator | Custom synchronous validator. Called as `(value, rule)`. Returning `false` fails and uses `message`; returning a string fails and uses that string; returning `true` passes | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | Custom asynchronous validator. Called as `(value, rule)` and returns `Promise<boolean \| string>`, with the same result meaning as `validator`. If it throws, `message` is used when set; otherwise the error message is used | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
 | whitespace | Currently has no additional effect. A whitespace-only string is already treated as empty by the earlier empty check: if the field is required it fails as required, and if it is not required later rules are skipped, so this whitespace check is not reached | boolean |

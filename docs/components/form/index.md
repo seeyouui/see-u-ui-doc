@@ -322,7 +322,7 @@ FormItem 不会向子控件提供上下文。FormItem 的 `isDisabled` 只给该
 | max | 最大长度/值 | number |
 | len | 长度 | number |
 | enum | 枚举值 | unknown[] |
-| pattern | 正则表达式 | RegExp |
+| pattern | 正则表达式。带 `g` 或 `y` 标志时，每次校验都从字符串开头开始，保留原正则的 `lastIndex`。多个字段可以共用同一条规则 | RegExp |
 | validator | 自定义同步校验。参数是 `(value, rule)`。返回 `false` 表示失败并使用 `message`；返回字符串表示失败并使用该字符串；返回 `true` 表示通过 | `(value: unknown, rule: FormRule) => boolean \| string` |
 | asyncValidator | 自定义异步校验。参数是 `(value, rule)`，返回 `Promise<boolean \| string>`，结果含义与 `validator` 相同。抛出异常时，优先使用 `message`，否则使用异常信息 | `(value: unknown, rule: FormRule) => Promise<boolean \| string>` |
 | whitespace | 当前实现不会产生额外效果。纯空白字符串在前面的空值判断中已被视为空：必填时按必填失败处理，非必填时会跳过后续规则，因此不会执行到这条空白检查 | boolean |
