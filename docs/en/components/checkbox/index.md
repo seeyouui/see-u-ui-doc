@@ -57,46 +57,33 @@ const checkedList = ref(['option1'])
 
 ## Indeterminate State
 
-Implement the indeterminate state via the `isIndeterminate` property, used together with CheckboxGroup's `max` property.
+Compute the checked and partial states from the bound array. Handle `onChange` on the master checkbox and call `checkAll()` or `uncheckAll()` on the group ref. Selecting all respects `max`.
 
-```html:line-numbers {}
+```vue
 <template>
-  <seeCheckbox
-    v-model="isAllChecked"
-    :is-indeterminate="isIndeterminate"
-    @change="handleCheckAll"
-  >
-    Check All
-  </seeCheckbox>
-
-  <seeCheckboxGroup v-model="checkedList" @change="handleCheckedChange">
-    <seeCheckbox label="apple">Apple</seeCheckbox>
-    <seeCheckbox label="banana">Banana</seeCheckbox>
-    <seeCheckbox label="orange">Orange</seeCheckbox>
-  </seeCheckboxGroup>
+  <see-checkbox :model-value="isAllChecked" :is-indeterminate="isIndeterminate" @on-change="handleCheckAll">
+    Select all
+  </see-checkbox>
+  <see-checkbox-group ref="groupRef" v-model="checkedList">
+    <see-checkbox v-for="fruit in fruits" :key="fruit.id" :label="fruit.id">{{ fruit.name }}</see-checkbox>
+  </see-checkbox-group>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
+const groupRef = ref(null)
 const checkedList = ref(['apple'])
-const allOptions = ['apple', 'banana', 'orange']
-
-const isAllChecked = computed(() => {
-  return checkedList.value.length === allOptions.length
-})
-
-const isIndeterminate = computed(() => {
-  return checkedList.value.length > 0 && checkedList.value.length < allOptions.length
-})
-
-const handleCheckAll = (val) => {
-  checkedList.value = val ? [...allOptions] : []
-}
-
-const handleCheckedChange = (value) => {
-  const checkedCount = value.length
-  isAllChecked.value = checkedCount === allOptions.length
+const fruits = [
+  { id: 'apple', name: 'Apple' },
+  { id: 'banana', name: 'Banana' },
+  { id: 'orange', name: 'Orange' }
+]
+const isAllChecked = computed(() => checkedList.value.length === fruits.length)
+const isIndeterminate = computed(() => checkedList.value.length > 0 && !isAllChecked.value)
+function handleCheckAll(checked) {
+  if (checked) groupRef.value.checkAll()
+  else groupRef.value.uncheckAll()
 }
 </script>
 ```

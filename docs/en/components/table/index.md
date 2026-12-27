@@ -24,7 +24,7 @@ iframeSrc: /pages/seeTable/index
 - Specify the unique row identifier via `rowKey`.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" />
+<see-table :columns="columns" :data="data" row-key="id" />
 
 <script lang="ts" setup>
 const columns = [
@@ -73,8 +73,8 @@ const columns = [
 - Set `stripe` to `true` to show stripes.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" border />
-<see-table :columns="columns" :data="data" rowKey="id" stripe />
+<see-table :columns="columns" :data="data" row-key="id" border />
+<see-table :columns="columns" :data="data" row-key="id" stripe />
 ```
 
 ## Table Size
@@ -82,9 +82,9 @@ const columns = [
 - Set table size via `size`, supporting `small`, `medium`, `large`.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" size="small" />
-<see-table :columns="columns" :data="data" rowKey="id" size="medium" />
-<see-table :columns="columns" :data="data" rowKey="id" size="large" />
+<see-table :columns="columns" :data="data" row-key="id" size="small" />
+<see-table :columns="columns" :data="data" row-key="id" size="medium" />
+<see-table :columns="columns" :data="data" row-key="id" size="large" />
 ```
 
 ## Fixed Height and Scrolling
@@ -93,8 +93,8 @@ const columns = [
 - Set a maximum height via `maxHeight`.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" height="300px" />
-<see-table :columns="columns" :data="data" rowKey="id" maxHeight="400px" />
+<see-table :columns="columns" :data="data" row-key="id" height="300px" />
+<see-table :columns="columns" :data="data" row-key="id" maxHeight="400px" />
 ```
 
 ## Sticky Header
@@ -102,7 +102,7 @@ const columns = [
 - Set `stickyHeader` to `true` to enable sticky headers.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" stickyHeader height="300px" />
+<see-table :columns="columns" :data="data" row-key="id" stickyHeader height="300px" />
 ```
 
 ## Sorting
@@ -117,7 +117,7 @@ const columns = [
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   sortable
   :sortKey="sortKey"
   :sortOrder="sortOrder"
@@ -135,7 +135,7 @@ const columns = [
 ## Row Selection
 
 - Set `selectable` to `true` to enable row selection.
-- Control selected rows via `selectedKeys`.
+- With `:selected-keys` bound, update the keys in the parent’s `onSelectionChange` handler. An empty array means no rows are selected.
 - Or set `type: 'selection'` in column config for custom selection column position.
 
 Use a stable `rowKey` that is unique across pages, such as `id`. The default row index can refer to a different record after sorting or changing pages.
@@ -147,10 +147,10 @@ In a flat table, the header checkbox toggles all loaded rows on the current page
   <see-table
     :columns="columns"
     :data="data"
-    rowKey="id"
+    row-key="id"
     selectable
     :pagination="{ pageSize: 2 }"
-    :selectedKeys="selectedKeys"
+    :selected-keys="selectedKeys"
     @on-selection-change="handleSelectionChange"
   />
 </template>
@@ -171,16 +171,17 @@ function handleSelectionChange(keys: Array<string | number>) {
 
 - Set `type: 'expand'` in column config to add an expand column.
 - Set `expandable` to `true` to enable row expansion.
-- Control expanded rows via `expandedKeys`.
+- Bind `:expanded-keys` and write back the expanded keys in `onExpandChange`.
 - Use the `expand` slot for custom expand content.
 
 ```html:line-numbers {}
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   expandable
-  :expandedKeys="expandedKeys"
+  :expanded-keys="expandedKeys"
+  @on-expand-change="keys => expandedKeys = keys"
 >
   <template #expand="{ row }">
     <view style="padding: 16rpx;">{{ row.detail }}</view>
@@ -188,6 +189,10 @@ function handleSelectionChange(keys: Array<string | number>) {
 </see-table>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
+
+const expandedKeys = ref<Array<string | number>>([])
+const data = [{ id: 1, name: 'Alice', detail: 'Team A' }]
 const columns = [
   { key: 'expand', type: 'expand', title: '' },
   { key: 'name', title: 'Name' }
@@ -219,7 +224,7 @@ const columns = [
 <see-table
   :columns="columns"
   :data="treeData"
-  rowKey="id"
+  row-key="id"
   tree
   childrenField="children"
   :defaultExpandAll="true"
@@ -248,7 +253,7 @@ const treeData = [
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   :pagination="{ current: 1, pageSize: 10, total: 100, showTotal: true }"
   @onPageChange="handlePageChange"
 />
@@ -270,7 +275,7 @@ const treeData = [
 <see-table
   :columns="columns"
   :data="largeData"
-  rowKey="id"
+  row-key="id"
   virtual
   :rowHeight="48"
   height="400px"
@@ -297,7 +302,7 @@ const columns = [
 - Customize specific column cells via `cell-{key}` slots.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id">
+<see-table :columns="columns" :data="data" row-key="id">
   <template #cell-name="{ row, value }">
     <text style="color: #2979ff;">{{ value }}</text>
   </template>
@@ -312,7 +317,7 @@ const columns = [
 - Customize specific column headers via `header-{key}` slots.
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id">
+<see-table :columns="columns" :data="data" row-key="id">
   <template #header-name="{ column }">
     <text style="color: red;">{{ column.title }} *</text>
   </template>

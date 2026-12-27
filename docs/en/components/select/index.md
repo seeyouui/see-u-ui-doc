@@ -38,12 +38,15 @@ const options = [
 
 ## Multiple Selection
 
+Set `:max-tag-count="0"` to show just the count, such as `+3`. Collapsing tags keeps every value in the bound array.
+
 - Set `isMultiple` to `true` to enable multiple selection mode. `modelValue` should be bound to an array type.
 - Control the maximum number of displayed tags via `maxTagCount`; overflow will be shown as `+N`.
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" isMultiple />
-<see-select v-model="value" :options="options" isMultiple :maxTagCount="2" />
+<see-select v-model="value" :options="options" is-multiple :max-tag-count="2" />
+<see-select v-model="value" :options="options" is-multiple :max-tag-count="0" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'

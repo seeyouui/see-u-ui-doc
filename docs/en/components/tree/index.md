@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTree/index
 
 # Tree
 
-Tree data display and selection component. Supports single/multiple/cascade selection, search filtering, and lazy loading.
+Display hierarchical data with single selection, checkboxes, filtering and virtual scrolling.
 
 ## Basic Usage
 
@@ -55,6 +55,34 @@ Typing `1-2` expands the matching node’s ancestors. The `onSearch` event inclu
 </template>
 ```
 
+## Checking nodes in a virtual tree
+
+Enable `is-virtual` for a long list. Set the viewport height and row height in pixels. The component mounts rows near the viewport and can reuse the expanded structure when you toggle a checkbox. Searches, expansion and data replacement still visit the relevant nodes.
+
+`v-model` holds the checked keys. Toggling a checkbox changes only that node. Parent and child checks are independent. To start with all branches open, call `expandAll()` after mounting.
+
+```vue
+<template>
+  <see-tree
+    ref="treeRef" v-model="checkedKeys" :data="nodes" key-field="id"
+    is-checkable is-virtual :virtual-height="400" :node-height="44"
+  />
+</template>
+
+<script setup>
+import { onMounted, ref } from 'vue'
+
+const treeRef = ref(null)
+const checkedKeys = ref([0])
+const nodes = ref([{
+  id: 'team',
+  label: 'Team',
+  children: Array.from({ length: 1000 }, (_, id) => ({ id, label: 'User ' + id }))
+}])
+onMounted(() => treeRef.value.expandAll())
+</script>
+```
+
 ## TreeNode
 
 | Property | Type | Description |
@@ -97,7 +125,7 @@ Typing `1-2` expands the matching node’s ancestors. The `onSearch` event inclu
 | onNodeClick | node | Node click |
 | onNodeExpand | node, expanded | Node expand/collapse |
 | onCheckChange | checkedKeys, node | Check change |
-| onLazyLoad | node, resolve | Lazy load trigger |
+| onLazyLoad | node, resolve | Reserved event. The component does not emit it automatically. |
 | onSearch | query, filteredNodes | Search trigger |
 
 ## Expose

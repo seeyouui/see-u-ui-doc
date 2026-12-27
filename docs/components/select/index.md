@@ -38,12 +38,15 @@ const options = [
 
 ## 多选
 
+设置 `:max-tag-count="0"` 时仅显示已选数量，例如 `+3`。折叠标签不会删掉绑定数组里的值。
+
 - 设置 `isMultiple` 为 `true` 开启多选模式，`modelValue` 需绑定数组类型。
 - 通过 `maxTagCount` 控制最多显示的标签数量，超出部分以 `+N` 形式展示。
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" isMultiple />
-<see-select v-model="value" :options="options" isMultiple :maxTagCount="2" />
+<see-select v-model="value" :options="options" is-multiple :max-tag-count="2" />
+<see-select v-model="value" :options="options" is-multiple :max-tag-count="0" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'

@@ -9,7 +9,7 @@ iframeSrc: /pages/seeTree/index
 
 # Tree 树形组件
 
-树形数据展示与选择组件。支持单选/多选/级联选择、搜索过滤、懒加载。
+展示层级数据，支持单选、复选框、搜索过滤和虚拟滚动。
 
 ## 基础用法
 
@@ -55,6 +55,34 @@ const data = [
 </template>
 ```
 
+## 虚拟树勾选
+
+在长列表中使用 `is-virtual`。用像素指定视口高度和节点行高，只挂载视口附近的节点。已经展开的大树可以在勾选时复用层级结构。搜索、展开和替换数据仍需处理相关节点。
+
+`v-model` 保存已勾选的键。点击复选框只切换当前节点，父子节点不会自动联动。需要默认展开时，在挂载后调用 `expandAll()`。
+
+```vue
+<template>
+  <see-tree
+    ref="treeRef" v-model="checkedKeys" :data="nodes" key-field="id"
+    is-checkable is-virtual :virtual-height="400" :node-height="44"
+  />
+</template>
+
+<script setup>
+import { onMounted, ref } from 'vue'
+
+const treeRef = ref(null)
+const checkedKeys = ref([0])
+const nodes = ref([{
+  id: 'team',
+  label: 'Team',
+  children: Array.from({ length: 1000 }, (_, id) => ({ id, label: 'User ' + id }))
+}])
+onMounted(() => treeRef.value.expandAll())
+</script>
+```
+
 ## TreeNode
 
 | 属性 | 类型 | 说明 |
@@ -97,7 +125,7 @@ const data = [
 | onNodeClick | node | 节点点击 |
 | onNodeExpand | node, expanded | 节点展开/折叠 |
 | onCheckChange | checkedKeys, node | 选中状态变更 |
-| onLazyLoad | node, resolve | 懒加载触发 |
+| onLazyLoad | node, resolve | 预留事件，当前组件不会自动触发 |
 | onSearch | query, filteredNodes | 搜索触发 |
 
 ## Expose

@@ -24,7 +24,7 @@ iframeSrc: /pages/seeTable/index
 - 通过 `rowKey` 指定行唯一标识字段。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" />
+<see-table :columns="columns" :data="data" row-key="id" />
 
 <script lang="ts" setup>
 const columns = [
@@ -73,8 +73,8 @@ const columns = [
 - 设置 `stripe` 为 `true` 显示斑马纹。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" border />
-<see-table :columns="columns" :data="data" rowKey="id" stripe />
+<see-table :columns="columns" :data="data" row-key="id" border />
+<see-table :columns="columns" :data="data" row-key="id" stripe />
 ```
 
 ## 表格尺寸
@@ -82,9 +82,9 @@ const columns = [
 - 通过 `size` 设置表格尺寸，支持 `small`、`medium`、`large`。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" size="small" />
-<see-table :columns="columns" :data="data" rowKey="id" size="medium" />
-<see-table :columns="columns" :data="data" rowKey="id" size="large" />
+<see-table :columns="columns" :data="data" row-key="id" size="small" />
+<see-table :columns="columns" :data="data" row-key="id" size="medium" />
+<see-table :columns="columns" :data="data" row-key="id" size="large" />
 ```
 
 ## 固定高度与滚动
@@ -93,8 +93,8 @@ const columns = [
 - 通过 `maxHeight` 设置最大高度。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" height="300px" />
-<see-table :columns="columns" :data="data" rowKey="id" maxHeight="400px" />
+<see-table :columns="columns" :data="data" row-key="id" height="300px" />
+<see-table :columns="columns" :data="data" row-key="id" maxHeight="400px" />
 ```
 
 ## 吸顶表头
@@ -102,7 +102,7 @@ const columns = [
 - 设置 `stickyHeader` 为 `true` 开启吸顶表头。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id" stickyHeader height="300px" />
+<see-table :columns="columns" :data="data" row-key="id" stickyHeader height="300px" />
 ```
 
 ## 排序
@@ -117,7 +117,7 @@ const columns = [
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   sortable
   :sortKey="sortKey"
   :sortOrder="sortOrder"
@@ -135,7 +135,7 @@ const columns = [
 ## 行选择
 
 - 设置 `selectable` 为 `true` 开启行选择。
-- 通过 `selectedKeys` 控制选中行。
+- 绑定 `:selected-keys` 后，由父组件在 `onSelectionChange` 中回写选中的键。传入空数组表示当前没有选中行。
 - 或在列配置中设置 `type: 'selection'` 自定义选择列位置。
 
 请使用跨页唯一且稳定的 `rowKey`，例如 `id`。默认使用行下标，排序或翻页后同一下标可能对应另一条记录。
@@ -147,10 +147,10 @@ const columns = [
   <see-table
     :columns="columns"
     :data="data"
-    rowKey="id"
+    row-key="id"
     selectable
     :pagination="{ pageSize: 2 }"
-    :selectedKeys="selectedKeys"
+    :selected-keys="selectedKeys"
     @on-selection-change="handleSelectionChange"
   />
 </template>
@@ -171,16 +171,17 @@ function handleSelectionChange(keys: Array<string | number>) {
 
 - 在列配置中设置 `type: 'expand'` 添加展开列。
 - 设置 `expandable` 为 `true` 开启展开行功能。
-- 通过 `expandedKeys` 控制展开行。
+- 绑定 `:expanded-keys` 后，在 `onExpandChange` 中回写展开的键。
 - 使用 `expand` 插槽自定义展开内容。
 
 ```html:line-numbers {}
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   expandable
-  :expandedKeys="expandedKeys"
+  :expanded-keys="expandedKeys"
+  @on-expand-change="keys => expandedKeys = keys"
 >
   <template #expand="{ row }">
     <view style="padding: 16rpx;">{{ row.detail }}</view>
@@ -188,6 +189,10 @@ function handleSelectionChange(keys: Array<string | number>) {
 </see-table>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
+
+const expandedKeys = ref<Array<string | number>>([])
+const data = [{ id: 1, name: 'Alice', detail: 'Team A' }]
 const columns = [
   { key: 'expand', type: 'expand', title: '' },
   { key: 'name', title: '姓名' }
@@ -219,7 +224,7 @@ const columns = [
 <see-table
   :columns="columns"
   :data="treeData"
-  rowKey="id"
+  row-key="id"
   tree
   childrenField="children"
   :defaultExpandAll="true"
@@ -248,7 +253,7 @@ const treeData = [
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   :pagination="{ current: 1, pageSize: 10, total: 100, showTotal: true }"
   @onPageChange="handlePageChange"
 />
@@ -270,7 +275,7 @@ const treeData = [
 <see-table
   :columns="columns"
   :data="largeData"
-  rowKey="id"
+  row-key="id"
   virtual
   :rowHeight="48"
   height="400px"
@@ -297,7 +302,7 @@ const columns = [
 - 通过 `cell-{key}` 插槽自定义指定列的单元格内容。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id">
+<see-table :columns="columns" :data="data" row-key="id">
   <template #cell-name="{ row, value }">
     <text style="color: #2979ff;">{{ value }}</text>
   </template>
@@ -312,7 +317,7 @@ const columns = [
 - 通过 `header-{key}` 插槽自定义指定列的表头内容。
 
 ```html:line-numbers {}
-<see-table :columns="columns" :data="data" rowKey="id">
+<see-table :columns="columns" :data="data" row-key="id">
   <template #header-name="{ column }">
     <text style="color: red;">{{ column.title }} *</text>
   </template>

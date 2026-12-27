@@ -45,6 +45,8 @@ const onConfirm = (val) => {
 
 ## Multiple Selection
 
+Highlighting uses the local calendar day. `new Date(2026, 0, 15, 8)` and `new Date(2026, 0, 15, 18)` map to the same cell. Use `new Date(year, zeroBasedMonth, day)` to preselect a local date.
+
 - Set `mode` to `'multiple'` to select multiple dates.
 - Tapping an already-selected date removes it.
 - The bound value is a `Date[]` array.
