@@ -120,15 +120,18 @@ function onSearch(query: string) {
 
 ## Grouped Options
 
-- Use the `children` field in `options` to nest sub-options for grouped display.
+- Put each group's options in `children`. In multiple mode, `v-model` stores the child values. Group headings cannot be selected.
+- Flat lists with more than 50 options use virtual scrolling. Grouped lists render all matching options, so use search to narrow large result sets. `max-tag-count` only limits the visible tags.
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" />
+<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
 const value = ref('')
+const ids = ref(['shanghai', 'guangzhou', 'shenzhen'])
 const options = [
   {
     label: 'East China',
@@ -146,6 +149,24 @@ const options = [
       { label: 'Shenzhen', value: 'shenzhen' }
     ]
   }
+]
+</script>
+```
+
+## Custom option fields
+
+Use `value-key` for selection and `label-key` for option text, search and selected tags. These keys apply to flat, grouped and virtual lists. If a custom field is missing or `null`, the component falls back to `value` or `label` for that field. The default slot still receives the original option object.
+
+```html:line-numbers {}
+<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const codes = ref(['SHA'])
+const cities = [
+  { value: 1, label: '上海', code: 'SHA', title: 'Shanghai' },
+  { value: 2, label: '杭州', code: 'HGH', title: 'Hangzhou' }
 ]
 </script>
 ```

@@ -59,6 +59,8 @@ Typing `1-2` expands the matching node’s ancestors. The `onSearch` event inclu
 
 Enable `is-virtual` for a long list. Set the viewport height and row height in pixels. The component mounts rows near the viewport and can reuse the expanded structure when you toggle a checkbox. Searches, expansion and data replacement still visit the relevant nodes.
 
+If a getter computes a node's key, keep its return value stable. Reuse the key when replacing a node to preserve its checked and expanded state.
+
 `v-model` holds the checked keys. Toggling a checkbox changes only that node. Parent and child checks are independent. To start with all branches open, call `expandAll()` after mounting.
 
 ```vue

@@ -120,15 +120,18 @@ function onSearch(query: string) {
 
 ## 分组选项
 
-- 通过在 `options` 中使用 `children` 字段嵌套子选项实现分组展示。
+- 用 `children` 存放组内选项。多选时，`v-model` 数组保存子选项的 `value`，分组标题不可选。
+- 扁平列表超过 50 项时启用虚拟滚动。分组列表会渲染全部匹配项，数据量大时可用搜索缩小范围。`max-tag-count` 只折叠已选标签。
 
 ```html:line-numbers {}
 <see-select v-model="value" :options="options" />
+<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
 const value = ref('')
+const ids = ref(['shanghai', 'guangzhou', 'shenzhen'])
 const options = [
   {
     label: '华东地区',
@@ -146,6 +149,24 @@ const options = [
       { label: '深圳', value: 'shenzhen' }
     ]
   }
+]
+</script>
+```
+
+## 自定义选项字段
+
+用 `value-key` 指定选中值，用 `label-key` 指定下拉行、搜索和已选标签使用的文字。普通列表、分组和虚拟列表共用这两个设置。自定义字段缺失或为 `null` 时，对应字段回退到 `value` 或 `label`。默认插槽仍接收原选项对象。
+
+```html:line-numbers {}
+<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const codes = ref(['SHA'])
+const cities = [
+  { value: 1, label: 'Shanghai', code: 'SHA', title: '上海' },
+  { value: 2, label: 'Hangzhou', code: 'HGH', title: '杭州' }
 ]
 </script>
 ```
