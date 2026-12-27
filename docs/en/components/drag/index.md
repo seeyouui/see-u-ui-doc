@@ -41,6 +41,15 @@ General-purpose drag container with axis lock, boundary insets, attract-to-edge,
 </see-drag>
 ```
 
+### Save the snapped position
+
+Initialize `offset` with `ref({ x: 24, y: 120 })`. The binding tracks the drag. On release the component updates `offset` with the snapped coordinates, then calls `save` with the same `{ x, y }` in pixels.
+
+```html:line-numbers {}
+<see-drag v-model:offset="offset" :is-attract="true" @on-drag-end="save">
+  <view class="box">Drag me</view>
+</see-drag>
+```
 
 ::: tip Text prop defaults
 SeeYouUI ships Chinese literal defaults for many text props (see source @default). English docs mark those defaults as (zh-CN) and give an EN gloss in the description — pass the prop explicitly to localize.
@@ -54,7 +63,7 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 |------|-------------|------|---------|
 | direction | Drag axis | x / y / both / lock | both |
 | is-attract | Snap to a horizontal edge. When `true`, the side is chosen from the element center after a drag ends: if the center is in the left half of the screen, the element moves to `boundary.left`; otherwise it moves to `boundary.right` from the right edge. Snapping does not depend on `direction`, so a drag with `direction` set to `y` still snaps left or right on release. When `direction` is `lock` or the component is disabled, dragging is not possible, so snapping does not run | boolean | false |
-| boundary | Screen-edge padding | DragBoundary | {0,0,0,0} |
+| boundary | Screen-edge padding | DragBoundary | `{ top: 0, left: 0, right: 0, bottom: 0 }` |
 | offset | Controlled offset (v-model:offset) | DragOffset | - |
 | left | Initial left | number | 24 |
 | top | Initial top | number | 120 |
@@ -82,8 +91,8 @@ SeeYouUI ships Chinese literal defaults for many text props (see source @default
 
 ## Accessibility
 
-Uses `role=button` with `aria-disabled`; click is suppressed after a drag move.
+Uses `role=button` with `aria-disabled`.
 
 ## Keyboard
 
-The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled drag container is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. The trailing tap after a drag does not emit `on-click`; that tap resets the lock, so a later click can emit again.
+The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled drag container is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. If the touch moves more than 3 px from its start on either axis, the trailing tap is ignored once. Exactly 3 px still allows a click.

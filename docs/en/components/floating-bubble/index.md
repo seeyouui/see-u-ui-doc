@@ -41,9 +41,17 @@ iframeSrc: /pages/seeFloatingBubble/index
 <see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
 ```
 
+### Save the position after snapping
+
+Initialize `offset` with `ref({ x: 24, y: 120 })`. Use the binding for live coordinates. To save once on release, handle `on-offset-change`. It passes the final `{ x, y }` in pixels after the bubble snaps left or right.
+
+```html:line-numbers {}
+<see-floating-bubble v-model:offset="offset" magnetic="x" @on-offset-change="save" />
+```
+
 ## Keyboard
 
-The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled bubble is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. The trailing tap after a drag does not emit `on-click`; that tap resets the lock, so a later click can emit again.
+The root `role="button"` has `tabindex` `0` when enabled and `-1` when disabled, so a disabled bubble is not in the tab order. On H5, Enter or Space emits `on-click` and clears the post-drag click lock. If the touch moves more than 3 px from its start on either axis, the trailing tap is ignored once. Exactly 3 px still allows a click.
 
 ## API
 

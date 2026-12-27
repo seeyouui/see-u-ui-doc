@@ -39,6 +39,23 @@ iframeSrc: /pages/seeMarquee/index
 </see-marquee>
 ```
 
+### 受控暂停
+
+用 `is-force-scroll` 让短文本也能滚动。将 `is-paused` 设为 `true` 会停在当前位置，解除暂停后从这里继续。每次启动只等待一次 `delay`。
+
+```vue:line-numbers {}
+<template>
+  <see-marquee text="下一站" direction="down" :height="48" is-force-scroll :is-paused="paused" />
+  <button @click="paused = !paused">{{ paused ? '继续' : '暂停' }}</button>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const paused = ref(false)
+</script>
+```
+
 ## API
 
 ### Props
@@ -49,7 +66,7 @@ iframeSrc: /pages/seeMarquee/index
 | direction | 方向 | left \| right \| up \| down | left |
 | speed | 速度 px/s。小于 1 时按 1 计算；单次滚动时长最短为 0.5 秒 | number | 50 |
 | delay | 开始前延迟 ms | number | 0 |
-| gap | 两段内容间距。数字会拼上 `px`；非空字符串原样使用，空字符串按 `0` 处理。计算滚动时长时，字符串会按 parseFloat 解析，无法解析为有限数字时按 0 计入 | number \| string | 24 |
+| gap | 两段内容的间距。数字使用 `px`，非空字符串保留 CSS 单位，空字符串按 `0` 处理。计算时长使用的实测距离已包含间距。 | number \| string | 24 |
 | height | 垂直方向高度。数字会拼上 `px`；字符串原样使用 | number \| string | 40 |
 | is-loop | 循环 | boolean | true |
 | is-paused | 受控暂停 | boolean | false |

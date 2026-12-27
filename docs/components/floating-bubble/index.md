@@ -41,9 +41,17 @@ iframeSrc: /pages/seeFloatingBubble/index
 <see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
 ```
 
+### 吸边后保存位置
+
+用 `ref({ x: 24, y: 120 })` 初始化 `offset`。绑定值会随拖动更新。要在松手时只保存一次，可监听 `on-offset-change`，此时 `save` 收到气泡贴到左边或右边后的像素坐标 `{ x, y }`。
+
+```html:line-numbers {}
+<see-floating-bubble v-model:offset="offset" magnetic="x" @on-offset-change="save" />
+```
+
 ## 键盘操作
 
-根节点 `role="button"` 的 `tabindex` 在未禁用时为 `0`，禁用时为 `-1`，不进入 Tab 顺序。H5 下聚焦后按 Enter 或空格会触发 `on-click`，并清除拖拽后的点击锁定。拖拽结束后的尾随 tap 不会触发 `on-click`，该次 tap 会重置锁定，之后的点击可以再次触发。
+根节点 `role="button"` 的 `tabindex` 在未禁用时为 `0`，禁用时为 `-1`，不进入 Tab 顺序。H5 下聚焦后按 Enter 或空格会触发 `on-click`，并清除拖拽后的点击锁定。触点相对起点在任一方向的位移超过 3 px 时，组件会忽略紧跟拖拽的一次 tap。刚好 3 px 仍可点击。
 
 ## API
 

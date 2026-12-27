@@ -49,11 +49,19 @@ iframeSrc: /pages/seeFab/index
 <see-fab icon="✥" type="info" :is-draggable="true" :is-magnet="true" @on-drag-end="onDragEnd" />
 ```
 
+### 保存到四边的距离
+
+横向拖动按钮后松手，按钮会吸附到左边或右边。吸边完成后，`save` 收到四个以像素为单位的距离 `{ left, top, right, bottom }`。
+
+```html:line-numbers {}
+<see-fab is-draggable drag-axis="x" :is-magnet="true" @on-drag-end="save" />
+```
+
 ### 键盘与拖拽后的点击
 
 根节点为 `role="button"`。未禁用时 `tabindex` 为 `0`，禁用时为 `-1`。仅在 H5 上，按下 Enter 或 Space 会触发 `onClick`；禁用时不触发。
 
-拖拽结束后紧跟着的一次 tap 不会触发 `onClick`，随后会清除这次屏蔽，之后的点击或键盘激活可以正常触发。
+触点相对起点在任一方向的位移超过 3 px 时，按钮会忽略紧跟拖拽的一次 tap。刚好 3 px 仍可点击。后续点击和 H5 键盘操作正常。
 
 吸边只在 `is-magnet` 为 `true`，且 `drag-axis` 为 `both` 或 `x` 时发生。`drag-axis` 为 `y` 时，拖拽结束不会左右吸边。吸边按按钮中心判断：中心在屏幕左半边时贴到距左边 `magnet-gap` 的位置，否则贴到距右边 `magnet-gap` 的位置。
 

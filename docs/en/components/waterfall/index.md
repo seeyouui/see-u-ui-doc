@@ -92,7 +92,7 @@ If the intersection observer cannot be created (unsupported platform or creation
 
 | Name | Description | Scope |
 |------|-------------|-------|
-| item | Custom item (global index) | { item, index } |
+| item | Custom item (global index) | `{ item, index }` |
 | footer | Custom footer | - |
 
 ### Expose
