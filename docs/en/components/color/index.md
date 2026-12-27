@@ -10,7 +10,7 @@ iframeSrc: /pages/seeColor/index
 > SeeYouUI defines a color system to unify the color performance of components.
 
 ::: info Tip
-SeeYouUI colors have been imported via [uni.scss](/en/config.md#import-seeyouuis-global-scss-theme-file-in-uniscss). Please do not define them again. For automatic dark mode and runtime theme switching, prefer CSS custom properties such as `var(--see-primary)` (see [Customize Theme – Core CSS Variables Reference](/en/theme#core-css-variables-reference)).
+Follow the [global styles guide](/en/config.md#global-styles-in-app-vue) to import `theme.scss` once in `App.vue`. To use Sass variables, import `index.scss` in `uni.scss`. For automatic dark mode and runtime theme switching, prefer CSS custom properties such as `var(--see-primary)` (see [Customize Theme – Core CSS Variables Reference](/en/theme#core-css-variables-reference)).
 :::
 
 ## Primary Color
