@@ -153,6 +153,24 @@ const options = [
 </script>
 ```
 
+## Custom option fields
+
+Use `value-key` for selection and `label-key` for option text, search and selected tags. These keys apply to flat, grouped and virtual lists. If a custom field is missing or `null`, the component falls back to `value` or `label` for that field. The default slot still receives the original option object.
+
+```html:line-numbers {}
+<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const codes = ref(['SHA'])
+const cities = [
+  { value: 1, label: '上海', code: 'SHA', title: 'Shanghai' },
+  { value: 2, label: '杭州', code: 'HGH', title: 'Hangzhou' }
+]
+</script>
+```
+
 ## Disabled Options
 
 - Set `isDisabled` to `true` in the option data to disable a single option.

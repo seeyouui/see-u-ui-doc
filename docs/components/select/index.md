@@ -153,6 +153,24 @@ const options = [
 </script>
 ```
 
+## 自定义选项字段
+
+用 `value-key` 指定选中值，用 `label-key` 指定下拉行、搜索和已选标签使用的文字。普通列表、分组和虚拟列表共用这两个设置。自定义字段缺失或为 `null` 时，对应字段回退到 `value` 或 `label`。默认插槽仍接收原选项对象。
+
+```html:line-numbers {}
+<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const codes = ref(['SHA'])
+const cities = [
+  { value: 1, label: 'Shanghai', code: 'SHA', title: '上海' },
+  { value: 2, label: 'Hangzhou', code: 'HGH', title: '杭州' }
+]
+</script>
+```
+
 ## 禁用选项
 
 - 在选项数据中设置 `isDisabled` 为 `true` 可禁用单个选项。
