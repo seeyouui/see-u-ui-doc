@@ -56,7 +56,9 @@ const groups: FilterGroup[] = [
 
 ## 草稿与确认
 
-各分组用唯一的 `name` 保存草稿。在上面的示例中，切换多选标签时，当前列表以外的已选值会保留。点击重置只把草稿清空为 `{ brand: null, tag: [] }` 并触发 `onReset`。点击确认后才会更新 `values`、触发 `onConfirm` 并关闭面板。
+各分组用唯一的 `name` 保存草稿。选项按 `options` 数组的顺序显示，勾选状态由 `value` 决定。上例中即使调换“热销”和“新品”的顺序，`tag: ['hot']` 仍会勾选“热销”。
+
+切换多选标签时，当前列表以外的已选值会保留。点击重置只把草稿清空为 `{ brand: null, tag: [] }` 并触发 `onReset`。点击确认后才会更新 `values`、触发 `onConfirm` 并关闭面板。
 
 演示页希望重置后立即生效，因此在 `onReset` 回调中执行 `values.value = draft`。若要等到确认时再应用，请像上面的示例一样只记录草稿。
 
