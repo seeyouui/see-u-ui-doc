@@ -56,7 +56,9 @@ const groups: FilterGroup[] = [
 
 ## Draft and confirmation
 
-Each group stores its draft under its unique `name`. In this example, toggling a tag keeps selected IDs outside the current list. Reset clears the draft to `{ brand: null, tag: [] }` and emits `onReset`. Confirm updates `values`, emits `onConfirm` and closes the panel.
+Each group stores its draft under its unique `name`. The panel displays options in array order and matches selections by `value`. In this example, `tag: ['hot']` keeps Hot checked even if you swap Hot and New in `options`.
+
+Toggling a tag keeps selected IDs outside the current list. Reset clears the draft to `{ brand: null, tag: [] }` and emits `onReset`. Confirm updates `values`, emits `onConfirm` and closes the panel.
 
 The live demo applies Reset immediately by assigning `values.value = draft` in the `onReset` handler. To wait for Confirm, leave the bound value unchanged as in the example above.
 
