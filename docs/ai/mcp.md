@@ -60,7 +60,7 @@ cd see-u-ui-mcp
 pnpm install --frozen-lockfile
 ```
 
-在 MCP 客户端中将 `command` 设为 `node`，将仓库内 `index.mjs` 的绝对路径作为唯一参数传给 `args`。两种方式均使用 stdio，需要 Node.js 18 或以上版本。启动信息输出到 stderr，stdout 仅用于 JSON-RPC。
+在 MCP 客户端中将 `command` 设为 `node`，将仓库内 `index.mjs` 的绝对路径作为唯一参数传给 `args`。当前源码要求 Node.js 22.12.0 或更高版本。使用 npm 发布版时，最低版本以该包的 `engines.node` 为准。两种方式均使用 stdio，启动信息输出到 stderr，stdout 仅用于 JSON-RPC。
 
 ## 数据与版本
 

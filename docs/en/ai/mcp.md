@@ -60,7 +60,7 @@ cd see-u-ui-mcp
 pnpm install --frozen-lockfile
 ```
 
-In the MCP client, set `command` to `node` and pass the absolute path to the cloned `index.mjs` as the only argument. Both versions use stdio and require Node.js 18 or later. The service writes startup information to stderr and reserves stdout for JSON-RPC.
+In the MCP client, set `command` to `node` and pass the absolute path to the cloned `index.mjs` as the only argument. The current source requires Node.js 22.12.0 or later. For the npm release, check the package's `engines.node` field for the minimum version. Both versions use stdio. The service writes startup information to stderr and reserves stdout for JSON-RPC.
 
 ## Data & Version
 
