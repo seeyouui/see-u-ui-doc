@@ -27,15 +27,20 @@ iframeSrc: /pages/seeUpload/index
 
 ## 基本使用
 
-- 通过 `v-model` 绑定文件列表，默认为空数组。
+- 通过 `v-model` 绑定文件列表，默认为空数组。`preview` 插槽的 `file` 是一个 `UploadFileItem`，实例方法 `getFileList()` 返回 `UploadFileItem[]`。在 H5 上读取原始文件前，请先确认 `file.file` 存在。
 - 通过 `accept` 设置接受的文件类型，默认为 `image`。
 
 ```html:line-numbers {}
-<see-upload v-model="fileList" />
+<see-upload v-model="fileList">
+  <template #preview="{ file, index }">
+    <text>{{ file.name || index + 1 }}</text>
+  </template>
+</see-upload>
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-const fileList = ref([]);
+import type { UploadFileItem } from 'see-u-ui';
+const fileList = ref<UploadFileItem[]>([]);
 </script>
 ```
 

@@ -58,6 +58,8 @@ const groups: FilterGroup[] = [
 
 Each group stores its draft under its unique `name`. The panel displays options in array order and matches selections by `value`. In this example, `tag: ['hot']` keeps Hot checked even if you swap Hot and New in `options`.
 
+If a getter supplies `value`, return the same string or number throughout a render. The row key, selection style and `aria-pressed` each read it. A different value on every read can cause visual and screen reader feedback to disagree.
+
 Toggling a tag keeps selected IDs outside the current list. Reset clears the draft to `{ brand: null, tag: [] }` and emits `onReset`. Confirm updates `values`, emits `onConfirm` and closes the panel.
 
 The live demo applies Reset immediately by assigning `values.value = draft` in the `onReset` handler. To wait for Confirm, leave the bound value unchanged as in the example above.

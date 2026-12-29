@@ -32,6 +32,8 @@ Infinite marquee for text or custom slot content. Supports left/right/up/down, s
 
 ### Custom slot
 
+On H5, browsers with `ResizeObserver` remeasure the slot when its size changes, including after an image loads. This preserves the pause state and any start delay already in progress. Mini programs and hosts without resize observation remeasure on component updates. If only a native child changes, bind the corresponding message to `text` as well to trigger an update.
+
 ```html:line-numbers {}
 <see-marquee :gap="40" is-force-scroll>
   <see-tag type="primary">New</see-tag>

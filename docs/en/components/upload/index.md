@@ -27,15 +27,20 @@ This component may have slight behavioral differences across platforms. Please r
 
 ## Basic Usage
 
-- Bind the file list via `v-model`, which defaults to an empty array.
+- Bind the file list via `v-model`, which defaults to an empty array. The `preview` slot receives an `UploadFileItem` as `file`. The instance method `getFileList()` returns `UploadFileItem[]`. On H5, check that `file.file` exists before accessing the original file.
 - Set the accepted file type via `accept`, which defaults to `image`.
 
 ```html:line-numbers {}
-<see-upload v-model="fileList" />
+<see-upload v-model="fileList">
+  <template #preview="{ file, index }">
+    <text>{{ file.name || index + 1 }}</text>
+  </template>
+</see-upload>
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-const fileList = ref([]);
+import type { UploadFileItem } from 'see-u-ui';
+const fileList = ref<UploadFileItem[]>([]);
 </script>
 ```
 

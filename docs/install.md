@@ -17,6 +17,14 @@ npm ci
 
 模板锁定已发布的 `see-u-ui@1.3.3`，包内有 **84 个组件目录**。[Git 源码](https://github.com/seeyouui/see-u-ui/tree/main/uni_modules/see-u-ui)有 **213 个组件目录**。如需 `see-goods-action`、`see-auto-complete` 等组件，请将源码中的 `uni_modules/see-u-ui` 整个目录复制到项目的对应位置，并按 [uni_modules 方式配置](/config)。
 
+## TypeScript 版本
+
+使用 [CLI 源码](https://github.com/seeyouui/see-u-ui-cli) 时，执行 `pnpm install --frozen-lockfile` 后运行 `pnpm type-check`。锁文件使用 Vue 3.5.25 和 TypeScript 5.4.5，检查范围包含依赖声明。若旧项目在 Vue 声明中提示找不到 `NoInfer` 或 `ToggleEvent`，请先确认命令行和编辑器都使用工作区的 TypeScript 版本。
+
+从 Git 源码构建的 npm 包使用项目自身的 `File` 类型。该包已在 Vue 3.5.25 下通过 TypeScript 5.4.5 和 5.9.3 的严格声明检查。
+
+模板锁定的发布版 1.3.3 尚未包含这些修复。搭配 Vue 3.5.25 和 TypeScript 5.9.3 时，Checkbox 和 Radio 的声明仍会触发 `TS2344`。需要严格检查的项目可按 [npm 构建仓库](https://github.com/seeyouui/see-u-ui-npm) 的说明从源码打包验证。
+
 ## 以 Dcloud 插件方式安装（推荐）
 
 1. 在 HBuilder X 新建 uniapp（vue3）项目。

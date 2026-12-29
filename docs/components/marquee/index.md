@@ -32,6 +32,8 @@ iframeSrc: /pages/seeMarquee/index
 
 ### 自定义插槽
 
+在支持 `ResizeObserver` 的 H5 浏览器中，插槽内容尺寸改变后会自动重测，包括图片加载后的尺寸变化。重测保留暂停状态和已开始的延迟计时。小程序和其他不支持尺寸监听的环境在组件更新后重测。如果只有原生子节点独立变化，可将对应文案同时绑定到 `text` 以触发更新。
+
 ```html:line-numbers {}
 <see-marquee :gap="40" is-force-scroll>
   <see-tag type="primary">新品</see-tag>
