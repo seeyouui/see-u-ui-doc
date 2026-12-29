@@ -12,24 +12,22 @@ jobs:
     steps:
       # 拉取仓库代码
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       # 安装 PNPM
       - name: Setup PNPM
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+        uses: pnpm/action-setup@v6.1.1
 
       # 安装 Node + PNPM 缓存
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 20
+          node-version: 26
           cache: 'pnpm'
 
       # 安装依赖
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       # 构建 VitePress 文档
       - name: Build VitePress website
@@ -37,7 +35,7 @@ jobs:
 
       # 上传 dist 构建结果到服务器
       - name: Deploy to server
-        uses: burnett01/rsync-deployments@7.0.1
+        uses: burnett01/rsync-deployments@10.0.0
         with:
           switches: -avz --delete --exclude=".*"
           path: docs/.vitepress/dist/

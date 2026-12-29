@@ -1,0 +1,8 @@
+# VitePress 1.x pins Vite 5, which no longer receives dev-server fixes.
+# Vite 8's Rolldown drops the lean page chunks VitePress emits via generateBundle.
+overrides:
+  'vitepress@1.6.4>vite': 7.3.8
+  'vitepress@1.6.4>@vitejs/plugin-vue': 6.1.2
+
+allowBuilds:
+  esbuild: true

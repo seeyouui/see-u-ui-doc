@@ -21,16 +21,17 @@ export default {
     const renderMermaid = async () => {
       if (typeof window === "undefined") return;
 
+      // Mermaid 13 输出的 SVG 也有 mermaid 类。切换主题时只处理源码容器。
+      const elements = document.querySelectorAll("pre.mermaid");
+      if (!elements.length) return;
+
       const mermaid = await import("mermaid");
       const currentTheme = isDark.value ? "dark" : "default";
 
       mermaid.default.initialize({
         startOnLoad: false,
         theme: currentTheme,
-        securityLevel: "loose", // 有时需要这个配置来防止 html 标签转义问题
       });
-
-      const elements = document.querySelectorAll(".mermaid");
 
       // 使用 Promise.all 并发处理所有图表
       await Promise.all(
