@@ -17,6 +17,14 @@ npm ci
 
 The starter pins the published `see-u-ui@1.3.3` package, which has **84 component directories**. The [Git source](https://github.com/seeyouui/see-u-ui/tree/main/uni_modules/see-u-ui) has **213**. For components such as `see-goods-action` and `see-auto-complete`, copy the entire `uni_modules/see-u-ui` directory from the source tree into your app and follow the [uni_modules setup](/en/config).
 
+## TypeScript versions
+
+For the [CLI project](https://github.com/seeyouui/see-u-ui-cli), run `pnpm install --frozen-lockfile` and then `pnpm type-check`. The lockfile pairs Vue 3.5.25 with TypeScript 5.4.5. Type checking includes dependency declarations. If an older project reports missing `NoInfer` or `ToggleEvent` in Vue declarations, check that both the command line and the editor use the workspace version of TypeScript.
+
+The npm package built from Git uses the consuming project's `File` type. It passes strict declaration checks with Vue 3.5.25 and both TypeScript 5.4.5 and 5.9.3.
+
+The starter pins the published 1.3.3 release, which predates these fixes. With Vue 3.5.25 and TypeScript 5.9.3, the Checkbox and Radio declarations in that release still trigger `TS2344`. For strict checks, follow the [npm build instructions](https://github.com/seeyouui/see-u-ui-npm) to test a package built from source.
+
 ## Install via Dcloud Plugin (Recommended)
 
 1. Create a new uni-app (Vue 3) project in HBuilder X.

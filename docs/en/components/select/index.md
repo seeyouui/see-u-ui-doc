@@ -40,7 +40,8 @@ Set `:max-tag-count="0"` to show just the count, such as `+3`. Collapsing tags k
 
 - Set `isMultiple` to `true` to enable multiple selection mode. `modelValue` should be bound to an array type.
 - The check marks follow `modelValue.includes(value)`. Replacing an entry in a reactive array updates the check marks in place. The number `1` and the string `'1'` select different options.
-- Control the maximum number of displayed tags via `maxTagCount` and show overflow as `+N`.
+- `maxTagCount` limits how many tags appear. The component still reads every selected value and only resolves labels for visible tags. Keep every entry in the bound array readable.
+- If a getter supplies the option key, return the same string or number throughout a render. The row key, selection style and check mark each read that key.
 - Click **×** on an editable tag to remove its value. The bound array updates first, then `onRemoveTag` receives the removed value. Read-only and disabled controls hide **×**.
 
 ```html:line-numbers {}
