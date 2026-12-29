@@ -399,9 +399,8 @@ export default defineConfig({
         const info = token.info.trim(); // 获取代码块语言，例如 "mermaid"
 
         if (info === "mermaid") {
-          // 3. 如果是 mermaid 代码块，直接返回一个 div，不进行服务端渲染
-          // 注意：这里我们把原始代码放入 div 中，不做任何处理
-          return `<pre class="mermaid" v-pre>${token.content}</pre>`;
+          // 保留图表源码中的 <br/> 等标记，供客户端通过 textContent 读取。
+          return `<pre class="mermaid" v-pre>${md.utils.escapeHtml(token.content)}</pre>`;
         }
 
         // 4. 其他语言代码块，使用默认渲染
