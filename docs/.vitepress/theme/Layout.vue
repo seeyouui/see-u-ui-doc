@@ -17,11 +17,7 @@
               :style="{ opacity: bgDarkOpacity }"
             ></div>
 
-            <iframe
-              ref="mobileIframe"
-              :src="iframeUrl"
-              frameborder="0"
-            ></iframe>
+            <iframe ref="mobileIframe" :src="iframeUrl"></iframe>
           </div>
         </div>
       </KonamiEasterEgg>
@@ -237,10 +233,6 @@ onUnmounted(() => {
     border-radius: 40px;
     padding: 64px 24px 36px;
   }
-
-  .mobile-mockup iframe {
-    border-radius: 40px;
-  }
 }
 
 .bg-layer {
@@ -267,9 +259,13 @@ onUnmounted(() => {
 .mobile-mockup iframe {
   position: relative;
   z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50px;
+  border: 0;
+  /* 顶部与手机状态栏平接，只有底部需要沿屏幕圆角裁切。 */
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
   background: transparent; /* 确保 iframe 背景透明（如果需要透出手机壳颜色） */
 }
 </style>
